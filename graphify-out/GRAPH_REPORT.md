@@ -1,17 +1,17 @@
-# Graph Report - Brindes_Sicoob_V2  (2026-12-26)
+# Graph Report - Brindes_Sicoob_V2  (2026-12-27)
 
 ## Corpus Check
-- 5581 files · ~4,356,611 words
+- 5614 files · ~4,383,134 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 13, .csv 9, .toml 6)
 
 ## Summary
-- 44895 nodes · 76484 edges · 3055 communities (2231 shown, 824 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 2654 edges (avg confidence: 0.93)
+- 45214 nodes · 77159 edges · 3093 communities (2274 shown, 819 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 2698 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a5503a1b`
+- Built from commit: `42d58aff`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,23 +21,23 @@
 - schema-baseline.sql
 - ref_integrations
 - ref_node_fs
-- MyClientsWidget.tsx
+- date-fns
 - structured-logger.ts
-- ClientSeasonalityHeatmap.industry-error.test.tsx
+- render-hook-providers.tsx
 - RlsIntegrationTestsDialog.tsx
 - ref_pages
 - react-router-dom
 - BundleSuggestions.tsx
 - framer-motion
-- date-fns
-- AdminCooperativasPage.tsx
+- QuoteApprovalLinkCard.tsx
+- credentials.ts
 - ref_node_assert
 - ref_npm_supabase
 - ref_node_child_process
 - external-db-bridge/index.ts
 - auth.users
 - Validação do plano — sessão 2026-09-14
-- mcp-keys-issue/index.ts
+- request-id.ts
 - public.sicoob_orders
 - public.archive_sicoob_approval_deliveries
 - Veredito arquivo por arquivo
@@ -51,16 +51,16 @@
 - ref_node_crypto
 - cli.mjs
 - handler.ts
-- ref_https
+- Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)
 - _factories.ts
 - webhook-dispatcher/index.ts
-- detect-new-device/index.ts
+- sicoob-reorder/index.ts
 - public.postos_atendimento
 - SupabaseConnectionsTab.tsx
 - public.profiles
 - Evidências e refutações — anexo do ledger de recuperação
 - ref_node_url
-- Verificação esperada de cada item do backlog
+- Hardening Roadmap — 10/10 ATINGIDO ✅
 - public.orders
 - crm-db-bridge/index.ts
 - gerar.mjs
@@ -75,12 +75,12 @@
 - plano-melhorias.mjs
 - SecretField.tsx
 - sicoob-document-ingest/index.ts
-- sonner
+- ref_stores
 - NoveltyProductGrid.tsx
 - test_snapshot.py
 - package.json
 - Onda 8 — Higiene: código morto, CI, observabilidade
-- ref_types
+- StockFilterToolbar.test.tsx
 - AnomalyCards.tsx
 - ProductFormStepContent.tsx
 - bi-share-dossier/index.ts
@@ -90,7 +90,7 @@
 - Onda 1 — Quebras de design (58)
 - useNewSupplierForm.ts
 - dump-schema-baseline.mjs
-- BudgetsTab.tsx
+- ApprovalPolicyTab.tsx
 - tecnicas/index.ts
 - useCommercialIntelligence.ts
 - McpKeyDetailsDrawer.tsx
@@ -98,17 +98,17 @@
 - useSecurityLevels.ts
 - OrderService
 - simular-lacunas.mjs
-- ConversionFunnel.tsx
-- sicoob-reorder/index.ts
+- SalesGoalsCard.tsx
+- Onda 1 — Segurança e risco de perda de dado
 - e2e-feature-summary.mjs
-- handleSelect
-- route-guards-ref-warning.test.tsx
+- queue-runner.ts
+- reduced-app-navigation.test.tsx
 - evidencia.py
-- Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)
+- personalization/TechniqueSelector.tsx
 - PromptGenerator.tsx
 - useGravacaoV2.ts
 - KitBuilderPage
-- Fase C — Corrigir as referências código→banco quebradas ao vivo (Etapas 9-20)
+- Plano de correções da auditoria tripla em 50 etapas
 - useSuppliersManager.ts
 - rotina.mjs
 - ConnectionsOverviewTable.tsx
@@ -117,19 +117,19 @@
 - autofix/run.mjs
 - ConnectionTestHistoryPanel.tsx
 - Pendências atualizadas — 2026-10-31
-- index.tsx
+- ref_types
 - products/index.ts
 - 20261122120000_pa_budget_full_lifecycle.sql
 - ProductCard.tsx
 - AdvancedPriceSearchPage.tsx
 - products-detail.ts
-- verify-supabase-functions-published.mjs
-- KitSummary.tsx
+- check-edge-authorization.mjs
+- GlobalSearch.tsx
 - SecurityDashboardSections.tsx
 - external-db/products.ts
 - dev.ts
 - routePrefetch.ts
-- gerar-revisao-2026-09-12.py
+- json
 - App.tsx
 - 🔐 Explicação das Policies (RLS)
 - AIChat.tsx
@@ -156,10 +156,10 @@
 - ProductTableView.tsx
 - @playwright/test
 - FiltersPage.tsx
-- useMagicUpGeneration.ts
+- useMagicUpState.ts
 - crm-db.ts
-- connections-auto-test/index.ts
-- Arquivos finais
+- ref_https
+- useFavoriteLists.ts
 - orders/OrdersPage.tsx
 - docs/README.md
 - PublicCollectionPage.tsx
@@ -170,7 +170,7 @@
 - public.sicoob_order_item_incident_outcomes
 - useMockupGenerator.ts
 - SicoobInvitationsPage.tsx
-- notification-template.ts
+- KitSummary.tsx
 - magic-up-result-panel-keyboard.test.tsx
 - PriceFreshnessBadge.tsx
 - useQuotesDashboard.ts
@@ -183,24 +183,25 @@
 - github-fix-config.test.ts
 - UntypedFilterBuilder
 - Plano de reconciliação e hardening do banco em 50 etapas
-- CatalogToolbar.tsx
+- OrderEventAlerts.tsx
 - ProductEngravingSection.tsx
 - useSimulatorWizard.ts
 - vault.decrypted_secrets
 - simular-consolidacao-sicoob.py
 - 🏗️ Arquitetura do Sistema
 - useWorkspaceNotifications.tsx
-- external-db/index.ts
 - products-lightweight.ts
-- sys
+- external-db/index.ts
+- simular-jornada-receita.py
 - useVoiceAgent.ts
 - useMarketIntelligenceMacro.ts
-- process-scheduled-reports/index.ts
+- send-scheduled-reports/index.ts
+- admin.ts
 - bridgeCallMetrics.ts
 - success
 - FavoritesPage
 - MainLayout.tsx
-- queue-runner.ts
+- hub-notificacoes-edge.test.ts
 - StockHistoryChart.tsx
 - 20260912190000_sicoob_consolidation_distribution.sql
 - CompanySearchDropdown.tsx
@@ -223,11 +224,11 @@
 - VoiceOrb.tsx
 - process-queue/index.ts
 - ComparePage.tsx
-- OrderCostCenterAllocation.tsx
+- AdminVerbasPage.tsx
 - useQuoteBuilderState.ts
-- trends-projections.ts
+- trends-queries.ts
 - InboundEventsPanel.tsx
-- ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal
+- bridge-status-events.ts
 - McpAuditRow.tsx
 - FlowFilterPanel.tsx
 - MarketIntelligenceChart.tsx
@@ -236,7 +237,7 @@
 - ProposalSections.tsx
 - magicUpStrategy.ts
 - ProductDetail.tsx
-- check-critical-test-skip-budget.test.ts
+- Cada descarte derrubado, por extenso
 - AdminProductFormPage.tsx
 - supabase/types.ts
 - NotificationDrawer.tsx
@@ -248,7 +249,7 @@
 - AppHealthDashboard.tsx
 - ConfigurationPanelV6.tsx
 - useColorEnrichment.ts
-- Estado real conferido
+- EDG-05 — Telas de administração do catálogo escrevem num catálogo somente leitura
 - 🔔 SISTEMA UNIFICADO DE NOTIFICAÇÕES
 - NotificationWebhooksPanel.tsx
 - StepUpAttemptsPanel.tsx
@@ -281,10 +282,10 @@
 - DataSourceDebugTab.tsx
 - MockupLayoutButtons.tsx
 - MockupTemplatesMenu.tsx
-- `feat/pdf-playwright-scripts-art-261108-0516` — liberada: sim
+- .src
 - sidebar.tsx
 - invoke.ts
-- QuotesListPage.tsx
+- e2e-resources.ts
 - 20260412232015_a2d0b391-3c88-4cb8-8c47-0f49cb59524f.sql
 - QuoteAutoSave.tsx
 - BudgetEntriesDialog.tsx
@@ -298,11 +299,11 @@
 - ProductRiskDetail.tsx
 - FutureStockModal.tsx
 - VisualSearchButton.tsx
-- report-data.ts
+- monthly-health-report/index.ts
 - priceTable.repository.ts
-- As 150 etapas
-- bridge-status-events.ts
-- ProductDetailHeroSections.tsx
+- Sussurro: copiloto de vendas em tempo real — plano de implementação em 150 etapas
+- 2. As 100 etapas
+- trends-projections.ts
 - AutoTestJobStatusCard.tsx
 - useExpertChat.ts
 - MockupConfigPanel.tsx
@@ -325,17 +326,17 @@
 - QuoteAccessLogCard.tsx
 - check-edge-published-source.mjs
 - ProductCardImage.tsx
-- compare-types-api.mjs
+- infra-banners-prod.test.tsx
 - 20260416182133_c21e8da8-e57f-4a37-90e1-764aa94489c9.sql
 - 🎁 Brindes Sicoob V2 — Portal corporativo de brindes
 - validations/index.ts
-- check-edge-authorization.mjs
+- Relatório de Auditoria Exaustiva — Brindes Sicoob V2
 - AccessSecurityManager.tsx
 - DiscountManagementPanel.tsx
 - ProductSupplierSection.tsx
 - useSalesHistory.ts
 - external-db/types.ts
-- e2e-resources.ts
+- CartUtilComponents.tsx
 - stock.ts
 - storage-acl-hardening-fixture.sql
 - useExternalCategoriesQuery.ts
@@ -355,24 +356,24 @@
 - ModelosTab.tsx
 - ProductMatchPage.tsx
 - SellerCartsPage.tsx
-- e2e-smoke-summary.mjs
+- useCatalogFiltering.ts
 - 20260502143127_cebe731a-273c-4205-8836-c8819504e437.sql
 - indice.py
-- 📝 4. GESTÃO DE ORÇAMENTOS (QUOTES)
-- CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente
-- SellerDiscountLimitsAdminPage.tsx
+- QuoteBitrixSync.ts
+- GlobalCommandBar.tsx
+- AreaCard.tsx
 - QuickAddToQuote.tsx
-- 13 arquivos de teste — executados contra a `main`, 18/11/2026
+- Business Intelligence (Ferramentas → BI)
 - userService.ts
 - F09 · O pop-up Sussurro (E081–E090)
 - OnboardingTour.tsx
 - auth.setup.ts
 - ZoneQuickNav.tsx
 - 📘 Runbook Operacional — Promo Brindes
-- FavoritesSortBar.tsx
-- external-db-aliases.ts
+- FavoritesViewHeader.tsx
+- orderDossierService.ts
 - BlogPostFormDialog.tsx
-- suppliers-manager/types.ts
+- SupplierFormDialog.tsx
 - TechniqueTable.tsx
 - RoleAuditLogPanel.tsx
 - VariantRow.tsx
@@ -380,10 +381,10 @@
 - ref_utils
 - QuoteBuilderSummaryColumn.tsx
 - QuoteVersionCompare.tsx
-- ReplenishmentProductGrid.tsx
+- CatalogContent.tsx
 - GeoBlockingManager.tsx
 - NotificationOmnichannelPanel.tsx
-- schema-detection.ts
+- SmartSuggestions.tsx
 - adapters/index.ts
 - QuoteBuilderPage.tsx
 - campaignService.ts
@@ -398,14 +399,14 @@
 - PublicKitViewPage.tsx
 - quoteHelpers.ts
 - ClientVsIndustryComparison.tsx
-- useMagicUpState.ts
-- jspdf
-- public.get_web_vitals_summary
+- AdminCooperativasPage.tsx
+- ADM-36 — Exportar dossiê do cliente em PDF desligado
+- CR-13 — Consulta sem limite, sem índice e em laço
 - gerar-rotas.mjs
 - CurrentSqlSourcesTests
 - PortfolioItemsTab.tsx
 - ErrorDetailsDialog.tsx
-- ProductMarketingSection.tsx
+- Onda 2 — Fluxos principais quebrados
 - BackButton.tsx
 - PersonalizationConfig.tsx
 - chart.tsx
@@ -414,9 +415,9 @@
 - orderIncidents.ts
 - 20261013120512_fix_quote_governance_writers_and_freeze_content.sql
 - magic-up-onda5.test.tsx
-- Onda 2 — Fundação (tokens) (15)
+- PLANO-150.md
 - PreflightPage.tsx
-- ProtectedRoute.tsx
+- ProductImageGallery.tsx
 - ProductPriceSimulator.tsx
 - KitTemplatesMetricsPage.tsx
 - useAutoSave.ts
@@ -426,7 +427,7 @@
 - useFavoriteQuickAdd.ts
 - MicroInteractions.tsx
 - devDependencies
-- CatalogContent.tsx
+- useMagicUpGeneration.ts
 - private-storage.ts
 - ProductKitComponentsSection.tsx
 - StockFilterToolbar.tsx
@@ -436,19 +437,19 @@
 - GestorConsolidatedOrdersPage.tsx
 - public.favorite_items
 - public-quote-approval-fixture.sql
-- AdminRoute.tsx
+- ProtectedRoute.tsx
 - pricing.service.ts
 - proposalPdfReactGenerator.ts
 - ramoAtividadeService
 - useClientsPortfolioKpis.ts
 - system-features.ts
 - useQuoteHistory.ts
-- QA-01 — Gate de cobertura de 80% restrito a 9 arquivos
+- reorderIdempotency.ts
 - ArtFileUpload.tsx
 - EnrichedOrdersTimeline.tsx
 - KitTemplatePreviewDialog.tsx
 - CrmDealDialog.tsx
-- 15-favorites-spa-navigation.spec.ts
+- immutableCache.ts
 - Pendências de CI — adm01-debug/Brindes_Sicoob_V2
 - ConnectionsIncidentStrip.tsx
 - ConnectionTestDetailsDialog.tsx
@@ -462,7 +463,7 @@
 - StockAlertsIndicator.tsx
 - ProposalProductTable.tsx
 - ProductPersonalizationRules.tsx
-- hub-notificacoes-edge.test.ts
+- useProducts.ts
 - personalization/selectors.ts
 - product-search.ts
 - 20260108014732_22444765-aa2c-47b2-afb4-f942541d622d.sql
@@ -472,16 +473,16 @@
 - triage-edge-typecheck.mjs
 - Checklist
 - usePaBudget.ts
-- AUDITORIA.md
+- 4. Espaços vazios e quebras
 - simulator-wizard.ts
-- QuoteApprovalCard.tsx
+- MagicUpBrandSafetyChecklist.tsx
 - ActiveIpsList.tsx
 - AuthContext.tsx
-- OrderInvoicesTab.tsx
+- Cobertura das refs — toda branch remota contabilizada
 - PublicFavoriteListPage.tsx
 - IncidentDetailsDrawer.tsx
 - ProductVariantsSection.tsx
-- CartUtilComponents.tsx
+- SimuladorWizard.tsx
 - ExportFavoritesButton.tsx
 - ProductRankingSearch.tsx
 - KitIsometricPreview.tsx
@@ -490,42 +491,42 @@
 - useOrderIncidents.ts
 - stockFetcher.ts
 - useConnectionTester.ts
-- immutableCache.ts
+- Top-10 Queries Auditadas
 - validators.ts
 - product-match.ts
 - 20260927203000_sicoob_approval_delegations.sql
-- external-db-bridge-telemetry.test.ts
+- check-eslint-baseline.mjs
 - sicoob-rbac.ts
 - Production Hardening Baseline
 - 📡 Documentação de APIs - Gifts Store
 - 3. Inventário e linha de base
 - GlobalSearchIdleState.tsx
-- ConnectionsPulseBar.tsx
-- QuoteOrderBadge.tsx
+- HeaderSeveritySummary.tsx
+- FE-001 — Detalhe do orçamento reduzido; página completa sem acesso
 - product-mapper.ts
 - useFreightTable.ts
-- whitelabel-comparison.ts
+- jspdf
 - Bloco 10 — Produção e expansão
 - Fase 08 — Arte, documentos e integrações
-- cooperativaBudgetService.ts
+- Onda 5 — Robustez: erros, estados, concorrência
 - ProductSparkline.tsx
-- Cobertura das refs — toda branch remota contabilizada
+- Justificativa de cada branch
 - RECUPERACAO/README.md
 - ClientLookalikes.tsx
 - CategoryCascadeSelector.tsx
 - PR a PR
 - Auth.tsx
-- rbac-routes-integrity.test.ts
+- restricted-routes.ts
 - 20260515134521_5a4fd25a-60b0-4c47-904c-31a77b01357d.sql
 - has
-- CreateListDialog.tsx
+- Arquivos finais
 - @dnd-kit/sortable
 - IncidentTimeline72h.tsx
 - ProductFiltersBar.tsx
-- VideoGrid.tsx
+- ProductVideoGallery.tsx
 - useProductVariants.ts
-- KitCard.tsx
-- useClientBI.ts
+- cart-public-mock.ts
+- F05 · Central de Conversas (o chat panel) (E041–E050)
 - SupplierRiskPanel.tsx
 - PresentationMode.tsx
 - FloatingParticles.tsx
@@ -533,7 +534,7 @@
 - useColorSystem.ts
 - useMockupTechniques.ts
 - useSupplierFiscalData.ts
-- GlobalSearchPalette.tsx
+- TechniqueSelector.tsx
 - sentryPrivacidade.ts
 - MagicUpResultPanel.tsx
 - image-utils.ts
@@ -543,29 +544,29 @@
 - useProductInsights.ts
 - useEstruturaLegada.ts
 - PdfGenerationDialog.tsx
-- catalog-url-aliases.ts
+- kit-og-image.ts
 - useSecretsManager.ts
 - useApprovalThreshold.ts
 - DraggableQuoteItems.tsx
 - SpeechRecognition
-- SearchResultGroups.tsx
+- stock-chart-utils.ts
 - telemetry-logs-connections-access.test.ts
 - DOC-24 — Aviso visual de preço estimado no simulador
-- TrendsCharts.tsx
+- 2. O que importa neste sistema
 - FE-095 — "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação
 - Notas por métrica
 - dirty-registry.ts
-- Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX
+- OrderActionDialog.tsx
 - KitIdentityPicker.tsx
 - recharts
 - CardSourceDiagnostic.tsx
 - secretValidators.ts
 - secretErrors.ts
 - SeverityFilterContext.tsx
-- ProductMaterialsSection.tsx
+- MaterialGroupTree.tsx
 - e2e-smoke-coverage-doc.mjs
 - ExecutiveSummaryButton.tsx
-- Etapa 189 — Passar o formulario de fornecedor para react-hook-form com zodResolver, substituindo os setters avulsos
+- Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX
 - rules/run.mjs
 - BulkImportPanel.tsx
 - IPRestrictionManager.tsx
@@ -580,7 +581,7 @@
 - AdminExternalDbPage.tsx
 - OwnershipAuditAdminPage.tsx
 - TestDashboard.tsx
-- IssueMcpKeyForm.tsx
+- McpTab.tsx
 - 20251214194907_a5a0f44d-0504-411d-842a-cb07597b6ed5.sql
 - 20260420123931_cfdf94d4-a89e-4f3a-bd30-2a7f43cc62df.sql
 - 20260420185009_19ba5060-cb2d-4030-82d6-dc64b8365cee.sql
@@ -592,7 +593,7 @@
 - MockupPromptManager.tsx
 - secretNormalizers.ts
 - ADM-40 — Tendência setorial sempre "estável" e categoria adivinhada pelo nome
-- notification-channels.ts
+- mockupGenerationService.ts
 - Lacunas apontadas e derrubadas na refutação
 - useClientVsIndustry.ts
 - MeuPerfilPage.tsx
@@ -601,13 +602,13 @@
 - push-subscription.test.ts
 - check-runtime-refs.mjs
 - simular-governanca-orcamento.sql
-- simular-cadastro-centrais.py
+- simular-destinatarios-aprovacao-singular.py
 - simular-salvamento-orcamento-atomico.py
-- ProductImageGallery.tsx
-- run-sicoob-scenarios.mjs
+- OrderInvoicesTab.tsx
+- AdminCadastrosPage.tsx
 - ColorGroupFilter.tsx
 - CategoryRanking.tsx
-- MagicUpBrandSafetyChecklist.tsx
+- schema-detection.ts
 - LogoPositionEditor.tsx
 - TechniqueColorConfigDialog.tsx
 - ProductList.tsx
@@ -635,7 +636,7 @@
 - QuoteSignaturePad.tsx
 - Onda 4 — Componentes base (16)
 - ADM-28 — Painel "Omnichannel": métrica fixa e filas que nunca andam
-- CommercialConditions.tsx
+- PLB-10 — Tributos incluídos ou pendentes na proposta
 - sentry.ts
 - QuoteBuilderProductSearch.tsx
 - WorkflowCanvas.tsx
@@ -645,7 +646,7 @@
 - useRecentlyViewedStore.ts
 - flows/p0/_mocks.ts
 - _load_snapshot_module
-- ExportCollectionButton.tsx
+- CartCompanyPickerDialog.tsx
 - Index.tsx
 - useClientCategoryAffinity.ts
 - SecretImpactTooltip.tsx
@@ -657,14 +658,14 @@
 - ExternalCategoryFilter.tsx
 - components/kit-builder/index.ts
 - SkeletonLoaders.tsx
-- OrderIncidentsPanel.tsx
+- commercial-intelligence.test.ts
 - MfaEnrollmentDialog.tsx
 - CooperativaCeilingCard.tsx
 - useMagicUpFeedback.ts
-- useProducts.ts
+- ClientsPage.tsx
 - useWebAuthn.ts
 - error-reporter.ts
-- ProductsManager.tsx
+- useCollections.ts
 - useProductsListingLatencyAlert.ts
 - magic-up-public-share/index.ts
 - 20261117092000_quote_price_attestation_gate.sql
@@ -672,7 +673,7 @@
 - compilerOptions
 - Guia de Contribuição
 - Parte 1 — Regra comum
-- FlowFilterSections.tsx
+- useClientAffinity.ts
 - executive-summary.ts
 - TechniqueTooltip.tsx
 - `src/pages/admin/AdminAuditPage.tsx` (etapa 17, 7 → 0 erros — achado de bug grave e AO VIVO em produção fora do arquivo)
@@ -682,19 +683,19 @@
 - domain/simulation.ts
 - EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto
 - ExpertChatDialog.tsx
-- reduced-app-navigation.test.tsx
+- bridgeAlertThresholds.ts
 - AdminEvidenciaAprovacaoPage.tsx
 - crm.ts
 - 2. Code Scanning (camada 4) — CodeQL
 - 14-favorites-remove-persistence.spec.ts
 - 20261221120000_plc42_crm_nativo_substitui_bitrix24.sql
 - uniq
-- CouponManager.tsx
+- ConnectionsPulseBar.tsx
 - check-realtime-coverage.mjs
-- CostCentersPage.tsx
+- OrderIncidentsPanel.tsx
 - BridgeProductsPreviewPanel.tsx
 - CredentialCacheMetricsPanel.tsx
-- MockupColorSelector.tsx
+- What You Must Do When Invoked
 - ExpectedKeysMatchPanel.tsx
 - AuditHistory.tsx
 - InlineColorGroupFilter.tsx
@@ -711,7 +712,7 @@
 - notification-webhooks.ts
 - purchasing-sla.ts
 - AuditEnterprisePage.tsx
-- ApprovalPolicyTab.tsx
+- load-test.mjs
 - BusinessIntelligencePage.tsx
 - trends-mock.ts
 - kitPdfGenerator.ts
@@ -722,7 +723,7 @@
 - public.ts
 - useNotificationTemplates.ts
 - 2.7 Como produtos maduros resolvem
-- 2. O que importa neste sistema
+- Onda 2 — Fundação (tokens) (15)
 - Tema 13 — Acessibilidade e navegação
 - BRIEFING — AUDITORIA DE REFINAMENTO DE DESIGN + PLANO DE 150 ETAPAS
 - date-utils.ts
@@ -732,7 +733,7 @@
 - E023 — Mecanismo de Consentimento
 - 01 — Inventário do sistema e registro de cobertura
 - mudou-conteudo.mjs
-- logisticsReportService.ts
+- orderService.ts
 - Rotação de credenciais — Brindes Sicoob V2
 - Matriz de cenários de RLS
 - E2E (Playwright)
@@ -743,13 +744,13 @@
 - check-seller-scope.mjs
 - check-smoke-tags.mjs
 - useWizardPricing.recalculo.test.tsx
-- Banco de dados — referência para agentes
-- BudgetCompetenceDialog.tsx
+- contract-envelope.ts
+- ProductMarketingSection.tsx
 - operationalMetrics.ts
 - useIncidentDetails.ts
 - ImageGrid.tsx
-- useProductImageGallery.ts
-- What You Must Do When Invoked
+- HorizontalStepper.tsx
+- PLA-T001 — Manifesto de referência e ambientes
 - CategorySidebarPanel.tsx
 - ContextualSkeleton.tsx
 - OptimizedImage.tsx
@@ -757,7 +758,7 @@
 - MockupClientSelector.tsx
 - SalesHistoryChart.tsx
 - QuoteCommentsSection.tsx
-- ADM-03 — Marketing: Newsletter e Campanhas (menu leva a 404)
+- detect-new-device/index.ts
 - OrganizationContext.tsx
 - useQuotesStockStatus.ts
 - useLivePricePreview.ts
@@ -765,7 +766,7 @@
 - transformers.ts
 - incidentService.ts
 - colorSorting.ts
-- Gate do antivírus não amarra o parecer ao arquivo: requireCleanScannerVerdict aceita verdict sem conferir sha256
+- OrderConsolidationPanel.tsx
 - 20260418175315_6317f072-62ee-49c8-af36-6c992764a582.sql
 - public.auto_block_extreme_offenders
 - 20260425203103_eec2662c-3ad4-48ca-8fcb-f3cbf6be16bc.sql
@@ -776,19 +777,19 @@
 - useConnectionTester.test.tsx
 - RegressionGuardrailBanner.tsx
 - Auditoria de validação — 22/09/2026
-- usePhaseColors.ts
+- QuoteListCellRenderer.tsx
 - useProductImages.ts
 - 🆘 Plano de Recuperação de Desastres (DR)
 - suppliers-from-singu.ts
 - EDG-55 — Capacidade esgotada: teto de funções do plano Supabase batido
-- product-colors.ts
+- Estado real conferido
 - Detalhamento por Letra
-- DB-01 — Passivo de 491 divergências de ledger (repositório × banco)
-- Onda 2 — Fluxos principais quebrados
-- QuotesKanbanPage.tsx
+- LayoutActions
+- usePhaseColors.ts
+- SearchWithSuggestions.tsx
 - useCategoriesTree.ts
 - DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)
-- GlobalCommandBar.tsx
+- check-migration-immutability.test.ts
 - feature-flags.ts
 - 20260522141706_ca436d53-f169-4b31-b184-a48a68edc89f.sql
 - 20260922165000_scope_public_role_helpers_to_actor.sql
@@ -798,19 +799,19 @@
 - convencoes
 - simular-verba-lifecycle.py
 - AdminDataTable.tsx
-- HeaderSeveritySummary.tsx
+- BudgetCompetenceDialog.tsx
 - RotationHistoryDialog.tsx
 - useProductVideoGallery.ts
 - BreakerStatusCard.tsx
 - BridgeAlertsCard.tsx
 - ClientHealthHero.tsx
-- ErrorBoundary
-- UnmetDemandCard.tsx
+- ErrorBoundary.tsx
+- ConversionFunnel.tsx
 - BoxSelector.tsx
 - MagicUpFeedbackPanel.tsx
-- CredentialsSourceFilterContext.tsx
+- OrderCostCenterAllocation.tsx
 - QuoteRowQuickActions.tsx
-- useExternalSimulator.ts
+- fetch-print-areas.ts
 - use-toast.ts
 - useDiscountApproval.ts
 - useMockupTemplates.ts
@@ -834,7 +835,7 @@
 - 20260922223000_sicoob_approval_outbox_followup.sql
 - 20261203010000_espelho_de_cadastros_externos.sql
 - 20261213170000_plb18_arte_por_item.sql
-- useWorkspaceNotifications-cache-freshness.test.tsx
+- useWorkspaceNotifications-unread-count.test.tsx
 - pa-budgets-authority-fixture.sql
 - verba-lifecycle-fixture.sql
 - public.get_web_vitals_summary
@@ -842,38 +843,38 @@
 - Temas 4, 5, 7, 8, 9 e 11 — Fontes, texto, espaço, forma, largura e ícones
 - Números do tema
 - Onda 7 — Estados e retorno (12)
-- LogoPreviewCanvas.tsx
+- F10 · Superpoderes de venda (E091–E100)
 - useComparisonStore.ts
 - 📦 3. GESTÃO DE PRODUTOS
-- ProductFlagsSection.tsx
+- CredentialsSourceFilterContext.tsx
 - PLA-T012 — Gates honestos e obrigatórios
 - PLA-T043 — Logout, revogação e troca de unidade
 - FreightEstimator.tsx
 - Plano de implementação do portal Sicoob
 - E021 — Mapeamento de Políticas do WhatsApp
-- load-test.mjs
+- authIntegrityService.ts
 - NoveltyStatsCards.tsx
-- DiagnosticsManager
+- useProductImageGallery.ts
 - Persistência do Kit Builder: 13 lacunas confirmadas contra a PR #119
 - public.get_connections_hub_operational_evidence
 - public.check_hardening_status
 - manifest.json
 - EnhancedErrorBoundary
-- SalesGoalsCard.tsx
+- ExportCollectionButton.tsx
 - rotas.cjs
 - dr-claims.lib.mjs
 - log
-- ClientDetailPage.tsx
+- UnmetDemandCard.tsx
 - CredentialsChangedBanner.tsx
-- OwnershipRepairDialog.tsx
+- OwnershipRepairDialog
 - useProductsManager.ts
 - FullScopeGrantsPanel.tsx
 - RoleMigrationPanel.tsx
-- SupplierFormDialog.tsx
+- CouponManager.tsx
 - ResolveProductsSelectComparisonCard.tsx
 - PasswordStrengthIndicator.tsx
 - CartApprovalThresholdNotice.tsx
-- PublicComparisonPage.tsx
+- Casos de Teste E2E por Papel
 - KitConflictAlerts.tsx
 - SmartRecommendations.tsx
 - RamoAtividadeBadge.tsx
@@ -884,7 +885,7 @@
 - price-response.adapter.ts
 - product-bounds-detector.ts
 - webhook-events-catalog.ts
-- FE-112 — Rascunho do orcamento perdia 14 campos e trocar de orcamento herdava o anterior
+- TrendsCharts.tsx
 - usePlatformFailureAlert.ts
 - F02 · Método COOPERA e cérebro de vendas (E011–E020)
 - crmDealsService.ts
@@ -893,8 +894,8 @@
 - orderDistributionService.ts
 - useFavoritesStore.ts
 - productPdfExport.ts
-- QuoteListCellRenderer.tsx
-- step-up-otp-delivery.ts
+- LogoPreviewCanvas.tsx
+- Fase C — Corrigir as referências código→banco quebradas ao vivo (Etapas 9-20)
 - 20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql
 - 20260312110229_71c6cfbf-a5f2-4dc2-9e64-e8417272a070.sql
 - 20260413005750_74c77122-eb74-44d0-bf30-db9ca089e12a.sql
@@ -905,36 +906,36 @@
 - useGlobalSearch-expanded-search.test.ts
 - quote-atomic-save-fixture.sql
 - compilerOptions
-- gerar.unit.mjs
-- Casos de Teste E2E por Papel
+- AdminPerformancePage.tsx
+- FE-093 — Componentes de pedido órfãos
 - crm-nativo.test.ts
 - customization.ts
 - 📱 Guia de Responsividade Mobile
 - DevRoute.tsx
 - DOC-05 — Restrição por IP/geolocalização: validação no cliente, depois do login, e liberando em caso de falha
 - FE-030 — Selos de inteligência de mercado com dados fictícios na página do produto
-- FE-031 — Histórico de preço do produto não exibido
+- FavoritesPage.tsx
 - FE-061 — Alertas de queda de preço sem agendamento
-- check-route-error-element.mjs
+- F03 · Conformidade, LGPD e regras do WhatsApp (E021–E030)
 - SIC-022 — Ciclo de verba incompleto (reserva, compromisso, consumo), sem fechamento nem livro de eventos
 - E022 — LGPD: Análise de Impacto (RIPD Simplificado)
 - E026 — DPA dos Fornecedores de IA
 - E029 — Controles de Segurança Técnica
-- Regras de domínio que o código não deixa óbvio — referência para agentes
+- supabase-mock.ts
 - ImportExportManager.tsx
 - simular-kit-orcamento-sicoob.py
-- ProductsContext.tsx
+- check-edge-allowlist-coverage.mjs
 - 🚀 1. Funcionalidades MAPEADAS (Prioridade Máxima)
 - EnhancedErrorBoundary.tsx
 - public.sicoob_campaigns
 - ProductTagsSection.tsx
 - readText
-- KitCompositionCard.tsx
+- db-performance-audit.mjs
 - gerar-repo.mjs
 - var020_seed.sql
 - smoke-tests.mjs
-- KitPresentablePreview.tsx
-- VoiceTranscriptPanel.tsx
+- RetestButton.tsx
+- SupplierTable.tsx
 - VolumeValidation.tsx
 - EdgeFunctionLogsPanel.tsx
 - ClientComparator.tsx
@@ -948,7 +949,7 @@
 - ProductQuickActions.tsx
 - CR-06 — Cache de dados por usuário sem a identidade na chave
 - QuoteNextActionBanner.tsx
-- SearchWithSuggestions.tsx
+- orderExportUtils.ts
 - PushNotificationSettings.tsx
 - OrderLogisticsTab.tsx
 - SettlementAuditCard.tsx
@@ -959,13 +960,13 @@
 - useSmartNavigation.ts
 - useSparklineSales.tsx
 - external-db-prewarm.ts
-- fetch-print-areas.ts
+- rerank.ts
 - qa-seed.ts
 - query-config.ts
 - useAppHealth.ts
 - ResetPassword.tsx
 - StorePage.tsx
-- authIntegrityService.ts
+- ordersReport.ts
 - salesGoalService.ts
 - sicoob/orders.ts
 - laser-logo-processor.ts
@@ -979,28 +980,28 @@
 - check-client-logging.mjs
 - app-router-parity.test.tsx
 - quote-versionamento-atomico-fixture.sql
-- requestId.ts
+- Observabilidade — Promo Gifts
 - ADM-10 — Dashboard Executivo e metas de vendas desligados
 - Regras de negócio — preencha o que o código não diz
-- useComparisonScore.ts
+- BulkImportDialog.tsx
 - Fluxo de Deploy — Promo Brindes
 - 📊 Guia de Integração - Botão Export Excel
 - 🔐 1. AUTENTICAÇÃO E SEGURANÇA
 - 🤖 2. INTELIGÊNCIA ARTIFICIAL
 - 📚 Guia de Uso dos Hooks
-- Observabilidade — Promo Gifts
+- useVariantStock.ts
 - Onboarding — Promo Gifts (Setup < 4h)
 - ADM-01 — Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu
 - ADM-08 — Painéis "Auditoria Enterprise" e "Evidências" com números fixos
 - ADM-11 — Rotas administrativas sem ponto de entrada
-- SellerCrmMapPanel.tsx
+- ProductsManager.tsx
 - DB-28 — Painel de saúde de segurança com status fixo
 - DOC-14 — CAPTCHA, reautenticação e página `Security.tsx`
 - DOC-17 — Painel de recomendações de IA e chat reutilizável
 - FE-009 — 35 rotas sem nenhum ponto de entrada na navegação
 - FE-092 — Alçada superior (diretoria) calculada e nunca usada
 - FE-112 — Comparar kits e dados mock do construtor sem uso
-- usePulseBarStatus.ts
+- WebhookPlaygroundPanel.tsx
 - PLA-T024 — RLS por papel e unidade (matriz positiva e negativa)
 - PLA-T037 — Validar o contrato comercial no servidor
 - PLB-23 — Distribuição por destino definida pelo comprador
@@ -1017,8 +1018,8 @@
 - Bloco 03 — Estrutura e conteúdo
 - Bloco 04 — Sistema visual
 - Bloco 05 — Catálogo e decisão
-- Bloco 06 — Campanhas e propostas
-- Bloco 07 — Governança e aprovações
+- Plano de implementação do portal Sicoob em 100 etapas
+- TemplateSelector.tsx
 - Bloco 08 — Execução e pós-compra
 - Bloco 09 — Qualidade e validação
 - Fase 01 — Governança, preservação e critérios
@@ -1034,11 +1035,11 @@
 - Fase 11 — Marca, arte e documentos protegidos
 - Fase 12 — Logística, distribuição e pós-entrega
 - Fase 13 — Campanhas, finanças e operação administrativa
-- Plano de correções e melhorias — 150 etapas
+- Fase 14 — Experiência de loja, marca e acessibilidade
 - Fase 15 — Qualidade integrada, release e operação real
 - Sequência Recomendada por Estágio do Deal
 - F01 · Descoberta e tese comercial (E001–E010)
-- F03 · Conformidade, LGPD e regras do WhatsApp (E021–E030)
+- As 150 etapas
 - F04 · Canal WhatsApp e modelo de dados (E031–E040)
 - F06 · Motor de análise em tempo real (E051–E060)
 - F07 · Gerador de respostas e próxima melhor ação (E061–E070)
@@ -1046,7 +1047,7 @@
 - F11 · Gestor: escuta silenciosa e coaching (E101–E110)
 - F12 · Qualidade e segurança da IA (E111–E120)
 - F13 · Velocidade, custo e observabilidade (E121–E130)
-- F14 · Aprendizado contínuo e integrações (E131–E140)
+- DB-01 — Passivo de 491 divergências de ledger (repositório × banco)
 - F15 · Piloto, lançamento e escala (E141–E150)
 - Fase 01 — Preservação, decisões e acesso
 - Fase 02 — Qualidade e entrega contínua
@@ -1056,16 +1057,16 @@
 - Fase 06 — Governança institucional e catálogo
 - Fase 07 — Kits, embalagem e recompra
 - Fase 09 — Logística, campanhas e finanças
-- ManagerNotificationChannelsCard.tsx
+- QA-62 — `error-monitor` não publicado nem agendado; alerta só dentro do app
 - Post-Mortem — [Título do Incidente]
 - _contracts.ts
 - managerStatsService.ts
-- useSeverityChangeNotifier.ts
-- Cada descarte derrubado, por extenso
-- Descartados com evidência
-- AdminSingularesPage.tsx
+- PackagingModal.tsx
+- uxMetrics.ts
+- validate-lovable-sync-target.mjs
+- excelExport.ts
 - dropdown-menu.tsx
-- personalizationExport.ts
+- ProductVariantSelector.tsx
 - simular-aval-singular-fora-do-pa.sql
 - qa14_pre_approval_snapshot.sql
 - 20261223235700_monitor_de_disparos_cron_pg_net.sql
@@ -1073,9 +1074,9 @@
 - FieldSourceDrillDownDialog.tsx
 - LastSyncRunPanel.tsx
 - SecretsManagerHealthPanel.tsx
-- external-db-telemetry.ts
-- retry-backoff.ts
-- Onda 8 — Navegação e acessibilidade (8)
+- usePulseBarStatus.ts
+- useSeverityChangeNotifier.ts
+- StepPreview.tsx
 - ProductsListingLatencyAlert.tsx
 - simular-aprovacao-publica.py
 - SortableCartItem.tsx
@@ -1085,33 +1086,33 @@
 - StockAlertDialogs.tsx
 - MagicUpVariationComparator.tsx
 - GeneratingOverlay.tsx
-- Plano de implementação do portal Sicoob em 100 etapas
+- CustomizationOptions.tsx
 - MaskedSuffixBadge.tsx
 - OrderFulfillmentManager.tsx
-- As 100 etapas
+- VideoGrid.tsx
 - Ledger de recuperação — trabalho de agentes fora da `main`
 - DB-09 — Trilha de auditoria de ações do orçamento não ligada
 - QuoteBuilderStepper.tsx
 - QuoteTotalsSummary.tsx
 - ReorderCatalogValidityBanner.tsx
 - check-migration-immutability.mjs
-- coverage-ratchet.mjs
+- price-tables.ts
 - useBlogPosts.ts
 - useConnectionsOverviewFilters.ts
 - useProductsByCategory.ts
 - useTestSuiteRuns.ts
-- price-tables.ts
+- AdminRoute.tsx
 - CircuitBreaker
 - AdminLoginAttemptsPage.tsx
 - useTemplateSnapshot.ts
 - useOptimizationQueue.ts
 - useRegressionGuardrail.ts
-- ref_services
-- DevAccessDeniedPage.tsx
+- useRBAC.tsx
+- ProductSearch.tsx
 - quoteItemArtVersionService.ts
-- excelExport.ts
+- SellerDiscountLimitsAdminPage.tsx
 - product-sorting.ts
-- ImageFilterBar.tsx
+- FiltersPage
 - 20251214202150_2537b013-3d76-49df-b2a9-1b345cc14878.sql
 - 20260416183342_786cf75e-5ec6-4c53-a314-9b622e8b7027.sql
 - 20260420142542_7ad9d3cc-c5e1-44e6-b3f8-6b315c4da7f8.sql
@@ -1133,7 +1134,7 @@
 - deploymentEnabled
 - 1. Tarefas passo a passo
 - 1. Categorias de Conectores
-- kit-og-image.ts
+- ADM-06 — "Promover Agente" leva a 404
 - VariantForm.tsx
 - Checklist de Compatibilidade
 - Auditoria de cobertura — Smoke E2E
@@ -1218,7 +1219,7 @@
 - DB-42 — Decisões de arquitetura pendentes sobre objetos de schema
 - DB-43 — IDs do `pg_net` reciclados colidem com a constraint global da outbox
 - DOC-01 — PDF, link público de aprovação e versões do orçamento sem caminho na interface
-- GoogleLoginButton.tsx
+- Lote `soltos` (ref `origin-arquivo/soltos-20261130`) — triagem definitiva
 - DOC-03 — Flow em "modo CRM" (análise do cliente) inalcançável
 - DOC-04 — Login social Google
 - DOC-06 — Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação de e-mail) sem prova
@@ -1240,7 +1241,7 @@
 - DOC-27 — Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", resumo)
 - DOC-28 — E-mail transacional (status de pedido, orçamento enviado/aprovado)
 - DOC-29 — Funções de rotina declaradas como "pg_cron" sem agendamento
-- DOC-30 — Botão "Executar auditoria agora" (auditoria de propriedade) sempre falha
+- useTechniquePricingOptions.ts
 - DOC-31 — Métricas de entrega de webhooks e painel `/admin/observabilidade`
 - DOC-32 — Sentry: DSN em produção e regras de alerta
 - DOC-33 — SLO/SLI sem medição
@@ -1261,7 +1262,7 @@
 - DOC-48 — ADR 0001 (buckets): PDF de proposta em bucket privado enviado ao Bitrix por URL "pública"
 - DOC-49 — Auditorias "enterprise": criptografia em repouso e "cold storage" dados como concluídos
 - DOC-50 — ROUTES.md desatualizado e páginas planejadas sem rota
-- DOC-52 — Menu do usuário: item "Ajuda" sem ação
+- ChurnRiskBanner.tsx
 - DOC-53 — INVENTARIO v2: rotas e perfis inexistentes
 - DOC-54 — order-workflow.md: testes citados não existem e status divergem
 - DOC-55 — SICOOB_TESTING.md: papéis de teste não existem no RBAC
@@ -1363,7 +1364,7 @@
 - FE-131 — "Visualizar com Logo" não pré-seleciona o produto no gerador
 - FE-132 — Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
 - FE-140 — Tendências abre com dados fictícios para todos
-- FiltersPage
+- 🗺️ Mapa Automático de Rotas
 - FE-141 — Inteligência Comercial: oportunidades e tendência de receita sem tela
 - FE-142 — BI com cliente de demonstração
 - FE-143 — Metas de vendas prontas e não exibidas
@@ -1471,7 +1472,7 @@
 - PLA-T092 — Experiência de loja e identidade visual
 - PLA-T093 — Acessibilidade e dispositivos
 - PLA-T094 — Desempenho por jornada
-- OrderConsolidationPanel.tsx
+- OrderCommentsTab.tsx
 - PLA-T096 — Regressão e compra sintética integral
 - PLA-T097 — Reconciliar e publicar candidato de release
 - PLA-T098 — Preparar operação e autorizar piloto
@@ -1732,16 +1733,16 @@
 - E025 — Aviso de Privacidade para Cooperados
 - E027 — Fluxo de Opt-Out
 - E030 — Portão G1: Checklist de Conformidade
-- LimitIncreaseApprovalsCard.tsx
+- StorefrontDemoPage.tsx
 - Copiloto de vendas "Sussurro" — plano preservado, não executado
 - CR-12 — Funcionalidade construída e nunca ligada
-- useOrderPilotApprovals.ts
-- Passagem de bastão — sessão de 01–02/12/2026
-- AdminEstruturaLegadaPage.tsx
+- ADM-22 — Push de segurança só com a aba aberta (sem Web Push)
+- ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal
+- DOC-52 — Menu do usuário: item "Ajuda" sem ação
 - test-restore.mjs
-- 🗺️ Mapa Automático de Rotas
+- EDG-10 — `bitrix-sync` sem chamador e com ações de deal não implementadas
 - Runbook — Incidente de RLS (acesso indevido ou negado em massa)
-- crm-company-fixture.ts
+- 15-favorites-spa-navigation.spec.ts
 - public.search_products_semantic
 - useKitBuilderQuote.ts
 - 20261212030000_edg17_roteador_webhooks_entrada.sql
@@ -1753,26 +1754,26 @@
 - ProductRamosSection.tsx
 - CR-08 — Policy de RLS que não filtra o que promete
 - QaBlockMonitorCard.tsx
-- ChurnRiskBanner.tsx
+- public-endpoint-guard.ts
 - MarketIntelligenceInsightsCard.tsx
-- KitHealthCard.tsx
+- PLA-T042 — Formato, retenção e concorrência entre abas
 - WizardSteps.tsx
-- MultiAreaManager.tsx
+- QA-11 — Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções
 - KeyboardShortcuts.tsx
-- LogoSizeControls.tsx
-- techniqueColorUtils.ts
-- simular-financeiro-arte-sicoob.py
-- rls-integration-tests/index.ts
+- SIC-006 — Tabelas de hierarquia duplicadas sem decisão
+- DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação
+- CR-11 — Gate de CI que termina com sucesso sem verificar o que promete
+- KitHealthCard.tsx
 - ProductHoverPreview.tsx
 - search-analytics-reconciliation.test.ts
-- ref_components
+- lucide-react
 - StatCard.tsx
 - useSeasonalPeakNotifications.ts
 - useVoiceSearchAction.ts
 - useErrorHandler.ts
 - useGlobalShortcuts.ts
 - usePortfolioItems.ts
-- useProductFreshnessOverride.ts
+- RelatedProducts.tsx
 - ai-error-copy.ts
 - visibility-scope.ts
 - step-up-error.ts
@@ -1781,7 +1782,7 @@
 - scopes.ts
 - customization-options.adapter.ts
 - push-subscription.ts
-- quote-status-config.ts
+- SIC-053 — Preços do orçamento sem autoridade no servidor
 - orderBudgetProjection.ts
 - orderDistribution.ts
 - ExternalDatabaseTest.tsx
@@ -1807,27 +1808,27 @@
 - public.user_comparisons
 - public.mcp_api_keys
 - useKitAutoSave.test.tsx
-- OrderActionDialog.tsx
-- assistant-message-window.ts
+- OrderDestinationDistributionCard.tsx
+- MockupDialogs
 - sicoob-cross-cooperative-rls-fixture.sql
 - sicoob-finance-artwork-fixture.sql
 - sicoob-order-status-events-fixture.sql
 - verba-atomica-fixture.sql
-- useWorkspaceNotifications-cache-invalidation.test.tsx
+- Resgate das migrations orfas (auditoria de descartes, 08-09/12/2026)
 - 🔐 Autenticação: Passkeys (WebAuthn) — Guia de Implementação Full 10/10
 - 🎨 17. UI/UX
-- useWorkspaceNotifications-unread-count.test.tsx
-- ExternalCollectionCard.tsx
-- RestrictedRouteNotice.tsx
-- SimilarProducts.tsx
+- simular-identidade-itens-orcamento.py
+- KitPresentablePreview.tsx
+- LogoSizeControls.tsx
+- useStockChartData.ts
 - DOC-18 — Gerador de mockups: templates de posicionamento e upload de arquivo de arte
-- materialService
+- SicoobApprovalReconciliationPage.tsx
 - 🔗 20. INTEGRAÇÕES
 - FE-121 — Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados
-- PLA-T042 — Formato, retenção e concorrência entre abas
+- techniqueColorUtils.ts
 - FE-003 — Links para `/catalogo` (rota inexistente)
 - PLC-47 — Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)
-- QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste)
+- TrendsKpiCards.tsx
 - E024 — Política de Retenção de Dados
 - E028 — Trilha de Auditoria
 - 00 — Resumo para o dono
@@ -1841,45 +1842,45 @@
 - select.tsx
 - drawer.tsx
 - demand
-- PLA-T095 — Segurança e privacidade integradas
+- EmptySearchState.tsx
 - simular-recompra-sicoob.py
 - simular-verba-mensal-do-pa-no-orcamento.sql
 - QuoteTemplatesPage.tsx
-- BrandArtworkQueuePage.tsx
-- StatsPopover.test.tsx
-- AutoRevocationsPanel.tsx
+- useProductFreshnessOverride.ts
+- CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente
+- Regras de domínio que o código não deixa óbvio — referência para agentes
 - SecurityAnalytics.tsx
 - OptimizationRunsPanel.tsx
 - UsageEventsPanel.tsx
-- matrix-automated.spec.ts
-- CatalogHeader.tsx
+- columns
+- auth-utils.ts
 - ProductPreviewPanel.tsx
 - useComparisonSync.ts
 - FavoritesTrashView.tsx
 - SizeFilter.tsx
-- IdentitySuggestionButton.tsx
+- useKitShare.ts
 - KitPersonalizationPreview.tsx
-- KitComposition.test.tsx
-- PriceFreshnessThresholdEditor.tsx
+- ADM-17 — Página de exemplos de desafio MFA (dev) sem rota
+- DB-45 — Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta
 - SingleVariantPicker.tsx
-- Security Best Practices
+- FE-005 — `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrados
 - QuoteProductColorSelector.tsx
-- ReplenishmentStatsCards.tsx
-- MfaChallengeDialog.tsx
+- PLA-T039 — Publicar o lote de orçamentos corrigido (frontend correspondente)
+- PLA-T095 — Segurança e privacidade integradas
 - TwoFactorSetup.tsx
 - pagination.tsx
 - table.tsx
-- useComparisonShortcuts.ts
+- AutoRevocationsPanel.tsx
 - useContextualSuggestions.ts
-- useGenericFuzzySearch.ts
+- MobileProductActions.tsx
 - useGitHubConfigDrift.ts
 - invoke-full-scope.ts
-- gestor-self-service-routes.test.ts
+- QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste)
 - budgetCloseBlockers.ts
 - secretsManagerCallMetrics.ts
-- supabase-js-version-spread.test.ts
+- As 100 etapas
 - useUsageEvents.ts
-- SellerDashboardPage.tsx
+- FE-120 — Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados
 - quoteCrmSync.ts
 - fulfillmentService.ts
 - managerNotificationConfigService.ts
@@ -1887,8 +1888,8 @@
 - undoToast.tsx
 - Publicação e migrations
 - simular-documentos-sicoob.py
-- simular-verba-e-sla-sicoob.py
-- Runbook: aplicar DDL via MCP corretamente
+- PLA-T087 — Ciclo financeiro da verba
+- SellerDashboardPage.tsx
 - 20251214185703_ccfe43ae-d38d-40bd-a327-56e2c378b26e.sql
 - 20251214204856_994071f7-c3cd-4ff1-8ca4-e81d480f4b82.sql
 - public.orders
@@ -1923,26 +1924,26 @@
 - public.admin_audit_log_y2027_m01
 - public.admin_audit_log_y2027_m02
 - public.step_up_challenges
-- card.tsx
+- SortableColumnWrapper.tsx
 - sicoob-centrais-cadastro-fixture.sql
 - sicoob-consolidation-fixture.sql
 - singular-quote-notification-fixture.sql
-- scheduled-edge-deploy-parity.test.ts
+- catalog-url-aliases.ts
 - setup-ref-warning-capture.ts
 - 📑 ÍNDICE
 - ADR 0008: Política Unificada de Soft-Delete
 - ADR 009: Padrão "Expand & Contract" para Migrações de Banco de Dados
 - Mapa do repositório — referência para agentes
 - useTechniquePricing.test.ts
-- pagination.ts
+- ImageFilterBar.tsx
 - FE-151 — Relatórios agendados: código pronto, envio bloqueado por segredo
 - SIC-458 — Verba servida do cache virava teto errado no pedido de aumento
 - useCopilotQuote.ts
-- Guia de testes
+- GoogleLoginButton.tsx
 - DevChallengeContext.tsx
 - O que ainda nao da para provar
 - Regras de preço e custo do orçamento
-- Runbook — Deploy de Edge Function
+- RUNBOOK.md
 - Sincronizacao entre sistemas
 - catalog-fixture.ts
 - 20260503000000_sicoob_rbac_infrastructure.sql
@@ -1951,28 +1952,28 @@
 - public.art_file_attachments
 - 20260427115542_a0e36268-9f56-40b5-af9f-270e48056052.sql
 - check-npm-audit.mjs
-- simular-alcada-superior-sicoob.py
+- IdentitySuggestionButton.tsx
 - simular-outbox-aprovacao.py
-- DevRoute.test.tsx
+- Fase H — Validação final (Etapas 39-45)
 - publish.sh
 - DevAccessAuditAlert.tsx
 - AiWorkflowRunner.ts
-- 20251227100008_product_price_history.sql
-- ci-health-snapshot.mjs
-- Fase H — Validação final (Etapas 39-45)
-- CR-03 — A alçada e a competência da verba são decididas em lugares diferentes, com fontes diferentes
+- products
+- CR-09 — Webhook sem assinatura, sem idempotência e sem consumidor
+- useLogoProcessing.ts
+- OrderTrackingTimeline.tsx
 - ConfirmDialog.tsx
 - QuickListPicker.tsx
-- ImageUploadArea.tsx
+- Como ler `banco.json`
 - ProductDimensions.tsx
-- FilterSection.tsx
+- UpcomingDatesWidget.tsx
 - QuoteSummary.tsx
-- BICategoryFocusContext.tsx
-- useBridgeMetrics.ts
-- CmsSections.tsx
-- ref_contexts
+- PriceFreshnessThresholdEditor.tsx
+- ReplenishmentStatsCards.tsx
+- OrderPilotApprovalsTab.tsx
+- PilotApprovalPanel.tsx
 - useExternalCollections.ts
-- variant-matching.ts
+- CommercialConditions.tsx
 - useKitWizardShortcuts.ts
 - useQuoteEvidence.ts
 - feedbackSounds.ts
@@ -1982,12 +1983,12 @@
 - mockup-storage.ts
 - print-area.adapter.ts
 - file-validation.ts
-- onboarding-targets.test.ts
+- ref_constants
 - product-catalog.ts
-- tecnica-unificada.ts
+- quote.ts
 - cloudflare-stream.ts
 - price-freshness.ts
-- Documentação do Portal de Brindes Sicoob V2
+- useComparisonScore.ts
 - 20251215002803_1c29a752-89f0-406e-ba83-9332854de192.sql
 - public.future_stock_entries
 - 20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql
@@ -2009,59 +2010,64 @@
 - 20261015230500_reconcile_search_analytics_telemetry.sql
 - 20261126120000_sicoob_order_sla_lifecycle.sql
 - 20261207260000_edg45_monitor_de_disponibilidade.sql
-- useQuoteConsolidations.ts
+- PlatformFailureCards.tsx
 - SecretField.test.tsx
-- useDeliveryReceiptEvents.ts
+- rls-denial-logger.ts
 - useLoginAttempts.test.ts
 - component-media-api.test.ts
 - GestorCompras.metrics.test.tsx
-- component-media.test.ts
+- recommendation-criteria.ts
 - access-log-marketing-acl-fixture.sql
 - favorite-reactions-rls-fixture.sql
 - view-notification-hardening-fixture.sql
 - ADR 0003 — Validação Zod Obrigatória em Edge Functions
-- Serviços (deploy, domínios, integrações) — referência para agentes
+- pendenciasService.ts
 - pantone-coated.ts
 - Master Module Index (mem://)
 - CI-01 — Pre-commit reformata `src/` e bloqueia qualquer commit
 - DB-46 — RLS de comentario do pedido sem escopo no INSERT
 - useFavoritesUrlIntent.ts
-- PLB-31 — PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificação
-- migration-health-check.test.ts
-- CR-15 — Interação que exige mouse e rótulo que não existe
-- aiRecommendationsJsonParsing.test.ts
-- PR #3
+- AdminEstruturaLegadaPage.tsx
+- OrganizationSwitcher.tsx
+- Garimpo dos arquivos apagados pela PR #1246
+- pagination.ts
+- scheduled-edge-deploy-parity.test.ts
 - PRs fechadas sem merge e branches remotas — triagem 2026-12-09
 - Estratégia para 5 migrations só no remoto
 - 1b0af37ae6b4.sql
 - f356e2ca4878.sql
-- PR #80
+- mfa-enrollment-sem-redirect.test.tsx
 - Seller-scope checker
 - 🤝 Testes de Contrato: Pact (Consumer-Driven Contracts)
-- BaseHttpService
-- route
+- simular-recompra-arte-aprovada.py
+- ColdVsWarmCrmCard.tsx
 - Brindes_Sicoob_V2 — Regras da Casa (Hermes) — suplemento
-- PR #82
+- AppLogsTable.tsx
 - overrides
 - public.check_cron_jobs_failing
 - 20260426130335_aa01f61b-1df1-491d-a5b7-7517413f30f1.sql
-- PR #85
+- OrderHistoryTimeline.tsx
 - useRoleMigration.ts
-- PR #137
-- PR #185
+- ProductsContext.tsx
+- useOrderLogisticsTracking.ts
 - build_function_callers
-- PR #228
-- costCenterService.ts
+- useDeviceDetection.ts
+- route-matrix.ts
 - Política de Segurança
 - Módulo Sicoob - Documentação de Usuários de Teste
-- ExternalConnectionsSyncLogPanel.tsx
+- ref_components
 - reversoes/README.md
+- AiTables.tsx
 - RiskTooltip.tsx
-- logoTechniqueFilters.ts
-- MockupWizard.tsx
+- ConfigurationPanel
+- BrandArtworkQueuePage.tsx
+- QuoteBuilderSummaryColumn.staleReactivity.test.tsx
+- useMarketIntelligenceMacro.order.test.tsx
+- FE-499 — Aprovacao de desconto sumiu da tela do orcamento
 - QuoteProductCustomization.tsx
 - quote_comments
-- Onda 3 — Fontes e proporções globais (6)
+- Etapa 158 — Espelhar no front os tres ramos que o banco exige para aprovar pedido, numa funcao pura testada
+- quoteStatusTransition.ts
 - useIPValidation.ts
 - useLoginRateLimit.ts
 - useQuoteAccessLog.ts
@@ -2069,6 +2075,7 @@
 - useSupplierSalesRanking.ts
 - useVariantSupplierSources.ts
 - useVoiceCommandHistory.ts
+- 11. Validação Direta ao Banco — Queries em Produção (2026-10-22)
 - carriers-for-destination.ts
 - sanitize-error.ts
 - campaignTimeline.ts
@@ -2120,41 +2127,48 @@
 - help-center-shortcuts.test.ts
 - _technical_tables
 - Codex CLI neste repositório
-- 🎯 FASE 2: Páginas Principais (3-5 dias)
-- 🎯 FASE 3: Features Avançadas (5-7 dias)
+- HardeningHealthCard.tsx
+- HighLimitTelemetryCard.tsx
 - ADR 0001 — SSOT em Banco Externo (Catálogo & CRM)
 - ADR 0002 — RLS-First Security Model
 - ADR 0007 — Arquitetura Multi-Tenant de 3 Bancos
 - 🌐 Diagrama C4 — Arquitetura do Sistema
 - Tabelas Principais
+- Plano de correções e melhorias — 150 etapas
 - supplier-colors.ts
 - useCategoryIcons.ts
 - SEC-187 — Redator de erro do gate de ledger vazava segredo em log publico
 - Performance Optimization
-- buildCustomKitInsert.ts
-- useFavorites.ts
+- CatalogHeader.tsx
+- logoTechniqueFilters.ts
 - 🛡️ Cronograma de Segurança e Monitoramento
+- PerformanceReportPanel.tsx
 - Remoção da edge function `migrate-helper`
 - 20261107190600_harden_rpc_acl_and_fk_indexes.sql
 - 20261209160000_component_media_capa_unica_e_indices.sql
 - public.v_sicoob_hierarchy
-- Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026
-- SkipToContent.tsx
+- KitStockForecastCard.tsx
+- stockAlerts.ts
+- createApprovalData
+- Proteção da branch `main`
 - useWebVitals.ts
 - usePositionHistory.ts
+- inbound-webhook-processor/index.ts
 - useScroll.ts
 - dev-route-telemetry.ts
 - log-access-denied.ts
 - sso-errors.ts
 - lib/notification-channel-catalog.ts
 - overlay.ts
-- QuoteViewPage
+- check-edge-request-id-propagation.mjs
 - sensitive-masking.ts
 - invitationForm.ts
 - orderCostCenterAllocation.ts
 - sla-cycle.ts
+- edge-published-drift-gate.mjs
 - quoteConsolidationService.ts
 - approvalDelegationService.ts
+- simular-verba-e-sla-sicoob.py
 - parseAiResponse.ts
 - 003_notification_templates.sql
 - 20251215113936_0e13449e-e4f8-4811-8902-d69704923f5c.sql
@@ -2200,22 +2214,25 @@
 - public.ownership_audit_reports
 - public.quote_comments
 - public.seller_carts
+- buildCustomKitInsert.ts
+- simular-notificacao-decisao-singular.py
 - chain
 - useReplenishments.test.ts
-- useWorkspaceNotifications-badge-render-log.test.tsx
-- Atualização dos PRs e bloqueios — 2026-10-29
+- ExternalConnectionsSyncLogPanel.tsx
+- RecentAuditTable.tsx
 - 📦 Módulos Principais
-- check-edge-request-id-propagation.mjs
+- MockupWizard.tsx
 - RLS Test Suite
 - rls-seller-policies.spec.ts
 - .then
 - imports
-- 📊 CATEGORIES (Categorias)
-- 💰 QUOTES (Orçamentos)
-- 🎯 FASE 1: Setup Inicial (1-2 dias)
+- GlobalRefreshFromDbButton.tsx
+- ImageUploadArea.tsx
+- SkipToContent.tsx
+- CommemorativeDateFilter.tsx
 - ADR 0004 — Plataforma Fechada (No Public Signup)
 - ADR 0005 — Circuit Breaker em Bridges Externas
-- edge-published-drift-gate.mjs
+- useBIDossierExport.ts
 - Helpers semânticos de RBAC (RLS)
 - 📑 Revisão de SLAs e Acordos de Serviço
 - pull_request_template.md
@@ -2224,17 +2241,22 @@
 - public.is_order_owner_or_admin
 - 20260404171222_ce98e80f-4714-4121-9a56-4dedf6e4349a.sql
 - 20260423163018_48a8bc1a-aa05-4f86-b4d2-c667c918ccbc.sql
+- ReplenishmentBadge.tsx
+- router-utils.ts
 - Comandos (na raiz do repositório, com `node_modules` instalado)
 - inventario — estado real do banco e do código
 - simular-governanca-orcamento.sh
 - CatalogStorefrontHero.tsx
-- WeeklyActivityHeatmap.tsx
-- useLogoProcessing.ts
+- useQuoteFunnel.ts
+- Validação do plano de 50 etapas — correções encontradas (2026-09-13)
+- card.tsx
 - QuoteClientInfo.tsx
-- ProductVideoGallery.tsx
+- useRetestCooldownSetting.ts
 - useCatalogRealStats.ts
 - useDebounce.ts
+- 💰 22. SIMULADOR DE PREÇOS
 - useScrollLockFix.ts
+- 📁 10. COLEÇÕES E FAVORITOS
 - speechSynthesisFallback.ts
 - industryRecommendations.ts
 - error-kind-inference.ts
@@ -2309,21 +2331,24 @@
 - public.get_public_quote_approval
 - public.expert_conversations
 - public.monitor_sicoob_approval_worker
+- orderDossierExport.ts
 - builder
 - MockSpeechRecognition
-- Onda 7 — Experiência de uso e consistência
+- KitComposition.test.tsx
 - useQuoteAccessLog.test.ts
 - chain
 - Inventário Visual de Skins — Skins Factory
 - Contratos P0
 - group-personalization-fixture.sql
 - sicoob-notification-outbox-fixture.sql
+- tabs.tsx
 - Brindes Sicoob V2 — convenções
 - Brindes Sicoob V2 — convenções
-- 🎯 Funções Helper
-- 🧪 Como Testar Policies
-- ⭐ PRODUCT_REVIEWS
-- 🎯 FASE 6: Testes e Qualidade (3-4 dias)
+- QuotesFunnelChart.tsx
+- useQuoteConsolidations.ts
+- useFavorites.ts
+- expert-chat-message-schema.test.ts
+- 👤 29. ADMINISTRAÇÃO
 - Lote 2 — análises 2026-10-07 (`analises/Brindes_Sicoob_V2`)
 - Fixtures E2E por Papel
 - 05 — Progresso da execução
@@ -2332,6 +2357,7 @@
 - 66be9a371a7c.sql
 - a989659d2f1f.sql
 - d5af83bd9679.sql
+- ProposalTotals.tsx
 - ☁️ Infraestrutura como Código (IaC) — Promo Brindes
 - 20260504221011_e1ce4e59-35af-4b99-8f3d-83b2f344e307.sql
 - 20261016163000_harden_ai_usage_quotas.sql
@@ -2339,16 +2365,20 @@
 - public.order_duplicate_requests
 - sw.js
 - 20261209100000_test_suites_runs_registro_e_leitura_restrita.sql
-- CommemorativeDateFilter.tsx
+- useComparisonWeights.ts
+- 🧠 34. INTELIGÊNCIA DE MERCADO (`/inteligencia-comercial`)
+- useSearchTelemetry.ts
+- Suíte E2E por rota
 - isSrc
 - tsconfig.probe.34358.json
-- quoteVariantIdentity.ts
+- InvitationEventsTimeline.test.tsx
 - usePasswordBreachCheck.tsx
 - login-validation.ts
 - conflict-version-error.ts
 - edge-function-error.ts
 - status.ts
-- useWorkspaceNotifications-cache-persistence.test.tsx
+- campaignService.quotes.test.ts
+- sicoobBudgetService.test.ts
 - quote-edit-key.ts
 - campaignExport.ts
 - 20251220181321_e148d318-752b-4c4a-8bb3-da2163faab3c.sql
@@ -2419,15 +2449,19 @@
 - Migrations-esqueleto de 2025-12-28 (DB-02)
 - sicoob_isolamento_cooperativas.sql
 - sicoob-order-sla-fixture.sql
-- useWorkspaceNotifications-fetch-error.test.tsx
+- Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026
 - session-start.sh
-- 👀 PRODUCT_VIEWS (Analytics)
-- 💵 PRODUCT_PRICE_HISTORY
-- 📦 PRODUCTS (Produtos)
-- 🏭 SUPPLIERS (Fornecedores)
-- @/hooks/useWorkspaceNotifications
-- Validação do plano de 50 etapas — correções encontradas (2026-09-13)
-- useVoiceHistory.ts
+- scroll-area.tsx
+- quoteVariantIdentity.ts
+- client-export.ts
+- mobile-nav-roles.ts
+- migration-health-check.test.ts
+- assistant-context.test.ts
+- RlsAuditPanel.tsx
+- ⚡ 15. PERFORMANCE E CACHE
+- documentIngestService.ts
+- 🛡️ 19. TRATAMENTO DE ERROS
+- Gate do antivírus não amarra o parecer ao arquivo: requireCleanScannerVerdict aceita verdict sem conferir sha256
 - usage-telemetry.ts
 - tg_sonda_teto
 - validate_status
@@ -2443,7 +2477,6 @@
 - basic-smoke.js
 - ai-context — contexto de código para agentes de IA
 - build-version.d.mts
-- expert-chat/index.ts
 - mockupWizardStep.ts
 - onboarding.ts
 - assistant-stream.ts
@@ -2598,24 +2631,31 @@
 - idx_fk_webhook_configs_user_id_fkey
 - 20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql
 - search-analytics-legacy-compatibility-fixture.sql
-- Suíte E2E por rota
-- scrub_value
-- filter-restricted-items.ts
-- mobile-nav-roles.ts
-- ReactWarningGuard
-- PR #158
-- PR #160
+- OrderStatsBar.tsx
+- redact
+- KpiCard.tsx
+- variant-matching.ts
+- suppliers-from-singu.test.ts
+- crmDealsService.test.ts
+- SupplierSelect.tsx
+- AuthIntegrityCard.tsx
+- WeeklyActivityHeatmap.tsx
+- useCustomizationPrice.ts
+- orderFinancials.ts
+- 📊 8. ANALYTICS E BI
+- quoteExportUtils.ts
+- 🔍 21. BUSCA E FILTROS
 
 ## God Nodes (most connected - your core abstractions)
-1. `react` - 1257 edges
-2. `lucide-react` - 1038 edges
-3. `vitest` - 1008 edges
-4. `@testing-library/react` - 472 edges
-5. `@tanstack/react-query` - 420 edges
-6. `sonner` - 380 edges
-7. `react-router-dom` - 283 edges
+1. `react` - 1270 edges
+2. `lucide-react` - 1050 edges
+3. `vitest` - 1021 edges
+4. `@testing-library/react` - 483 edges
+5. `@tanstack/react-query` - 434 edges
+6. `sonner` - 386 edges
+7. `react-router-dom` - 290 edges
 8. `Validação do plano — sessão 2026-09-14` - 243 edges
-9. `date-fns` - 146 edges
+9. `date-fns` - 148 edges
 10. `Veredito arquivo por arquivo` - 136 edges
 
 ## Surprising Connections (you probably didn't know these)
@@ -2633,39 +2673,39 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3055 total, 824 thin omitted)
+## Communities (3093 total, 819 thin omitted)
 
 ### Community 0 - "ref_lib"
 Cohesion: 0.00
-Nodes (359): { from, rpc, listOrders }, { from, listOrders }, { invokeExternalDb, maybeSingle }, item, jest-axe, @testing-library/jest-dom, @testing-library/react, vitest (+351 more)
+Nodes (292): { from, listOrders }, vitest, HierarchyField, HierarchyRow(), HierarchyTable(), HierarchyUser, SicoobHierarchyTab(), CartEmptyStateSmartProps (+284 more)
 
 ### Community 1 - "react"
 Cohesion: 0.01
-Nodes (111): react, react-dom, react-helmet-async, @testing-library/user-event, Props, Step, STEPS, PrivateStorageImageProps (+103 more)
+Nodes (140): react, DealRow(), formatValue(), stageVariant(), Props, Props, PrivateStorageImageProps, Props (+132 more)
 
 ### Community 2 - "schema-baseline.sql"
 Cohesion: 0.01
 Nodes (271): admin_audit_log_y2024_action_idx, admin_audit_log_y2024_created_at_idx, admin_audit_log_y2024_current_hash_idx, admin_audit_log_y2024_request_id_idx, admin_audit_log_y2024_resource_type_resource_id_created_at_idx, admin_audit_log_y2024_source_created_at_idx, admin_audit_log_y2024_status_created_at_idx, admin_audit_log_y2024_user_id_idx (+263 more)
 
 ### Community 3 - "ref_integrations"
-Cohesion: 0.00
-Nodes (266): MiniCart.tsx + useCart.ts (etapa 17), Onda P4 — Polimento & DX ✅, @tanstack/react-query, AutoTestIntervalCard(), formatLabel(), INTERVAL_OPTIONS, IntervalInfoTooltip(), useAutoTestInterval() (+258 more)
+Cohesion: 0.01
+Nodes (347): MiniCart.tsx + useCart.ts (etapa 17), Inventário arquivo por arquivo, Descartados com evidência (equivalente superior na `main`), D1. PR #3 — ref `pr/3` (branch `analise/sicoob-20260911115127`), fechada sem merge em 13/09/2026. Veredito anterior: NADA A RECUPERAR., Onda P4 — Polimento & DX ✅, sonner, @tanstack/react-query, useZoneRefresh() (+339 more)
 
 ### Community 4 - "ref_node_fs"
 Cohesion: 0.01
-Nodes (145): Etapa 093 — Exigir carimbo de hora recente no webhook de entrada com assinatura sobre timestamp e corpo, classificar(), publicar(), COVERAGE, NO_FAIL, OUT, ROOT, EXCLUIDOS_SEMPRE (+137 more)
+Nodes (179): Etapa 093 — Exigir carimbo de hora recente no webhook de entrada com assinatura sobre timestamp e corpo, FILE_THRESHOLDS, lines, summary, SUMMARY_PATH, TOLERANCE_PP, TRACKED_FILES, asJson (+171 more)
 
-### Community 5 - "MyClientsWidget.tsx"
-Cohesion: 0.13
-Nodes (31): aggregate(), ClientRow, ClientSourceRow, createClientRow(), firstClientValue(), mergeClientSource(), MyClientsWidget(), Source (+23 more)
+### Community 5 - "date-fns"
+Cohesion: 0.01
+Nodes (159): E137 · Temperatura no Kanban de orçamentos, Onda 8 — Telemetria Executiva e Auto-cura ✅, date-fns, react-day-picker, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics (+151 more)
 
 ### Community 6 - "structured-logger.ts"
 Cohesion: 0.02
-Nodes (187): Remedição 2026-12-17 (verificação própria), Corrigido nesta sessão: teto de requisição nas APIs do catálogo, Decisão registrada sobre as RPCs públicas (PostgREST), Remedição 2026-12-17 (verificação própria), F-060 — O gate de CI de autorização não verifica enforcement das categorias authenticated e service — 48 das 107 funções passam sem nenhuma prova de auth, Etapa 081 — Exigir papel de agente nas duas funcoes de IA de kit usando authorize(), Etapa 105 — Trocar o CORS curinga das 4 edges publicas pelo publicCorsHeaders de _shared/cors.ts, Etapa 106 — Centralizar o CORS das 4 edges publicaveis: webhook-inbound, process-batch-export, send-scheduled-reports e sicoob-approval-notifications (+179 more)
+Nodes (194): Corrigido nesta sessão: teto de requisição nas APIs do catálogo, Decisão registrada sobre as RPCs públicas (PostgREST), Remedição 2026-12-17 (verificação própria), CR-10 — Chamada a serviço externo sem timeout e sem disjuntor, F-025 — Dois CircuitBreaker concorrentes protegem o mesmo backend externo, com estado separado e janelas de recuperacao diferentes, F-058 — secure-upload desliga o antivírus em silêncio quando VIRUSTOTAL_API_KEY não está configurada, e grava auditoria afirmando que o VirusTotal verificou, F-066 — Chamadas a terceiros sem timeout nem AbortController em 8 funções, inclusive duas publicadas pela allowlist, F-109 — Cota do VirusTotal esgotada bloqueia todo upload de arte com erro de segurança (+186 more)
 
-### Community 7 - "ClientSeasonalityHeatmap.industry-error.test.tsx"
-Cohesion: 0.50
-Nodes (3): cenario(), meses(), mocks
+### Community 7 - "render-hook-providers.tsx"
+Cohesion: 0.05
+Nodes (43): ENTRADA_GERENTE, ENTRADA_VENDEDOR, ENTRADA, FAIXA_PRECO_ROW_HYBRID, FAIXA_PRECO_ROW_PT, OPTIONS_PAYLOAD_PT, PRICE_PAYLOAD_EN_FUTURE, PRICE_PAYLOAD_HYBRID (+35 more)
 
 ### Community 8 - "RlsIntegrationTestsDialog.tsx"
 Cohesion: 0.32
@@ -2673,11 +2713,11 @@ Nodes (6): CaseResult, Op, RlsIntegrationTestsDialog(), TestResponse, TestResult
 
 ### Community 9 - "ref_pages"
 Cohesion: 0.01
-Nodes (110): CacheHitCard(), HitRateTone, OptimizationMetricsCards(), RetriesSavedCard(), OptimizationQueuePanel(), retryButtonTitle(), RetryFailureBadge(), StatusBadge() (+102 more)
+Nodes (101): CacheHitCard(), HitRateTone, OptimizationMetricsCards(), RetriesSavedCard(), OptimizationQueuePanel(), retryButtonTitle(), RetryFailureBadge(), StatusBadge() (+93 more)
 
 ### Community 10 - "react-router-dom"
 Cohesion: 0.01
-Nodes (132): react-router-dom, DeleteButton(), LOCAL_PRODUCTS_QUERY_KEY, LocalProductsBody(), LocalProductsManager(), LocalProductsTable(), useLocalProducts(), pluralMessage() (+124 more)
+Nodes (183): O que falta, react-helmet-async, react-router-dom, AccessRequestButton(), DevAccessDeniedPage(), DevAccessDeniedPageProps, DevAccessUserRole, getRoleCopy() (+175 more)
 
 ### Community 11 - "BundleSuggestions.tsx"
 Cohesion: 0.31
@@ -2685,31 +2725,31 @@ Nodes (9): AffinityCategory, BundleCard(), BundleHeader(), BundleResults(), Bund
 
 ### Community 12 - "framer-motion"
 Cohesion: 0.01
-Nodes (155): PersonalizationSummary.tsx (etapa 17), ReplenishmentProductGrid.tsx (etapa 17), framer-motion, CatalogActiveFilters(), CatalogActiveFiltersProps, resolveCategoryLabel(), AddToCollectionModal(), AddToCollectionModalProps (+147 more)
+Nodes (175): PersonalizationSummary.tsx (etapa 17), ReplenishmentProductGrid.tsx (etapa 17), framer-motion, CatalogActiveFilters(), CatalogActiveFiltersProps, resolveCategoryLabel(), CatalogStatus(), CatalogToolbar() (+167 more)
 
-### Community 13 - "date-fns"
-Cohesion: 0.01
-Nodes (143): Inventário arquivo por arquivo, date-fns, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics, qualityPercentage(), successRate() (+135 more)
+### Community 13 - "QuoteApprovalLinkCard.tsx"
+Cohesion: 0.43
+Nodes (7): ActiveApprovalLink(), ApprovalLinkContent(), ApprovalStatusBadge(), ApprovalStatusInfo(), QuoteApprovalLinkCard(), QuoteApprovalLinkCardProps, useApprovalLinkController()
 
-### Community 14 - "AdminCooperativasPage.tsx"
-Cohesion: 0.21
-Nodes (16): AdminCooperativasPage(), CooperativeContact(), CooperativeDraft, CooperativeForm(), CooperativeFormFields(), CooperativeRow(), CooperativesBody(), CooperativesCard() (+8 more)
+### Community 14 - "credentials.ts"
+Cohesion: 0.04
+Nodes (62): Camadas afetadas, Criterio de aceite, Dependencias, EDG-16 — Segredos HMAC criados pela UI não chegam às funções, Estado final, Estado real conferido (09/12/2026), O que falta (auditoria), Raio de impacto (+54 more)
 
 ### Community 15 - "ref_node_assert"
 Cohesion: 0.02
-Nodes (118): PR #75 — NADA_A_RECUPERAR, axe-core, pg, approvalWorkerMonitorBody(), buildManagementApiBatch(), contractClauseLabel(), dollarQuote(), extractContractGuardClauses() (+110 more)
+Nodes (116): Pós-condições das duas migrations de segurança recém-aplicadas não são verificadas pelo aplicador, PR #75 — NADA_A_RECUPERAR, pg, approvalWorkerMonitorBody(), buildManagementApiBatch(), contractClauseLabel(), dollarQuote(), extractContractGuardClauses() (+108 more)
 
 ### Community 16 - "ref_npm_supabase"
 Cohesion: 0.03
-Nodes (109): F-054 — sicoob-approval-notifications compara o segredo do worker com !== em vez do comparador timing-safe que o próprio repositório mantém, F-130 — process-batch-export monta o arquivo de exportação com select('*') sem limite dentro da edge function, Etapa 061 — Criar a edge alert-dispatcher que lê as falhas materializadas e declara-la no manifesto de authz, Etapa 101 — Migrar expert-chat, bi-copilot, comparison-ai-advisor e trends-insights para o logger estruturado, Como ler `banco.json`, Como ler `rotas.json`, Estado real do projeto — inventário gerado, BodySchema (+101 more)
+Nodes (70): ADM-25 — n8n: credenciais de API configuráveis, sem consumidor, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+62 more)
 
 ### Community 17 - "ref_node_child_process"
 Cohesion: 0.02
-Nodes (84): baseline, counts, improvements, out, regressions, total, UPDATE, atual (+76 more)
+Nodes (95): fixture(), GERADOR, isolatedFixture(), out, root, w(), findingFrom(), inspectSarif() (+87 more)
 
 ### Community 18 - "external-db-bridge/index.ts"
-Cohesion: 0.07
-Nodes (57): addTechniqueToAreas(), breaker, buildCacheKey(), buildExternalClient(), buildVirtualRecords(), cachedJsonResponse(), CacheEntry, currentRequestId() (+49 more)
+Cohesion: 0.02
+Nodes (127): Estado real conferido, Decisão do dono — duas saídas, nenhuma é decisão de agente, Importação em massa de produtos — 6 módulos prontos e desligados (medido em 13/12/2026), Por que não foi ligado, semanticProductSearch(), callHandleBatchResolver(), callHandleSelectResolver(), QueryCall (+119 more)
 
 ### Community 19 - "auth.users"
 Cohesion: 0.01
@@ -2717,11 +2757,11 @@ Nodes (145): ai_workflows_owner_idx, ai_workflows_touch, bitrix_sync_logs_starte
 
 ### Community 20 - "Validação do plano — sessão 2026-09-14"
 Cohesion: 0.02
-Nodes (150): E022 — Dar largura mínima de 220 px aos cartões da grade do Catálogo, AdImageResult.tsx (etapa 17), AdminDataTable.tsx (etapa 17), batch-import.ts (etapa 17), BulkVariantWizard.tsx (etapa 17), CartEmptyStateSmart.tsx (etapa 17), chart.tsx (etapa 17), ChatInputBar.tsx (etapa 17) (+142 more)
+Nodes (129): AdImageResult.tsx (etapa 17), AdminDataTable.tsx (etapa 17), batch-import.ts (etapa 17), BulkVariantWizard.tsx (etapa 17), CartEmptyStateSmart.tsx (etapa 17), chart.tsx (etapa 17), ChatInputBar.tsx (etapa 17), CollectionsHeatmap.tsx (etapa 17) (+121 more)
 
-### Community 21 - "mcp-keys-issue/index.ts"
-Cohesion: 0.02
-Nodes (103): Como testar, Convenções, Edge Functions — Referência histórica, Helpers compartilhados, Padrões obrigatórios, Tabela de endpoints, Camadas afetadas, Criterio de aceite (+95 more)
+### Community 21 - "request-id.ts"
+Cohesion: 0.03
+Nodes (86): Como testar, Convenções, Edge Functions — Referência histórica, Helpers compartilhados, Padrões obrigatórios, Tabela de endpoints, Etapa 029 — Exigir sessão autenticada e prender o caminho na edge dropbox-list, ajustando o manifesto de autorização, Etapa 065 — Gravar a métrica no respond() do logger estruturado sem bloquear nem derrubar a resposta (+78 more)
 
 ### Community 22 - "public.sicoob_orders"
 Cohesion: 0.02
@@ -2737,7 +2777,7 @@ Nodes (129): `docs/execucao/auditoria-github-supabase-2026-10-29.md`, `docs/exec
 
 ### Community 25 - "postgres_ready.py"
 Cohesion: 0.03
-Nodes (78): command(), salvar(), sql(), Etapa 069 — Provar em Postgres descartável que gerente de PA não aprova pedido acima do limiar da cooperativa, Etapa 076 — Provar as duas travas de desconto em Postgres descartável e fazer a tela ler o padrão do banco, `scripts/qa/supabase_postgres_container.py`, _images_from_env(), start_supabase_postgres() (+70 more)
+Nodes (78): _require_docker(), Etapa 069 — Provar em Postgres descartável que gerente de PA não aprova pedido acima do limiar da cooperativa, Etapa 076 — Provar as duas travas de desconto em Postgres descartável e fazer a tela ler o padrão do banco, `scripts/qa/supabase_postgres_container.py`, docker_is_mandatory(), _docker_unavailable(), _flag(), _images_from_env() (+70 more)
 
 ### Community 26 - "public.quotes"
 Cohesion: 0.02
@@ -2749,15 +2789,15 @@ Nodes (119): scripts, audit:dossier, autofix, autofix:apply, automation:check, a
 
 ### Community 28 - "Itens a recuperar — tabela completa"
 Cohesion: 0.02
-Nodes (111): 11 migrations versionadas na main que o aplicador nunca pode aplicar (fora da allowlist), Annotations de diagnóstico de falha ficaram inalcançáveis na main: ela removeu o `continue-on-error: true` que o head tinha em `e2e_header_sticky` e `e2e_run`, mas manteve os dois steps que dependem de `steps.<id>.outcome == 'failure'` sem `if: always()`. Sem continue-on-error o job aborta no step que falhou, então as mensagens `::error title=Header sticky regression::` (com a causa raiz típica em MainLayout.tsx) e `::error title=Regression failed::` nunca são emitidas. O job falha de qualquer forma — o que se perde é só o diagnóstico, mas é comportamento do head ausente da main e código morto hoje., Apagar a aprovação pública legada na main (o que a PR #26 fez e nunca chegou lá), Apagar da main a aprovação pública legada órfã (a entrega que a branch fez e a main não replicou), aria-label no Switch 'Ilimitado' das cotas de IA, assertProjectRef recusa project ref válido que contenha dígito, Assistente de layout do Mockup é IA falsa (setTimeout + Math.random), Atualizar os docs de lacunas que descrevem codigo que a main ja corrigiu (FE-140, FE-030, ADM-43, EDG-24, EDG-30 + indice-lacunas.csv) (+103 more)
+Nodes (110): 11 migrations versionadas na main que o aplicador nunca pode aplicar (fora da allowlist), Annotations de diagnóstico de falha ficaram inalcançáveis na main: ela removeu o `continue-on-error: true` que o head tinha em `e2e_header_sticky` e `e2e_run`, mas manteve os dois steps que dependem de `steps.<id>.outcome == 'failure'` sem `if: always()`. Sem continue-on-error o job aborta no step que falhou, então as mensagens `::error title=Header sticky regression::` (com a causa raiz típica em MainLayout.tsx) e `::error title=Regression failed::` nunca são emitidas. O job falha de qualquer forma — o que se perde é só o diagnóstico, mas é comportamento do head ausente da main e código morto hoje., Apagar a aprovação pública legada na main (o que a PR #26 fez e nunca chegou lá), Apagar da main a aprovação pública legada órfã (a entrega que a branch fez e a main não replicou), aria-label no Switch 'Ilimitado' das cotas de IA, assertProjectRef recusa project ref válido que contenha dígito, Assistente de layout do Mockup é IA falsa (setTimeout + Math.random), Atualizar os docs de lacunas que descrevem codigo que a main ja corrigiu (FE-140, FE-030, ADM-43, EDG-24, EDG-30 + indice-lacunas.csv) (+102 more)
 
 ### Community 29 - "gotoAndSettle"
 Cohesion: 0.08
-Nodes (41): PageSlug, Sel, CreateOpts, deriveSpecSlug(), E2eResources, Fixtures, requireAdmin(), requireAuth() (+33 more)
+Nodes (45): PERMISSION_MATRIX, PermissionRoute, resolvePath(), Role, PageSlug, Sel, CreateOpts, deriveSpecSlug() (+37 more)
 
 ### Community 30 - "Onda 3 — Integridade de dados e regras de negócio"
 Cohesion: 0.02
-Nodes (99): Etapa 052 — Registrar em admin_audit_log toda ação aceita de manage-users e travar as duas guardas com teste em tests/security, Etapa 053 — Tirar os domínios da Lovable da allowlist de CORS das edge functions e trocar a origem de fallback, Etapa 054 — Fazer o invariante de hardening acusar qualquer bucket público novo, em vez de conferir quatro nomes fixos, Etapa 055 — Tirar o parseInt e as coercoes String do limite por categoria no front, alinhando os tipos a coluna uuid, Etapa 057 — Carregar os limites por categoria e a lista de categorias na montagem da pagina de Verbas, Etapa 058 — Criar o gate scripts/check-edge-zod-schema.mjs com a allowlist congelada das 20 edges sem validacao, Etapa 059 — Criar supabase/functions/deno.json com o mapa de imports unico das edge functions, Etapa 060 — Criar migration com a tabela durável de falhas de rotina e a função que a alimenta (+91 more)
+Nodes (102): Etapa 052 — Registrar em admin_audit_log toda ação aceita de manage-users e travar as duas guardas com teste em tests/security, Etapa 053 — Tirar os domínios da Lovable da allowlist de CORS das edge functions e trocar a origem de fallback, Etapa 054 — Fazer o invariante de hardening acusar qualquer bucket público novo, em vez de conferir quatro nomes fixos, Etapa 055 — Tirar o parseInt e as coercoes String do limite por categoria no front, alinhando os tipos a coluna uuid, Etapa 057 — Carregar os limites por categoria e a lista de categorias na montagem da pagina de Verbas, Etapa 058 — Criar o gate scripts/check-edge-zod-schema.mjs com a allowlist congelada das 20 edges sem validacao, Etapa 059 — Criar supabase/functions/deno.json com o mapa de imports unico das edge functions, Etapa 060 — Criar migration com a tabela durável de falhas de rotina e a função que a alimenta (+94 more)
 
 ### Community 31 - "dependencies"
 Cohesion: 0.02
@@ -2765,31 +2805,31 @@ Nodes (105): dependencies, canvas-confetti, class-variance-authority, clsx, cmdk
 
 ### Community 32 - "ref_node_crypto"
 Cohesion: 0.04
-Nodes (77): Etapa 9 — Classificar as migrations históricas ✅ (os 33 `superada` arquivados em 09/12/2026; restam 238 `nunca-aplicada` + 42 `conflitante` como decisão de arquitetura, fora do escopo `superada`), Auditoria de stashes e worktrees — 2026-12-17, Branches remotas nao mergeadas (16 vivas), Pendencia, PLB-53 — parcial real que continua na fila, Stashes (5), Worktrees (169 registrados), Endurecer o redator de mensagem de erro do gate de ledger (`formatLedgerError` da main vaza credenciais que a PR já redigia) (+69 more)
+Nodes (79): Etapa 9 — Classificar as migrations históricas ✅ (os 33 `superada` arquivados em 09/12/2026; restam 238 `nunca-aplicada` + 42 `conflitante` como decisão de arquitetura, fora do escopo `superada`), Auditoria de stashes e worktrees — 2026-12-17, Branches remotas nao mergeadas (16 vivas), Pendencia, PLB-53 — parcial real que continua na fila, Stashes (5), Worktrees (169 registrados), Endurecer o redator de mensagem de erro do gate de ledger (`formatLedgerError` da main vaza credenciais que a PR já redigia) (+71 more)
 
 ### Community 33 - "cli.mjs"
 Cohesion: 0.04
-Nodes (66): QuickTestLogin.tsx (etapa 17), Retry de erro transitório do PostgREST e timeout de 45 s nas três asserções anônimas de INSERT/UPDATE/DELETE do teste de RLS de `e2e_cleanup_rate_limit`, `scripts/ci/validate-e2e-supabase-target.mjs`, `scripts/qa/validate-e2e-supabase-target.mjs`, CANONICAL_PROJECT_IDS, isCanonical(), validateSupabaseTarget(), checkFile() (+58 more)
+Nodes (58): Banco de dados — referência para agentes, Banco OFICIAL, Bancos que NÃO são este projeto, Edge functions e secrets, Incidentes que já custaram retrabalho, MCP de SQL — estado real, Migrations, Onde se trabalha (+50 more)
 
 ### Community 34 - "handler.ts"
 Cohesion: 0.04
-Nodes (84): Kit, recompra e verba, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+76 more)
+Nodes (76): acceptsCost(), AttestableQuoteItem, catalogCost(), exactMoney(), imageUrls(), isQuoteCatalogSnapshotUnchanged(), legacyFrontCost(), locationFromStorageUrl() (+68 more)
 
-### Community 35 - "ref_https"
-Cohesion: 0.03
-Nodes (45): AnalysisResult, CooperaField, CooperaState, LOVABLE_API_KEY, CooperaField, QuoteContext, COOPERA_LABELS, COOPERA_PRIORITY (+37 more)
+### Community 35 - "Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)"
+Cohesion: 0.06
+Nodes (37): OrderService.ts + src/types/orders.ts (etapa 17), PresetsBar.tsx (etapa 17), QuoteTemplateForm.tsx (etapa 17), `src/components/cms/BannerCarousel.tsx` (etapa 17, 7 → 0 erros — drift de nulidade em `useCMS.ts` quebra a inferência de generics do `useQuery`), `src/hooks/useQuoteBuilderState.ts` + `useQuoteTemplates.ts` + `quote/useQuoteInitialization.ts` (etapa 17, 6 → 0 erros), `src/hooks/useQuoteTemplates.ts` (etapa 17, 2 → 0 erros — achado: `items_data` não é `Json`-serializável no tipo + 2 campos com drift de nulidade), `src/pages/sicoob/orders/OrderDetailPage.tsx` (etapa 17, 8 → 0 erros — achado: dead code + drift de tipo hand-written), TemplateGridView.tsx (etapa 17) (+29 more)
 
 ### Community 36 - "_factories.ts"
 Cohesion: 0.04
 Nodes (29): SAMPLE_ID, AuthedRouteSpec, buildAuthedRouteSuite(), buildPublicTokenSuite(), PublicTokenRouteSpec, PublicTokenScenario, collection, comparison (+21 more)
 
 ### Community 37 - "webhook-dispatcher/index.ts"
-Cohesion: 0.02
-Nodes (121): Camadas afetadas, Criterio de aceite, Dependencias, EDG-10 — `bitrix-sync` sem chamador e com ações de deal não implementadas, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+113 more)
+Cohesion: 0.04
+Nodes (65): Etapa 090 — Bloquear SSRF em analyze-logo-colors reusando o helper de fetch externo, decodeLimitedBody(), LimitedBody, readLimitedBody(), decidirAssinatura(), DecisaoDeAssinatura, validateWebhookDispatchModes(), WebhookDispatchModes (+57 more)
 
-### Community 38 - "detect-new-device/index.ts"
-Cohesion: 0.10
-Nodes (27): Camadas afetadas, Criterio de aceite, Dependencias, EDG-27 — Alerta de novo dispositivo sem e-mail e sem autenticação, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+19 more)
+### Community 38 - "sicoob-reorder/index.ts"
+Cohesion: 0.07
+Nodes (43): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto, Regras de negocio (+35 more)
 
 ### Community 39 - "public.postos_atendimento"
 Cohesion: 0.03
@@ -2797,7 +2837,7 @@ Nodes (91): idx_category_threshold_lookup, idx_coop_budgets_period, idx_cooperat
 
 ### Community 40 - "SupabaseConnectionsTab.tsx"
 Cohesion: 0.05
-Nodes (72): `SupabaseConnectionsTab.tsx` + `connectionStatus.ts` (etapa 17, 8 → 0 erros), ConnectionDetailsDialog(), Props, ConnectionStatus, ResolveStatusInput, resolveSupabaseConnectionStatus(), SecretLite, ConnectionStatusBadge() (+64 more)
+Nodes (72): Bitrix24Tab.tsx (etapa 17), `SupabaseConnectionsTab.tsx` + `connectionStatus.ts` (etapa 17, 8 → 0 erros), ConnectionDetailsDialog(), ConnectionStatus, CredentialField, CredentialItem(), CredentialItemProps, CredentialValue() (+64 more)
 
 ### Community 41 - "public.profiles"
 Cohesion: 0.03
@@ -2805,75 +2845,75 @@ Nodes (89): aaa_guard_profile_authority_fields, idx_delivery_destinations_group,
 
 ### Community 42 - "Evidências e refutações — anexo do ledger de recuperação"
 Cohesion: 0.02
-Nodes (81): claude/project-workflows-analysis-5n6hva, computador_local, Copiloto de vendas Sussurro (motor de análise e sugestões) — pr/116 + plano em pr/114, pr/117, pr/118, docs/plano150-20260927, Documentacao perdida em docs/ (diagnostico mecanico: 125 arquivos; contagem real: 118), Evidência, Evidência, Evidência (+73 more)
+Nodes (108): claude/project-workflows-analysis-5n6hva, computador_local, Copiloto de vendas Sussurro (motor de análise e sugestões) — pr/116 + plano em pr/114, pr/117, pr/118, docs/plano150-20260927, Documentacao perdida em docs/ (diagnostico mecanico: 125 arquivos; contagem real: 118), Evidência, Evidência, Evidência (+100 more)
 
 ### Community 43 - "ref_node_url"
 Cohesion: 0.04
-Nodes (74): `feat/pdf-playwright-scripts-art-261108-0516` — INCORPORADA · pode apagar: sim, marked, @supabase/supabase-js, buildExport(), __dirname, ROOT, SRC, violations (+66 more)
+Nodes (72): marked, @supabase/supabase-js, buildExport(), __dirname, ROOT, SRC, violations, walk() (+64 more)
 
-### Community 44 - "Verificação esperada de cada item do backlog"
-Cohesion: 0.02
-Nodes (110): NotificationSettingsTab.tsx (etapa 17), getUser(), 2. Workflow Sicoob (`public.sicoob_orders`), Origem do mapa no banco, Cenários que caíram na verificação adversarial, J1 Telas e formulários, J3 Verba, alçada e aprovação, J4 Chamada ao servidor com credencial (+102 more)
+### Community 44 - "Hardening Roadmap — 10/10 ATINGIDO ✅"
+Cohesion: 0.14
+Nodes (13): Adoção `fetchWithBreaker` por service, Hardening Roadmap — 10/10 ATINGIDO ✅, Onda 10 — Auditoria Final ✅ COMPLETA (2026-04-19), Onda 1 ✅ COMPLETA (9/9), Onda 2 ✅ COMPLETA (9/9), Onda 3 ✅ COMPLETA (10/10), Onda 4 — Excelência Contínua ✅ COMPLETA (6/6), Onda 5 — Excelência Operacional ✅ COMPLETA (6/6) (+5 more)
 
 ### Community 45 - "public.orders"
 Cohesion: 0.02
 Nodes (82): idx_approval_history_order, idx_audit_category, idx_audit_order, idx_comments_author, idx_comments_order, idx_fk_order_approval_history_approver_id_fkey, idx_fk_order_audit_events_actor_id_fkey, idx_fk_order_invoices_created_by_fkey (+74 more)
 
 ### Community 46 - "crm-db-bridge/index.ts"
-Cohesion: 0.05
-Nodes (62): ALLOWED_TABLES, applyFilters(), applyOrdering(), applySearch(), AuthResult, BatchQuery, breaker, buildCrmClient() (+54 more)
+Cohesion: 0.04
+Nodes (83): PR #119 — RECUPERAR, D2. PR #4 (ref `pr/4`, tip f94a92241, 11/09/2026) — 3.376 arquivos auditados contra origin/main (ca76bcdbb, 18/11/2026), useZoneCommandPalette(), DEMO_CLIENT_ID, DEMO_COMPANY, isDemoClient(), ALLOWED_TABLES, applyFilters() (+75 more)
 
 ### Community 47 - "gerar.mjs"
 Cohesion: 0.03
 Nodes (68): AGG_KEYS, aliasesByBase, ALL, allDocs, ambiguos, apiHttp, args, banco (+60 more)
 
 ### Community 48 - "📋 Inventário Completo de Funcionalidades e Ferramentas"
-Cohesion: 0.03
-Nodes (66): 10.1 Sistema de Favoritos, 10.2 Coleções de Produtos, 10.3 Comparação de Produtos, 10.4 Visualizados Recentemente, 📁 10. COLEÇÕES E FAVORITOS, 11.1 Reconhecimento de Fala, 🎙️ 11. COMANDOS DE VOZ, 13.1 Export Excel (+58 more)
+Cohesion: 0.05
+Nodes (41): 11.1 Reconhecimento de Fala, 🎙️ 11. COMANDOS DE VOZ, 13.1 Export Excel, 13.2 Export PDF, 📤 13. EXPORTAÇÃO, 14.1 Configuração pt-BR, 🌐 14. LOCALIZAÇÃO (pt-BR), 16.1 Service Worker (+33 more)
 
 ### Community 49 - "generate.py"
 Cohesion: 0.07
 Nodes (67): analyze_code_file(), balanced(), build_access(), build_audit(), build_dataflow(), chain(), collect_existing_docs(), collect_rules() (+59 more)
 
 ### Community 50 - "MockupGenerator.tsx"
-Cohesion: 0.05
-Nodes (67): O que falta (auditoria), DeleteDialogProps, DeleteMockupDialog(), TechniqueChangeDialog(), TechniqueChangeDialogProps, MockupEmptyState(), useTechniqueHandlers(), MockupToolbar() (+59 more)
+Cohesion: 0.09
+Nodes (22): MockupToolbar(), DraftRestoredNotice(), GenerationError(), HistoryPanel(), LoadingFallback(), MockupHistoryPanel, MockupNotices(), MockupProgress() (+14 more)
 
 ### Community 51 - "useExternalDatabase.ts"
 Cohesion: 0.05
-Nodes (64): `GestorApprovalsPage.tsx` (+ variante `sicoob/`) (etapa 17, 10 → 0 erros — achado: embed PostgREST quebrado em produção), `useExternalDatabase.ts` (etapa 17, 8 → 0 erros), Recuperados e finalizados (10 arquivos), countActiveFilters(), useAdvancedFilters(), applyExternalSuccess(), EdgeFunctionEnvelope, ExternalDatabaseState (+56 more)
+Nodes (67): `GestorApprovalsPage.tsx` (+ variante `sicoob/`) (etapa 17, 10 → 0 erros — achado: embed PostgREST quebrado em produção), `useExternalDatabase.ts` (etapa 17, 8 → 0 erros), useAuditLog(), countActiveFilters(), useAdvancedFilters(), applyExternalSuccess(), EdgeFunctionEnvelope, ExternalDatabaseState (+59 more)
 
 ### Community 52 - "AdminTelemetriaPage.tsx"
-Cohesion: 0.06
-Nodes (33): AdminTelemetriaPage(), AppHealthDashboard, AppLogsTable, BreakerStatusCard, BridgeAlertsCard, BridgesLiveCard, ColdStartRetriesPanel, ColdVsWarmCrmCard (+25 more)
+Cohesion: 0.05
+Nodes (37): AdminTelemetriaPage(), AppHealthDashboard, AppLogsTable, BreakerStatusCard, BridgeAlertsCard, BridgesLiveCard, ColdStartRetriesPanel, ColdVsWarmCrmCard (+29 more)
 
 ### Community 53 - "useClientsComparison.ts"
-Cohesion: 0.08
-Nodes (36): A única linha contestada em todo o repositório, availableValue(), buildComparisonRow(), CategoryAffinity, ClientAffinity, ClientBi, ClientComparisonRow, ClientHealth (+28 more)
+Cohesion: 0.05
+Nodes (59): E045 · Cartão do cliente no topo, Convergência dos vereditos PARCIAL — medida em 19/11/2026, 13 arquivos de teste — executados contra a `main`, 18/11/2026, A única linha contestada em todo o repositório, 1. Branches locais, Dossiê PDF (5 páginas), averageOrderInterval(), churnRisk() (+51 more)
 
 ### Community 54 - "OrdersKanbanPage.tsx"
-Cohesion: 0.05
-Nodes (52): E107 — Pôr total e situação do pedido no topo e equilibrar as colunas, Etapa 086 — Remover a opcao de cancelar pedido entregue da tela de status, @dnd-kit/core, CustomizableDashboard, ApprovalKanbanBoard(), COLUMNS, OrderSummary(), OrderSummaryProps (+44 more)
+Cohesion: 0.06
+Nodes (41): E107 — Pôr total e situação do pedido no topo e equilibrar as colunas, Etapa 086 — Remover a opcao de cancelar pedido entregue da tela de status, ApprovalKanbanBoard(), COLUMNS, OrderSummary(), OrderSummaryProps, FinancialPanel(), FinancialPanelProps (+33 more)
 
 ### Community 55 - "SharePreviewDialog.tsx"
-Cohesion: 0.05
-Nodes (70): Camadas afetadas, Criterio de aceite, Dependencias, DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+62 more)
+Cohesion: 0.06
+Nodes (61): Estado final, MESSAGE_TEMPLATES, MessageTemplate, TemplateKey, PhotoOption(), PhotoSelector(), PhotoSelectorProps, AllColorsBody() (+53 more)
 
 ### Community 56 - "plano-melhorias.mjs"
 Cohesion: 0.12
 Nodes (24): edgeFunctions(), fimDeLiteral(), mascararCorposDeFuncao(), readMigrations(), sh(), stripSqlComments(), run(), CHECKERS (+16 more)
 
 ### Community 57 - "SecretField.tsx"
-Cohesion: 0.05
-Nodes (73): Etapa 206 — Quebrar src/components/admin/connections/SecretField.tsx (920 linhas) e baixar o baseline, CredentialSourceBadge(), Props, JustSavedFlash(), Props, Props, RotateSecretConfirmDialog(), Props (+65 more)
+Cohesion: 0.06
+Nodes (68): Etapa 206 — Quebrar src/components/admin/connections/SecretField.tsx (920 linhas) e baixar o baseline, JustSavedFlash(), Props, RotateSecretConfirmDialog(), Props, SaveSecretConfirmDialog(), abortCurrent(), buildUpdatedTooltip() (+60 more)
 
 ### Community 58 - "sicoob-document-ingest/index.ts"
 Cohesion: 0.05
 Nodes (51): Cadeia de status, Etapa 006 — Conferir o conteudo real do arquivo enviado antes de gravar no Storage, Etapa 145 — Fazer a edge secure-upload recusar tamanho acima do teto e tipo que nao bate com os bytes, antes de gravar no bucket, sicoob-document-ingest: estado de registro (confirmed/rejected/unknown) e escape de ILIKE, `claude/feat-modulos-edge-relatorios-261117-0950` (PR #292, fechada) — **LIBERADA em 19/11/2026**, rejected(), canEditSicoobOrderItems(), CorpoDeUploadSeguro (+43 more)
 
-### Community 59 - "sonner"
-Cohesion: 0.01
-Nodes (141): sonner, CheckResult, GitHubCredentialsTester(), LABELS, Report, GlobalRefreshFromDbButton(), onKey(), GlobalRefreshFromDbButtonProps (+133 more)
+### Community 59 - "ref_stores"
+Cohesion: 0.02
+Nodes (107): { invokeExternalDb, maybeSingle }, item, GlobalConfirmDialog(), useOpenerFocusRestore(), RecentRow, Props, Props, SimilarProductCard() (+99 more)
 
 ### Community 60 - "NoveltyProductGrid.tsx"
 Cohesion: 0.05
@@ -2885,31 +2925,31 @@ Nodes (19): AdminVerbasPage.tsx (etapa 17), `supabase/functions/admin-audit-hook
 
 ### Community 62 - "package.json"
 Cohesion: 0.03
-Nodes (68): tsParserOptions, engines, node, lint-staged, src/**/*.css, src/**/*.{ts,tsx}, name, private (+60 more)
+Nodes (63): tsParserOptions, engines, node, lint-staged, src/**/*.css, src/**/*.{ts,tsx}, name, private (+55 more)
 
 ### Community 63 - "Onda 8 — Higiene: código morto, CI, observabilidade"
 Cohesion: 0.03
-Nodes (65): Etapa 220 — Mover as 20 ferramentas de desenvolvimento de dependencies para devDependencies num unico commit, Etapa 221 — Atualizar todos os pacotes dentro da faixa semver declarada, sem nenhum salto de major, Etapa 222 — Subir os majors de ferramenta de teste e lint: jsdom, vitest, eslint e plugins, prettier, Etapa 224 — Subir o TypeScript para a versao 7 com a divida de typecheck mantida em zero, Etapa 225 — Trocar o ignore generico de majors do dependabot por ignores nomeados apenas dos pacotes de quebra de arquitetura, Etapa 226 — Registrar em docs/DR.md a decisao do dono sobre destino, retencao e criptografia do backup externo, Etapa 227 — Criar scripts/backup/dump-dados.sh que gera dump com dados, comprime e criptografa, sem enviar nada, Etapa 228 — Criar .github/workflows/backup-dados.yml semanal que roda o dump e envia o arquivo criptografado ao bucket (+57 more)
+Nodes (63): Etapa 220 — Mover as 20 ferramentas de desenvolvimento de dependencies para devDependencies num unico commit, Etapa 221 — Atualizar todos os pacotes dentro da faixa semver declarada, sem nenhum salto de major, Etapa 222 — Subir os majors de ferramenta de teste e lint: jsdom, vitest, eslint e plugins, prettier, Etapa 224 — Subir o TypeScript para a versao 7 com a divida de typecheck mantida em zero, Etapa 225 — Trocar o ignore generico de majors do dependabot por ignores nomeados apenas dos pacotes de quebra de arquitetura, Etapa 226 — Registrar em docs/DR.md a decisao do dono sobre destino, retencao e criptografia do backup externo, Etapa 227 — Criar scripts/backup/dump-dados.sh que gera dump com dados, comprime e criptografa, sem enviar nada, Etapa 228 — Criar .github/workflows/backup-dados.yml semanal que roda o dump e envia o arquivo criptografado ao bucket (+55 more)
 
-### Community 64 - "ref_types"
-Cohesion: 0.03
-Nodes (40): Props, OrderClientInfoProps, OrderStatusBadge, OrderStatusBadgeProps, defaultAdvancedFilters, SORT_OPTIONS, STOCK_FILTER_OPTIONS, FULFILLMENT_COLORS (+32 more)
+### Community 64 - "StockFilterToolbar.test.tsx"
+Cohesion: 0.11
+Nodes (14): FULFILLMENT_COLORS, FULFILLMENT_LABELS, ORDER_STATUS_COLORS, ORDER_STATUS_FLOW, ORDER_STATUS_LABELS, VALID_TRANSITIONS, generateLargeDataset(), makeProduct() (+6 more)
 
 ### Community 65 - "AnomalyCards.tsx"
-Cohesion: 0.12
-Nodes (23): Onda 5 — Operacional 10/10 ✅, AnomalyCards(), anomalySeverity(), AnomalyStats, shouldShowQuickBlock(), BlockIpButton(), BlockIpButtonProps, BlockIpFields() (+15 more)
+Cohesion: 0.22
+Nodes (14): Onda 7 — Defesa em Profundidade ✅, AnomalyCards(), anomalySeverity(), AnomalyStats, shouldShowQuickBlock(), BlockIpButton(), BlockIpButtonProps, BlockIpFields() (+6 more)
 
 ### Community 66 - "ProductFormStepContent.tsx"
 Cohesion: 0.08
 Nodes (53): `src/components/admin/products/ProductFormStepContent.tsx` (etapa 17, 7 → 0 erros — drift de tipo em prop compartilhada `FormSectionProps` + widening desnecessário local), buildTree(), setPaths(), CascadeSelects(), CategoryCascadeSelector(), CharCounter(), FieldLabel(), FormSectionProps (+45 more)
 
 ### Community 67 - "bi-share-dossier/index.ts"
-Cohesion: 0.06
-Nodes (43): As 11 capacidades perdidas, Copiloto de vendas Sussurro (motor de análise e sugestões) — pr/116 + plano em pr/114, pr/117, pr/118, Documentacao perdida em docs/ (diagnostico mecanico: 125 arquivos; contagem real: 118), Hardening perdido: bi-share-dossier e health-check publico (PR #150), kit-builder: persistencia e coordenador de concorrencia (pr/119), Suíte de testes perdida nas ~20 PRs fechadas sem merge em 31/10/2026 (diagnóstico dizia 133 arquivos; são 122), 7.6 Auditoria completa do perímetro de publicação — todas as 64 edges fora da allowlist (02/12, 14:00–15:10 UTC), 7.7 O que de fato bloqueia merge — e os dois vermelhos que **não** bloqueiam (02/12, 15:40) (+35 more)
+Cohesion: 0.07
+Nodes (39): As 11 capacidades perdidas, Copiloto de vendas Sussurro (motor de análise e sugestões) — pr/116 + plano em pr/114, pr/117, pr/118, Documentacao perdida em docs/ (diagnostico mecanico: 125 arquivos; contagem real: 118), Hardening perdido: bi-share-dossier e health-check publico (PR #150), kit-builder: persistencia e coordenador de concorrencia (pr/119), Suíte de testes perdida nas ~20 PRs fechadas sem merge em 31/10/2026 (diagnóstico dizia 133 arquivos; são 122), 7.6 Auditoria completa do perímetro de publicação — todas as 64 edges fora da allowlist (02/12, 14:00–15:10 UTC), Confirmado incorporado / descartável (com prova) (+31 more)
 
 ### Community 68 - "08-favorites.spec.ts"
-Cohesion: 0.05
-Nodes (22): assertFavoritesHeader(), assertFavoritesHeaderVisuals(), readFavoritesCount(), readFavoritesCounters(), readFavoritesListsCount(), FavoriteItem, FavoriteItem, FavoriteItem (+14 more)
+Cohesion: 0.04
+Nodes (24): assertFavoritesHeader(), assertFavoritesHeaderVisuals(), readFavoritesCount(), readFavoritesCounters(), readFavoritesListsCount(), FavoriteItem, FavoriteItem, FavoriteItem (+16 more)
 
 ### Community 69 - "maintenance/lib.mjs"
 Cohesion: 0.10
@@ -2917,7 +2957,7 @@ Nodes (52): acquire(), activeChildren, checked(), commitWithHooks(), dependencyF
 
 ### Community 70 - "ui/index.ts"
 Cohesion: 0.04
-Nodes (47): input-otp, @radix-ui/react-aspect-ratio, @radix-ui/react-avatar, @radix-ui/react-collapsible, @radix-ui/react-hover-card, @radix-ui/react-scroll-area, @radix-ui/react-separator, @radix-ui/react-switch (+39 more)
+Nodes (45): input-otp, @radix-ui/react-accordion, @radix-ui/react-aspect-ratio, @radix-ui/react-avatar, @radix-ui/react-collapsible, @radix-ui/react-popover, @radix-ui/react-progress, @radix-ui/react-separator (+37 more)
 
 ### Community 71 - "Onda 1 — Quebras de design (58)"
 Cohesion: 0.03
@@ -2928,132 +2968,132 @@ Cohesion: 0.07
 Nodes (52): AddressTab(), AddressTabProps, CarrierField(), CoreAddressFields(), LocationMetadataFields(), BasicDataTab(), BasicDataTabProps, SupplierBillingFields() (+44 more)
 
 ### Community 73 - "dump-schema-baseline.mjs"
-Cohesion: 0.06
-Nodes (34): Gate automatizado de deriva de schema (ligado em 13/12/2026), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, Gate automatizado de deriva de schema (ligado em 13/12/2026), O que falta (auditoria) (+26 more)
+Cohesion: 0.11
+Nodes (22): Gate automatizado de deriva de schema (ligado em 13/12/2026), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, Gate automatizado de deriva de schema (ligado em 13/12/2026), O que falta (auditoria) (+14 more)
 
-### Community 74 - "BudgetsTab.tsx"
-Cohesion: 0.06
-Nodes (49): Aba, ABAS, SicoobManagementPage(), ApprovalDelegationsTab(), DelegationTableBody(), initialPeriod(), personName(), statusOf() (+41 more)
+### Community 74 - "ApprovalPolicyTab.tsx"
+Cohesion: 0.26
+Nodes (15): ApprovalPolicyTab(), CurrentPolicyCell(), FlagCheckbox(), formatDateTime(), needsPreparation(), PolicyHistoryTable(), PolicyRuleBadges(), policyStatusAt() (+7 more)
 
 ### Community 75 - "tecnicas/index.ts"
-Cohesion: 0.10
-Nodes (49): `src/components/pricing/calculator/QuantityComparisonTable.tsx` (etapa 17, 6 → 0 erros), `src/hooks/tecnicas/usePrecoCalculation.ts` (etapa 17, 7 → 0 erros — **2º achado real de bug de crash em produção nesta etapa**), useTabelasPreco.ts (etapa 17), useTecnicasUnificadas.ts (etapa 17), TECNICAS_QUERY_KEYS, calcularPreco(), calculatePriceForQuantity(), extractPriceTiersFromTabela() (+41 more)
+Cohesion: 0.09
+Nodes (50): `src/components/pricing/calculator/QuantityComparisonTable.tsx` (etapa 17, 6 → 0 erros), `src/hooks/tecnicas/usePrecoCalculation.ts` (etapa 17, 7 → 0 erros — **2º achado real de bug de crash em produção nesta etapa**), useTabelasPreco.ts (etapa 17), useTecnicasUnificadas.ts (etapa 17), TECNICAS_QUERY_KEYS, calcularPreco(), calculatePriceForQuantity(), extractPriceTiersFromTabela() (+42 more)
 
 ### Community 76 - "useCommercialIntelligence.ts"
-Cohesion: 0.05
-Nodes (59): Estado real conferido, Verificação, aggregateClients(), aggregateSegments(), filterByProductIds(), FilterParams, getSinceDate(), addTrendingOrder() (+51 more)
+Cohesion: 0.06
+Nodes (54): useCommercialIntelligence.ts (etapa 17), PR #112 — RECUPERAR, aggregateClients(), aggregateSegments(), filterByProductIds(), FilterParams, getSinceDate(), addTrendingOrder() (+46 more)
 
 ### Community 77 - "McpKeyDetailsDrawer.tsx"
-Cohesion: 0.05
-Nodes (64): ADM-17 — Página de exemplos de desafio MFA (dev) sem rota, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+56 more)
+Cohesion: 0.07
+Nodes (49): ACTION_LABELS, AuditEntry, AuditHistory(), formatOptionalDate(), KeyCreator(), KeyDates(), KeyDetails(), KeyScopes() (+41 more)
 
 ### Community 78 - "§3. Segurança / RLS"
 Cohesion: 0.06
-Nodes (32): 1.1 Tabelas acessadas via `supabase.from()`, 1.2 Edge Functions invocadas, 1.4 Subscriptions Realtime, 1.5 Buckets de Storage, §1. Inventário do Acoplamento, 2.2 Tabelas em `types.ts` NÃO usadas diretamente no front-end, 2.3 Divergências de colunas identificadas, §2. Consistência de Tipos (+24 more)
+Nodes (33): 1.1 Tabelas acessadas via `supabase.from()`, 1.2 Edge Functions invocadas, 1.3 RPCs (`supabase.rpc()`), 1.4 Subscriptions Realtime, 1.5 Buckets de Storage, §1. Inventário do Acoplamento, 2.2 Tabelas em `types.ts` NÃO usadas diretamente no front-end, 2.3 Divergências de colunas identificadas (+25 more)
 
 ### Community 79 - "useSecurityLevels.ts"
 Cohesion: 0.05
 Nodes (50): 0. O que esta medido hoje (verificado em 2026-12-06), 1. Disponibilidade (Uptime), 2. Performance (Latência), 3. Integridade de Dados, 4. Segurança, 📉 Metas de Nível de Serviço (SLO), ErrorState(), Facts() (+42 more)
 
 ### Community 80 - "OrderService"
-Cohesion: 0.04
-Nodes (44): OrderStatusTimeline.tsx (etapa 17), `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), 1. Workflow principal (`public.orders`), 3. Auditoria e timeline, 4. Testes, Cadeia de status, Origem do mapa no banco, Tabela de transições permitidas (+36 more)
+Cohesion: 0.06
+Nodes (28): OrderStatusTimeline.tsx (etapa 17), formatApprovalDate(), OrderStatusTimeline(), OrderTemplatesSheet(), useLogisticsTracking(), useOrderAudit(), useOrderComments(), useOrderLogistics() (+20 more)
 
 ### Community 81 - "simular-lacunas.mjs"
-Cohesion: 0.04
-Nodes (36): raiz, regressoes, relatorio, resultados, pptxgenjs, typescript, indexHasLogger(), LEGACY_ALLOWLIST (+28 more)
+Cohesion: 0.03
+Nodes (56): raiz, regressoes, relatorio, resultados, typescript, indexHasLogger(), LEGACY_ALLOWLIST, listEdgeFunctions() (+48 more)
 
-### Community 82 - "ConversionFunnel.tsx"
-Cohesion: 0.18
-Nodes (15): AnalyticsClient, buildStages(), ConversionFunnel(), ConversionFunnelProps, CountQueryResult, fetchFunnel(), FunnelData, FunnelRows() (+7 more)
+### Community 82 - "SalesGoalsCard.tsx"
+Cohesion: 0.29
+Nodes (10): ActiveGoal(), DaysRemaining(), EmptyGoal(), formatGoalCurrency(), GOAL_TYPE_LABELS, GoalDialog(), GoalMetric(), INITIAL_GOAL (+2 more)
 
-### Community 83 - "sicoob-reorder/index.ts"
-Cohesion: 0.08
-Nodes (42): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto, Regras de negocio (+34 more)
+### Community 83 - "Onda 1 — Segurança e risco de perda de dado"
+Cohesion: 0.07
+Nodes (29): Etapa 001 — Criar no banco o helper que diz se a sessao passou pelo segundo fator, Etapa 002 — Escrever o cenario em Postgres descartavel que prova a exigencia de segundo fator, Etapa 003 — Exigir segundo fator para gravar papeis de usuario, Etapa 004 — Exigir segundo fator quando um administrador altera o perfil de outra pessoa, Etapa 007 — Mandar para quarentena o arquivo que o antivirus nunca viu, em vez de liberar, Etapa 008 — Impedir que um usuario grave na pasta de outro no bucket de imagens de personalizacao, Etapa 009 — Fechar o bucket secundario de imagens, hoje aberto para qualquer um na internet, Etapa 011 — Retirar a tabela de credenciais da publicacao de tempo real do banco (+21 more)
 
 ### Community 84 - "e2e-feature-summary.mjs"
-Cohesion: 0.08
-Nodes (25): byE2eName, byFeature, C, errorsOfRun, extractE2eName(), failedByE2eName, failedFeatures, featureKey() (+17 more)
+Cohesion: 0.05
+Nodes (42): Tabelas, byE2eName, byFeature, C, errorsOfRun, extractE2eName(), failedByE2eName, failedFeatures (+34 more)
 
-### Community 85 - "handleSelect"
+### Community 85 - "queue-runner.ts"
 Cohesion: 0.11
-Nodes (22): callHandleBatchResolver(), callHandleSelectResolver(), QueryCall, applyFilters(), callerSelectIsHeavy(), computeSafeLimit(), extractBaseColumn(), handleBatch() (+14 more)
+Nodes (31): Estado real conferido (22/12/2026), canaisHabilitados(), DataLocal, DEFAULT_CHANNELS, dentroDoDnd(), fimDoDnd(), instanteLocal(), minutos() (+23 more)
 
-### Community 86 - "route-guards-ref-warning.test.tsx"
-Cohesion: 0.07
-Nodes (23): Allowlist / debug, Auditoria, Como funciona a coexistência com `installReactWarningGuard`, Componentes, Rodar local, Strict Ref-Warning Gate, authState, EXPECTED_BOUNDARY_ERRORS (+15 more)
+### Community 86 - "reduced-app-navigation.test.tsx"
+Cohesion: 0.05
+Nodes (35): Allowlist / debug, Auditoria, Como funciona a coexistência com `installReactWarningGuard`, Componentes, Rodar local, Strict Ref-Warning Gate, AdminConnectionsStub, AdminTelemetryStub (+27 more)
 
 ### Community 87 - "evidencia.py"
 Cohesion: 0.04
-Nodes (36): _require_docker(), arquivar_verificacao_anterior(), gravar(), sha_do_commit(), as_actor(), command(), sql(), actor_sql() (+28 more)
+Nodes (40): arquivar_verificacao_anterior(), gravar(), sha_do_commit(), as_actor(), command(), sql(), as_actor(), command() (+32 more)
 
-### Community 88 - "Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)"
-Cohesion: 0.05
-Nodes (44): OrderService.ts + src/types/orders.ts (etapa 17), QuoteActionHandlers.ts (etapa 17), `src/components/cms/BannerCarousel.tsx` (etapa 17, 7 → 0 erros — drift de nulidade em `useCMS.ts` quebra a inferência de generics do `useQuery`), `src/hooks/useQuoteBuilderState.ts` + `useQuoteTemplates.ts` + `quote/useQuoteInitialization.ts` (etapa 17, 6 → 0 erros), `src/hooks/useQuoteTemplates.ts` (etapa 17, 2 → 0 erros — achado: `items_data` não é `Json`-serializável no tipo + 2 campos com drift de nulidade), `src/pages/sicoob/PAWalletPage.tsx` (etapa 17, 7 → 0 erros — **3 bugs reais ao vivo em produção**, não drift de tipos), TemplateGridView.tsx (etapa 17), useAuditLog.ts (etapa 17) — bug real de produção encontrado (+36 more)
+### Community 88 - "personalization/TechniqueSelector.tsx"
+Cohesion: 0.13
+Nodes (27): AdvancedFilters(), AdvancedFilterToggle(), EmptyResults(), formatCurrency(), getSLABadgeStyle(), matchesSearch(), matchesSla(), MinimumQuantity() (+19 more)
 
 ### Community 89 - "PromptGenerator.tsx"
 Cohesion: 0.07
 Nodes (47): CATEGORIES, PromptBankProps, SCENE_PROMPTS, ScenePrompt, SEGMENT_CATEGORY_MAP, AreaDimensions(), areaLabel(), AreaSelector() (+39 more)
 
 ### Community 90 - "useGravacaoV2.ts"
-Cohesion: 0.12
-Nodes (34): AREA_SHAPES, calculateCustomizationTotal(), calculateSetupCost(), calculateTotalWithColorDiscount(), findPriceTier(), formatPrice(), getTechniqueColor(), getTechniqueIcon() (+26 more)
+Cohesion: 0.08
+Nodes (41): AREA_SHAPES, calculateCustomizationTotal(), calculateSetupCost(), calculateTotalWithColorDiscount(), findPriceTier(), formatPrice(), getTechniqueColor(), getTechniqueIcon() (+33 more)
 
 ### Community 91 - "KitBuilderPage"
 Cohesion: 0.07
-Nodes (42): Remedição 2026-12-17 (verificação própria), canvas-confetti, customKitPayload(), emEdicaoDeTemplate(), KitBuilderPage(), BoxStep(), BuilderHeader(), BuilderSidebar() (+34 more)
+Nodes (41): Remedição 2026-12-17 (verificação própria), customKitPayload(), emEdicaoDeTemplate(), KitBuilderPage(), BoxStep(), BuilderHeader(), BuilderSidebar(), BuilderSteps() (+33 more)
 
-### Community 92 - "Fase C — Corrigir as referências código→banco quebradas ao vivo (Etapas 9-20)"
-Cohesion: 0.04
-Nodes (54): Estado medido em 17/09/2026 (ponto de partida desta rodada), Etapa 10 — Aplicar `create_quote_version_atomic` (migration + followup já escritos), Etapa 11 — Aplicar `check_rls_enabled`/`get_enum_values` (migration já escrita), Etapa 12 — Reauditar ACL/RLS de tudo aplicado nas Etapas 9-11 com o método correto, Etapa 13 — Varredura dirigida "migration existe, nunca aplicada" para os itens restantes, Etapa 14 — `sicoob_budgets`: confirmar identidade com `cooperativa_budgets`, Etapa 15 — `products`/`companies` nos call-sites locais: apontar para o client externo, Etapa 16 — Corrigir os 2 buckets errados (mecânico) (+46 more)
+### Community 92 - "Plano de correções da auditoria tripla em 50 etapas"
+Cohesion: 0.05
+Nodes (41): Estado medido em 17/09/2026 (ponto de partida desta rodada), Etapa 1 — Atualizar `main` local, Etapa 21 — Registrar as 21 tabelas/views órfãs com dono nomeado, Etapa 22 — Família `pontos_atendimento`/`singulares`/`pa_singularidades` vs. `postos_atendimento`/`cooperativas`, Etapa 23 — `blog_posts`, Etapa 24 — "Magic Up": 3 das 6 tabelas nunca usadas, Etapa 25 — RPCs Sicoob prontas mas nunca chamadas (`sicoob_performance_reports`, `sicoob_approval_policies`, `sicoob_order_shipments`), Etapa 26 — Views `sicoob_budget_audit`/`v_full_scope_grants` → `AuditEvidenceDashboard.tsx` (+33 more)
 
 ### Community 93 - "useSuppliersManager.ts"
-Cohesion: 0.11
-Nodes (38): createEmptyContact(), createEmptyPixKey(), buildCarrierNote(), buildContactNotes(), buildExtraContactsNote(), buildFinancialNote(), buildNotesPayload(), buildPrimaryContactNote() (+30 more)
+Cohesion: 0.09
+Nodes (49): Etapa 189 — Passar o formulario de fornecedor para react-hook-form com zodResolver, substituindo os setters avulsos, fetchSuppliersFromEspelho(), createEmptyContact(), createEmptyPixKey(), buildCarrierNote(), buildContactNotes(), buildExtraContactsNote(), buildFinancialNote() (+41 more)
 
 ### Community 94 - "rotina.mjs"
 Cohesion: 0.05
-Nodes (42): acquireLock(), carregarBase(), comparar(), add, argv, base, bySev(), cleanup() (+34 more)
+Nodes (39): carregarBase(), comparar(), add, argv, base, bySev(), cleanup(), commit (+31 more)
 
 ### Community 95 - "ConnectionsOverviewTable.tsx"
-Cohesion: 0.06
-Nodes (50): Aggregate, aggregateSource(), ConnectionRowSourceBadge(), CredentialSourceDetails(), META, MissingSourceBadge(), SourceEntry, sourceEntryPresentation() (+42 more)
+Cohesion: 0.07
+Nodes (45): Aggregate, aggregateSource(), ConnectionRowSourceBadge(), CredentialSourceDetails(), META, MissingSourceBadge(), SourceEntry, sourceEntryPresentation() (+37 more)
 
 ### Community 96 - "gravacao-database.ts"
-Cohesion: 0.09
-Nodes (25): `src/hooks/gravacao/useTecnicasGravacao.ts` (etapa 17, 6 → 0 erros), Database, FornecedorGravacao, HotStampingFitaOpcao, Json, LaserAcabamentoOpcao, TecnicaFaixaArea, TecnicaFaixaPontos (+17 more)
+Cohesion: 0.07
+Nodes (33): `src/hooks/gravacao/useTecnicasGravacao.ts` (etapa 17, 6 → 0 erros), Database, FornecedorGravacao, HotStampingFitaOpcao, Json, LaserAcabamentoOpcao, TecnicaFaixaArea, TecnicaFaixaPontos (+25 more)
 
 ### Community 97 - "authenticated"
-Cohesion: 0.02
-Nodes (124): 1.3 RPCs (`supabase.rpc()`), `src/lib/security/rls-denial-logger.ts` (etapa 17, 6 → 0 erros), Camadas afetadas, Criterio de aceite, DOC-25 — Inteligência de mercado: limpeza diária do cache e validação Zod, Estado final, Estado real conferido (22/12/2026), O que faltava (auditoria) (+116 more)
+Cohesion: 0.07
+Nodes (34): Etapa 18 — Migration única e idempotente para as 11 tabelas Sicoob ✅ (11/11 aplicadas em 16/09/2026), Etapa 19 — Índices das tabelas Sicoob ✅ (confirmado em 16/09/2026, sem ação necessária), Etapa 20 — RLS e policies por papel nas tabelas Sicoob ✅ (matriz extraída em 16/09/2026), Etapa 21 — RPCs atômicas de escrita ⏳ (verificação estrutural feita em 16/09/2026, teste dinâmico pendente), Etapa 23 — Testes SQL de invariantes (pgTAP ou script), Etapa 24 — View `v_sicoob_hierarchy` e views de leitura ✅ (achado real corrigido em 16/09/2026), Etapa 25 — Buckets de Storage e policies ✅ (concluído em 16/09/2026), Etapa 27 — Integridade financeira e de orçamento ✅ (achado real corrigido em 16/09/2026) (+26 more)
 
 ### Community 98 - "autofix/run.mjs"
-Cohesion: 0.04
-Nodes (51): eslint, convertColors(), FAMILIES, hasHardcodedColor(), mapClass(), ALL, APPLY, argv (+43 more)
+Cohesion: 0.06
+Nodes (37): eslint, convertColors(), FAMILIES, hasHardcodedColor(), mapClass(), ALL, APPLY, argv (+29 more)
 
 ### Community 99 - "ConnectionTestHistoryPanel.tsx"
 Cohesion: 0.08
-Nodes (45): ConnectionTestHistoryPanel.tsx (etapa 17), ConnectionTestHistoryPanel(), CronCounts, emptyMessage(), ExpandedContent(), ExpandedContentProps, filterChipClass(), FilterControls() (+37 more)
+Nodes (42): ConnectionTestHistoryPanel.tsx (etapa 17), CronCounts, emptyMessage(), ExpandedContent(), ExpandedContentProps, filterChipClass(), FilterControls(), FilterControlsProps (+34 more)
 
 ### Community 100 - "Pendências atualizadas — 2026-10-31"
 Cohesion: 0.04
-Nodes (48): 1. Importação em massa de produtos — 6 arquivos, sem destino de gravação, 1. Workflows que continuam falhando na `main`, 2. PR #151 — inventário/API e migration RLS, 2. Reordenar colunas da comparação — exige trocar a tabela por grid, 3. E2E autenticado na PR #179, 4. PR #180, Atualização de auditoria dos PRs — 2026-10-31, Atualização do verificador de Edge Functions — 2026-10-31 (+40 more)
+Nodes (47): 1. Workflows que continuam falhando na `main`, 2. PR #151 — inventário/API e migration RLS, 3. E2E autenticado na PR #179, 4. PR #180, Atualização de auditoria dos PRs — 2026-10-31, Atualização de checks após o snapshot anterior — 2026-10-29, Atualização do verificador de Edge Functions — 2026-10-31, Atualização dos checks remotos das PRs (2026-10-31) (+39 more)
 
-### Community 101 - "index.tsx"
-Cohesion: 0.09
-Nodes (39): RamosSegmentosManager(), toOrdem(), useRamoMutations(), useSegmentoMutations(), DeleteConfirmDialog(), RamoCardHandlers, RamosGrid(), RamosToolbar() (+31 more)
+### Community 101 - "ref_types"
+Cohesion: 0.05
+Nodes (50): RamosSegmentosManager(), toOrdem(), useRamoMutations(), useSegmentoMutations(), DeleteConfirmDialog(), RamoCardHandlers, RamosGrid(), RamosToolbar() (+42 more)
 
 ### Community 102 - "products/index.ts"
-Cohesion: 0.06
-Nodes (50): contextLabels, PackagingBadge(), PackagingContext, contextLabels, DimensionItem(), formatDimension(), PackagingContext, PackagingDimensions() (+42 more)
+Cohesion: 0.08
+Nodes (40): contextLabels, PackagingBadge(), PackagingContext, ProductCard, CardContentSkeleton(), CardImageSkeleton(), ProductCardSkeleton(), ProductCardSkeletonProps (+32 more)
 
 ### Community 103 - "20261122120000_pa_budget_full_lifecycle.sql"
 Cohesion: 0.07
 Nodes (33): idx_cost_centers_coop, idx_pa_budgets_cost_center, idx_pba_cost_center, idx_pba_order, idx_pbe_budget, idx_pbe_competencia, idx_pbe_estado, idx_pbe_order (+25 more)
 
 ### Community 104 - "ProductCard.tsx"
-Cohesion: 0.08
-Nodes (40): Etapa 216 — Transformar o nome do produto no card do catalogo em link real para a pagina do produto, addVariantQuoteParams(), CardDialogs, cardInteractionOpen(), CardVisuals, CollectionVariant, currentMatchingVariant(), FavoriteCompareOptions (+32 more)
+Cohesion: 0.09
+Nodes (39): Etapa 216 — Transformar o nome do produto no card do catalogo em link real para a pagina do produto, addVariantQuoteParams(), CardDialogs, cardInteractionOpen(), CardVisuals, CollectionVariant, currentMatchingVariant(), FavoriteCompareOptions (+31 more)
 
 ### Community 105 - "AdvancedPriceSearchPage.tsx"
 Cohesion: 0.10
@@ -3061,43 +3101,39 @@ Nodes (43): `src/pages/advanced-price-search/ResultViews.tsx` (etapa 17, 6 → 0
 
 ### Community 106 - "products-detail.ts"
 Cohesion: 0.08
-Nodes (43): getFreshFromCacheSafe(), putInCacheSafe(), hasPrivateReference(), ProductImageRecord, resolveProductImageRecords(), resolveProductRecordImages(), shouldFallbackSelect(), applyCachedReferences() (+35 more)
+Nodes (43): useSupplierNames.ts (etapa 17), invokeBatchBridge(), getFreshFromCacheSafe(), putInCacheSafe(), hasPrivateReference(), ProductImageRecord, resolveProductImageRecords(), resolveProductRecordImages() (+35 more)
 
-### Community 107 - "verify-supabase-functions-published.mjs"
-Cohesion: 0.09
-Nodes (35): PR #149 — NADA_A_RECUPERAR, `scripts/deploy-edge-functions.mjs`, CAMINHO_BASELINE, comparar(), detectarInvocadas(), EXTENSOES, lerArquivos(), lerBaseline() (+27 more)
+### Community 107 - "check-edge-authorization.mjs"
+Cohesion: 0.06
+Nodes (45): Etapa 289 — Aceitar o input de funcoes no workflow de publicacao, validado contra a allowlist, PR #149 — NADA_A_RECUPERAR, `scripts/deploy-edge-functions.mjs`, byCat, configSrc, entries, errors, fns (+37 more)
 
-### Community 108 - "KitSummary.tsx"
-Cohesion: 0.13
-Nodes (18): DiscontinuedItemsAlert(), fetchDiscontinuedItems(), KitActionsBar(), KitActionsBarProps, KitCompositionCard(), KitIdentificationCard(), KitIdentificationCardProps, KitPricingCard() (+10 more)
+### Community 108 - "GlobalSearch.tsx"
+Cohesion: 0.11
+Nodes (26): categoryConfig, filterMockResults(), GlobalSearch(), GlobalSearchProps, HistorySection(), loadHistory(), MOCK_RESULTS, quickActions (+18 more)
 
 ### Community 109 - "SecurityDashboardSections.tsx"
 Cohesion: 0.09
 Nodes (43): SecurityDashboard(), useAdminProfiles(), AdminUserSelector(), AdminUserSelectorProps, buildSecurityRecommendations(), EmptySecurityAlerts(), getScoreIcon(), LoginAttemptRow() (+35 more)
 
 ### Community 110 - "external-db/products.ts"
-Cohesion: 0.06
-Nodes (51): useGlobalSearch.ts (etapa 17), useProductsManager.ts (etapa 17), PR #94 — RECUPERAR, AdminProduct, PromobrindProduct, addHeavyEnrichmentQueries(), applyEnrichments(), applyProductImages() (+43 more)
-
-### Community 111 - "dev.ts"
-Cohesion: 0.05
-Nodes (12): devRoutes, makeRow(), makeRows(), mockUseAuth, mockUseCloudStatus, createManyRows(), createTelemetryRow(), mockFrom (+4 more)
+Cohesion: 0.07
+Nodes (49): useProductsManager.ts (etapa 17), PR #94 — RECUPERAR, AdminProduct, addHeavyEnrichmentQueries(), applyEnrichments(), applyProductImages(), buildColorsByProduct(), buildEnrichmentQueries() (+41 more)
 
 ### Community 112 - "routePrefetch.ts"
 Cohesion: 0.06
-Nodes (3): prefetched, routeImportMap, quoteRoutes
+Nodes (5): prefetched, routeImportMap, productRoutes, quoteRoutes, toolRoutes
 
-### Community 113 - "gerar-revisao-2026-09-12.py"
+### Community 113 - "json"
 Cohesion: 0.04
-Nodes (10): _garantir_commit(), _historical_excepthook(), _garantir_commit(), _historical_excepthook(), _garantir_commit(), _historical_excepthook(), ancestrais(), exigir() (+2 more)
+Nodes (19): _garantir_commit(), _historical_excepthook(), _garantir_commit(), _historical_excepthook(), _garantir_commit(), _historical_excepthook(), command(), salvar() (+11 more)
 
 ### Community 114 - "App.tsx"
 Cohesion: 0.03
-Nodes (64): AdminRecomendacoesRamoPage, AdminTemasPage, AuthenticatedShell, ClientsPage, ColorDocumentationPage, ForbiddenPage, MainLayout, MinhaSegurancaPage (+56 more)
+Nodes (70): @dnd-kit/core, AdminRecomendacoesRamoPage, AdminTemasPage, AuthenticatedShell, ClientDetailPage, ColorDocumentationPage, CustomizableDashboard, ForbiddenPage (+62 more)
 
 ### Community 115 - "🔐 Explicação das Policies (RLS)"
-Cohesion: 0.04
-Nodes (46): 📊 ANALYTICS_EVENTS, 📋 AUDIT_LOG, 👥 BITRIX_CLIENTS (Clientes), 📚 COLLECTIONS, **Como funcionam:**, **Diferença:** User-scoped (não org-scoped!), 🔐 Explicação das Policies (RLS), 🖼️ GENERATED_MOCKUPS (+38 more)
+Cohesion: 0.03
+Nodes (80): **1. user_is_org_member()**, **2. is_org_admin()**, **3. is_org_owner_or_admin()**, 📊 ANALYTICS_EVENTS, 📋 AUDIT_LOG, 👥 BITRIX_CLIENTS (Clientes), 📊 CATEGORIES (Categorias), 📚 COLLECTIONS (+72 more)
 
 ### Community 116 - "AIChat.tsx"
 Cohesion: 0.05
@@ -3116,32 +3152,32 @@ Cohesion: 0.39
 Nodes (7): avisos(), command(), cron_scalar(), cron_sql(), estado(), scalar(), sql()
 
 ### Community 120 - "FilterPanel.tsx"
-Cohesion: 0.12
-Nodes (29): react-hot-toast, DebouncedPriceInput(), DebouncedPriceInputProps, FilterPanelHeader(), FilterPanelHeaderProps, GroupSeparator(), MaterialsFilter(), RamosFilter() (+21 more)
+Cohesion: 0.10
+Nodes (34): react-hot-toast, DebouncedPriceInput(), DebouncedPriceInputProps, FilterPanelHeader(), FilterPanelHeaderProps, FilterSection(), GroupSeparator(), SECTION_ICON_COLORS (+26 more)
 
 ### Community 121 - "edge-contracts.ts"
-Cohesion: 0.02
-Nodes (149): buildContractSchema(), buildField(), CONTRACT_BODY_FIELD, CONTRACT_ERROR_CODES, CONTRACT_FIELD_CODES, CONTRACT_VERSION_HEADER, CONTRACT_VERSION_QUERY, CONTRACT_VERSIONS (+141 more)
+Cohesion: 0.03
+Nodes (97): ContractFieldSpec, ContractSpec, LegacyMessages, legadaUnica(), mesmaForma(), versionar(), comCamposRetirados(), CONTRATOS (+89 more)
 
 ### Community 122 - "Relatório CI — adm01-debug/Brindes_Sicoob_V2"
 Cohesion: 0.04
-Nodes (49): 1. Quota Supabase (CRÍTICO — bloqueia 3 checks), 2. Quota GitHub Copilot, 3. PR #141 — 1 aprovação humana necessária para merge, Alteração verificada, Atualização de verificação — 2026-10-29, Atualização supersedente — auditoria coordenada de CI (31/10/2026), Atualização supersedente — checks e segurança E2E (31/10/2026, 04:57 UTC), Auditoria CI atualizada — 2026-10-31 (+41 more)
+Nodes (45): 1. Quota Supabase (CRÍTICO — bloqueia 3 checks), 2. Quota GitHub Copilot, 3. PR #141 — 1 aprovação humana necessária para merge, Alteração verificada, Atualização de verificação — 2026-10-29, Atualização supersedente — auditoria coordenada de CI (31/10/2026), Auditoria CI atualizada — 2026-10-31, Auditoria de sincronização e validação — 28/10/2026 (BRT) (+37 more)
 
 ### Community 123 - "automation.mjs"
-Cohesion: 0.07
-Nodes (59): 02 — Matriz de cenários, O que a Parte A2 estabelece, O que a Parte A já estabelece, Parte A2 — Reexecução no código atual (01/12/2026, `main` em `e70fe6c`), Parte A — Verificações executadas (ambiente desta sessão), DB-25 — `quote_items` fora da publicação Realtime, indicador de hardening e guarda de cobertura, Estado antes (medido em produção, 2026-12-16), Exceção registrada (+51 more)
+Cohesion: 0.15
+Nodes (40): adapter(), appendExclude(), APPROVED, atomic(), chamaHelper(), command(), digest(), doctor() (+32 more)
 
 ### Community 124 - "20251227100009_sql_optimizations.sql"
-Cohesion: 0.06
-Nodes (38): Ação imediata necessária, Contagem de achados por severidade, Inventário resumido, Sumário Executivo — Auditoria Front-end ↔ DB (Promo_Gifts), SyncedZoomGallery.tsx (etapa 17), idx_clients_email, idx_clients_name_search, idx_clients_segment (+30 more)
+Cohesion: 0.08
+Nodes (26): idx_clients_email, idx_clients_name_search, idx_clients_segment, idx_collection_items_collection, idx_collection_items_product, idx_order_history_order, idx_orders_client, idx_orders_created (+18 more)
 
 ### Community 125 - "lib/index.ts"
-Cohesion: 0.06
-Nodes (25): clsx, tailwind-merge, AppHealthStatus, DiagnosticLog, diagnostics, externalRpcBreaker, invokeExternalRpc(), isRetryableError() (+17 more)
+Cohesion: 0.04
+Nodes (29): clsx, tailwind-merge, AppHealthStatus, DiagnosticLog, diagnostics, externalRpcBreaker, invokeExternalRpc(), isRetryableError() (+21 more)
 
 ### Community 126 - "snapshot.py"
-Cohesion: 0.13
-Nodes (33): excluded_sql(), get_columns(), get_constraints(), get_cron(), get_cron_runs(), get_db_stats(), get_extensions(), get_foreign() (+25 more)
+Cohesion: 0.12
+Nodes (34): diff_fingerprints(), excluded_sql(), get_columns(), get_constraints(), get_cron(), get_cron_runs(), get_db_stats(), get_extensions() (+26 more)
 
 ### Community 127 - "ProductQuickView.tsx"
 Cohesion: 0.08
@@ -3152,112 +3188,112 @@ Cohesion: 0.08
 Nodes (42): handleDownload(), QuoteItemArtVersionsPanel(), ReviewActions(), SpecDiffWarning(), STATUS_BADGE_CLASS, STATUS_LABEL, StatusBadge(), UploadVersionButton() (+34 more)
 
 ### Community 129 - "error"
-Cohesion: 0.05
-Nodes (49): Achados que corrigem o plano original, ImageUploadButton.tsx (etapa 17), useBulkImportFile.ts + ImportExportManager.tsx (etapa 17), error(), warn(), 2. Logger estruturado (formato JSON), Atualização 09/12/2026 — `qa-block-monitor` religado (fonte e tela; publicação com o dono), Camadas afetadas (+41 more)
+Cohesion: 0.07
+Nodes (30): Achados que corrigem o plano original, ImageUploadButton.tsx (etapa 17), useBulkImportFile.ts + ImportExportManager.tsx (etapa 17), error(), warn(), 2. Logger estruturado (formato JSON), Etapa 056 — Traduzir a violacao de FK (23503) em mensagem em portugues na edge manage-users ao excluir usuario, Etapa 174 — Validar o corpo das 3 edges de seguranca de sessao: force-global-logout, block-ip-temporarily e step-up-verify (+22 more)
 
 ### Community 130 - "useQuoteInitialization.ts"
-Cohesion: 0.10
-Nodes (34): applyExistingQuote(), applyQuoteClient(), applyQuoteConditions(), applyQuoteDelivery(), applyQuoteDiscount(), applyQuoteIdentity(), CartImportItem, CollectionImportItem (+26 more)
+Cohesion: 0.07
+Nodes (43): 1. O rascunho guardava 8 de 22 campos, 2. Trocar de orcamento na mesma montagem herdava o anterior, 3. Importacao do simulador jogava fora a localizacao da gravacao, Estado final, Estado real conferido (18/12/2026), Evidencia verificada, FE-112 — Rascunho do orcamento perdia 14 campos e trocar de orcamento herdava o anterior, O que foi feito (+35 more)
 
 ### Community 131 - "useGlobalSearch.ts"
-Cohesion: 0.09
-Nodes (41): Busca global, favoritos e cota de IA (PR #145 / branch origin/fix/hermes-h097437-ci-workflows), CacheEntry, searchCache, store, AbortRef, cancelPendingSearch(), createDefaultIntent(), createLocalSearchFallback() (+33 more)
+Cohesion: 0.10
+Nodes (40): Busca global, favoritos e cota de IA (PR #145 / branch origin/fix/hermes-h097437-ci-workflows), CacheEntry, searchCache, store, AbortRef, cancelPendingSearch(), createDefaultIntent(), createLocalSearchFallback() (+32 more)
 
 ### Community 132 - "22-header-sticky.spec.ts"
-Cohesion: 0.07
-Nodes (36): TID(), TID_PREFIX(), assertFeatureLoads(), pathOf(), PUBLIC_SMOKE_COVERAGE, ROUTE_BY_FEATURE, SMOKE_COVERAGE, assertHeaderSticky() (+28 more)
+Cohesion: 0.08
+Nodes (35): TID(), TID_PREFIX(), assertFeatureLoads(), pathOf(), PUBLIC_SMOKE_COVERAGE, ROUTE_BY_FEATURE, SMOKE_COVERAGE, assertHeaderSticky() (+27 more)
 
 ### Community 133 - "graphify-local.mjs"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (38): acquire(), acquireGlobal(), active, adoptInitial(), assertResources(), atomic(), canonical(), checked() (+30 more)
 
 ### Community 134 - "ProductFormFullscreen.tsx"
-Cohesion: 0.06
-Nodes (56): ProductDraft, ProductFormDraftOptions, restoreFormValues(), useDraftPersistence(), useDraftRestore(), useProductFormDraft(), useSkuValidation(), DesktopStep() (+48 more)
+Cohesion: 0.07
+Nodes (51): ProductDraft, ProductFormDraftOptions, restoreFormValues(), useDraftPersistence(), useDraftRestore(), useProductFormDraft(), useSkuValidation(), StepDef (+43 more)
 
 ### Community 135 - "cenarios.mjs"
-Cohesion: 0.09
-Nodes (12): comp(), fails, GERADOR, JS, KEEP, scenarios, SNIPPETS, sqlCases (+4 more)
+Cohesion: 0.05
+Nodes (32): Step 2.5 - Transcribe video / audio files (only if video files detected), mockData.ts (etapa 17), Etapa 073 — Incluir log-login-attempt na allowlist de publicação e provar a correção em produção, base(), comp(), fails, GERADOR, JS (+24 more)
 
 ### Community 136 - "main"
-Cohesion: 0.14
-Nodes (29): OrderAddItemDialog.tsx (etapa 17), UserAssignmentTab.tsx (etapa 17), approx(), banner(), callers_status_table(), code(), diff_fingerprints(), dumps() (+21 more)
+Cohesion: 0.16
+Nodes (26): OrderAddItemDialog.tsx (etapa 17), UserAssignmentTab.tsx (etapa 17), approx(), banner(), callers_status_table(), code(), dumps(), fingerprints() (+18 more)
 
 ### Community 137 - "ProductTableView.tsx"
 Cohesion: 0.09
-Nodes (42): Etapa 217 — Transformar o nome do produto em link na tabela e na lista do catalogo, appendQuoteVariant(), ColorDots(), compareProducts(), formatPrice(), hasColorMatch(), highlightedRowStyle(), isColorHighlighted() (+34 more)
+Nodes (43): Etapa 217 — Transformar o nome do produto em link na tabela e na lista do catalogo, appendQuoteVariant(), ColorDots(), compareProducts(), formatPrice(), hasColorMatch(), highlightedRowStyle(), isColorHighlighted() (+35 more)
 
 ### Community 138 - "@playwright/test"
 Cohesion: 0.06
-Nodes (18): gotoOrSkip(), abrirHome(), LARGURA_320, LARGURA_DESKTOP, PEDIDOS, Status, ACTIVE_CART_ITEMS, fakeSession() (+10 more)
+Nodes (11): gotoOrSkip(), PEDIDOS, Status, attachConsoleCapture(), EvidenceCollector, protectedRoutes, publicRoutes, @playwright/test (+3 more)
 
 ### Community 139 - "FiltersPage.tsx"
 Cohesion: 0.08
 Nodes (41): activeColorFilter(), ActiveFilterSummary(), BulkControls(), CardsSkeleton(), catalogCountLabel(), CatalogTitle(), closeCollection(), closeShareDialog() (+33 more)
 
-### Community 140 - "useMagicUpGeneration.ts"
+### Community 140 - "useMagicUpState.ts"
 Cohesion: 0.18
-Nodes (21): buildGenerationPayload(), GeneratedImageResponse, generateVariation(), GenerationDeps, generationRequestBody(), generationSubject(), logoFields(), saveGeneration() (+13 more)
+Nodes (19): MagicUpConfigPanel.tsx (etapa 17), ProductSearchCombobox(), arrayOrEmpty(), brandColorPromptLine(), BrandKitRow, buildFullPromptPreview(), campaignPayload(), clientPromptLine() (+11 more)
 
 ### Community 141 - "crm-db.ts"
-Cohesion: 0.07
-Nodes (37): SystemStatusPage.tsx (etapa 17), `claude/feat-modulos-edge-recuperados-261117-0930` (PR #291, fechada) — **LIBERADA em 19/11/2026**, Refs liberadas por verificação byte a byte, PR #112 — RECUPERAR, batchErrorMessage(), bridgePayload(), crmAttemptMessage(), CrmBatchQuery (+29 more)
+Cohesion: 0.08
+Nodes (34): SystemStatusPage.tsx (etapa 17), `claude/feat-modulos-edge-recuperados-261117-0930` (PR #291, fechada) — **LIBERADA em 19/11/2026**, Refs liberadas por verificação byte a byte, batchErrorMessage(), bridgePayload(), crmAttemptMessage(), CrmBatchQuery, CrmBatchResult (+26 more)
 
-### Community 142 - "connections-auto-test/index.ts"
-Cohesion: 0.04
-Nodes (66): ADM-25 — n8n: credenciais de API configuráveis, sem consumidor, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+58 more)
+### Community 142 - "ref_https"
+Cohesion: 0.02
+Nodes (57): AnalysisResult, CooperaField, CooperaState, LOVABLE_API_KEY, CooperaField, QuoteContext, COOPERA_LABELS, COOPERA_PRIORITY (+49 more)
 
-### Community 143 - "Arquivos finais"
-Cohesion: 0.11
-Nodes (29): O que foi feito, Arquivos finais, ✅ Onda D — Polimento, DX & Entrega (2026-04-20), ExportFavoritesButton(), FavoritesEmptyStateSmart(), FavoritesHeatmap(), FavoritesSort, buildQuoteUrl() (+21 more)
+### Community 143 - "useFavoriteLists.ts"
+Cohesion: 0.30
+Nodes (11): O que foi feito, favoriteItemsQueryKey(), FavoriteList, FavoriteListItem, favoriteListsQueryKey(), FavoriteListUpdate, favoriteTrashQueryKey(), useFavoriteListItems() (+3 more)
 
 ### Community 144 - "orders/OrdersPage.tsx"
 Cohesion: 0.09
 Nodes (41): Etapa 218 — Transformar o titulo do card de pedido Sicoob em link para o detalhe do pedido, ActiveFilter(), ActiveFilters(), BulkActions(), calculateStats(), CriticalSlaCard(), DateRangeButton(), EMPTY_STATS (+33 more)
 
 ### Community 145 - "docs/README.md"
-Cohesion: 0.06
-Nodes (26): Configuração alvo, Estado configurado em 31/10/2026, Estado observado em 22/09/2026 (histórico — superado abaixo), Proteção da branch `main`, Validação após configurar, CI e entrega — Brindes Sicoob V2, Estado comprovado em 22/09/2026, Fluxo de mudança (+18 more)
+Cohesion: 0.04
+Nodes (38): CI e entrega — Brindes Sicoob V2, Estado comprovado em 22/09/2026, Fluxo de mudança, No Inventário mas ausentes no Repositório (Obsoletas):, No Repositório mas ausentes no Inventário:, Relatório de Divergência de Edge Functions, Resumo, 1. Segurança & Auth (+30 more)
 
 ### Community 146 - "PublicCollectionPage.tsx"
-Cohesion: 0.07
-Nodes (38): CollectionTableView.tsx (etapa 17), useCollections.ts (etapa 17), Arquivos-chave, Coleções 10/10 — Roadmap completo, Onda P1 — Confiança ✅, Onda P2 — Inteligência de preço ✅, Onda P3 — Ativação Comercial ✅, CollectionPresentationLauncher() (+30 more)
+Cohesion: 0.13
+Nodes (19): Arquivos-chave, Coleções 10/10 — Roadmap completo, Onda P1 — Confiança ✅, Onda P2 — Inteligência de preço ✅, Onda P3 — Ativação Comercial ✅, CollectionPresentationLauncher(), EMOJIS, getOrCreateAnonId() (+11 more)
 
 ### Community 147 - "useProductsLightweight.ts"
-Cohesion: 0.10
-Nodes (34): useCatalogDisplay.ts (etapa 17), useFiltersPageState.ts (etapa 17), ColumnCount, ColumnOption, ColumnOptionButton(), columnOptions, ColumnSelector(), ColumnSelectorProps (+26 more)
+Cohesion: 0.08
+Nodes (38): `src/components/products/customization/VariationSelector.tsx` (etapa 17, 6 → 0 erros), useCatalogDisplay.ts (etapa 17), useFiltersPageState.ts (etapa 17), useEffect(), Etapa 198 — Tirar o setState de dentro do queryFn de CooperativasTab e dar queries próprias a centrais e temas, ColumnCount, ColumnOption, ColumnOptionButton() (+30 more)
 
 ### Community 148 - "Justificativa de cada PR"
 Cohesion: 0.06
-Nodes (39): csv_gravar(), As 32 PRs fechadas sem merge, Duas fechadas sem merge que faltavam nesta lista, Justificativa de cada PR, PR #154 — NADA_A_RECUPERAR, PR #158 — NADA_A_RECUPERAR, PR #160 — NADA_A_RECUPERAR, PR #161 — NADA_A_RECUPERAR (+31 more)
+Nodes (40): csv_gravar(), As 32 PRs fechadas sem merge, Duas fechadas sem merge que faltavam nesta lista, Justificativa de cada PR, PR #154 — NADA_A_RECUPERAR, PR #158 — NADA_A_RECUPERAR, PR #160 — NADA_A_RECUPERAR, PR #161 — NADA_A_RECUPERAR (+32 more)
 
 ### Community 149 - "cleanup-client.ts"
-Cohesion: 0.09
-Nodes (32): Cleanup do E2E não purga as personas VIEWER/MANAGER/DEV e nunca casa o prefixo [E2E:<slug>] que a própria fixture gera, e2eScope(), globalSetup(), globalTeardown(), attemptCleanupRequest(), AttemptOutcome, CleanupConfig, CleanupResponse (+24 more)
+Cohesion: 0.11
+Nodes (27): Cleanup do E2E não purga as personas VIEWER/MANAGER/DEV e nunca casa o prefixo [E2E:<slug>] que a própria fixture gera, e2eScope(), globalSetup(), globalTeardown(), attemptCleanupRequest(), AttemptOutcome, CleanupConfig, CleanupResponse (+19 more)
 
 ### Community 150 - "Veredito arquivo por arquivo"
 Cohesion: 0.05
-Nodes (40): `src/components/admin/connections/ConnectionErrorDetailsDialog.tsx`, `src/components/admin/DiscountApprovalQueue.tsx`, `src/components/admin/SellerDiscountLimitsPanel.tsx`, `src/components/auth/QuickTestLogin.tsx`, `src/components/auth/SocialLoginButtons.tsx`, `src/components/dashboard/DraggableDashboard.tsx`, `src/components/dashboard/index.ts`, `src/components/inventory/StockBadge.tsx` (+32 more)
+Nodes (41): `src/components/admin/connections/ConnectionErrorDetailsDialog.tsx`, `src/components/admin/DiscountApprovalQueue.tsx`, `src/components/admin/SellerDiscountLimitsPanel.tsx`, `src/components/auth/QuickTestLogin.tsx`, `src/components/auth/SocialLoginButtons.tsx`, `src/components/dashboard/DraggableDashboard.tsx`, `src/components/dashboard/index.ts`, `src/components/inventory/StockBadge.tsx` (+33 more)
 
 ### Community 151 - "public.sicoob_order_item_incident_outcomes"
 Cohesion: 0.06
 Nodes (17): idx_push_subscriptions_active, idx_push_subscriptions_user, push_subscriptions, idx_versions_date, idx_versions_entity, public.entity_versions, orders_order_number_uidx, public.log_order_audit_event() (+9 more)
 
 ### Community 152 - "useMockupGenerator.ts"
-Cohesion: 0.10
-Nodes (39): clientIdentity(), createDefaultArea(), deleteMockupFromDb(), downloadMockupAsPdf(), fetchMockupHistory(), generateAreaMockup(), generateBatchMockups(), GeneratedMockup (+31 more)
+Cohesion: 0.16
+Nodes (22): createDefaultArea(), deleteMockupFromDb(), downloadMockupAsPdf(), fetchMockupHistory(), Technique, buildDraftData(), canRestoreDraft(), clampAreaToTechnique() (+14 more)
 
 ### Community 153 - "SicoobInvitationsPage.tsx"
 Cohesion: 0.09
 Nodes (40): AccessTerminationDialog(), CooperativeField(), CooperativeRow, effectiveStatus(), ExpiryField(), getInvitationRoleLabel(), getInvitationScopeLabel(), InvitationEmailField() (+32 more)
 
-### Community 154 - "notification-template.ts"
-Cohesion: 0.13
-Nodes (20): 🧩 CANAIS E MODELOS (Hub, 09/12/2026), CACHE_MODELOS_MS, CanalModelo, carregarModelos(), ClienteModelos, encontrarEvento(), EventoNotificacao, EVENTOS_NOTIFICACAO (+12 more)
+### Community 154 - "KitSummary.tsx"
+Cohesion: 0.09
+Nodes (27): DiscontinuedItemsAlert(), fetchDiscontinuedItems(), KitActionsBar(), KitActionsBarProps, BoxSummary(), ItemPersonalization, ItemStockBadge(), KitBox (+19 more)
 
 ### Community 155 - "magic-up-result-panel-keyboard.test.tsx"
-Cohesion: 0.06
-Nodes (17): Etapa 214 — Publicar cache de um ano para /assets no vercel.json e espelhar as regras em public/_headers, Etapa 215 — Trocar o no-store do service worker por cache-first apenas nos caminhos com hash sob /assets, com limpeza de versoes antigas, Onda 6 — Performance, activate(), clickInactiveAndSyncState(), collectVariationTabStops(), expectRovingState(), expectSingleTabStop() (+9 more)
+Cohesion: 0.07
+Nodes (13): clickInactiveAndSyncState(), collectVariationTabStops(), expectRovingState(), expectSingleTabStop(), FOCUS_VISIBLE_CLASSES, getDots(), getDotsTablist(), getTabOrder() (+5 more)
 
 ### Community 156 - "PriceFreshnessBadge.tsx"
 Cohesion: 0.10
@@ -3272,24 +3308,24 @@ Cohesion: 0.05
 Nodes (38): 1.1 Tabela Principal de Produtos, 1.2 Imagens e Mídia, 1.3 Variantes e SKUs, 1.4 Categorias Hierárquicas, 1.5 Cores, 1.6 Materiais, 1.7 Atributos e Tags, 1.8 Fornecedores (+30 more)
 
 ### Community 159 - "paBudgetState.ts"
-Cohesion: 0.10
-Nodes (25): F-040 — Telas de verba leem a competencia em fuso local (ou sem periodo nenhum), enquanto o debito usa EXTRACT do created_at no servidor, F-083 — Competência da verba (ano/mes) é derivada de três relógios diferentes: o banco usa o fuso da sessão sobre created_at, dois hooks usam o mês local do navegador e um usa UTC, Etapa 022 — Trocar has_role(...,'admin') por helper semântico nas duas policies de leitura de verba, Etapa 130 — Resolver a competencia da verba em UTC no budgetService, Etapa 131 — Resolver a competencia da verba em UTC no painel do gestor, Etapa 132 — Fixar em teste que nenhum leitor de pa_budgets volta a usar o fuso local, Etapa 163 — Fazer os quatro pontos do front que leem ano/mes de verba usarem o unico helper de competencia do repo, Etapa 164 — Virar o helper de competencia do front para o fuso de Brasilia, no mesmo relogio que o banco passou a usar (+17 more)
+Cohesion: 0.07
+Nodes (37): Kit, recompra e verba, O que falta (auditoria), Estado real conferido, CR-03 — A alçada e a competência da verba são decididas em lugares diferentes, com fontes diferentes, F-000 — Alçada por categoria nunca dispara: pa_category_thresholds.category_id é INTEGER e product_categories.id é UUID, F-001 — Aba "Por Categoria" do /admin/verbas nunca carrega: fetchCategoryData não roda na montagem, deixando a tabela e o select de Categoria vazios, F-040 — Telas de verba leem a competencia em fuso local (ou sem periodo nenhum), enquanto o debito usa EXTRACT do created_at no servidor, F-041 — Botao de aprovar aparece para quem o banco recusa: comprador_pac, gestor fora da cooperativa do pedido e autoaprovacao (+29 more)
 
 ### Community 160 - "PR a PR"
 Cohesion: 0.04
 Nodes (44): Armadilha de medicao registrada, Metodo, Por que esta varredura e diferente das anteriores, PR #1004 — fix(db): liga o gate de deriva do schema e reextrai o baseline (DB-01/PLC-24), PR #1011 — feat(observabilidade): conclui PLC-36 — zero edges legadas no gate de logging, PR #1013 — feat(seguranca): verificador de inventario de segredos das Edge Functions no CI, PR #1018 — fix(dr): alegacoes de recuperacao passam a ser medidas (QA-66), PR #1019 — fix(campanha): PLB-13 e SIC-031 viram RESOLVIDO com medicao do ledger (+36 more)
 
 ### Community 161 - "GlobalSearchPaletteView.tsx"
-Cohesion: 0.09
-Nodes (32): buildActions(), EmptySearchState, EmptySearchStateProps, getRecentSearches(), NoResultsHeader(), RecentSearches(), SearchAction, SearchActions() (+24 more)
+Cohesion: 0.08
+Nodes (37): NavCard(), paletteItemStateClass, QuickAction, staggerStyle(), GlobalSearchPalette(), GlobalSearchState, openFirstResult(), selectNumberedResult() (+29 more)
 
 ### Community 162 - "filters-page-helpers.ts"
 Cohesion: 0.10
 Nodes (37): ActiveFilterSummary, addCountSummary(), applyArrayParams(), applyBooleanParams(), applyNumericParams(), applyProductFilters(), applyScalarParams(), ARRAY_FILTER_KEYS (+29 more)
 
 ### Community 163 - "orders/OrderDetailPage.tsx"
-Cohesion: 0.08
-Nodes (44): Etapa 158 — Espelhar no front os tres ramos que o banco exige para aprovar pedido, numa funcao pura testada, canManageSicoobOrderFulfillment(), hasAnyRole(), sameDefinedId(), SicoobOrderActor, SicoobOrderScope, ActionContext, allowedOrderTabs() (+36 more)
+Cohesion: 0.10
+Nodes (38): ActionContext, allowedOrderTabs(), ApprovalActions(), ApprovalRequest, approveAction(), AuditRow(), BudgetProgress(), BudgetProgressNotice() (+30 more)
 
 ### Community 164 - "github-fix-config.test.ts"
 Cohesion: 0.11
@@ -3303,9 +3339,9 @@ Nodes (20): TrendsHeatmap.tsx + supabase-untyped.ts + TopCategoriesCard.tsx (eta
 Cohesion: 0.05
 Nodes (37): Estado medido em 16/09/2026 (ponto de partida), Etapa 10 — Resolver prefixos de versão duplicados ✅ (concluído em 16/09/2026), Etapa 11 — Arquivar migrations superadas ⏳ (parcial — 1 de N clusters arquivados em 16/09/2026), Etapa 12 — Reparar o ledger `supabase_migrations.schema_migrations`, Etapa 13 — Validar drift zero, Etapa 14 — Criar ambiente de staging a partir do baseline, Etapa 15 — Pipeline "Supabase Preview" por PR, Etapa 16 — Seed determinístico de homologação (+29 more)
 
-### Community 167 - "CatalogToolbar.tsx"
-Cohesion: 0.07
-Nodes (25): CatalogStatus(), CatalogToolbar(), CatalogToolbarProps, FilterPanelSkeleton(), FiltersSheet(), LazyFilterPanel, SelectionButton(), SortControl() (+17 more)
+### Community 167 - "OrderEventAlerts.tsx"
+Cohesion: 0.40
+Nodes (5): ALL_KEYS, EVENT_DEFS, EventDef, EventToggle(), OrderEventAlerts()
 
 ### Community 168 - "ProductEngravingSection.tsx"
 Cohesion: 0.11
@@ -3320,28 +3356,28 @@ Cohesion: 0.06
 Nodes (37): idx_approval_tokens_quote, idx_approval_tokens_token_status, idx_quote_approval_tokens_quote, idx_quote_approval_tokens_seller_id, idx_quote_approval_tokens_signature_key_id, public.apply_local_quote_approval_response_core_20261013(), public.determine_sicoob_order_flow_status(), public.dispatch_digest_notifications() (+29 more)
 
 ### Community 171 - "simular-consolidacao-sicoob.py"
-Cohesion: 0.17
-Nodes (8): actor_sql(), command(), rls_actor_sql(), sql(), actor(), command(), rpc(), sql()
+Cohesion: 0.13
+Nodes (11): actor_sql(), command(), rls_actor_sql(), sql(), actor_sql(), command(), sql(), actor() (+3 more)
 
 ### Community 172 - "🏗️ Arquitetura do Sistema"
 Cohesion: 0.05
 Nodes (37): **1. Context + Provider Pattern**, **2. Custom Hooks Pattern**, **3. Higher-Order Component (HOC)**, **4. Repository Pattern**, 🏗️ Arquitetura do Sistema, 🏛️ Arquitetura em Camadas, **Camadas de Segurança:**, **Características Principais:** (+29 more)
 
 ### Community 173 - "useWorkspaceNotifications.tsx"
+Cohesion: 0.20
+Nodes (19): NotificationsPage.tsx (etapa 17), useNotifications(), UseNotificationsReturn, usePushNotifications(), CacheEntry, debugLog(), isDebugEnabled(), log (+11 more)
+
+### Community 174 - "products-lightweight.ts"
+Cohesion: 0.10
+Nodes (32): useMockupTechniques.ts (etapa 17), BatchQuery, BatchResult, BridgeResponse, CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE, extractBatchResults(), invokeExternalDb() (+24 more)
+
+### Community 175 - "external-db/index.ts"
+Cohesion: 0.12
+Nodes (26): useKitBuilderTransformers.ts (etapa 17), getProductImageUrl(), getProductPrice(), getProductStock(), normalizeImageUrl(), PRODUCT_SELECT_FIELDS_DETAIL, PRODUCT_SELECT_FIELDS_LEGACY, PRODUCT_SELECT_FIELDS_WITH_SALE (+18 more)
+
+### Community 176 - "simular-jornada-receita.py"
 Cohesion: 0.09
-Nodes (34): NotificationsPage.tsx (etapa 17), 10. `useClientHistory` — cliente 360°, 1. `useExternalProducts` — listagem paginada, 2. `useProductDetail` — produto + variants + images, 3. `useQuotesList` — kanban de orçamentos, 4. `useNotifications` — polling 30s, 5. `useStockAlerts` — header indicator, 6. `useSupplierStats` (+26 more)
-
-### Community 174 - "external-db/index.ts"
-Cohesion: 0.08
-Nodes (43): useKitBuilderTransformers.ts (etapa 17), useMockupTechniques.ts (etapa 17), BatchImportProgress, BatchImportResult, checkExistingSkus(), executeBatchImport(), generateErrorReportCSV(), importChunk() (+35 more)
-
-### Community 175 - "products-lightweight.ts"
-Cohesion: 0.13
-Nodes (26): useSupplierNames.ts (etapa 17), BatchResult, extractBatchResults(), invokeBatchBridge(), invokeExternalDb(), InvokeResult, appendPages(), batchResultAsPage() (+18 more)
-
-### Community 176 - "sys"
-Cohesion: 0.06
-Nodes (18): docker_is_mandatory(), _docker_unavailable(), _flag(), _require_docker(), as_actor(), as_anon(), command(), scalar() (+10 more)
+Nodes (11): as_actor(), as_anon(), command(), scalar(), sql(), FakeDocker, resultado(), TestWaitForPostgres (+3 more)
 
 ### Community 177 - "useVoiceAgent.ts"
 Cohesion: 0.11
@@ -3351,33 +3387,33 @@ Nodes (26): @elevenlabs/react, hasActiveScribe(), scribeIsStarting(), useVoiceAg
 Cohesion: 0.08
 Nodes (30): addMarketDay(), addSupplierDay(), capTruncated(), emptySupplierAccumulator(), fetchStockSummaries(), hasDegradedPage(), hasOrderFallback(), hasRowsBeyondCap() (+22 more)
 
-### Community 179 - "process-scheduled-reports/index.ts"
-Cohesion: 0.05
-Nodes (57): buildBatchDependencies(), CorpoDeEnvioManual, ReportRow, buildManualIdempotencyScope(), buildManualSentPatch(), executeManualSend(), json(), MANUAL_SEND_BUDGET (+49 more)
+### Community 179 - "send-scheduled-reports/index.ts"
+Cohesion: 0.04
+Nodes (64): Etapa 061 — Criar a edge alert-dispatcher que lê as falhas materializadas e declara-la no manifesto de authz, buildBatchDependencies(), buildManualIdempotencyScope(), buildManualSentPatch(), executeManualSend(), json(), MANUAL_SEND_BUDGET, ManualSendDependencies (+56 more)
 
 ### Community 181 - "bridgeCallMetrics.ts"
-Cohesion: 0.06
-Nodes (41): bridgeCallMetrics.ts (etapa 17), AlertMetric, AlertSeverity, BridgeAlert, BridgeThresholds, current, DEFAULT_THRESHOLDS, emit() (+33 more)
+Cohesion: 0.09
+Nodes (29): bridgeCallMetrics.ts (etapa 17), aggregateByEndpoint(), BridgeAggregateRow, BridgeCallSample, clearBridgeSamples(), emit(), estimateArrayBytes(), estimateObjectBytes() (+21 more)
 
 ### Community 182 - "success"
-Cohesion: 0.05
-Nodes (41): success(), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), QA-11 — Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções (+33 more)
+Cohesion: 0.06
+Nodes (36): success(), Etapa 062 — Incluir alert-dispatcher na allowlist do workflow de publicação e configurar o segredo de envio, Etapa 071 — Derivar o IP do cabeçalho e exigir token quando o login deu certo na edge de registro de tentativas, Etapa 279 — Mergear a correcao e provar os dois checks de dependencia verdes na main, Etapa 280 — Destravar o check Migration ledger drift aplicando as 7 migrations autorizadas pendentes, Etapa 285 — Ligar o gate de tela-sem-banco no CI e no pre-push, Etapa 298 — Remover o `if: github.actor != 'Copilot'` dos 11 jobs que produzem os 10 checks obrigatórios, para que nenhum gate da main possa nascer como skipped, Ação do owner para liberar E2E isolado (+28 more)
 
 ### Community 183 - "FavoritesPage"
-Cohesion: 0.12
-Nodes (34): Etapa 208 — Quebrar src/pages/FavoritesPage.tsx (783 linhas) e baixar o baseline, FavoriteFilterOptions, FavoriteNoteMeta, FavoritePriceMeta, FavoritesPage(), ActiveFavorites(), ClearAllAction(), FavoriteCardActions() (+26 more)
+Cohesion: 0.15
+Nodes (25): PR #145 — RECUPERAR, useEnrichedFavoriteItems(), FavoritesPage(), ActiveFavorites(), ClearAllAction(), EmptyFavoriteResults(), FavoriteCardActions(), FavoriteGridItem() (+17 more)
 
 ### Community 184 - "MainLayout.tsx"
 Cohesion: 0.09
 Nodes (26): 1. O que entrou na `main` e está confirmado em produção, BreadcrumbBar(), EnhancedSpotlight, FloatingCompareBar, FloatingLayoutTools(), GlobalCommandBar, GlobalHeader(), Header (+18 more)
 
-### Community 185 - "queue-runner.ts"
-Cohesion: 0.14
-Nodes (19): canaisHabilitados(), NotificationPreferences, EmailNotificacao, enviarEmailNotificacoes(), escaparHtml(), montarHtml(), ResultadoEnvio, DestinoWhatsapp (+11 more)
+### Community 185 - "hub-notificacoes-edge.test.ts"
+Cohesion: 0.08
+Nodes (31): 🧩 CANAIS E MODELOS (Hub, 09/12/2026), CACHE_CANAIS_MS, canalAtivoNoCatalogo(), CanalCatalogo, carregarCatalogoDeCanais(), ClienteCanais, limparCacheDeCanais(), LinhaCanal (+23 more)
 
 ### Community 186 - "StockHistoryChart.tsx"
-Cohesion: 0.08
-Nodes (42): abcPresentation(), ChartControls(), ChartHeader(), ErrorCard(), HeaderBadges(), LoadingCard(), MarketChart(), MarketChartDatum (+34 more)
+Cohesion: 0.10
+Nodes (33): abcPresentation(), ChartControls(), ChartHeader(), ErrorCard(), HeaderBadges(), LoadingCard(), MarketChart(), MarketChartDatum (+25 more)
 
 ### Community 187 - "20260912190000_sicoob_consolidation_distribution.sql"
 Cohesion: 0.13
@@ -3385,7 +3421,7 @@ Nodes (26): idx_consolidation_orders_group, idx_delivery_allocations_destination
 
 ### Community 188 - "CompanySearchDropdown.tsx"
 Cohesion: 0.12
-Nodes (30): ContactSelector.tsx (etapa 17), CompanyDetails(), CompanyResults(), CompanySearchDropdown(), CompanySearchDropdownProps, fetchCompanies(), mergeCompanyResults(), ResultsDropdown() (+22 more)
+Nodes (31): ContactSelector.tsx (etapa 17), Trabalho de etapa 17 (zerar arquivos com mais erros), CompanyDetails(), CompanyResults(), CompanySearchDropdown(), CompanySearchDropdownProps, fetchCompanies(), mergeCompanyResults() (+23 more)
 
 ### Community 189 - "color-image-resolver.ts"
 Cohesion: 0.11
@@ -3396,52 +3432,52 @@ Cohesion: 0.09
 Nodes (31): `src/pages/product-detail/ProductDetailHero.tsx` (etapa 17, 6 → 0 erros), ColorMedia, ColorThumb(), ColorVariationCard(), GalleryColorVariations(), GalleryColorVariationsProps, ScrollButtons(), selectedCardStyle() (+23 more)
 
 ### Community 191 - "PromotionDialog.tsx"
-Cohesion: 0.07
-Nodes (35): ADM-06 — "Promover Agente" leva a 404, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+27 more)
+Cohesion: 0.08
+Nodes (31): CreateUserDialog(), CreateUserDialogProps, CreateUserFields(), CreateUserForm, DeleteUserDialogProps, EditUserDialog(), EditUserDialogProps, EditUserFields() (+23 more)
 
 ### Community 192 - "QuoteService.ts"
 Cohesion: 0.10
-Nodes (28): Trabalho de etapa 17 (zerar arquivos com mais erros), useQuoteViewData.ts (etapa 17), Etapa 139 — Trocar a exclusao fisica de orcamento por soft delete no QuoteService, PR #179 — RECUPERAR, useRealtimeSync(), assertAtomicQuoteResult(), calculateDocumentTotals(), chunkValues() (+20 more)
+Nodes (30): useQuotesDashboard.ts (etapa 17), useQuoteViewData.ts (etapa 17), Etapa 139 — Trocar a exclusao fisica de orcamento por soft delete no QuoteService, Sexta varredura: o que está no ar (19/11/2026) — achou um P0, PR #179 — RECUPERAR, useQuotes(), useRealtimeSync(), assertAtomicQuoteResult() (+22 more)
 
 ### Community 193 - "useCrmCompanies.ts"
-Cohesion: 0.11
-Nodes (28): Lacuna confirmada — fila de recuperação (código inexistente na `main`), Vereditos por classe, Varredura por símbolo — todas as refs de auditoria (24/11), BadgesErrorAlert(), BadgesList(), IntelligenceBadges(), ALL_COMPANIES_CAP, buildCompanyFilters() (+20 more)
+Cohesion: 0.08
+Nodes (38): Lacuna confirmada — fila de recuperação (código inexistente na `main`), Vereditos por classe, Varredura por símbolo — todas as refs de auditoria (24/11), badgeConfig, BadgesErrorAlert(), BadgesErrorAlertProps, BadgesList(), IntelligenceBadges() (+30 more)
 
 ### Community 194 - "SocialProof.tsx"
-Cohesion: 0.06
-Nodes (38): `fix/sicoob-intelligence-truth-20260924` — PARCIAL · pode apagar: NÃO, `fix/sicoob-trust-data-20260924` — liberada: NÃO, Religar os badges de confiança do fornecedor na página de produto (fornecedor verificado + prazo de entrega), sem mock, appendProductFlagBadges(), appendShippingBadge(), appendSupplierTrustBadges(), ConversionStatsProps, DynamicTrustBadges() (+30 more)
+Cohesion: 0.08
+Nodes (29): `fix/sicoob-csp-202635` — liberada: sim, `fix/sicoob-trust-data-20260924` — liberada: NÃO, Os 2 arquivos de código que sobraram — veredito de 19/11/2026, `src/hooks/useSupplierTrust.ts` — **obsoleto, não recuperar**, Religar os badges de confiança do fornecedor na página de produto (fornecedor verificado + prazo de entrega), sem mock, D4. PR #158 — ref `pr/158` (branch `fix/hermes-272703-ci-audit`), fechada sem merge em 2026-10-31. Título: "docs: atualiza auditoria de CI e pendências verificadas". 2 arquivos, 156 adições, 2 remoções., appendProductFlagBadges(), appendShippingBadge() (+21 more)
 
 ### Community 195 - "ProductPersonalizationManager.tsx"
 Cohesion: 0.11
 Nodes (32): getUploadStatus(), ImageUploadButton(), ImageUploadButtonProps, removeStoredImage(), uploadWithRetry(), wait(), availableTechniques(), ComponentAccordionItem() (+24 more)
 
 ### Community 196 - "VariantGridMatrix.tsx"
-Cohesion: 0.10
-Nodes (34): BulkToolbar(), BulkToolbarProps, formatStock(), getSizeOrder(), isLightColor(), SIZE_ORDER, stockColor(), AdminRowSelector() (+26 more)
+Cohesion: 0.11
+Nodes (33): BulkToolbar(), formatStock(), getSizeOrder(), isLightColor(), SIZE_ORDER, stockColor(), AdminRowSelector(), buildGridModel() (+25 more)
 
 ### Community 197 - "QuoteKanbanBoard.tsx"
 Cohesion: 0.10
 Nodes (34): CardFooter(), CardHeader(), CardSelection(), ExtendedQuoteCardProps, getMarginColor(), hasQuoteId(), isKanbanReadOnly(), isKanbanStatus() (+26 more)
 
 ### Community 198 - "VoiceSearchOverlay.tsx"
-Cohesion: 0.13
-Nodes (23): usePhaseColors(), CommandSuggestions(), SUGGESTION_COMMANDS, TextCommandInput(), TextCommandProps, VoiceFooter(), VoiceSuggestionsPanel(), VoiceSuggestionsPanelProps (+15 more)
+Cohesion: 0.10
+Nodes (31): CommandSuggestions(), SUGGESTION_COMMANDS, TextCommandInput(), TextCommandProps, VoiceFooter(), VoiceSuggestionsPanel(), VoiceSuggestionsPanelProps, ACTION_META (+23 more)
 
 ### Community 199 - "StepSpecs.tsx"
 Cohesion: 0.09
 Nodes (34): AvailableTechniques, BreakdownDimensions(), ColorSpecs(), ColorSpecsProps, CompatibilityNotice(), compatibleTechniqueCount(), DimensionInput(), DimensionInputProps (+26 more)
 
 ### Community 200 - "useCatalogState.ts"
-Cohesion: 0.07
-Nodes (48): getPersistedViewMode(), SortOption, useCatalogDisplay(), ViewMode, countActiveFilters(), useCatalogFilters(), ITEMS_PER_PAGE, useCatalogPagination() (+40 more)
+Cohesion: 0.11
+Nodes (28): getPersistedViewMode(), useCatalogDisplay(), ViewMode, countActiveFilters(), useCatalogFilters(), ITEMS_PER_PAGE, useCatalogPagination(), UseCatalogPaginationProps (+20 more)
 
 ### Community 201 - "20260502174252_a88e3c13-46b8-4ce4-b1b8-c8500d390f3d.sql"
 Cohesion: 0.11
 Nodes (29): idx_audit_category, idx_audit_order, idx_comments_author, idx_comments_order, idx_invoices_due_date, idx_invoices_order, idx_invoices_status, idx_logistics_order (+21 more)
 
 ### Community 202 - "🚀 Roadmap - Próximos Passos"
-Cohesion: 0.06
-Nodes (34): **4.1: Bitrix24**, **4.2: n8n Automation**, **4.3: WhatsApp Business**, **5.1: Design System**, **5.2: Responsividade**, **5.3: Loading States**, **7.1: Checklist de Produção**, **7.2: Documentação** (+26 more)
+Cohesion: 0.04
+Nodes (55): **1.1: Criar primeira Organization**, **1.2: Implementar OrganizationContext**, **1.3: Criar hooks customizados**, **1.4: Adicionar OrganizationSwitcher**, **2.1: Dashboard**, **2.2: Produtos**, **2.3: Orçamentos (Quotes)**, **2.4: Pedidos (Orders)** (+47 more)
 
 ### Community 203 - "useUserManagement"
 Cohesion: 0.09
@@ -3456,40 +3492,40 @@ Cohesion: 0.12
 Nodes (31): VoiceVisualEffects.tsx (etapa 17), PhaseColors, AmbientGlows(), ConicGlow(), CoreDecorations(), getCoreAnimation(), GlowProps, IdleIcon() (+23 more)
 
 ### Community 206 - "process-queue/index.ts"
-Cohesion: 0.05
-Nodes (64): RFC-8030, RFC-8292, ADM-22 — Push de segurança só com a aba aberta (sem Web Push), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido (+56 more)
+Cohesion: 0.06
+Nodes (55): RFC-8030, RFC-8292, corpoEmail(), ehCanalPush(), linkSeguro(), LOTE_MAXIMO, NotificacaoReservada, ORCAMENTO_MS (+47 more)
 
 ### Community 207 - "ComparePage.tsx"
 Cohesion: 0.09
 Nodes (32): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-070 — "Onda C6" do comparador praticamente toda órfã, O que falta (auditoria), Raio de impacto (+24 more)
 
-### Community 208 - "OrderCostCenterAllocation.tsx"
+### Community 208 - "AdminVerbasPage.tsx"
 Cohesion: 0.04
-Nodes (64): AdminCMSPage.tsx (etapa 17), Ordem de execucao (backlog), Etapa 188 — Passar o formulario de verba de PA para react-hook-form com zodResolver, @e965/xlsx, AllocationFooter(), AllocationNotices(), AllocationRow(), AllocationSumWarning() (+56 more)
+Nodes (58): AdminCMSPage.tsx (etapa 17), Ordem de execucao (backlog), Etapa 188 — Passar o formulario de verba de PA para react-hook-form com zodResolver, @e965/xlsx, downloadTemplateXLSX(), brl(), ExportFiltros, useIntelligenceExport() (+50 more)
 
 ### Community 209 - "useQuoteBuilderState.ts"
-Cohesion: 0.14
-Nodes (33): Etapa 154 — Fazer a trava de verba do PA obedecer a chave feature_budget_enforcement na validacao de envio do orcamento, Etapa 205 — Quebrar src/hooks/useQuoteBuilderState.ts (1.125 linhas) em módulos e baixar o baseline, AcaoDaTransicao, applyQuoteTransition(), applyTemplateDiscount(), BudgetValidationParams, buildQuoteData(), buildQuoteItem() (+25 more)
+Cohesion: 0.13
+Nodes (34): Etapa 154 — Fazer a trava de verba do PA obedecer a chave feature_budget_enforcement na validacao de envio do orcamento, Etapa 205 — Quebrar src/hooks/useQuoteBuilderState.ts (1.125 linhas) em módulos e baixar o baseline, AcaoDaTransicao, applyQuoteTransition(), applyTemplateDiscount(), BudgetValidationParams, buildQuoteData(), buildQuoteItem() (+26 more)
 
-### Community 210 - "trends-projections.ts"
-Cohesion: 0.08
-Nodes (39): buildDailyTrends(), buildHeatmap(), buildHotSearches(), buildKpiSnapshot(), buildTopProductFamilies(), buildTopProducts(), buildTopSearches(), buildTrendsSnapshot() (+31 more)
+### Community 210 - "trends-queries.ts"
+Cohesion: 0.13
+Nodes (21): buildCivilTrendWindow(), TrendsActivity, ActivityCursor, ActivityPage, appendUniqueRows(), cursorFilter(), loadAllActivity(), loadProductViewActivity() (+13 more)
 
 ### Community 211 - "InboundEventsPanel.tsx"
-Cohesion: 0.04
-Nodes (70): Abas (5), Connections Hub — `/admin/conexoes`, Crons, Edge functions (6), Onda 11 — hardening, Onda 12 — observabilidade & DX, Onda 13 — classe enterprise (10/10 ⇒ 11/10), Tabelas (7) (+62 more)
+Cohesion: 0.07
+Nodes (39): Onda 11 — hardening, Onda 12 — observabilidade & DX, ConnectionTimelineDrawer(), Props, TestRow, TimelineTrigger(), useControllableOpen(), downloadJson() (+31 more)
 
-### Community 212 - "ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal"
-Cohesion: 0.20
-Nodes (9): ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
+### Community 212 - "bridge-status-events.ts"
+Cohesion: 0.11
+Nodes (23): Fase 6 — Observabilidade, higiene e documentação (91–100), BridgeDegradedEvent, BridgeRecoveredEvent, BridgeStatusEvent, BridgeStatusEventBase, BridgeStatusType, BridgeUnavailableEvent, COLD_START_PATTERNS (+15 more)
 
 ### Community 213 - "McpAuditRow.tsx"
 Cohesion: 0.11
 Nodes (30): McpAuditFeed(), toCsv(), AuditCounts(), McpAuditFilters(), Props, ActorSummary(), AuditDetails, AuditHeader() (+22 more)
 
 ### Community 214 - "FlowFilterPanel.tsx"
-Cohesion: 0.19
-Nodes (17): defaultFlowFilters, DrawerProps, FilterDrawer(), FlowFilterPanelProps, SECTION_GROUPS, sectionCount(), shouldShowSection(), totalOptions() (+9 more)
+Cohesion: 0.11
+Nodes (31): defaultFlowFilters, DrawerProps, FilterDrawer(), FlowFilterOptions, FlowFilterPanelProps, SECTION_GROUPS, sectionCount(), shouldShowSection() (+23 more)
 
 ### Community 215 - "MarketIntelligenceChart.tsx"
 Cohesion: 0.11
@@ -3501,7 +3537,7 @@ Nodes (33): compareEntries(), ConfirmationProgress(), DATE_RANGE_LABELS, DateRan
 
 ### Community 217 - "MockupHistoryPanel.tsx"
 Cohesion: 0.07
-Nodes (47): Annotation, MockupAnnotations(), MockupAnnotationsProps, MockupBeforeAfter(), MockupBeforeAfterProps, CompareMockup, MockupCompareDialog(), MockupCompareDialogProps (+39 more)
+Nodes (47): canvas-confetti, Annotation, MockupAnnotations(), MockupBeforeAfter(), CompareMockup, MockupCompareDialog(), MockupCompareDialogProps, ClearFiltersButton() (+39 more)
 
 ### Community 218 - "ProposalSections.tsx"
 Cohesion: 0.14
@@ -3512,12 +3548,12 @@ Cohesion: 0.06
 Nodes (31): PreviewCard(), ASPECT_RATIOS, BATCH_PRESETS, BRAND_LOGO_VARIANTS, BRIEF_PRESETS, buildBrandKitNotes(), buildCopyPack(), CAMPAIGN_STATUSES (+23 more)
 
 ### Community 220 - "ProductDetail.tsx"
-Cohesion: 0.11
-Nodes (33): catalogFlagsFor(), exactVariation(), favoriteState(), favoriteVariantPayload(), fetchProductViewCount(), groupVariation(), hasVariationQuery(), hexVariation() (+25 more)
+Cohesion: 0.07
+Nodes (56): getStockStatusInfo(), ProductDetailHero(), ProductDetailHeroProps, compareProduct(), Description(), formatPrice(), ProductFlags(), ProductGalleryPanel() (+48 more)
 
-### Community 221 - "check-critical-test-skip-budget.test.ts"
-Cohesion: 0.08
-Nodes (28): AGENTS.md — Brindes Sicoob V2, Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono), Postura (+20 more)
+### Community 221 - "Cada descarte derrubado, por extenso"
+Cohesion: 0.05
+Nodes (39): AGENTS.md — Brindes Sicoob V2, Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy, Bugs e funcionalidades, Comunicação, Fluxo Git — detalhe em `docs/agentes/github-ci.md`, Grafo de código (graphify), Onde fica o código nesta máquina (regra do dono), Postura (+31 more)
 
 ### Community 222 - "AdminProductFormPage.tsx"
 Cohesion: 0.11
@@ -3532,24 +3568,24 @@ Cohesion: 0.11
 Nodes (24): `src/components/notifications/NotificationsBadgeStatsPanel.tsx` + `useNotificationsMetricsPanel.ts` (etapa 17, 6 → 0 erros), EfficiencyGrid(), EfficiencyGridProps, SuspiciousWarning(), SuspiciousWarningProps, calculateStreakTrend(), isDebugMode(), RatioSample (+16 more)
 
 ### Community 225 - "AdminAiUsagePage.tsx"
-Cohesion: 0.10
-Nodes (27): 🧠 34. INTELIGÊNCIA DE MERCADO (`/inteligencia-comercial`), Backend, Componentes, Painel Admin, Performance, AdminAiUsagePage(), AiSummaryGrid(), AiUsageHeader() (+19 more)
+Cohesion: 0.15
+Nodes (18): Painel Admin, AdminAiUsagePage(), AiSummaryGrid(), AiUsageHeader(), AiUsageStats, formatCurrency(), formatNumber(), summaryValues() (+10 more)
 
 ### Community 226 - "simular-duplicacao-pedido-atomica.py"
-Cohesion: 0.15
-Nodes (12): Scripts de QA e verificação de deploy perdidos (PRs #119, #112, #150, #157, #164, #179, #187), run_overlapping(), actor(), command(), prepare_governance_prerequisites(), scalar(), seed_quote(), sql() (+4 more)
+Cohesion: 0.11
+Nodes (20): `feat/pdf-playwright-scripts-art-261108-0516` — INCORPORADA · pode apagar: sim, `feat/pdf-playwright-scripts-art-261108-0516` — liberada: sim, Scripts de QA e verificação de deploy perdidos (PRs #119, #112, #150, #157, #164, #179, #187), recency(), run_overlapping(), actor(), command(), prepare_governance_prerequisites() (+12 more)
 
 ### Community 227 - "QuoteViewPage.tsx"
-Cohesion: 0.16
-Nodes (24): Estado real conferido (18/12/2026), aguardandoAprovacaoSingular(), approvalReadFailure(), cancelSync(), CommercialTerm(), DiscountApprovalBanner(), DiscountApprovalReadFailureBanner(), LoadedQuote() (+16 more)
+Cohesion: 0.12
+Nodes (32): QuotesListPage.tsx (etapa 17), Estado real conferido (18/12/2026), Os `PERDIDO_UTIL`, por prioridade, useKitProductParam(), aguardandoAprovacaoSingular(), approvalReadFailure(), cancelSync(), CommercialTerm() (+24 more)
 
 ### Community 228 - "🚫 POLÍTICA DE IDIOMA - GIFTS-STORE"
 Cohesion: 0.06
 Nodes (32): ⚠️ **ALERTA PARA DESENVOLVEDORES:**, 📝 **ALTERAÇÕES FEITAS NOS DOCUMENTOS:**, **ANALISE_EXAUSTIVA_GIFTS_STORE.md:**, 🎓 **BOAS PRÁTICAS:**, **Configuração global:**, 📋 **CONFIGURAÇÕES OBRIGATÓRIAS:**, **date-fns:**, 🇧🇷 DECISÃO DE NEGÓCIO: EXCLUSIVAMENTE PORTUGUÊS DO BRASIL (+24 more)
 
 ### Community 229 - "03 — Achados, agrupados por causa raiz"
-Cohesion: 0.04
-Nodes (47): 03 — Achados, agrupados por causa raiz, Achados que caíram na verificação, CR-01 — Escalada de privilégio pela função de administração de usuários, CR-02 — Segredo de integração guardado e trafegado em texto puro, CR-04 — Transição de status recusada pelo próprio sistema no caminho felizmente mais comum, CR-05 — O total do orçamento é calculado em vários lugares, com resultados diferentes, CR-09 — Webhook sem assinatura, sem idempotência e sem consumidor, CR-11 — Gate de CI que termina com sucesso sem verificar o que promete (+39 more)
+Cohesion: 0.05
+Nodes (37): 03 — Achados, agrupados por causa raiz, Achados que caíram na verificação, CR-01 — Escalada de privilégio pela função de administração de usuários, CR-02 — Segredo de integração guardado e trafegado em texto puro, CR-04 — Transição de status recusada pelo próprio sistema no caminho felizmente mais comum, CR-05 — O total do orçamento é calculado em vários lugares, com resultados diferentes, CR-15 — Interação que exige mouse e rótulo que não existe, CR-16 — Infraestrutura exposta e dependência frágil (+29 more)
 
 ### Community 230 - "AppHealthDashboard.tsx"
 Cohesion: 0.12
@@ -3560,20 +3596,20 @@ Cohesion: 0.12
 Nodes (28): colorButtonLabel(), ColorFields(), ConfigurationPanelV6(), ConfigurationPanelV6Props, DimensionFields(), PriceBreakdown(), PriceMetadata(), PriceResult() (+20 more)
 
 ### Community 232 - "useColorEnrichment.ts"
-Cohesion: 0.16
-Nodes (21): arrayImageMatch(), bridgeRecords(), buildImageLookups(), ColorEnrichmentData, directVariantMatch(), directVariantUrl(), ensureColorReferences(), fetchColorVariants() (+13 more)
+Cohesion: 0.14
+Nodes (23): `FavoritesPage.tsx` (etapa 17, 8 → 0 erros — achado: import de `Product` errado propagado em 4 arquivos), useCatalogState.ts (etapa 17), arrayImageMatch(), bridgeRecords(), buildImageLookups(), ColorEnrichmentData, directVariantMatch(), directVariantUrl() (+15 more)
 
-### Community 233 - "Estado real conferido"
-Cohesion: 0.11
-Nodes (18): Camadas afetadas, Criterio de aceite, Dependencias, EDG-05 — Telas de administração do catálogo escrevem num catálogo somente leitura, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+10 more)
+### Community 233 - "EDG-05 — Telas de administração do catálogo escrevem num catálogo somente leitura"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, EDG-05 — Telas de administração do catálogo escrevem num catálogo somente leitura, Estado final, O que falta (auditoria), Raio de impacto, Regras de negocio
 
 ### Community 234 - "🔔 SISTEMA UNIFICADO DE NOTIFICAÇÕES"
 Cohesion: 0.06
 Nodes (31): 15 Sistemas Restantes ⏳, 1. Aplicar Migrations, 2. Deploy Edge Function, 3. Configurar Secrets, 4. Integrar no App, Aprovação Financeira (Urgente), 🏗️ ARQUITETURA, 📦 ARQUIVOS IMPLEMENTADOS (+23 more)
 
 ### Community 235 - "NotificationWebhooksPanel.tsx"
-Cohesion: 0.11
-Nodes (30): ConsultaDeLogs, ConteudoDosLogs(), ConteudoProps, formatarData(), LogDetalhe(), LogLinha(), LogsCarregando(), LogsComErro() (+22 more)
+Cohesion: 0.07
+Nodes (47): ConnectionTestHistoryPanel(), loadPreviewSize(), shouldShowInlinePreview(), EventGroup, EventGroupOptions(), EventsMultiSelect(), EventsSearchResults(), filterEventGroups() (+39 more)
 
 ### Community 236 - "StepUpAttemptsPanel.tsx"
 Cohesion: 0.11
@@ -3585,7 +3621,7 @@ Nodes (30): ActiveStatusFilter(), DashboardContent(), DashboardContentProps, Das
 
 ### Community 238 - "useClientHealthScore.ts"
 Cohesion: 0.10
-Nodes (32): buildHealthResult(), ClientBiData, ClientHealthScoreResult, ClientSeasonality, ComparisonMetric, comparisonScore(), fitsPremiumUpsell(), getScoreComponents() (+24 more)
+Nodes (31): buildHealthResult(), ClientBiData, ClientHealthScoreResult, ClientSeasonality, ComparisonMetric, comparisonScore(), fitsPremiumUpsell(), getScoreComponents() (+23 more)
 
 ### Community 239 - "20260912120000_sicoob_approval_policy_guards.sql"
 Cohesion: 0.11
@@ -3604,16 +3640,16 @@ Cohesion: 0.11
 Nodes (24): calculators.ts (etapa 17), adjustPriceByArea(), adjustPriceByColors(), calculatePrice(), calculateTierSavings(), findPriceTier(), getMaximumQuantity(), suggestNextTier() (+16 more)
 
 ### Community 243 - "CompareTableView.tsx"
-Cohesion: 0.07
-Nodes (40): CompareTableView.tsx (etapa 17), Corrigido nesta entrega: custo total comparava quantidades diferentes, allEqual(), CompareEntry, CompareTableView(), CompareTableViewProps, custoTotalNormalizado(), HighlightedNumberRow() (+32 more)
+Cohesion: 0.08
+Nodes (35): CompareTableView.tsx (etapa 17), Corrigido nesta entrega: custo total comparava quantidades diferentes, allEqual(), CompareEntry, CompareTableView(), CompareTableViewProps, custoTotalNormalizado(), HighlightedNumberRow() (+27 more)
 
 ### Community 244 - "a11y/index.ts"
 Cohesion: 0.11
-Nodes (26): `FocusTrap.tsx` (etapa 17, 8 → 0 erros), A11yContext, A11yContextType, AccessibilityProvider, useA11y(), useFocusTrap(), useKeyboardShortcut(), ActionResultAnnouncer (+18 more)
+Nodes (27): `FocusTrap.tsx` (etapa 17, 8 → 0 erros), A11yContext, A11yContextType, AccessibilityProvider, SkipToContent(), useA11y(), useFocusTrap(), useKeyboardShortcut() (+19 more)
 
 ### Community 245 - "materialService.ts"
-Cohesion: 0.25
-Nodes (12): materialService.ts (etapa 17), booleanOrTrue(), firstNumber(), firstString(), mapCompleteMaterial(), mapMaterialGroup(), mapMaterialType(), MaterialComplete (+4 more)
+Cohesion: 0.13
+Nodes (16): materialService.ts (etapa 17), `VoiceTranscriptPanel.tsx` (etapa 17, 8 → 0 erros), O que falta (auditoria), BaseHttpService, booleanOrTrue(), firstNumber(), firstString(), mapCompleteMaterial() (+8 more)
 
 ### Community 247 - "Biblioteca de Objeções — Brindes Sicoob V2"
 Cohesion: 0.06
@@ -3624,8 +3660,8 @@ Cohesion: 0.11
 Nodes (30): Por que esta varredura existe, AdditionalSceneDetails(), AiSceneSelector(), BrandKitCard(), BriefingCard(), ClientCard(), ClientSearch(), ClientSearchResults() (+22 more)
 
 ### Community 249 - "SidebarReorganized.tsx"
-Cohesion: 0.12
-Nodes (27): SidebarBrandHeader, SidebarBrandHeaderProps, ExpandedHealth(), fetchSystemHealth(), SidebarFooterHealth, StatusIcon(), StatusRow(), NavGroup (+19 more)
+Cohesion: 0.09
+Nodes (35): CollapsedRestrictedNotice(), ExpandedRestrictedNotice(), isRouteBlocked(), NoticeViewProps, RequiredRole(), RestrictedRouteNotice(), RestrictedRouteNoticeProps, SidebarBrandHeader (+27 more)
 
 ### Community 250 - "SystemStatusPage.tsx"
 Cohesion: 0.11
@@ -3636,24 +3672,24 @@ Cohesion: 0.14
 Nodes (27): APPROVABLE_QUOTE_STATUS, EmailIntent, fail(), optionalText(), ORDER_EVENTS, ORDER_STATUS_SENTENCE, orderStatusSentence(), owns() (+19 more)
 
 ### Community 252 - "useClientSeasonality.ts"
-Cohesion: 0.09
-Nodes (31): `src/hooks/bi/useClientSeasonality.ts` (etapa 17, 6 → 0 erros), Dossiê PDF (5 páginas), accumulateIndustryMonths(), allCalendarMonths(), buildClientCells(), buildIndustryCells(), buildInsight(), ClientAccumulator (+23 more)
+Cohesion: 0.10
+Nodes (28): `src/hooks/bi/useClientSeasonality.ts` (etapa 17, 6 → 0 erros), accumulateIndustryMonths(), allCalendarMonths(), buildClientCells(), buildIndustryCells(), buildInsight(), ClientAccumulator, ClientMonthCell (+20 more)
 
 ### Community 253 - "FE-100 — Tela de Clientes com KPIs fictícios e botões sem ação"
 Cohesion: 0.14
 Nodes (16): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-100 — Tela de Clientes com KPIs fictícios e botões sem ação, O que falta (auditoria), Raio de impacto (+8 more)
 
 ### Community 254 - "useQuoteViewData.ts"
-Cohesion: 0.10
-Nodes (25): Etapa 088 — Fazer o PDF da proposta usar os totais gravados no orcamento com fallback para orcamento legado, Etapa 089 — Cobrir com teste o montador do PDF da proposta: markup, orcamento legado e frete, Etapa 193 — Fazer a tela de visualizacao e o PDF da proposta usarem o total oficial, com markup e custo corretos, ApprovalShareInput, asOptional(), buildProposalData(), buildProposalItem(), buildWhatsAppMessage() (+17 more)
+Cohesion: 0.08
+Nodes (30): Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido, O que faltava (auditoria), PLB-31 — PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificação, Etapa 088 — Fazer o PDF da proposta usar os totais gravados no orcamento com fallback para orcamento legado, Etapa 089 — Cobrir com teste o montador do PDF da proposta: markup, orcamento legado e frete (+22 more)
 
 ### Community 255 - "QuoteConsolidationPanel.tsx"
 Cohesion: 0.12
 Nodes (38): Etapa 207 — Quebrar src/components/quotes/QuoteConsolidationPanel.tsx (912 linhas) e baixar o baseline, addQuoteItem(), ConsolidatedItemSource, ConsolidatedQuoteItem, consolidateQuoteItems(), ConsolidationSortConfig, ConsolidationSortKey, getConsolidationItemKey() (+30 more)
 
 ### Community 256 - "OffscreenLayoutCapture.tsx"
-Cohesion: 0.13
-Nodes (25): html2canvas, ExportComparisonButton(), MockupApprovalPreview(), MockupApprovalPreviewProps, ApprovalFooter(), ApprovalHeader(), ClientSection(), getContrastColor() (+17 more)
+Cohesion: 0.16
+Nodes (21): ApprovalFooter(), ApprovalHeader(), ClientSection(), getContrastColor(), InfoCell(), MockupApprovalTemplate, PantoneSection(), productSpecs() (+13 more)
 
 ### Community 257 - "toast.tsx"
 Cohesion: 0.08
@@ -3668,8 +3704,8 @@ Cohesion: 0.14
 Nodes (22): @hookform/resolvers, react-hook-form, ForgotPasswordFormData, ForgotPasswordFormProps, forgotPasswordSchema, ProductFormSchema, ReferenceDataState, ProductRegistrationForm() (+14 more)
 
 ### Community 260 - "PropostaComercialTailwind.tsx"
-Cohesion: 0.12
-Nodes (29): qrcode.react, ProposalClientBar(), ProposalClientSignature(), Props, SIGNATURE_LABEL_STYLE, SignatureIdentity(), ProposalFooter(), Props (+21 more)
+Cohesion: 0.13
+Nodes (24): qrcode.react, ProposalClientBar(), ProposalClientSignature(), Props, SIGNATURE_LABEL_STYLE, SignatureIdentity(), ProposalFooter(), Props (+16 more)
 
 ### Community 261 - "scan.cjs"
 Cohesion: 0.07
@@ -3688,24 +3724,24 @@ Cohesion: 0.12
 Nodes (29): ActiveArea, AiLayoutButton(), approvalArea(), approvalClient(), approvalColors(), approvalPersonalization(), ApprovalPreviewState, approvalProduct() (+21 more)
 
 ### Community 265 - "MockupTemplatesMenu.tsx"
-Cohesion: 0.10
-Nodes (27): AreaCardProps, fromTemplateAreas(), MockupTemplateMenu(), MockupTemplateMenuProps, toTemplateAreas(), AcoesDoMenu, aplicarTemplateNasAreas(), areasParaSalvar() (+19 more)
+Cohesion: 0.14
+Nodes (25): AreaCardProps, fromTemplateAreas(), MockupTemplateMenu(), MockupTemplateMenuProps, toTemplateAreas(), AcoesDoMenu, aplicarTemplateNasAreas(), areasParaSalvar() (+17 more)
 
-### Community 266 - "`feat/pdf-playwright-scripts-art-261108-0516` — liberada: sim"
-Cohesion: 0.10
-Nodes (20): `docs/plano150-20260927` — liberada: NÃO, `feat/pdf-playwright-scripts-art-261108-0516` — liberada: sim, `fix/sicoob-csp-202635` — liberada: sim, Os 2 arquivos de código que sobraram — veredito de 19/11/2026, `src/hooks/useSupplierTrust.ts` — **obsoleto, não recuperar**, D1. PR #3 — ref `pr/3` (branch `analise/sicoob-20260911115127`), fechada sem merge em 13/09/2026. Veredito anterior: NADA A RECUPERAR., D4. PR #158 — ref `pr/158` (branch `fix/hermes-272703-ci-audit`), fechada sem merge em 2026-10-31. Título: "docs: atualiza auditoria de CI e pendências verificadas". 2 arquivos, 156 adições, 2 remoções., `src/components/intelligence/TopCategoriesCard.tsx` (+12 more)
+### Community 266 - ".src"
+Cohesion: 0.08
+Nodes (19): 02 — Matriz de cenários, O que a Parte A2 estabelece, O que a Parte A já estabelece, Parte A2 — Reexecução no código atual (01/12/2026, `main` em `e70fe6c`), Parte A — Verificações executadas (ambiente desta sessão), `docs/plano150-20260927` — liberada: NÃO, DB-25 — `quote_items` fora da publicação Realtime, indicador de hardening e guarda de cobertura, Estado antes (medido em produção, 2026-12-16) (+11 more)
 
 ### Community 267 - "sidebar.tsx"
 Cohesion: 0.08
 Nodes (29): Sidebar, SidebarContent, SidebarContext, SidebarContextValue, SidebarFooter, sidebarGapClass(), SidebarGroup, SidebarGroupAction (+21 more)
 
 ### Community 268 - "invoke.ts"
-Cohesion: 0.14
-Nodes (26): emitBridgeStatus(), isColdStartSignal(), BridgeHealth, pingHealth(), waitForBridgeReady(), withTimeout(), bridgeBreaker, cloudGateOutcome() (+18 more)
-
-### Community 269 - "QuotesListPage.tsx"
 Cohesion: 0.12
-Nodes (27): GestorOrcamentos(), MeusOrcamentos(), buildExportRows(), calculateKpis(), exportQuotes(), exportSelectedQuotes(), filterAndSortQuotes(), formatCurrency() (+19 more)
+Nodes (28): invokeBridge(), emitBridgeStatus(), isColdStartSignal(), BridgeHealth, pingHealth(), waitForBridgeReady(), withTimeout(), bridgeBreaker (+20 more)
+
+### Community 269 - "e2e-resources.ts"
+Cohesion: 0.17
+Nodes (19): e2eName(), getTestPrefix(), getTestUserEmail(), getTestUserId(), getTestUserIdentity(), isE2eName(), TestUserIdentity, userIdCache (+11 more)
 
 ### Community 270 - "20260412232015_a2d0b391-3c88-4cb8-8c47-0f49cb59524f.sql"
 Cohesion: 0.08
@@ -3713,23 +3749,23 @@ Nodes (17): idx_ai_usage_user_created, idx_collection_items_collection, idx_logi
 
 ### Community 271 - "QuoteAutoSave.tsx"
 Cohesion: 0.12
-Nodes (27): `fix/execucao-plano-20260928` — INCORPORADA · pode apagar: sim, `fix/execucao-plano-20260928` — liberada: sim, AutoSaveDetails(), AutoSaveIndicator(), AutoSaveTrigger, chaveDoRascunho(), createQuoteDraftId(), DraftLifecycleArgs (+19 more)
+Nodes (27): QuoteAutoSave.tsx (etapa 17), `fix/execucao-plano-20260928` — INCORPORADA · pode apagar: sim, `fix/execucao-plano-20260928` — liberada: sim, AutoSaveDetails(), AutoSaveIndicator(), AutoSaveTrigger, chaveDoRascunho(), createQuoteDraftId() (+19 more)
 
 ### Community 272 - "BudgetEntriesDialog.tsx"
-Cohesion: 0.09
-Nodes (36): Camadas afetadas, Criterio de aceite, DB-45 — Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+28 more)
+Cohesion: 0.13
+Nodes (28): Estado final, AbaAjustes(), AbaLancamentos(), AjusteDeVerba, AvisosDeFalha(), BudgetEntriesDialog(), buscarNomesDosAtores(), CabecalhoDoDialogo() (+20 more)
 
 ### Community 273 - "PLC-59 — Rascunho automático do orçamento sem controle entre abas e sem limpeza no logout"
 Cohesion: 0.10
-Nodes (17): Criterio de aceite, Estado final, Estado real conferido (18/12/2026), FE-112 — Favoritos vazam entre contas pelo cache, O que falta (fora do escopo desta ficha), Camadas afetadas, Criterio de aceite, Dependencias (+9 more)
+Nodes (18): Criterio de aceite, Estado final, Estado real conferido (18/12/2026), FE-112 — Favoritos vazam entre contas pelo cache, O que falta (fora do escopo desta ficha), Camadas afetadas, Criterio de aceite, Dependencias (+10 more)
 
 ### Community 274 - "AuditEvidenceDashboard.tsx"
 Cohesion: 0.10
 Nodes (27): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-X02 — `AuditEvidenceDashboard` órfão e com evidências fixas no código, Raio de impacto (+19 more)
 
 ### Community 275 - "PAWalletPage.tsx"
-Cohesion: 0.26
-Nodes (11): acrescimoDoPedido(), BudgetKpis(), BudgetStatus(), LimitIncreaseRequest, PAWalletPage(), PENDING_REQUEST_PRESENTATION, REQUEST_PRESENTATION, RequestHistory() (+3 more)
+Cohesion: 0.17
+Nodes (14): `src/pages/sicoob/PAWalletPage.tsx` (etapa 17, 7 → 0 erros — **3 bugs reais ao vivo em produção**, não drift de tipos), BudgetExceededBanner(), BudgetExceededBannerProps, acrescimoDoPedido(), BudgetKpis(), BudgetStatus(), LimitIncreaseRequest, PAWalletPage() (+6 more)
 
 ### Community 276 - "20261007230000_optimize_foreign_keys_and_duplicate_indexes.sql"
 Cohesion: 0.08
@@ -3759,25 +3795,25 @@ Nodes (28): ColorButton(), ColorGrid(), ColorSummary, compactQuantity(), compare
 Cohesion: 0.13
 Nodes (26): AdvancedSearch(), AdvancedSearchProps, applyVoiceAction(), buildVoiceQuery(), handleSearchKeyboard(), LazyVoiceOverlay, ProductAnalysis, QuickSuggestions() (+18 more)
 
-### Community 283 - "report-data.ts"
-Cohesion: 0.13
-Nodes (20): BuildInput, buildMonthlyHealthReport(), classifyStatus(), computeSlaCompliance(), countBySeverity(), cycleReferenceDate(), escapeHtml(), HealthStatus (+12 more)
+### Community 283 - "monthly-health-report/index.ts"
+Cohesion: 0.11
+Nodes (23): CorpoDoRelatorioMensal, corsHeaders, SupabaseClient, BuildInput, buildMonthlyHealthReport(), classifyStatus(), computeSlaCompliance(), countBySeverity() (+15 more)
 
 ### Community 284 - "priceTable.repository.ts"
 Cohesion: 0.13
 Nodes (25): `src/lib/personalization/repositories/priceTable.repository.ts` (etapa 17, 6 → 0 erros), countByTechnique(), databaseFilters(), filterByColorLimits(), findAll(), findBestMatch(), findByCodeOption(), findById() (+17 more)
 
-### Community 285 - "As 150 etapas"
-Cohesion: 0.07
-Nodes (27): A ideia em uma frase, Arquitetura, As 150 etapas, As 15 fases, Como vamos saber se funcionou, Dados novos (banco do portal), Decisões que são do Joaquim, E091 · Mockup relâmpago (+19 more)
+### Community 285 - "Sussurro: copiloto de vendas em tempo real — plano de implementação em 150 etapas"
+Cohesion: 0.13
+Nodes (14): A ideia em uma frase, Arquitetura, As 15 fases, Como vamos saber se funcionou, Dados novos (banco do portal), Decisões que são do Joaquim, Metas de tempo propostas (percentil 95, a confirmar no modo sombra), O Método COOPERA (+6 more)
 
-### Community 286 - "bridge-status-events.ts"
-Cohesion: 0.07
-Nodes (34): 1. Diagnóstico — o que está acontecendo de verdade, 2. As 100 etapas, 3. Ordem recomendada de execução, 4. O que este plano **não** cobre (fora do escopo de workflows), Fase 0 — Desbloqueio imediato (1–6), Fase 1 — Cortar consumo de minutos (7–24), Fase 2 — Corrigir defeitos de cada workflow (25–52), Fase 3 — Segredos, ambientes e entrega (53–68) (+26 more)
-
-### Community 287 - "ProductDetailHeroSections.tsx"
+### Community 286 - "2. As 100 etapas"
 Cohesion: 0.17
-Nodes (23): getStockStatusInfo(), ProductDetailHero(), ProductDetailHeroProps, compareProduct(), Description(), formatPrice(), ProductFlags(), ProductGalleryPanel() (+15 more)
+Nodes (11): 1. Diagnóstico — o que está acontecendo de verdade, 2. As 100 etapas, 3. Ordem recomendada de execução, 4. O que este plano **não** cobre (fora do escopo de workflows), Fase 0 — Desbloqueio imediato (1–6), Fase 1 — Cortar consumo de minutos (7–24), Fase 2 — Corrigir defeitos de cada workflow (25–52), Fase 3 — Segredos, ambientes e entrega (53–68) (+3 more)
+
+### Community 287 - "trends-projections.ts"
+Cohesion: 0.13
+Nodes (26): AggregatedProduct, AggregatedSearch, buildDailyTrends(), buildHeatmap(), buildHotSearches(), buildKpiSnapshot(), buildTopProductFamilies(), buildTopProducts() (+18 more)
 
 ### Community 288 - "AutoTestJobStatusCard.tsx"
 Cohesion: 0.11
@@ -3785,27 +3821,27 @@ Nodes (26): `AutoTestJobStatusCard` sempre "untested", Banner "Credenciais alter
 
 ### Community 289 - "useExpertChat.ts"
 Cohesion: 0.11
-Nodes (30): QARunDetailPage.tsx (etapa 17), Kit recém-carregado pode ser regravado sem edição do usuário, autoPlayAnswer(), AutoPlayAnswerOptions, buildExpertRequestBody(), enabled(), ensureConversation(), EnsureConversationOptions (+22 more)
+Nodes (29): autoPlayAnswer(), AutoPlayAnswerOptions, buildExpertRequestBody(), ensureConversation(), EnsureConversationOptions, expertErrorMessage(), fetchBaseFilterOptions(), fetchNicheOptions() (+21 more)
 
 ### Community 290 - "MockupConfigPanel.tsx"
-Cohesion: 0.16
-Nodes (24): LogoColorAnalyzer(), AreasSection(), ClientSection(), ConfigSections(), LoadingState(), LogoAnalysisSection(), MobileCollapsibleSection(), MobileCollapsibleSectionProps (+16 more)
+Cohesion: 0.18
+Nodes (22): AreasSection(), ArtFilesSection(), ClientSection(), ConfigSections(), LogoAnalysisSection(), MobileCollapsibleSection(), MobileCollapsibleSectionProps, MobileSectionHeader() (+14 more)
 
 ### Community 291 - "TechniqueSLACard.tsx"
 Cohesion: 0.13
 Nodes (26): calculateTotalCost(), EmptyCard(), formatCurrency(), formatPriceBound(), getSLAColor(), LoadingCard(), matchesPrice(), matchesSearch() (+18 more)
 
 ### Community 292 - "QuantityAndResult.tsx"
-Cohesion: 0.09
-Nodes (43): EngravingStepProps, ResultStepProps, EngravingListProps, CalculationDetails(), CalculationPrice(), CalculationRow(), EngravingCalculationV51, MultiEngravingResult() (+35 more)
+Cohesion: 0.16
+Nodes (25): CalculationDetails(), CalculationPrice(), CalculationRow(), MultiEngravingResult(), BudgetCodeButton(), CustomizationSummary(), PriceFooter(), PriceResultV51() (+17 more)
 
 ### Community 293 - "QuoteTemplateForm.tsx"
 Cohesion: 0.13
 Nodes (26): BasicTemplateFields(), DiscountFields(), formatTemplateCurrency(), initialTemplateForm(), NotesFields(), personalizationTotal(), QuoteTemplateForm(), QuoteTemplateFormProps (+18 more)
 
 ### Community 294 - "SmartSearchInput.tsx"
-Cohesion: 0.12
-Nodes (27): buildDropdownProps(), EmptySearch(), KeyboardHints(), navigateToResult(), PopularSuggestions(), QuickSuggestion, RecentSearches(), RecentSearchesProps (+19 more)
+Cohesion: 0.11
+Nodes (29): GroupedSearchResults(), ResultsSummary(), buildDropdownProps(), EmptySearch(), KeyboardHints(), navigateToResult(), PopularSuggestions(), QuickSuggestion (+21 more)
 
 ### Community 295 - "useReplenishments.ts"
 Cohesion: 0.12
@@ -3816,8 +3852,8 @@ Cohesion: 0.14
 Nodes (27): CampaignBudgetSummary(), CampaignFormDialog(), CampaignFormState, CampaignQuoteLinker(), CampaignQuotesDialog(), CampaignQuotesTable(), CampaignsPage(), CampaignsTable() (+19 more)
 
 ### Community 297 - "gerar-manifesto-ambientes.mjs"
-Cohesion: 0.09
-Nodes (29): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T001 — Manifesto de referência e ambientes, Raio de impacto (+21 more)
+Cohesion: 0.14
+Nodes (21): Ciclo de correção, Manutenção local sem IA, Relatórios e códigos de saída, Uso, env(), refDoGit(), resolveBuildVersion(), shaDoGit() (+13 more)
 
 ### Community 298 - "/graphify"
 Cohesion: 0.13
@@ -3833,7 +3869,7 @@ Nodes (27): **1.1: Criar o Context**, **1.2: Adicionar ao App**, **2.1: Hook par
 
 ### Community 301 - "theme-presets.ts"
 Cohesion: 0.10
-Nodes (21): 7. Fora de escopo, theme-presets.ts (etapa 17), 2. Tecnologias de Deep Theming, SkipToContent(), applyGxDarkSurfaces(), applyGxGlass(), applyGxNeonGlow(), boostGlowAlpha() (+13 more)
+Nodes (20): 7. Fora de escopo, theme-presets.ts (etapa 17), 2. Tecnologias de Deep Theming, applyGxDarkSurfaces(), applyGxGlass(), applyGxNeonGlow(), boostGlowAlpha(), buildGxPreset() (+12 more)
 
 ### Community 302 - "Onda 5 — Telas das tarefas frequentes (28)"
 Cohesion: 0.07
@@ -3844,32 +3880,32 @@ Cohesion: 0.07
 Nodes (26): 1. **Calendário**, 1️⃣ **Configurar locale pt-BR no Componente Calendar**, 2️⃣ **Criar Utilitário de Formatação de Data**, 2. **Formatação de Datas**, 3. **Gráficos e BI**, 3️⃣ **Substituir Formatações Manuais de Data**, 4️⃣ **Adicionar Configuração Global de Locale (Opcional)**, 4. **Notificações** (+18 more)
 
 ### Community 304 - "pricing/simulator/index.ts"
-Cohesion: 0.07
-Nodes (50): upsell-engine.ts (etapa 17), ColorOption, ColorOptions(), CustomizationOptions(), CustomizationOptionsProps, EmptyOptions(), LoadingOptions(), OptionsError() (+42 more)
+Cohesion: 0.14
+Nodes (21): upsell-engine.ts (etapa 17), StepIndicator(), StepIndicatorProps, COMPLEMENTARY_MAP, generateSuggestions(), PRIORITY_ORDER, QUANTITY_TIERS, suggestAddPosition() (+13 more)
 
 ### Community 305 - "quotes/useQuotes.ts"
-Cohesion: 0.18
-Nodes (15): useQuotesDashboard.ts (etapa 17), asError(), ensureQuoteMutationApplied(), ensureQuotesAreAccessible(), MutationError, PersonalizationTechnique, Quote, QuoteItem (+7 more)
+Cohesion: 0.15
+Nodes (17): asError(), ensureQuoteMutationApplied(), ensureQuotesAreAccessible(), MutationError, PersonalizationTechnique, Quote, QuoteItem, QuoteItemPersonalization (+9 more)
 
 ### Community 306 - "BIAiCopilot.tsx"
 Cohesion: 0.11
 Nodes (25): ADM-34 — BI 360 apresenta números fictícios como reais, Camadas afetadas, Corrigido (copiloto), Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria) (+17 more)
 
 ### Community 307 - "QuoteAccessLogCard.tsx"
-Cohesion: 0.07
-Nodes (27): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T009 — Proveniência das evidências (herança de `producao_verificada`), Raio de impacto (+19 more)
+Cohesion: 0.14
+Nodes (16): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T009 — Proveniência das evidências (herança de `producao_verificada`), Raio de impacto (+8 more)
 
 ### Community 308 - "check-edge-published-source.mjs"
 Cohesion: 0.15
 Nodes (24): Remedição 2026-12-17 (verificação própria), Etapa 32 — Revisar as 96 Edge Functions com `verify_jwt=false` ⏳ (parcial — achado registrado em 16/09/2026), Etapa 265 — Cronometrar um rollback real na Vercel e preencher o tempo, a data e o id do deployment no runbook, auditar(), baixarCorpo(), classificarDivergencia(), compararModulo(), curl() (+16 more)
 
 ### Community 309 - "ProductCardImage.tsx"
-Cohesion: 0.14
-Nodes (24): NoveltyBadge(), NoveltyBadgeCompact(), NoveltyBadgeProps, noveltyLabel(), noveltySize(), noveltyVariant(), ColorDot(), ColorDots() (+16 more)
+Cohesion: 0.13
+Nodes (26): F-128 — Prefetch de variantes no hover do card baixa a imagem em tamanho cheio, e a URL baixada não é a que o card usa, NoveltyBadge(), NoveltyBadgeCompact(), NoveltyBadgeProps, noveltyLabel(), noveltySize(), noveltyVariant(), ProductImageSection() (+18 more)
 
-### Community 310 - "compare-types-api.mjs"
-Cohesion: 0.08
-Nodes (21): allOnlyLocal, apiNames, ast, database, differences, funcs, ignoredPartitions, localNames (+13 more)
+### Community 310 - "infra-banners-prod.test.tsx"
+Cohesion: 0.13
+Nodes (11): makeRow(), makeRows(), mockUseAuth, mockUseCloudStatus, createManyRows(), createTelemetryRow(), mockFrom, AllTheProviders() (+3 more)
 
 ### Community 311 - "20260416182133_c21e8da8-e57f-4a37-90e1-764aa94489c9.sql"
 Cohesion: 0.07
@@ -3883,9 +3919,9 @@ Nodes (31): 🏗 Arquitetura, 🔐 Autenticação e Autorização, Auth, 🗄 Ba
 Cohesion: 0.13
 Nodes (21): zod, ForgotPasswordFormData, forgotPasswordSchema, LoginFormData, loginSchema, ResetPasswordFormData, resetPasswordSchema, SignupFormData (+13 more)
 
-### Community 314 - "check-edge-authorization.mjs"
-Cohesion: 0.09
-Nodes (19): byCat, configSrc, entries, errors, fns, gatewayConfig, ghostInManifest, manifestSrc (+11 more)
+### Community 314 - "Relatório de Auditoria Exaustiva — Brindes Sicoob V2"
+Cohesion: 0.08
+Nodes (22): 10. CI/CD — Auditoria Detalhada dos Workflows (agente especializado), 12.1 Placar Geral, 12.2 Principais Controles Confirmados, 12.3 Ataques Simulados — Todos Bloqueados, 12.4 Gaps de Risco Baixo (Não Exploráveis), 12.5 Observações Sem Risco, 12. Simulações de Ataque e Auditoria Profunda de RLS (agente especializado), 1. Dependências e CVEs (+14 more)
 
 ### Community 315 - "AccessSecurityManager.tsx"
 Cohesion: 0.12
@@ -3896,8 +3932,8 @@ Cohesion: 0.12
 Nodes (26): actionCopy(), ApprovalActions(), approvalBadgeClass(), ApprovalCard(), approvalCardClass(), ApprovalCardProps, ApprovalFilter, ApprovalNotes() (+18 more)
 
 ### Community 317 - "ProductSupplierSection.tsx"
-Cohesion: 0.09
-Nodes (39): AlternativeSupplierDialog(), AlternativeSupplierDialogProps, DisplaySource, emptyForm, formatCurrency(), numericInputValue(), parseFloatOr(), parseIntOr() (+31 more)
+Cohesion: 0.10
+Nodes (38): AlternativeSupplierDialog(), AlternativeSupplierDialogProps, DisplaySource, emptyForm, formatCurrency(), numericInputValue(), parseFloatOr(), parseIntOr() (+30 more)
 
 ### Community 318 - "useSalesHistory.ts"
 Cohesion: 0.15
@@ -3907,9 +3943,9 @@ Nodes (25): addOrderDaily(), addOrderSeller(), addQuoteDaily(), addQuoteSeller()
 Cohesion: 0.07
 Nodes (26): ExternalBusinessSector, ExternalCategory, ExternalClientContact, ExternalCollection, ExternalColorGroup, ExternalColorVariation, ExternalCompany, ExternalMaterialGroup (+18 more)
 
-### Community 320 - "e2e-resources.ts"
-Cohesion: 0.17
-Nodes (19): e2eName(), getTestPrefix(), getTestUserEmail(), getTestUserId(), getTestUserIdentity(), isE2eName(), TestUserIdentity, userIdCache (+11 more)
+### Community 320 - "CartUtilComponents.tsx"
+Cohesion: 0.15
+Nodes (15): CompareCartsDialog(), LoadTemplateDialog(), SaveTemplateDialog(), exportCartToCSV(), exportCartToPDF(), shareCartLink(), MobileSummarySheet(), actionHistoryMap (+7 more)
 
 ### Community 321 - "stock.ts"
 Cohesion: 0.10
@@ -3921,11 +3957,11 @@ Nodes (16): cron.job, cron.job_run_details, public.can_manage_quote_scope(), pub
 
 ### Community 323 - "useExternalCategoriesQuery.ts"
 Cohesion: 0.09
-Nodes (22): Comando pronto para rodar (com bypass explícito para o Lovable), O que foi confirmado, O que isso faz e não faz, Por que não rodei sozinho, Proteção de branch em `main` — pendente de aprovação, Achado fora da etapa 17: busca usando dado de negócio hardcoded (não mock de teste), Fase 0 — Estabilizar (hoje, ordem obrigatória), Fase 1 — Governança do repositório (semana 1) (+14 more)
+Nodes (20): Comando pronto para rodar (com bypass explícito para o Lovable), O que foi confirmado, O que isso faz e não faz, Por que não rodei sozinho, Proteção de branch em `main` — pendente de aprovação, Achado fora da etapa 17: busca usando dado de negócio hardcoded (não mock de teste), Fase 0 — Estabilizar (hoje, ordem obrigatória), Fase 1 — Governança do repositório (semana 1) (+12 more)
 
 ### Community 324 - "role-policy.ts"
-Cohesion: 0.07
-Nodes (28): AdminUsuariosPage.tsx (etapa 17), auth-utils.ts (etapa 17), Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido, FE-011 — Contadores de pendência da sidebar nunca aparecem, O que faltava (auditoria) (+20 more)
+Cohesion: 0.10
+Nodes (22): AdminUsuariosPage.tsx (etapa 17), Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido, FE-011 — Contadores de pendência da sidebar nunca aparecem, O que faltava (auditoria), J2 Entrar e navegar por papel (+14 more)
 
 ### Community 325 - "artworkComparison.ts"
 Cohesion: 0.11
@@ -3944,8 +3980,8 @@ Cohesion: 0.14
 Nodes (25): autoTestStats(), AutoTestSummary(), countCredentialSources(), countOrZero(), countStaleSecrets(), CredentialSourceSummary(), deliveryStats(), fetchAutoTestSignals() (+17 more)
 
 ### Community 329 - "PrintAreasManager.tsx"
-Cohesion: 0.17
-Nodes (21): createPrintArea(), deletePrintArea(), fetchPrintAreas(), updatePrintArea(), FieldSetter, PrintAreaDetailsFields(), PrintAreaForm(), PrintAreaIdentityFields() (+13 more)
+Cohesion: 0.15
+Nodes (23): createPrintArea(), deletePrintArea(), updatePrintArea(), FieldSetter, PrintAreaDetailsFields(), PrintAreaForm(), PrintAreaIdentityFields(), Props (+15 more)
 
 ### Community 330 - "DatabaseIntegrityCard.tsx"
 Cohesion: 0.15
@@ -3956,20 +3992,20 @@ Cohesion: 0.14
 Nodes (25): CategoryList(), CategoryListProps, CategoryRow(), CategoryRowProps, classify(), ClientCategoryRadar(), ClientProducts(), ComparisonBars() (+17 more)
 
 ### Community 332 - "CartHeaderButton.tsx"
-Cohesion: 0.08
-Nodes (41): CartCompanyOption, fetchCartCompanyOptions(), fetchQuoteDirectoryCustomers(), CartCompanyPicker(), CartCompanyPickerProps, CompanyDirectoryList(), CompanyDirectoryListProps, DirectoryErrorNotice() (+33 more)
+Cohesion: 0.14
+Nodes (24): CARRINHO_DA_FLAG, CARRINHO_VAZIO, CartCount(), CartHeaderButton(), CartHeaderButtonConteudo(), CartItemPreview(), CartItemsPreview(), CartLogo() (+16 more)
 
 ### Community 333 - "MockupProductSelector.tsx"
-Cohesion: 0.24
-Nodes (13): EmptyProducts(), LoadingProducts(), MockupProductSelector(), MockupProductSelectorProps, ProductRow(), ProductSearchHeader(), ProductViewport(), ProductViewportProps (+5 more)
+Cohesion: 0.14
+Nodes (24): compareVariants(), firstImage(), formatStock(), LoadingProduct(), ProductLoaderAndColorSelector(), ProductNotFound(), Props, VariantColor() (+16 more)
 
 ### Community 334 - "QuantityPriceCalculator.tsx"
 Cohesion: 0.19
 Nodes (20): buildQuoteRow(), PricingCalc, Props, QuantityComparisonTable(), supportsColorConfig(), Props, TechniqueConfigCard(), fetchProductTechniques() (+12 more)
 
 ### Community 335 - "ProductListItem.tsx"
-Cohesion: 0.11
-Nodes (30): FilterPanel.tsx (etapa 17), GENDER_CONFIG, GenderBadge(), GenderBadgeProps, ListAction(), ListItemActions(), appendVariantQuoteParams(), colorFilterKey() (+22 more)
+Cohesion: 0.12
+Nodes (29): FilterPanel.tsx (etapa 17), GENDER_CONFIG, GenderBadge(), GenderBadgeProps, ListAction(), ListItemActions(), appendVariantQuoteParams(), colorFilterKey() (+21 more)
 
 ### Community 336 - "useKitStockForecast.ts"
 Cohesion: 0.13
@@ -3987,37 +4023,37 @@ Nodes (23): buildQuotePath(), formatPrice(), MATCH_TYPE_CONFIG, MatchActions(), 
 Cohesion: 0.14
 Nodes (25): CartSidebar(), useSellerCartsPage(), ActiveCart, ActiveCartHeader(), ActiveCartItems(), ActiveCartSidebar(), ActiveCartWorkspace(), CartCompanyIdentity() (+17 more)
 
-### Community 340 - "e2e-smoke-summary.mjs"
-Cohesion: 0.10
-Nodes (18): Tabelas, ANSI_ESCAPE_PATTERN, C, classify(), errorsOfRun, failed, finalLines, firstFailIdx (+10 more)
+### Community 340 - "useCatalogFiltering.ts"
+Cohesion: 0.16
+Nodes (20): SortOption, applyCatalogFilters(), CatalogFilterContext, CatalogFilteringOptions, colorGroupFilter(), colorMatchesGroup(), colorVariationFilter(), directCategoryFilter() (+12 more)
 
 ### Community 341 - "20260502143127_cebe731a-273c-4205-8836-c8819504e437.sql"
 Cohesion: 0.13
 Nodes (21): idx_coop_budgets_period, idx_cooperativas_active, idx_pa_budgets_pa, idx_pa_budgets_period, idx_pas_coop, idx_pas_responsavel, idx_profiles_cooperativa, idx_profiles_pa (+13 more)
 
 ### Community 342 - "indice.py"
-Cohesion: 0.13
-Nodes (14): comando(), consulta(), novo_pedido(), preparar(), _require_docker(), sql(), entry_file(), git() (+6 more)
+Cohesion: 0.24
+Nodes (8): entry_file(), git(), main(), _normaliza_nome(), parse_dt(), producer_health(), read_manifest(), _sem_acento()
 
-### Community 343 - "📝 4. GESTÃO DE ORÇAMENTOS (QUOTES)"
+### Community 343 - "QuoteBitrixSync.ts"
+Cohesion: 0.11
+Nodes (18): ADR-0011 — CRM nativo substitui o Bitrix24, Consequências, Contexto, Referências, Regras que o substituto mantém, Rollback, 4.1 CRUD de Orçamentos, 4.2 Kanban de Orçamentos (+10 more)
+
+### Community 344 - "GlobalCommandBar.tsx"
 Cohesion: 0.08
-Nodes (22): ADR-0011 — CRM nativo substitui o Bitrix24, Consequências, Contexto, Referências, Regras que o substituto mantém, Rollback, 4.1 CRUD de Orçamentos, 4.2 Kanban de Orçamentos (+14 more)
+Nodes (26): `src/components/command/GlobalCommandBar.tsx` + `commandActions.tsx` + `ThemeContext.tsx` (etapa 17, 6 → 0 erros), 7.7 O que de fato bloqueia merge — e os dois vermelhos que **não** bloqueiam (02/12, 15:40), A re-auditoria de 18/11: 16 dos 29 descartes estavam errados, Integrado na `main` em 24/11 (recuperação concluída), Não verificado nesta rodada, Re-auditoria de 24/11 — descartes medidos um a um (PR fechada por PR fechada), Re-auditoria dos descartes — anexo do ledger de recuperação, Recuperado nesta rodada (+18 more)
 
-### Community 344 - "CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente"
-Cohesion: 0.09
-Nodes (24): 8. Retorno, CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente, F-005 — Cinco botões sem handler em telas de verba, pedido e cadastro — clicar não faz nada, F-006 — Carteira do PA mostra "Saldo Disponível R$ 0,00" sem distinguir carregando, erro e verba não alocada, F-009 — Detalhe do pedido renderiza tela em branco quando o pedido não existe ou a consulta falha, F-010 — Fila de aprovações rejeita com prompt() nativo sem validar o motivo, e engole a mensagem de erro do banco, F-011 — Formulário de verba do /admin/verbas sem validação e com parseFloat que vira NaN, escondendo o motivo real da recusa do banco, F-013 — Nome do PA no painel de verba é extraído do nome do usuário por split de string, caindo em "Minha Agência" (+16 more)
-
-### Community 345 - "SellerDiscountLimitsAdminPage.tsx"
-Cohesion: 0.13
-Nodes (17): Auditoria do schema do catálogo (evidência), Descartados com evidência (equivalente superior na `main`), Lote `soltos` (ref `origin-arquivo/soltos-20261130`) — triagem definitiva, Pendências que este lote revelou (não são deste escopo), Varredura de `scripts/` nas refs arquivadas (53 arquivos ausentes na `main`), useSellerDiscountLimits(), AdminConexoesPage(), ExceededRequest (+9 more)
+### Community 345 - "AreaCard.tsx"
+Cohesion: 0.40
+Nodes (9): AreaCard(), AreaMetadata(), AreaName(), ColorCount(), ExistingLogo(), LogoFileInput(), NewLogo(), RemoveAreaButton() (+1 more)
 
 ### Community 346 - "QuickAddToQuote.tsx"
-Cohesion: 0.15
-Nodes (22): ProductCardActions.tsx (etapa 17), ActionButton(), ActionsToggle(), CompareAction(), ExpandedCardActions(), FavoriteAction(), ProductCardActions, ProductCardActionsProps (+14 more)
+Cohesion: 0.12
+Nodes (26): ProductCardActions.tsx (etapa 17), ListItemActionsProps, ActionButton(), ActionsToggle(), CompareAction(), ExpandedCardActions(), FavoriteAction(), ProductCardActions (+18 more)
 
-### Community 347 - "13 arquivos de teste — executados contra a `main`, 18/11/2026"
-Cohesion: 0.05
-Nodes (39): `useCatalogFiltering.ts` (etapa 17, 8 → 0 erros), 13 arquivos de teste — executados contra a `main`, 18/11/2026, 6 relatórios de execução, só nessa ref, Lacuna nova: a branch de produção pré-re-raiz, Os 6 restantes (conferidos em 19/11/2026), PR #176 — RECUPERAR, 6 Zonas de Inteligência, Arquitetura (+31 more)
+### Community 347 - "Business Intelligence (Ferramentas → BI)"
+Cohesion: 0.11
+Nodes (17): PR #176 — RECUPERAR, 6 Zonas de Inteligência, Arquitetura, Business Intelligence (Ferramentas → BI), Categorização (limitação atual), Como evoluir para `orders` (Fase futura), Fora de escopo (próximos sprints), Heatmap (Zona 5) — visual (+9 more)
 
 ### Community 348 - "userService.ts"
 Cohesion: 0.10
@@ -4028,8 +4064,8 @@ Cohesion: 0.15
 Nodes (13): E081 · Desenho do pop-up em quatro abas, E082 · Modo discreto, E083 · Cartões com ações claras, E084 · Radar em linha do tempo, E085 · Checklist COOPERA vivo, E086 · Botão "por que isso?", E087 · Alertas sem fadiga, E088 · Tour de boas-vindas (+5 more)
 
 ### Community 350 - "OnboardingTour.tsx"
-Cohesion: 0.14
-Nodes (23): Clamp do retângulo de destaque do Onboarding Tour ao viewport, centeredPosition(), clampPosition(), equivalentRoute(), focoEmNinguem(), focusablesInside(), normalizeRoute(), OnboardingTour (+15 more)
+Cohesion: 0.13
+Nodes (24): Clamp do retângulo de destaque do Onboarding Tour ao viewport, centeredPosition(), clampPosition(), equivalentRoute(), focoEmNinguem(), focusablesInside(), normalizeRoute(), OnboardingTour (+16 more)
 
 ### Community 351 - "auth.setup.ts"
 Cohesion: 0.09
@@ -4043,21 +4079,21 @@ Nodes (18): FocusContext, ALL_EXPANDED, loadInitial(), useZoneCollapse(), ALL_VI
 Cohesion: 0.07
 Nodes (27): Aplicação de migrations, Auditoria de RLS, Backup e Restauração, 🗄️ Banco de Dados, Bloqueio de Usuário, Cenário 1: Frontend Inacessível, Cenário 2: Edge Functions Falhando, Cenário 3: Banco de Dados Corrompido (+19 more)
 
-### Community 354 - "FavoritesSortBar.tsx"
-Cohesion: 0.39
-Nodes (7): FavoritesSortBar(), LABELS, PriceDropCount(), PriceDropFilter(), Props, shouldShowPriceDropChip(), SortMenu()
-
-### Community 355 - "external-db-aliases.ts"
+### Community 354 - "FavoritesViewHeader.tsx"
 Cohesion: 0.18
-Nodes (18): AliasResolution, filterBaseColumn(), isCustomizationPriceTablesAlias(), isTechniqueOptionsAlias(), isTechniqueTableAlias(), isTechniqueVarianteAlias(), mapPriceTableFiltersToExternal(), mapPriceTableOrderByToExternal() (+10 more)
+Nodes (18): ✅ Onda D — Polimento, DX & Entrega (2026-04-20), ExportFavoritesButton(), ExportOption(), FavoritesHeatmap(), FavoritesSort, FavoritesSortBar(), LABELS, PriceDropCount() (+10 more)
+
+### Community 355 - "orderDossierService.ts"
+Cohesion: 0.11
+Nodes (15): ARTWORK_DECISIONS, BUDGET_ENTRY_LABELS, DOSSIER_SOURCE_LABELS, DossierEvent, DossierSource, EventSource, loadActorNames(), LOADERS (+7 more)
 
 ### Community 356 - "BlogPostFormDialog.tsx"
 Cohesion: 0.13
 Nodes (23): BlocoDePublicacao(), BlogPostFormDialog(), BlogPostFormDialogProps, CampoDeTexto(), CAMPOS_DE_TEXTO, CamposDeTexto(), CATEGORIAS_DO_BLOG, ChaveDeTexto (+15 more)
 
-### Community 357 - "suppliers-manager/types.ts"
-Cohesion: 0.18
-Nodes (17): SupplierFormDialogProps, SinguSuppliersLoad, SupplierActions(), SupplierContact(), SupplierIdentity(), SupplierRow(), SupplierTable(), SupplierTableProps (+9 more)
+### Community 357 - "SupplierFormDialog.tsx"
+Cohesion: 0.15
+Nodes (23): booleanDefault(), carrierName(), cnpjLookupDisabled(), dialogTitle(), fieldNumber(), fieldText(), loadingIcon(), parseOptionalFloat() (+15 more)
 
 ### Community 358 - "TechniqueTable.tsx"
 Cohesion: 0.14
@@ -4077,7 +4113,7 @@ Nodes (21): Discount(), MinimumBadge(), PriceTableRow, PriceTiersTable(), PriceT
 
 ### Community 362 - "ref_utils"
 Cohesion: 0.02
-Nodes (79): fuse.js, EnhancedSpotlight, isSpotlightShortcut(), buildSpotlightItems(), SpotlightItem, Product, ProductSearchComboboxProps, FrequentlyBoughtTogetherCardProps (+71 more)
+Nodes (111): fuse.js, EnhancedSpotlight, isSpotlightShortcut(), buildSpotlightItems(), SpotlightItem, CompanyItem, Props, Product (+103 more)
 
 ### Community 363 - "QuoteBuilderSummaryColumn.tsx"
 Cohesion: 0.15
@@ -4087,9 +4123,9 @@ Nodes (24): apparentDiscount(), DiscountHints(), discountHintState(), freteDoRes
 Cohesion: 0.14
 Nodes (23): ComparedItem(), ComparisonDetails(), ComparisonRow(), DiffBadge(), DifferencesCard(), fetchQuoteDetail(), formatCurrency(), ItemsComparison() (+15 more)
 
-### Community 365 - "ReplenishmentProductGrid.tsx"
-Cohesion: 0.10
-Nodes (33): CardSelection(), CardSelectionProps, formatPrice(), hasPrice(), isActivationKey(), isRecent(), ReplenishmentCardProps, ReplenishmentGridCard (+25 more)
+### Community 365 - "CatalogContent.tsx"
+Cohesion: 0.06
+Nodes (60): @tanstack/react-virtual, CatalogBulkModals(), CatalogBulkModalsProps, Sel, buildSharedProps(), CatalogContent(), CatalogContentProps, CatalogEmptyState() (+52 more)
 
 ### Community 366 - "GeoBlockingManager.tsx"
 Cohesion: 0.14
@@ -4099,17 +4135,17 @@ Nodes (24): AddCountryDialog(), AllowedCountry, buildCountryForm(), COMMON_COUNT
 Cohesion: 0.14
 Nodes (23): DigestItem, DigestRow(), DigestsTable(), ExecutionLog(), ExecutionLogs(), LogItem, NotificationOmnichannelPanel(), OmnichannelData (+15 more)
 
-### Community 368 - "schema-detection.ts"
-Cohesion: 0.13
-Nodes (18): bumpStat(), ContractMismatchEntry, contractMismatches, detectPriceSchema(), FullSchemaStats, getContractMismatches(), getLegacyFieldsSeen(), getRecentMismatches() (+10 more)
+### Community 368 - "SmartSuggestions.tsx"
+Cohesion: 0.14
+Nodes (18): DEFAULT_SUGGESTED_FILTERS, findInlineSuggestions(), getSuggestedFilters(), INLINE_SUGGESTIONS, InlineSuggestions(), InlineSuggestionsProps, MOCK_SUGGESTIONS, SmartFilters() (+10 more)
 
 ### Community 369 - "adapters/index.ts"
-Cohesion: 0.18
-Nodes (23): adaptFaixaPrecoRow(), adaptFaixaPrecoRows(), adaptPrintAreaTechniqueRow(), adaptPrintAreaTechniqueRows(), adaptTabelaPrecoRow(), adaptTabelaPrecoRows(), adaptTecnicaRow(), adaptTecnicaRows() (+15 more)
+Cohesion: 0.17
+Nodes (24): adaptFaixaPrecoRow(), adaptFaixaPrecoRows(), adaptPrintAreaTechniqueRow(), adaptPrintAreaTechniqueRows(), adaptTabelaPrecoRow(), adaptTabelaPrecoRows(), adaptTecnicaRow(), adaptTecnicaRows() (+16 more)
 
 ### Community 370 - "QuoteBuilderPage.tsx"
-Cohesion: 0.15
-Nodes (25): E095 · Orçamento nascido da conversa, ActiveQuoteItem(), ClientAnalyticsLink(), CoachSlot(), EmptyItems(), isSelectedInfo(), montarRascunhoDoOrcamento(), numero() (+17 more)
+Cohesion: 0.16
+Nodes (24): ActiveQuoteItem(), ClientAnalyticsLink(), CoachSlot(), EmptyItems(), isSelectedInfo(), montarRascunhoDoOrcamento(), numero(), QuoteBuilderDialogs() (+16 more)
 
 ### Community 371 - "campaignService.ts"
 Cohesion: 0.08
@@ -4159,17 +4195,17 @@ Nodes (22): Defeito corrigido nesta sessão, Estado real conferido (18/12/2026),
 Cohesion: 0.11
 Nodes (26): Mergeadas fora da `main` (base colapsada), Método (repetível), O que continua aberto (e não é perda de trabalho), Os 20 com conteúdo próprio — veredito medido, Os 52 fora do ledger, Sonda de produção — as 65 funções referenciadas pelo front existem no ambiente, Terceira rodada — 26/11/2026: as PRs fechadas que nunca estiveram no `prs.md`, Três pendências que envelheceram (correção desta rodada) (+18 more)
 
-### Community 383 - "useMagicUpState.ts"
+### Community 383 - "AdminCooperativasPage.tsx"
 Cohesion: 0.19
-Nodes (18): MagicUpConfigPanel.tsx (etapa 17), ProductSearchCombobox(), arrayOrEmpty(), brandColorPromptLine(), BrandKitRow, buildFullPromptPreview(), campaignPayload(), clientPromptLine() (+10 more)
+Nodes (18): AdminCooperativasPage(), CooperativeContact(), CooperativeDraft, CooperativeForm(), CooperativeFormFields(), CooperativeRow(), CooperativesBody(), CooperativesCard() (+10 more)
 
-### Community 384 - "jspdf"
-Cohesion: 0.09
-Nodes (23): ADM-36 — Exportar dossiê do cliente em PDF desligado, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+15 more)
+### Community 384 - "ADM-36 — Exportar dossiê do cliente em PDF desligado"
+Cohesion: 0.20
+Nodes (9): ADM-36 — Exportar dossiê do cliente em PDF desligado, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 385 - "public.get_web_vitals_summary"
-Cohesion: 0.10
-Nodes (12): Step 2.5 - Transcribe video / audio files (only if video files detected), mockData.ts (etapa 17), Etapa 073 — Incluir log-login-attempt na allowlist de publicação e provar a correção em produção, #36, e um erro meu que vale registrar, Antes: a re-raiz não é perda, As 12 PRs mergeadas em branch intermediária, As 6 empilhadas de 19/11, As outras 6 (+4 more)
+### Community 385 - "CR-13 — Consulta sem limite, sem índice e em laço"
+Cohesion: 0.15
+Nodes (13): getUser(), CR-13 — Consulta sem limite, sem índice e em laço, F-086 — Painel do Gestor de Compras varre sicoob_orders sem índice: não há índice em created_at nem composto com cooperative_id/pa_id, e sicoob_approval_requests não tem índice em order_id nem status, F-087 — Dez índices têm o mesmo nome com definições diferentes e IF NOT EXISTS: o índice composto que a migration mais nova pretende criar nunca existe, F-089 — Vinte e seis pares de índices idênticos convivem nas mesmas tabelas; notifications carrega cinco índices sobrepostos em user_id, F-120 — Filtro dos 4 widgets do dashboard roda apenas sobre as páginas já baixadas: o vendedor vê resultado incompleto, F-121 — Ranking de "mais vendidos" baixa a tabela quote_items inteira, sem filtro e sem limite, em duas rotas de entrada do catálogo, F-122 — product_sku e created_at não têm índice em order_items/quote_items, as colunas por onde todo o histórico é filtrado (+5 more)
 
 ### Community 386 - "gerar-rotas.mjs"
 Cohesion: 0.16
@@ -4184,16 +4220,16 @@ Cohesion: 0.13
 Nodes (22): CampoDoCase(), CAMPOS, CorpoDoFormulario(), DefinicaoDeCampo, EstadoDoFormulario, Formulario, FORMULARIO_VAZIO, PortfolioItemFormDialog() (+14 more)
 
 ### Community 389 - "ErrorDetailsDialog.tsx"
-Cohesion: 0.17
-Nodes (22): DetailsContent(), DetailsDialogHeader(), DetailsSections(), ErrorDetailsDialog(), ErrorSummarySection(), fmtMs(), hasTimingData(), KV() (+14 more)
+Cohesion: 0.16
+Nodes (24): DetailsContent(), DetailsDialogHeader(), DetailsSections(), ErrorDetailsDialog(), ErrorSummarySection(), fmtMs(), hasTimingData(), KV() (+16 more)
 
-### Community 390 - "ProductMarketingSection.tsx"
-Cohesion: 0.26
-Nodes (11): CATEGORY_COLORS, CategoryHeader(), CategoryKey, CategoryOptions(), fetchAssignedTermIds(), MarketingCategory, MarketingCategoryGroup(), marketingOptionsState() (+3 more)
+### Community 390 - "Onda 2 — Fluxos principais quebrados"
+Cohesion: 0.06
+Nodes (32): 04 — Plano de correção em etapas, Backlog — fora das 300 etapas, Backlog prioritário — 20 achados que o levantamento classificou como Crítico/Alto, Como trabalhar, Etapa 037 — Recusar update_password, update_email e delete quando o usuário alvo é dev e quem chama não é dev, Etapa 038 — Remover os domínios da Lovable e o cdn.gpteng.co das três cópias da CSP, Etapa 039 — Fechar os buckets qa-evidences e personalization-images-secondary e trocar as policies anônimas de leitura, Etapa 040 — Registrar a data de consentimento da newsletter em coluna própria, sem fabricar consentimento antigo (+24 more)
 
 ### Community 391 - "BackButton.tsx"
-Cohesion: 0.11
-Nodes (25): UX Onda 1 e 2: guardas de navegação (bloqueio central de saída com alterações não salvas), confirmação unificada (fim do confirm() nativo) e restauração de scroll / histórico de navegação, BackButton, BackButtonContent(), BackButtonContentProps, BackButtonView(), BackButtonViewProps, CRITICAL_PATHS, entranceAnimation() (+17 more)
+Cohesion: 0.14
+Nodes (21): BackButton, BackButtonContent(), BackButtonContentProps, BackButtonView(), BackButtonViewProps, CRITICAL_PATHS, entranceAnimation(), getParentLabel() (+13 more)
 
 ### Community 392 - "PersonalizationConfig.tsx"
 Cohesion: 0.15
@@ -4223,21 +4259,21 @@ Nodes (10): aaa_guard_quote_governance_write, aaa_guard_quote_item_content_write
 Cohesion: 0.10
 Nodes (12): ArrowHarness(), buildVariations(), expectActiveElementFocusVisible(), expectAllCardsFocusVisible(), expectAllWinnerButtonsFocusVisible(), expectFocusVisible(), FOCUS_VISIBLE_BASE_CLASSES, FOCUS_VISIBLE_FULL_CLASSES (+4 more)
 
-### Community 399 - "Onda 2 — Fundação (tokens) (15)"
+### Community 399 - "PLANO-150.md"
 Cohesion: 0.06
-Nodes (31): Backlog além das 150 (589), E059 — Criar os nomes de texto do padrão na configuração, E060 — Reduzir os cantos arredondados a 4, 12 e 14 px na configuração, E061 — Reduzir as sombras a três níveis na configuração, E062 — Ligar as camadas `--z-*` do tema na configuração, E063 — Criar a largura de página única (max-w-page), E064 — Escurecer o token muted-foreground do tema claro, E065 — Clarear o primary no tema escuro (+23 more)
+Nodes (31): Backlog além das 150 (589), E074 — Tirar a fonte Inter do carregamento e usar uma só letra nos temas, E075 — Tirar os pesos 550, 650 e 750 do tema claro, E076 — Remover o peso 450 imposto a todo p, span, label, td, th e li, E077 — Fixar os títulos sem tamanho definido em 24, 18, 16 e 14 px, E078 — Tirar a entrelinha de 1,625 imposta a todo p, span e div, E079 — Fazer o CardTitle nascer com 16 px, o tamanho de título de cartão, E124 — Usar uma só tela de "link indisponível" em todas as páginas enviadas ao cliente (+23 more)
 
 ### Community 400 - "PreflightPage.tsx"
 Cohesion: 0.14
 Nodes (20): Remedição 2026-12-17 (verificação própria), FixedUsersSeedCard(), Lista(), projetoAtual(), Relatorio(), CheckItem(), EMPTY_PREFLIGHT, LastCheck() (+12 more)
 
-### Community 401 - "ProtectedRoute.tsx"
-Cohesion: 0.12
-Nodes (19): ADM-21 — Central de segurança da própria conta inacessível para usuários comuns, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+11 more)
+### Community 401 - "ProductImageGallery.tsx"
+Cohesion: 0.17
+Nodes (16): AltTextPopover(), ImageBulkToolbar(), Props, SelectedImageActions(), ImageGrid(), getSeoScore(), ImageStatsBar(), GalleryControls() (+8 more)
 
 ### Community 402 - "ProductPriceSimulator.tsx"
-Cohesion: 0.07
-Nodes (33): Estado final, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-120 — Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados, O que falta (auditoria) (+25 more)
+Cohesion: 0.11
+Nodes (23): Estado final, Estado final, PrecoIndisponivelAlert(), EngravingStep(), EngravingStepProps, ProductPriceSimulator(), ProductPriceSimulatorProps, ProductStep() (+15 more)
 
 ### Community 403 - "KitTemplatesMetricsPage.tsx"
 Cohesion: 0.11
@@ -4245,7 +4281,7 @@ Nodes (21): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Es
 
 ### Community 404 - "useAutoSave.ts"
 Cohesion: 0.17
-Nodes (22): Estado real conferido, AUTOSAVE_ID_DOCUMENTO, AutoSaveOptions, descartarRascunho(), DraftPersistenceArgs, ehEnvelopeDeVersaoFutura(), ehEnvelopeVersionado(), ehObjeto() (+14 more)
+Nodes (21): AUTOSAVE_ID_DOCUMENTO, AutoSaveOptions, descartarRascunho(), DraftPersistenceArgs, ehEnvelopeDeVersaoFutura(), ehEnvelopeVersionado(), ehObjeto(), estadoDoEnvelope() (+13 more)
 
 ### Community 405 - "check-live-api-inventory.mjs"
 Cohesion: 0.16
@@ -4260,8 +4296,8 @@ Cohesion: 0.16
 Nodes (23): `src/lib/navigation/filter-dev-only-items.ts`, canRenderItem(), CollapsedTooltip(), ExpandedGroup(), ExpandedGroupItems(), GroupItems(), hasDeclaredAccess(), HasPermission (+15 more)
 
 ### Community 408 - "useFavoriteQuickAdd.ts"
-Cohesion: 0.27
-Nodes (11): useCatalogState.ts (etapa 17), FavoriteClickOptions, FavoriteDecision, handleAddFailure(), handleRemoveFailure(), membershipMap(), normalizedFavoriteOptions(), persistFavorite() (+3 more)
+Cohesion: 0.31
+Nodes (10): FavoriteClickOptions, FavoriteDecision, handleAddFailure(), handleRemoveFailure(), membershipMap(), normalizedFavoriteOptions(), persistFavorite(), preferredListId() (+2 more)
 
 ### Community 409 - "MicroInteractions.tsx"
 Cohesion: 0.11
@@ -4271,17 +4307,17 @@ Nodes (10): AnimatedCounterProps, dotColors, dotSizes, FadeInViewProps, HoverCar
 Cohesion: 0.09
 Nodes (23): devDependencies, autoprefixer, axe-core, braces, eslint-plugin-clean-code, eslint-plugin-sonarjs, marked, pdf-parse (+15 more)
 
-### Community 411 - "CatalogContent.tsx"
-Cohesion: 0.15
-Nodes (21): @tanstack/react-virtual, CatalogBulkModals(), CatalogBulkModalsProps, Sel, buildSharedProps(), CatalogContent(), CatalogContentProps, CatalogEmptyState() (+13 more)
+### Community 411 - "useMagicUpGeneration.ts"
+Cohesion: 0.19
+Nodes (20): buildGenerationPayload(), GeneratedImageResponse, generateVariation(), GenerationDeps, generationRequestBody(), generationSubject(), logoFields(), saveGeneration() (+12 more)
 
 ### Community 412 - "private-storage.ts"
-Cohesion: 0.16
-Nodes (18): Etapa 020 — Passar a ler as evidências de QA por URL assinada e validar tipo e tamanho no upload, Etapa 147 — Fechar o bucket qa-evidences (public=false, leitura so para supervisor ou acima) e trocar getPublicUrl por URL assinada na tela, canonicalPrivateStorageValue(), createPrivateStorageReference(), createPrivateStorageUrl(), inFlightSignatures, isPrivateStorageUrl(), locationFromStorageUrl() (+10 more)
+Cohesion: 0.19
+Nodes (16): Etapa 147 — Fechar o bucket qa-evidences (public=false, leitura so para supervisor ou acima) e trocar getPublicUrl por URL assinada na tela, canonicalPrivateStorageValue(), createPrivateStorageReference(), createPrivateStorageUrl(), inFlightSignatures, isPrivateStorageUrl(), locationFromStorageUrl(), parsePrivateStorageReference() (+8 more)
 
 ### Community 413 - "ProductKitComponentsSection.tsx"
-Cohesion: 0.15
-Nodes (23): createComponent(), deleteComponent(), fetchKitComponents(), updateComponent(), ComponentForm(), Props, ComponentDisplay(), ComponentFlags() (+15 more)
+Cohesion: 0.17
+Nodes (21): createComponent(), deleteComponent(), fetchKitComponents(), fetchPrintAreas(), updateComponent(), ComponentForm(), Props, ComponentDisplay() (+13 more)
 
 ### Community 414 - "StockFilterToolbar.tsx"
 Cohesion: 0.13
@@ -4311,21 +4347,25 @@ Nodes (23): idx_favorite_items_list, idx_favorite_items_product, idx_favorite_it
 Cohesion: 0.12
 Nodes (13): public.quote_approval_tokens, public.quote_history, public.quote_item_personalizations, public.quote_items, public.quotes, public.request_rate_limits, tr_log_quote_status_change, trg_generate_secure_approval_token (+5 more)
 
-### Community 421 - "AdminRoute.tsx"
-Cohesion: 0.14
-Nodes (19): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-014 — "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md`, O que falta (auditoria), Raio de impacto (+11 more)
+### Community 421 - "ProtectedRoute.tsx"
+Cohesion: 0.12
+Nodes (19): ADM-21 — Central de segurança da própria conta inacessível para usuários comuns, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+11 more)
 
 ### Community 422 - "pricing.service.ts"
 Cohesion: 0.20
 Nodes (23): pricing.service.ts (etapa 17), Etapa 186 — Apagar o servico de preco orfao de 350 linhas e as duas reexportacoes que o mantem vivo, calculateSavings(), BatchPricingRequest, BatchPricingResponse, calculateBatchPricing(), calculatePriceFromTable(), calculatePricing() (+15 more)
 
 ### Community 423 - "proposalPdfReactGenerator.ts"
-Cohesion: 0.29
-Nodes (10): CanvasRenderer, capturePages(), generateProposalPDFv2(), getHtml2Canvas(), getJsPDF(), PdfDocument, PdfOptions, renderProposal() (+2 more)
+Cohesion: 0.12
+Nodes (16): QuoteActionHandlers.ts (etapa 17), formatCNPJ(), CanvasRenderer, capturePages(), downloadPDF(), generateProposalPDFv2(), getHtml2Canvas(), getJsPDF() (+8 more)
+
+### Community 424 - "ramoAtividadeService"
+Cohesion: 0.16
+Nodes (3): SegmentoCheckbox.tsx (etapa 17), ramoAtividadeService, SegmentoComplete
 
 ### Community 425 - "useClientsPortfolioKpis.ts"
-Cohesion: 0.19
-Nodes (18): As branches liberadas para exclusão, com a prova, `claude/project-workflows-analysis-5n6hva` — liberada: NÃO, `computador_local` — liberada: sim, As 3 sem PR — o buraco que a classificação por PR não cobria, clientesComHistoricoAnterior(), clientesDe(), ClientsPortfolioKpis, fetchClientsPortfolioKpis() (+10 more)
+Cohesion: 0.13
+Nodes (23): As branches liberadas para exclusão, com a prova, `claude/project-workflows-analysis-5n6hva` — liberada: NÃO, `computador_local` — liberada: sim, As 3 sem PR — o buraco que a classificação por PR não cobria, Classificação por estado de PR, Conferência byte a byte: os 243 caminhos ausentes da `main`, Oitava varredura: as 62 refs restantes, uma a uma (19/11/2026), Por que contagem de commit não serve para as refs antigas (+15 more)
 
 ### Community 426 - "system-features.ts"
 Cohesion: 0.11
@@ -4335,33 +4375,33 @@ Nodes (20): ADM-19 — Feature flags do sistema sem efeito, Camadas afetadas, Cr
 Cohesion: 0.10
 Nodes (19): Estado final, Estado real conferido (18/12/2026), Evidencia verificada, FE-187 — Painel de historico do orcamento apresentava falha de rede como "sem historico", O que foi feito, Proximo passo conhecido, fora deste escopo, Branches cujo conteúdo era só teste para módulo removido, Caso de segurança verificado byte a byte (+11 more)
 
-### Community 428 - "QA-01 — Gate de cobertura de 80% restrito a 9 arquivos"
-Cohesion: 0.22
-Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado real conferido, O que falta (auditoria), QA-01 — Gate de cobertura de 80% restrito a 9 arquivos, Raio de impacto, Regras de negocio
+### Community 428 - "reorderIdempotency.ts"
+Cohesion: 0.52
+Nodes (6): beginReorderIntent(), completeReorderIntent(), memoryKeys, persist(), readPersisted(), storageKey()
 
 ### Community 429 - "ArtFileUpload.tsx"
-Cohesion: 0.10
-Nodes (23): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que continua sendo limite conhecido, Raio de impacto, Regras de negocio (+15 more)
+Cohesion: 0.11
+Nodes (22): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que continua sendo limite conhecido, Raio de impacto, Regras de negocio (+14 more)
 
 ### Community 430 - "EnrichedOrdersTimeline.tsx"
 Cohesion: 0.14
 Nodes (22): BIBriefingMode(), BriefingContextSource, BriefingSourcesStatus(), buildBriefingHistoryDetail(), fmtBRL(), Props, resolveBriefingContext(), BIDataSourceBadge() (+14 more)
 
 ### Community 431 - "KitTemplatePreviewDialog.tsx"
-Cohesion: 0.19
-Nodes (13): Frontend, BoxPreview(), KitTemplatePreviewDialog(), Props, TemplateBox, TemplateFooter(), TemplateHeader(), TemplateItem (+5 more)
+Cohesion: 0.14
+Nodes (17): Frontend, Kit Library — Banco duplo (Meus Kits + Sugeridos), Pontos de atenção, Skeletons & UX, KitCardSkeleton(), KitCardSkeletonGrid(), BoxPreview(), KitTemplatePreviewDialog() (+9 more)
 
 ### Community 432 - "CrmDealDialog.tsx"
-Cohesion: 0.14
-Nodes (18): `contexto` — branch do bot, Deleção de branch, `tmp/p1105` — o que voltou e o que ficou para trás, Veredito — branches remotas sem PR (23/12/2026), CrmDealDialog(), DealFields(), FieldSetter, buildCrmDealPayload() (+10 more)
-
-### Community 433 - "15-favorites-spa-navigation.spec.ts"
 Cohesion: 0.10
-Nodes (12): getToggleButton(), gotoOrSkip(), toggleZoneWithKeyboard(), ZoneId, ZONES, addFirstProductToCart(), ensureActiveCart(), firstCatalogCard() (+4 more)
+Nodes (26): Decisão, `contexto` — branch do bot, Deleção de branch, `tmp/p1105` — o que voltou e o que ficou para trás, Veredito — branches remotas sem PR (23/12/2026), CrmDealDialog(), DealFields(), FieldSetter (+18 more)
+
+### Community 433 - "immutableCache.ts"
+Cohesion: 0.14
+Nodes (17): CacheEntry, Entity, fetchReferenceRecords(), getCachedByIds(), getFresh(), INFLIGHT, INFLIGHT_BY_ID, loadMissingRecords() (+9 more)
 
 ### Community 434 - "Pendências de CI — adm01-debug/Brindes_Sicoob_V2"
-Cohesion: 0.09
-Nodes (21): Gap 1 — CRÍTICO: Migration `20261022120000` ausente de `supabase_migrations.schema_migrations`, Gap 2 — MÉDIO: `e2e_cleanup_check_rate_limit` com `search_path` incompleto, Gap 3 — MÉDIO: `relforcerowsecurity = false` em `e2e_cleanup_rate_limit`, Gaps de banco de dados identificados em auditoria (2026-10-22), Inventário completo de falhas — main (status=failure, consultado em 2026-10-22 19:30 UTC), Parte 1 — Testes vitest (authz + RLS) ✅ Resolvido, Parte 2 — Smoke gate Playwright ⚠️ Externo, Pendências de CI — adm01-debug/Brindes_Sicoob_V2 (+13 more)
+Cohesion: 0.07
+Nodes (26): Atualização de 2026-10-31 — estado observado na `main`, Dependências e scanners, Gap 1 — CRÍTICO: Migration `20261022120000` ausente de `supabase_migrations.schema_migrations`, Gap 2 — MÉDIO: `e2e_cleanup_check_rate_limit` com `search_path` incompleto, Gap 3 — MÉDIO: `relforcerowsecurity = false` em `e2e_cleanup_rate_limit`, Gaps de banco de dados identificados em auditoria (2026-10-22), Inventário completo de falhas — main (status=failure, consultado em 2026-10-22 19:30 UTC), Migration ledger drift: causa não identificada com evidência suficiente (+18 more)
 
 ### Community 435 - "ConnectionsIncidentStrip.tsx"
 Cohesion: 0.15
@@ -4404,24 +4444,24 @@ Cohesion: 0.15
 Nodes (21): buildNotifications(), newProductNotification(), NotificationCounts, NotificationItem, NotificationRow(), NotificationsPanel(), NotificationTabs(), NotificationTrigger (+13 more)
 
 ### Community 445 - "ProposalProductTable.tsx"
-Cohesion: 0.13
-Nodes (22): logoCache, logoPromises, LogoWithTransparentBg(), processLogoTransparent(), Props, ProposalHeader(), Props, colorDescription() (+14 more)
+Cohesion: 0.15
+Nodes (20): logoCache, logoPromises, LogoWithTransparentBg(), processLogoTransparent(), Props, colorDescription(), dimensionDescription(), fmt() (+12 more)
 
 ### Community 446 - "ProductPersonalizationRules.tsx"
 Cohesion: 0.15
 Nodes (21): ComponentInfo, ComponentRules(), CustomizationLocationRecord, CustomizationOptionRecord, CustomizationOptionsResponse, exportRules(), fetchCustomizationComponents(), LocationCard() (+13 more)
 
-### Community 447 - "hub-notificacoes-edge.test.ts"
-Cohesion: 0.15
-Nodes (11): CACHE_CANAIS_MS, canalAtivoNoCatalogo(), CanalCatalogo, carregarCatalogoDeCanais(), ClienteCanais, limparCacheDeCanais(), LinhaCanal, limparCacheDeModelos() (+3 more)
+### Community 447 - "useProducts.ts"
+Cohesion: 0.30
+Nodes (10): applyProductFilters(), compareSearchRelevance(), filterByCategory(), filterByMaximumPrice(), filterByMinimumPrice(), matchesCategory(), shouldRetryCatalog(), sortProductsBySearch() (+2 more)
 
 ### Community 448 - "personalization/selectors.ts"
 Cohesion: 0.15
 Nodes (13): activeScore(), calculateTableScore(), colorScore(), compareColorCapacity(), dimensionScore(), filterByDimensions(), filterByTechniqueCode(), filterByTechniqueName() (+5 more)
 
 ### Community 449 - "product-search.ts"
-Cohesion: 0.18
-Nodes (20): BucketName, classifyProducts(), codeIncludes(), codeMatchesStart(), combineBuckets(), dedupeById(), DEFAULT_FUSE_OPTIONS, emptyBuckets() (+12 more)
+Cohesion: 0.16
+Nodes (22): useGlobalSearch.ts (etapa 17), BucketName, classifyProducts(), codeIncludes(), codeMatchesStart(), combineBuckets(), dedupeById(), DEFAULT_FUSE_OPTIONS (+14 more)
 
 ### Community 450 - "20260108014732_22444765-aa2c-47b2-afb4-f942541d622d.sql"
 Cohesion: 0.18
@@ -4451,17 +4491,17 @@ Nodes (19): ✅ ARIA Labels, Atalhos de Teclado, Checklist, ✅ Contraste de Cor
 Cohesion: 0.38
 Nodes (9): buildBudgetMetrics(), buildCompetenceError(), getConsumptionPercentage(), getPlannedBudget(), getRemainingBudget(), PaBudget, PaBudgetCompetence, resolvePaBudgetCompetence() (+1 more)
 
-### Community 457 - "AUDITORIA.md"
-Cohesion: 0.10
-Nodes (19): 1. Resumo para o dono, 4. Espaços vazios e quebras, 6. Cobertura, 8. Não verificado, Administração: cadastros e acesso (31 telas), Administração: técnica e qualidade (31 telas), AUDITORIA DE REFINAMENTO DE DESIGN — Brindes Sicoob V2, Carrinhos, kits, simulador e mockup (12 telas) (+11 more)
+### Community 457 - "4. Espaços vazios e quebras"
+Cohesion: 0.22
+Nodes (9): 4. Espaços vazios e quebras, Administração: cadastros e acesso (31 telas), Administração: técnica e qualidade (31 telas), Carrinhos, kits, simulador e mockup (12 telas), Home, painel, pedidos, clientes e conta (17 telas), Login e páginas públicas (21 telas), Loja, catálogo e produto (18 telas), Orçamentos (11 telas) (+1 more)
 
 ### Community 458 - "simulator-wizard.ts"
 Cohesion: 0.12
 Nodes (20): simulator-wizard.ts (etapa 17), useSimulatorWizard.ts (etapa 17), AvailableTechnique, canNavigateToStep(), EngravingLocation, EngravingSpecs, getNextStep(), getPreviousStep() (+12 more)
 
-### Community 459 - "QuoteApprovalCard.tsx"
-Cohesion: 0.12
-Nodes (17): Camadas afetadas, Criterio de aceite, Dependencias, EDG-29 — Aprovação pública descarta a observação do cliente, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+9 more)
+### Community 459 - "MagicUpBrandSafetyChecklist.tsx"
+Cohesion: 0.20
+Nodes (15): MagicUpBrandKitPanel(), MagicUpBrandKitPanelProps, parseWordList(), BrandSafetyCheck, buildBrandSafetyChecks(), hasBrandGuidelines(), hasBrandTerms(), hasInstitutionalColors() (+7 more)
 
 ### Community 460 - "ActiveIpsList.tsx"
 Cohesion: 0.20
@@ -4471,9 +4511,9 @@ Nodes (16): ActiveIpsFilters(), ActiveIpsList(), ActiveIpsTable(), extendIp(), F
 Cohesion: 0.15
 Nodes (18): Etapa 194 — Limpar o cache do React Query no logout e no estado anônimo do AuthContext, ACCESS_ENDED_MESSAGES, AuthContext, AuthContextType, AuthProvider(), AuthStateDependencies, ClientLogger, closeRevokedLocalSession() (+10 more)
 
-### Community 462 - "OrderInvoicesTab.tsx"
-Cohesion: 0.23
-Nodes (12): `src/components/orders/InvoicePaymentPanel.tsx` — **obsoleto, não recuperar**, Varredura mecânica das 93 refs — e o que ela encontrou, Componentes React sem consumidor (25), OrderInvoicesManager(), Invoice, InvoiceCard(), InvoiceList(), OrderInvoicesTab() (+4 more)
+### Community 462 - "Cobertura das refs — toda branch remota contabilizada"
+Cohesion: 0.08
+Nodes (24): #36, e um erro meu que vale registrar, #92 e #93: `md-to-pdf`, Antes: a re-raiz não é perda, As 12 PRs mergeadas em branch intermediária, As 25 PRs fechadas que não tinham veredito — medidas, não presumidas, As 6 empilhadas de 19/11, As de grupo, As outras 6 (+16 more)
 
 ### Community 463 - "PublicFavoriteListPage.tsx"
 Cohesion: 0.13
@@ -4487,13 +4527,13 @@ Nodes (20): DeliveryError(), DeliveryLog, DeliveryLogs(), IncidentData, Incident
 Cohesion: 0.19
 Nodes (20): isLightColor(), ProductVariant, ProductVariantsSection(), ProductVariantsSectionProps, StockBadge(), SwatchButton(), swatchStyle(), textOrEmpty() (+12 more)
 
-### Community 466 - "CartUtilComponents.tsx"
-Cohesion: 0.15
-Nodes (14): CompareCartsDialog(), LoadTemplateDialog(), SaveTemplateDialog(), exportCartToCSV(), shareCartLink(), MobileSummarySheet(), actionHistoryMap, ActionHistoryPanel() (+6 more)
+### Community 466 - "SimuladorWizard.tsx"
+Cohesion: 0.13
+Nodes (18): O que falta (auditoria), ActiveFiltersBar(), ActiveFiltersBarProps, FilterChip(), FilterChipProps, SavedFilter, SavedFilters(), SavedFiltersProps (+10 more)
 
 ### Community 467 - "ExportFavoritesButton.tsx"
-Cohesion: 0.16
-Nodes (21): csvEscape(), csvRow(), downloadBlob(), drawPdfCard(), drawPdfHeader(), drawPdfImage(), exportCsv(), ExportFormat (+13 more)
+Cohesion: 0.17
+Nodes (20): csvEscape(), csvRow(), downloadBlob(), drawPdfCard(), drawPdfHeader(), drawPdfImage(), exportCsv(), ExportFormat (+12 more)
 
 ### Community 468 - "ProductRankingSearch.tsx"
 Cohesion: 0.16
@@ -4516,16 +4556,16 @@ Cohesion: 0.14
 Nodes (17): db, DbResult, IncidentsDb, IncidentsSelectChain, invalidateIncidentViews(), orderIncidentsKeys, orderItemOutcomesKeys, OutcomesDb (+9 more)
 
 ### Community 473 - "stockFetcher.ts"
-Cohesion: 0.10
-Nodes (36): Bug de produção revelado pelo QA-02, AlertBase, generateStockAlerts(), predictedAlert(), STATUS_ALERTS, statusAlert(), variantAlerts(), addProductStockFallback() (+28 more)
+Cohesion: 0.19
+Nodes (19): addProductStockFallback(), BridgePage, buildFutureEntries(), buildProductSummary(), buildProductVariants(), buildVariantStock(), countLabel(), ExternalProductWithVariants (+11 more)
 
 ### Community 474 - "useConnectionTester.ts"
 Cohesion: 0.15
 Nodes (18): Args, inferLegacyErrorKind(), TestDetails, useConnectionTestDetails(), ConnectionType, ErrorKind, normalizeTestResult(), reportTestResult() (+10 more)
 
-### Community 475 - "immutableCache.ts"
-Cohesion: 0.14
-Nodes (17): CacheEntry, Entity, fetchReferenceRecords(), getCachedByIds(), getFresh(), INFLIGHT, INFLIGHT_BY_ID, loadMissingRecords() (+9 more)
+### Community 475 - "Top-10 Queries Auditadas"
+Cohesion: 0.12
+Nodes (15): 10. `useClientHistory` — cliente 360°, 1. `useExternalProducts` — listagem paginada, 2. `useProductDetail` — produto + variants + images, 3. `useQuotesList` — kanban de orçamentos, 4. `useNotifications` — polling 30s, 5. `useStockAlerts` — header indicator, 6. `useSupplierStats`, 7. `useCategoryTree` — sidebar (+7 more)
 
 ### Community 476 - "validators.ts"
 Cohesion: 0.20
@@ -4539,45 +4579,45 @@ Nodes (20): calculateMatchScore(), categoryScore(), COMPLEMENTARY_PAIRS, complem
 Cohesion: 0.15
 Nodes (10): public.approve_sicoob_order(), public.create_sicoob_approval_delegation(), public.reject_sicoob_order(), public.revoke_sicoob_approval_delegation(), public.sicoob_actor_has_active_approval_delegation(), public.sicoob_approval_delegations, sicoob_approval_delegations_delegate_active_idx, sicoob_approval_delegations_delegator_idx (+2 more)
 
-### Community 479 - "external-db-bridge-telemetry.test.ts"
-Cohesion: 0.10
-Nodes (8): CacheEntry, COMPANY_TABLES, PRODUCT_TABLES, PRODUCT_VIEWS, referenceCache, ResourceGroup, SYSTEM_TABLES, TelemetryMeta
+### Community 479 - "check-eslint-baseline.mjs"
+Cohesion: 0.13
+Nodes (17): base, BASELINE_PATH, changedSourceFiles(), compareCounts(), currentGlobal, currentReport, execution, improvementTotal (+9 more)
 
 ### Community 481 - "Production Hardening Baseline"
-Cohesion: 0.15
-Nodes (14): Itens não aplicados (decisão arquitetural), Onda 1 — Crítico ✅, Onda 2 — Alto ✅, Onda 3 — Médio ✅, Onda 6 — Polimento Final ✅, Onda 7 — Defesa em Profundidade ✅, Production Hardening Baseline, Wire-ups pós-deploy (+6 more)
+Cohesion: 0.20
+Nodes (9): Itens não aplicados (decisão arquitetural), Onda 1 — Crítico ✅, Onda 2 — Alto ✅, Onda 3 — Médio ✅, Onda 5 — Operacional 10/10 ✅, Onda 6 — Polimento Final ✅, Production Hardening Baseline, Wire-ups pós-deploy (+1 more)
 
 ### Community 482 - "📡 Documentação de APIs - Gifts Store"
 Cohesion: 0.10
 Nodes (17): 1. **ai-recommendations**, 2. **bitrix-sync**, 3. **expert-chat**, 4. **quote-approval**, Autenticação, Códigos de Erro, 📡 Documentação de APIs - Gifts Store, Edge Functions (+9 more)
 
 ### Community 483 - "3. Inventário e linha de base"
-Cohesion: 0.10
-Nodes (20): 3. Inventário e linha de base, Capitalização, Como foi medido, Contraste por token, Cores fora do sistema, Datas, Erros e escrita, Inglês em tela (+12 more)
+Cohesion: 0.08
+Nodes (26): 1. Componentes base × estados, 2. Telas de tarefa frequente, 3. Inventário e linha de base, 4. Botão assíncrono sem estado de envio: onde mais concentra, 5. Consultas que engolem ou ignoram o erro, Capitalização, Como foi medido, Contraste por token (+18 more)
 
 ### Community 484 - "GlobalSearchIdleState.tsx"
 Cohesion: 0.20
 Nodes (19): GlobalSearchPalette.tsx (etapa 17), ContextSuggestion, ContextSuggestionButton(), ContextualSection(), GlobalSearchIdleState(), GlobalSearchIdleStateProps, NavAction, NavCard() (+11 more)
 
-### Community 485 - "ConnectionsPulseBar.tsx"
-Cohesion: 0.21
-Nodes (15): ConnectionsPulseBar(), MiniKpi(), MiniKpiProps, PulseData, PulseKpis(), PulseStatus(), pulseTones(), pulseValues() (+7 more)
+### Community 485 - "HeaderSeveritySummary.tsx"
+Cohesion: 0.22
+Nodes (13): ActivePulse(), buildSeverityPills(), HeaderSeveritySummary(), LEVEL_NAME, pillAria(), PillCounter(), PillDef, severityCounts() (+5 more)
 
-### Community 486 - "QuoteOrderBadge.tsx"
+### Community 486 - "FE-001 — Detalhe do orçamento reduzido; página completa sem acesso"
 Cohesion: 0.10
-Nodes (21): 1. Gerente PA (GP) — conta `qa+gerente@sicoob.test`, TC-GP-01: Configurar Notificações, TC-GP-02: Criar Pedido Normal, TC-GP-03: Criar Pedido Acima da Verba, `src/pages/QuoteDetailPage.tsx`, Detalhe `/orcamentos/:id`, Follow-up automático, Funil & Analytics (+13 more)
+Nodes (20): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-001 — Detalhe do orçamento reduzido; página completa sem acesso, O que falta (auditoria), Raio de impacto (+12 more)
 
 ### Community 487 - "product-mapper.ts"
-Cohesion: 0.19
-Nodes (19): Corrigido nesta entrega, ProductBadgeFlags, bestsellerVigente(), firstTruthyOr(), getStockStatus(), KitComponent, mapKitComponent(), mapPromobrindToProduct() (+11 more)
+Cohesion: 0.17
+Nodes (21): `useCatalogFiltering.ts` (etapa 17, 8 → 0 erros), Corrigido nesta entrega, Invariantes, bestsellerVigente(), firstTruthyOr(), getStockStatus(), KitComponent, mapKitComponent() (+13 more)
 
 ### Community 488 - "useFreightTable.ts"
-Cohesion: 0.11
-Nodes (16): Camadas afetadas, Criterio de aceite, Estado final, PLB-09 — Frete por destino (tabela fixa), Regras de negocio, FreightMethodTable(), FreightTableEditor(), DEFAULT_FREIGHT_TABLE (+8 more)
+Cohesion: 0.20
+Nodes (9): DEFAULT_FREIGHT_TABLE, FREIGHT_SETTINGS_KEY, FreightBand, FreightMethod, FreightTable, isValidBands(), METHODS, parseFreightTable() (+1 more)
 
-### Community 489 - "whitelabel-comparison.ts"
-Cohesion: 0.14
-Nodes (16): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLC-53 — Módulo white-label de comparação sem importador, Raio de impacto (+8 more)
+### Community 489 - "jspdf"
+Cohesion: 0.11
+Nodes (21): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLC-53 — Módulo white-label de comparação sem importador, Raio de impacto (+13 more)
 
 ### Community 490 - "Bloco 10 — Produção e expansão"
 Cohesion: 0.18
@@ -4587,17 +4627,17 @@ Nodes (11): Bloco 10 — Produção e expansão, E091 — Ensaiar a compra integ
 Cohesion: 0.18
 Nodes (11): Fase 08 — Arte, documentos e integrações, T071 — Consolidar marca e ativos institucionais, T072 — Vincular arte à identidade e versão do item, T073 — Completar prova técnica e decisão de arte, T074 — Fortalecer ingestão e quarentena documental, T075 — Configurar e homologar scanner real, T076 — Fechar retenção, revogação e recuperação de anexos, T077 — Reconciliar arte, exportações e dossiê (+3 more)
 
-### Community 492 - "cooperativaBudgetService.ts"
-Cohesion: 0.24
-Nodes (8): Etapa 197 — Dar chave de cache própria a cada formato de cooperativas e postos_atendimento, COOPERATIVA_CEILING_QUERY_KEY, CooperativaCeiling, cooperativaCeilingQueryKey(), loadCeiling(), loadDistributedTotal(), SaveCeilingInput, toNumber()
+### Community 492 - "Onda 5 — Robustez: erros, estados, concorrência"
+Cohesion: 0.12
+Nodes (18): Etapa 191 — Plugar o gate de validacao de corpo no CI e registrar a mudanca no doc de CI, Etapa 193 — Fazer a tela de visualizacao e o PDF da proposta usarem o total oficial, com markup e custo corretos, Etapa 195 — Particionar as queryKeys de useFavoriteLists por usuário, Etapa 196 — Particionar por usuário as oito queryKeys globais de dado pessoal restantes, Etapa 197 — Dar chave de cache própria a cada formato de cooperativas e postos_atendimento, Etapa 204 — Rodar a catraca de tamanho de arquivo no CI, Etapa 209 — Quebrar src/pages/sicoob/SicoobInvitationsPage.tsx (755 linhas) e baixar o baseline, Etapa 210 — Quebrar src/pages/KitBuilderPage.tsx (741 linhas) e baixar o baseline (+10 more)
 
 ### Community 493 - "ProductSparkline.tsx"
 Cohesion: 0.17
 Nodes (18): Etapa 223 — Subir os majors de biblioteca de runtime de baixo acoplamento: date-fns, zustand e recharts, average(), buildGeometry(), buildSummary(), changeTextClass(), Comparison(), ComparisonBar(), maximumOrZero() (+10 more)
 
-### Community 494 - "Cobertura das refs — toda branch remota contabilizada"
-Cohesion: 0.05
-Nodes (44): Aprovação pública, `audit/revisao-plano-20260924` — PARCIAL · pode apagar: NÃO, `claude/project-workflows-analysis-5n6hva` — INCORPORADA · pode apagar: sim, `computador_local` — INCORPORADA · pode apagar: sim, `contexto` — INCORPORADA · pode apagar: NÃO, `devin/1791201000-ux-onda2` — PERDIDA · pode apagar: NÃO, `docs/plano150-20260927` — INCORPORADA · pode apagar: sim, `execucao/sicoob-20260911130857` — PARCIAL · pode apagar: NÃO (+36 more)
+### Community 494 - "Justificativa de cada branch"
+Cohesion: 0.07
+Nodes (26): Aprovação pública, As 6 branches re-medidas pelos commits próprios, `audit/revisao-plano-20260924` — PARCIAL · pode apagar: NÃO, Branches sem PR — anexo do ledger de recuperação, Branches sem PR — veredito individual, `claude/project-workflows-analysis-5n6hva`, `claude/project-workflows-analysis-5n6hva` — INCORPORADA · pode apagar: sim, `computador_local` — INCORPORADA · pode apagar: sim (+18 more)
 
 ### Community 495 - "RECUPERACAO/README.md"
 Cohesion: 0.11
@@ -4619,9 +4659,9 @@ Nodes (19): Armadilha registrada: reaplicar seria downgrade, Fechamento da aritm
 Cohesion: 0.16
 Nodes (18): Etapa 199 — Decidir a whitelist de IP só pelo IP observado na borda, ignorando o campo ip do corpo, Auth(), AuthBrandingPanel(), AuthenticationCard(), BlockedIpAlert(), checkAuthenticatedAccess(), ForgotPasswordForm, IpValidationApi (+10 more)
 
-### Community 500 - "rbac-routes-integrity.test.ts"
-Cohesion: 0.10
-Nodes (20): ADR 0006 — Separação de Papéis: Admin vs Dev, Consequências, Contexto, Decisão, navGroups, ADMIN_ONLY_ROUTE_PREFIXES, AUTHENTICATED_ADMIN_PATHS, canNavigateTo() (+12 more)
+### Community 500 - "restricted-routes.ts"
+Cohesion: 0.23
+Nodes (10): ADR 0006 — Separação de Papéis: Admin vs Dev, Consequências, Contexto, Decisão, ADMIN_ONLY_ROUTE_PREFIXES, AUTHENTICATED_ADMIN_PATHS, canNavigateTo(), DEV_ONLY_ROUTE_PREFIXES (+2 more)
 
 ### Community 501 - "20260515134521_5a4fd25a-60b0-4c47-904c-31a77b01357d.sql"
 Cohesion: 0.12
@@ -4631,9 +4671,9 @@ Nodes (11): idx_admin_audit_log_y2026_m05_created_at, idx_admin_audit_log_y2026_
 Cohesion: 0.17
 Nodes (20): aggregate(), anyFile(), camadaDe(), cap(), closure(), componentes, dominioDe(), enrich() (+12 more)
 
-### Community 503 - "CreateListDialog.tsx"
-Cohesion: 0.13
-Nodes (17): ✅ Onda C — Ativação Comercial (2026-04-20), COLORS, CreateListDialog(), existingFormValues(), ListFields(), ListForm, Props, useListForm() (+9 more)
+### Community 503 - "Arquivos finais"
+Cohesion: 0.11
+Nodes (21): Arquivos finais, ✅ Onda C — Ativação Comercial (2026-04-20), COLORS, CreateListDialog(), existingFormValues(), ListFields(), ListForm, Props (+13 more)
 
 ### Community 504 - "@dnd-kit/sortable"
 Cohesion: 0.22
@@ -4647,29 +4687,29 @@ Nodes (18): formatRelative(), IncidentTimeline72h(), SEV_DOT, SEV_LABEL, Timelin
 Cohesion: 0.17
 Nodes (19): ActiveFilterBadges(), activeFilterValue(), CategoryFilter(), CategoryOption, countActiveFilters(), FiltersContent(), FilterTrigger(), KitFilter() (+11 more)
 
-### Community 507 - "VideoGrid.tsx"
-Cohesion: 0.35
-Nodes (10): formatBytes(), LinkingPanel(), VariantDots(), VideoActions(), VideoBadges(), VideoCard(), VideoGrid(), VideoInfoBar() (+2 more)
+### Community 507 - "ProductVideoGallery.tsx"
+Cohesion: 0.17
+Nodes (17): ConfirmDeleteDialog(), Props, GalleryFilters(), GalleryState, PreviewVideo, ProductVideoGalleryProps, ThumbnailButton(), VariantFilter() (+9 more)
 
 ### Community 508 - "useProductVariants.ts"
 Cohesion: 0.33
 Nodes (10): createVariantApi(), deleteVariantApi(), EMPTY_FORM, fetchProductVariants(), formToPayload(), ProductVariant, updateVariantApi(), useProductVariants() (+2 more)
 
-### Community 509 - "KitCard.tsx"
-Cohesion: 0.19
-Nodes (12): Kit Library — Banco duplo (Meus Kits + Sugeridos), Onda Cliente-Facing & Operacional, Skeletons & UX, ClientViewedBadge(), KitBadges(), KitCard(), KitCardData, KitFooterActions() (+4 more)
+### Community 509 - "cart-public-mock.ts"
+Cohesion: 0.20
+Nodes (12): abrirHome(), LARGURA_320, LARGURA_DESKTOP, ACTIVE_CART_ITEMS, fakeSession(), installFakeSession(), json(), LONG_LIST_LENGTH (+4 more)
 
-### Community 510 - "useClientBI.ts"
-Cohesion: 0.06
-Nodes (36): E041 · Rota `/conversas` em três colunas, E042 · Lista inteligente de conversas, E043 · Leitura fiel da conversa, E044 · Caixa de escrita completa, E045 · Cartão do cliente no topo, E046 · Atribuir e transferir conversa, E047 · Avisos de cliente esperando, E048 · Versão celular (+28 more)
+### Community 510 - "F05 · Central de Conversas (o chat panel) (E041–E050)"
+Cohesion: 0.20
+Nodes (10): E041 · Rota `/conversas` em três colunas, E042 · Lista inteligente de conversas, E043 · Leitura fiel da conversa, E044 · Caixa de escrita completa, E046 · Atribuir e transferir conversa, E047 · Avisos de cliente esperando, E048 · Versão celular, E049 · Acessibilidade WCAG 2.2 AA (+2 more)
 
 ### Community 511 - "SupplierRiskPanel.tsx"
 Cohesion: 0.18
 Nodes (18): deriveSeverity(), reachesStockoutBefore(), RiskProduct, RiskSeverity, SEVERITY_ORDER, EmptyRiskPanel(), latestStockUpdate(), riskCounts() (+10 more)
 
 ### Community 512 - "PresentationMode.tsx"
-Cohesion: 0.16
-Nodes (20): 2. Tela de trabalho × vitrine, GridView(), KeyboardNavigationProps, Navigation(), PresentationController, PresentationMode(), PresentationModeProps, PresentationSlide (+12 more)
+Cohesion: 0.17
+Nodes (19): GridView(), KeyboardNavigationProps, Navigation(), PresentationController, PresentationMode(), PresentationModeProps, PresentationSlide, ProductSlide() (+11 more)
 
 ### Community 513 - "FloatingParticles.tsx"
 Cohesion: 0.16
@@ -4691,9 +4731,9 @@ Nodes (19): bestOptionsByTechnique(), buildDimensionMap(), CustomizationLocation
 Cohesion: 0.18
 Nodes (19): BranchRecord, buildFromBranch(), buildFromVss(), createDefaultVariant(), definedOrNull(), fetchBranch(), fetchInheritedFiscalData(), fetchSupplierFiscalData() (+11 more)
 
-### Community 518 - "GlobalSearchPalette.tsx"
-Cohesion: 0.23
-Nodes (13): GlobalSearchPalette(), GlobalSearchState, openFirstResult(), selectNumberedResult(), useResultShortcuts(), GlobalSearchPaletteView(), SearchTrigger(), ProductAnalysis (+5 more)
+### Community 518 - "TechniqueSelector.tsx"
+Cohesion: 0.17
+Nodes (19): CustomizationOptionsProps, QuantityAndResultProps, ComponentStep(), currentWizardStep(), LocationStep(), SelectedTechniqueSummary(), StepIndicator(), TechniqueSelector() (+11 more)
 
 ### Community 519 - "sentryPrivacidade.ts"
 Cohesion: 0.22
@@ -4704,8 +4744,8 @@ Cohesion: 0.19
 Nodes (18): currentCurationStatus(), currentFavorite(), currentImageUrl(), currentQualityDiagnosis(), favoriteAction(), handleVariationKey(), MagicImageResult(), MagicUpResultPanel() (+10 more)
 
 ### Community 521 - "image-utils.ts"
-Cohesion: 0.11
-Nodes (12): CategorizedImages, CdnVariant, CF_ACCOUNT_HASH, CF_BASE_URL, COLOR_SPECIFIC_TYPES, GALLERY_TYPES, getCardImage(), getCdnUrl() (+4 more)
+Cohesion: 0.12
+Nodes (11): CategorizedImages, CdnVariant, CF_ACCOUNT_HASH, CF_BASE_URL, COLOR_SPECIFIC_TYPES, GALLERY_TYPES, getCardImage(), getOgImage() (+3 more)
 
 ### Community 522 - "20260503172408_b6bcb7cb-1200-49a2-b9b0-dc21b8b22cce.sql"
 Cohesion: 0.14
@@ -4728,20 +4768,20 @@ Cohesion: 0.13
 Nodes (16): Por que 64 não são 64 lacunas, forecast.ts (etapa 17), DivergenciaLegada, EstruturaLegada, isObject(), num(), parseEstruturaLegada(), SITUACAO_LABELS (+8 more)
 
 ### Community 527 - "PdfGenerationDialog.tsx"
-Cohesion: 0.18
-Nodes (17): ActionButton(), createPdf(), GeneratingStage(), isPdfOptions(), OptionToggle(), PdfGenerationDialog(), PdfGenerationDialogProps, PdfHeader() (+9 more)
+Cohesion: 0.17
+Nodes (18): 2. Tela de trabalho × vitrine, ActionButton(), createPdf(), GeneratingStage(), isPdfOptions(), OptionToggle(), PdfGenerationDialog(), PdfGenerationDialogProps (+10 more)
 
-### Community 528 - "catalog-url-aliases.ts"
-Cohesion: 0.12
-Nodes (17): Automação local — Brindes_Sicoob_V2, Comandos, Gatilhos e ativação, Hooks e workflows anteriores, Registro exato dos demais scripts, Suites efetivamente executadas, Etapa 275 — Medir a cobertura real de src/** e versionar o piso medido com um script de catraca, Etapa 276 — Fazer o piso global de src/** e os 80% dos 9 arquivos críticos coexistirem no vitest.config.ts (+9 more)
+### Community 528 - "kit-og-image.ts"
+Cohesion: 0.13
+Nodes (18): Automação local — Brindes_Sicoob_V2, Comandos, Gatilhos e ativação, Hooks e workflows anteriores, Registro exato dos demais scripts, Suites efetivamente executadas, kit-og-image.ts (etapa 17), Etapa 275 — Medir a cobertura real de src/** e versionar o piso medido com um script de catraca (+10 more)
 
 ### Community 529 - "useSecretsManager.ts"
-Cohesion: 0.17
-Nodes (19): Bitrix24Tab.tsx (etapa 17), DataSourceDebugTab.tsx (etapa 17), KeysValidationTab.tsx (etapa 17), errorPayload(), failedPayload(), InvokeBody, invokeSecretsManager(), InvokeSecretsResult (+11 more)
+Cohesion: 0.14
+Nodes (22): DataSourceDebugTab.tsx (etapa 17), KeysValidationTab.tsx (etapa 17), OrderComments.tsx (etapa 17), usePasswordBreachCheck.tsx (etapa 17), Etapa 010 — Tirar as credenciais do canal de tempo real que o navegador escuta, count(), errorPayload(), failedPayload() (+14 more)
 
 ### Community 530 - "useApprovalThreshold.ts"
-Cohesion: 0.20
-Nodes (14): Etapa 153 — Hidratar as flags a partir de system_settings no boot do app e trocar o update que mente por upsert na tela de admin, ApprovalItem, approvalRequired(), ApprovalThresholdBudget, ApprovalThresholdBudgetRow, ApprovalThresholdOptions, CategoryThreshold, exceedsCategoryThreshold() (+6 more)
+Cohesion: 0.15
+Nodes (18): QARunDetailPage.tsx (etapa 17), Etapa 153 — Hidratar as flags a partir de system_settings no boot do app e trocar o update que mente por upsert na tela de admin, Comportamento presente na `main` — teste obsoleto (não recuperar), Kit recém-carregado pode ser regravado sem edição do usuário, enabled(), ApprovalItem, approvalRequired(), ApprovalThresholdBudget (+10 more)
 
 ### Community 531 - "DraggableQuoteItems.tsx"
 Cohesion: 0.18
@@ -4751,9 +4791,9 @@ Nodes (18): QuoteItemsList.tsx (etapa 17), ActiveItemOverlay(), DraggableQuoteIt
 Cohesion: 0.14
 Nodes (11): Reconciliação com origin/main (PR #15) + useSpeechRecognition.ts (etapa 17), SearchWithSuggestions.tsx (etapa 17), webSpeechFallback.ts (etapa 17), Navigator, Window, SpeechRecognition, SpeechRecognitionAlternative, SpeechRecognitionErrorEvent (+3 more)
 
-### Community 533 - "SearchResultGroups.tsx"
-Cohesion: 0.21
-Nodes (12): HighlightMatch, HighlightMatchProps, GroupedResultsProps, GroupedSearchResults(), ResultGroup(), ResultGroupProps, ResultItemProps, ResultsSummary() (+4 more)
+### Community 533 - "stock-chart-utils.ts"
+Cohesion: 0.13
+Nodes (16): `fix/sicoob-intelligence-truth-20260924` — PARCIAL · pode apagar: NÃO, COMMERCIAL_FLAG_CONFIG, FlagConfig, generateMockIntelligence(), generateMockStockData(), generateMockSupplierNames(), generateMockVelocities(), generateMockVelocity() (+8 more)
 
 ### Community 534 - "telemetry-logs-connections-access.test.ts"
 Cohesion: 0.19
@@ -4763,9 +4803,9 @@ Nodes (17): visibility-scope.ts (etapa 17), Etapa 014 — Atualizar a matriz de 
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Conferência de 18/12/2026 — a remoção não perdeu funcionalidade, Criterio de aceite, Dependencias, DOC-24 — Aviso visual de preço estimado no simulador, Estado real conferido (medido em 01/12/2026, ver análise completa abaixo), O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 536 - "TrendsCharts.tsx"
-Cohesion: 0.19
-Nodes (12): ActivityChartProps, DailyTrend, ProductsTabContent(), ProductsTabProps, SearchesTabContent(), SearchesTabProps, tooltipStyle, TrendProduct (+4 more)
+### Community 536 - "2. O que importa neste sistema"
+Cohesion: 0.13
+Nodes (15): 2.1 Para que serve, 2.2 Perfis, 2.3 Tarefas frequentes por perfil, 2.4 Onde é usado (o que o código indica), 2.5 Reconhecimento técnico, 2.6 Linha de base, 2. O que importa neste sistema, Agente (+7 more)
 
 ### Community 537 - "FE-095 — "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação"
 Cohesion: 0.15
@@ -4776,28 +4816,28 @@ Cohesion: 0.11
 Nodes (18): 1. Deals criados, 2. Deals ganhos, 3. Taxa de conversão, 4. Ticket médio, 5. Ciclo médio de venda, 6. Proposals geradas, 7. Taxa proposal → deal ganho, 8. Tempo médio de primeira resposta WPP (+10 more)
 
 ### Community 539 - "dirty-registry.ts"
-Cohesion: 0.14
-Nodes (10): Os 115 arquivos da branch de produção, medidos hoje, acoesAposSaida, declararEstadoDaRota(), descartarAcoesAposSaida(), esquecerRota(), EstadoDaRota, limparAutorizacaoDeSaida(), limparRegistroDeRotas() (+2 more)
+Cohesion: 0.13
+Nodes (12): Os 115 arquivos da branch de produção, medidos hoje, Por que "superconjunto" e não "idêntico", Sétima varredura: as 4 últimas branches contabilizadas (19/11/2026), acoesAposSaida, declararEstadoDaRota(), descartarAcoesAposSaida(), esquecerRota(), EstadoDaRota (+4 more)
 
-### Community 540 - "Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX"
-Cohesion: 0.33
-Nodes (11): Etapa 127 — Fazer as telas de fornecedor pararem de apagar as letras antes de validar o CNPJ, Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX, Etapa 187 — Criar os schemas zod de fornecedor e de verba em src/lib/validations com teste unitario, validateCnpj(), calculateCpfVerifier(), calculateVerifier(), pixPlaceholder(), toDigitArray() (+3 more)
+### Community 540 - "OrderActionDialog.tsx"
+Cohesion: 0.09
+Nodes (23): 3. Ações destrutivas, Etapa 295 — Substituir o prompt() nativo de rejeição da fila do gestor por diálogo com mínimo de 10 caracteres, repassar a mensagem do servidor e tratar falha de carregamento da lista, 3. Medições que custam caro e **não precisam ser refeitas**, 4. Decisões tomadas — leia o motivo antes de reverter, 5. Armadilhas operacionais medidas nesta sessão, 6. O que depende do dono, As "11 capacidades perdidas" de `capacidades.md` estão vencidas, Bloqueio de E2E, com exatidão (+15 more)
 
 ### Community 541 - "KitIdentityPicker.tsx"
-Cohesion: 0.26
-Nodes (11): ColorPicker(), IconChoice(), IconPicker(), ICONS, KitIdentityPicker(), PRESET_COLORS, PRESET_ICONS, Props (+3 more)
+Cohesion: 0.11
+Nodes (23): Onda Inteligência & Colaboração, KitCollaborationPanel(), ColorPicker(), IconChoice(), IconPicker(), ICONS, KitIdentityPicker(), PRESET_COLORS (+15 more)
 
 ### Community 542 - "recharts"
-Cohesion: 0.05
-Nodes (46): Onda 8 — Telemetria Executiva e Auto-cura ✅, recharts, AuditRow, AutoDefenseTab(), AutoDefenseTable(), useAutoDefenseRows(), HardeningTrendChart(), Snapshot (+38 more)
+Cohesion: 0.15
+Nodes (14): recharts, COLORS, ComparisonRadarChart(), ComparisonRadarChartProps, prazoScore(), BodyProps, brl(), Props (+6 more)
 
 ### Community 543 - "CardSourceDiagnostic.tsx"
 Cohesion: 0.16
 Nodes (15): CardSourceDiagnostic(), describeLoadError(), DiagnosticAdvice(), diagnosticClassName(), diagnosticPresentation(), DiagnosticRow, Field, LoadErrorAlert() (+7 more)
 
 ### Community 544 - "secretValidators.ts"
-Cohesion: 0.14
-Nodes (17): ConnectionPreflightAlert(), Props, DEFAULT_RULE, isHttpsUrl(), isJwt(), jwtRule(), MIN_SUFFIX_LENGTH, PreflightIssue (+9 more)
+Cohesion: 0.15
+Nodes (16): Props, DEFAULT_RULE, isHttpsUrl(), isJwt(), jwtRule(), MIN_SUFFIX_LENGTH, PreflightIssue, SECRET_VALIDATORS (+8 more)
 
 ### Community 545 - "secretErrors.ts"
 Cohesion: 0.18
@@ -4807,9 +4847,9 @@ Nodes (18): ACTION_VERBS, CATEGORY_LABELS, containsAny(), createErrorFactory(), 
 Cohesion: 0.19
 Nodes (15): Ctx, readInitial(), SeverityFilter, SeverityFilterContext, SeverityFilterProvider(), useSeverityFilter(), VALID, PillCfg (+7 more)
 
-### Community 547 - "ProductMaterialsSection.tsx"
-Cohesion: 0.15
-Nodes (19): EmptyMaterialSearch(), LinkedMaterial, materialDetailText(), MaterialGroupHeader(), MaterialGroupHeaderProps, MaterialGroupNode(), MaterialGroupNodeProps, MaterialGroupTree() (+11 more)
+### Community 547 - "MaterialGroupTree.tsx"
+Cohesion: 0.24
+Nodes (11): EmptyMaterialSearch(), LinkedMaterial, materialDetailText(), MaterialGroupHeader(), MaterialGroupHeaderProps, MaterialGroupNode(), MaterialGroupNodeProps, MaterialGroupTree() (+3 more)
 
 ### Community 548 - "e2e-smoke-coverage-doc.mjs"
 Cohesion: 0.12
@@ -4819,9 +4859,9 @@ Nodes (11): CATALOG, catalogSrc, coverage, entries, isCheck, md, OUT, publicTest
 Cohesion: 0.18
 Nodes (18): buildSummary(), ExecutiveData, ExecutiveSummaryButton(), fmtBRL(), getAvailabilityMessage(), getExecutiveAvailability(), HEALTH_LABELS, lastOrderSuffix() (+10 more)
 
-### Community 550 - "Etapa 189 — Passar o formulario de fornecedor para react-hook-form com zodResolver, substituindo os setters avulsos"
-Cohesion: 0.15
-Nodes (16): Etapa 126 — Tornar a mascara e o validador de CNPJ de src/utils/masks.ts alfanumericos, Etapa 189 — Passar o formulario de fornecedor para react-hook-form com zodResolver, substituindo os setters avulsos, buildSupplierAddress(), buildSupplierCode(), buildSupplierPayload(), findSupplierDuplicate(), persistSupplier(), querySupplierDuplicate() (+8 more)
+### Community 550 - "Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX"
+Cohesion: 0.19
+Nodes (17): Etapa 126 — Tornar a mascara e o validador de CNPJ de src/utils/masks.ts alfanumericos, Etapa 127 — Fazer as telas de fornecedor pararem de apagar as letras antes de validar o CNPJ, Etapa 128 — Aceitar CNPJ alfanumerico na exibicao do orcamento e na chave PIX, Etapa 187 — Criar os schemas zod de fornecedor e de verba em src/lib/validations com teste unitario, ESTADOS_BR, maskCep(), maskCnpj(), maskPhone() (+9 more)
 
 ### Community 551 - "rules/run.mjs"
 Cohesion: 0.12
@@ -4836,8 +4876,8 @@ Cohesion: 0.18
 Nodes (18): AddIpDialog(), AddIpFields(), AllowedIp, AllowedIpRow(), AllowedIpsTable(), AllowedIpState, CurrentIp(), IpLoadingCard() (+10 more)
 
 ### Community 554 - "OrderIncidentsTab.tsx"
-Cohesion: 0.15
-Nodes (20): OrderIncidentActionDialog(), OrderIncidentActionDialogProps, OrderIncidentDialog(), OrderIncidentDialogProps, uploadEvidence(), canRunTransition(), detailRows(), formatDate() (+12 more)
+Cohesion: 0.17
+Nodes (18): OrderIncidentActionDialog(), OrderIncidentDialog(), uploadEvidence(), canRunTransition(), detailRows(), formatDate(), IncidentCard(), IncidentCardProps (+10 more)
 
 ### Community 555 - "OrderPaymentReceiptsCard.tsx"
 Cohesion: 0.16
@@ -4879,9 +4919,9 @@ Nodes (17): AuditHeader(), AuditHistory(), AuditSummary(), CountBadge(), IssuesD
 Cohesion: 0.22
 Nodes (19): TestDashboard, CartaoResumo(), coberturaAcimaDoPiso(), DetalheCobertura(), formatarData(), LinhaProgresso(), METRICAS_COBERTURA, partes() (+11 more)
 
-### Community 565 - "IssueMcpKeyForm.tsx"
-Cohesion: 0.12
-Nodes (25): BotaoAbrirPr(), ErroAlert(), GitHubConfigDriftPanel(), ListaDeArquivos(), PrCriada(), Resultado(), ROTULO, StatusBadge() (+17 more)
+### Community 565 - "McpTab.tsx"
+Cohesion: 0.06
+Nodes (46): Estado real conferido, BotaoAbrirPr(), ErroAlert(), GitHubConfigDriftPanel(), ListaDeArquivos(), PrCriada(), Resultado(), ROTULO (+38 more)
 
 ### Community 566 - "20251214194907_a5a0f44d-0504-411d-842a-cb07597b6ed5.sql"
 Cohesion: 0.19
@@ -4920,16 +4960,16 @@ Cohesion: 0.19
 Nodes (15): MockupPromptManager.tsx (etapa 17), AddTechniqueDialog(), AddTechniqueDialogProps, HistoryDialog(), HistoryDialogProps, PromptHistory, Technique, TestDialog() (+7 more)
 
 ### Community 575 - "secretNormalizers.ts"
-Cohesion: 0.22
-Nodes (17): secretNormalizers.ts (etapa 17), secretNormalizers.ts (reconciliação de 27/09/2026), NormalizationResult, normalizeDefault(), normalizeJwt(), normalizeMcpUrl(), normalizeN8nBaseUrl(), normalizeSecret() (+9 more)
+Cohesion: 0.29
+Nodes (14): NormalizationResult, normalizeDefault(), normalizeJwt(), normalizeMcpUrl(), normalizeN8nBaseUrl(), normalizeSecret(), normalizeSecretToken(), normalizeSupabaseUrl() (+6 more)
 
 ### Community 576 - "ADM-40 — Tendência setorial sempre "estável" e categoria adivinhada pelo nome"
 Cohesion: 0.12
 Nodes (16): ADM-40 — Tendência setorial sempre "estável" e categoria adivinhada pelo nome, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+8 more)
 
-### Community 577 - "notification-channels.ts"
-Cohesion: 0.29
-Nodes (12): Estado real conferido (22/12/2026), DataLocal, DEFAULT_CHANNELS, dentroDoDnd(), fimDoDnd(), instanteLocal(), minutos(), NotificationChannel (+4 more)
+### Community 577 - "mockupGenerationService.ts"
+Cohesion: 0.21
+Nodes (17): clientIdentity(), generateAreaMockup(), generateBatchMockups(), GeneratedMockup, generateMockupApi(), GenerateMockupParams, GenerateMockupResult, getTechniquePrompt() (+9 more)
 
 ### Community 578 - "Lacunas apontadas e derrubadas na refutação"
 Cohesion: 0.23
@@ -4956,28 +4996,28 @@ Cohesion: 0.14
 Nodes (12): resultado(), concluirSalvamento(), carregarModulo(), encadeamento(), no, mockEq, mockFrom, mockSelect (+4 more)
 
 ### Community 584 - "check-runtime-refs.mjs"
-Cohesion: 0.19
-Nodes (14): analyzeSource(), assertInventoryFresh(), __dirname, IGNORE_DIR, isExternalEnvName(), isInternalEnvName(), loadJson(), main() (+6 more)
+Cohesion: 0.20
+Nodes (15): analyzeSource(), assertInventoryFresh(), __dirname, IGNORE_DIR, isExternalEnvName(), isInternalEnvName(), literalValues(), loadJson() (+7 more)
 
 ### Community 585 - "simular-governanca-orcamento.sql"
 Cohesion: 0.14
 Nodes (14): bbb_validate_real_discount, public.discount_approval_requests, public.get_user_org_ids(), public.organization_members, public.profiles, public.quote_history, public.quotes, public.seller_discount_limits (+6 more)
 
-### Community 586 - "simular-cadastro-centrais.py"
-Cohesion: 0.13
-Nodes (16): as_actor(), command(), privilegios(), scalar(), sql(), as_actor(), command(), flag() (+8 more)
+### Community 586 - "simular-destinatarios-aprovacao-singular.py"
+Cohesion: 0.21
+Nodes (9): command(), recipients(), sql(), submit_again(), as_actor(), command(), flag(), gate() (+1 more)
 
 ### Community 587 - "simular-salvamento-orcamento-atomico.py"
 Cohesion: 0.17
 Nodes (10): actor_sql(), command(), legacy_guard_sql(), register_attestation(), rpc(), save_attested(), save_idempotent_attested(), scalar() (+2 more)
 
-### Community 588 - "ProductImageGallery.tsx"
-Cohesion: 0.17
-Nodes (16): AltTextPopover(), ImageBulkToolbar(), Props, SelectedImageActions(), ImageGrid(), getSeoScore(), ImageStatsBar(), GalleryControls() (+8 more)
+### Community 588 - "OrderInvoicesTab.tsx"
+Cohesion: 0.11
+Nodes (22): `src/components/orders/InvoicePaymentPanel.tsx` — **obsoleto, não recuperar**, Varredura mecânica das 93 refs — e o que ela encontrou, Componentes React sem consumidor (25), Conclusão, Descartados com evidência, Migrations — 38 de 2025 e 8 de 2026 (todas absorvidas), Outros sem consumidor (7), Recuperado e ligado (+14 more)
 
-### Community 589 - "run-sicoob-scenarios.mjs"
-Cohesion: 0.19
-Nodes (12): Branches pendentes reauditadas em 21/12/2026, Recuperações de dezembro/2026 (registro), PR #1069 — feat(db25): realtime do orçamento e guarda de cobertura sobre a main atual, arquivos, DIR, garantirPapeisDoCluster(), limparAnteriores(), PARALELISMO (+4 more)
+### Community 589 - "AdminCadastrosPage.tsx"
+Cohesion: 0.21
+Nodes (8): AdminCadastrosPage(), EngravingRegistrationContent, LocalProductsManager, ProductsManager, RamosSegmentosManager, SuppliersManager, TabFallback(), VALID_TABS
 
 ### Community 590 - "ColorGroupFilter.tsx"
 Cohesion: 0.19
@@ -4987,17 +5027,17 @@ Nodes (17): collectSelectedNames(), ColorController, ColorFilterContent(), Color
 Cohesion: 0.18
 Nodes (17): CategoryMarketDetails(), CategoryMarketStatus(), CategoryMarketTooltipMetric(), CategoryPieDatum, CategoryRanking(), CategoryRankingError(), CategoryRankingHeader(), CategoryRankingProps (+9 more)
 
-### Community 592 - "MagicUpBrandSafetyChecklist.tsx"
-Cohesion: 0.20
-Nodes (15): MagicUpBrandKitPanel(), MagicUpBrandKitPanelProps, parseWordList(), BrandSafetyCheck, buildBrandSafetyChecks(), hasBrandGuidelines(), hasBrandTerms(), hasInstitutionalColors() (+7 more)
+### Community 592 - "schema-detection.ts"
+Cohesion: 0.14
+Nodes (17): bumpStat(), ContractMismatchEntry, contractMismatches, detectPriceSchema(), FullSchemaStats, getContractMismatches(), getLegacyFieldsSeen(), getRecentMismatches() (+9 more)
 
 ### Community 593 - "LogoPositionEditor.tsx"
-Cohesion: 0.20
-Nodes (15): LogoQuickActions(), LogoQuickActionsProps, getTechniqueFilter(), useElementSize(), calculateLogoDisplay(), EditorControls(), EditorHeader(), EditorState (+7 more)
+Cohesion: 0.23
+Nodes (14): LogoQuickActions(), getTechniqueFilter(), useElementSize(), calculateLogoDisplay(), EditorControls(), EditorHeader(), EditorState, getColorConfigFilter() (+6 more)
 
 ### Community 594 - "TechniqueColorConfigDialog.tsx"
-Cohesion: 0.20
-Nodes (17): LogoPositionEditorProps, buildTechniqueColorConfig(), categoryDescription(), ColorConfiguration(), DialogBody(), DialogBodyProps, FullColorOptions(), isColorConfigurationValid() (+9 more)
+Cohesion: 0.26
+Nodes (13): buildTechniqueColorConfig(), categoryDescription(), ColorConfiguration(), DialogBody(), FullColorOptions(), isColorConfigurationValid(), LASER_TONES, LaserOptions() (+5 more)
 
 ### Community 595 - "ProductList.tsx"
 Cohesion: 0.20
@@ -5088,8 +5128,8 @@ Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 
 ### Community 617 - "QuoteSignaturePad.tsx"
-Cohesion: 0.26
-Nodes (12): react-signature-canvas, BadgeSecurity(), Loader2(), maskDocument(), QuoteSignaturePad(), QuoteSignaturePadProps, SignatureArea(), SignatureState (+4 more)
+Cohesion: 0.08
+Nodes (29): Camadas afetadas, Criterio de aceite, Dependencias, EDG-29 — Aprovação pública descarta a observação do cliente, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+21 more)
 
 ### Community 618 - "Onda 4 — Componentes base (16)"
 Cohesion: 0.12
@@ -5099,9 +5139,9 @@ Nodes (17): E080 — Criar um único bloco de erro com "Tentar novamente" e usá
 Cohesion: 0.13
 Nodes (15): ADM-28 — Painel "Omnichannel": métrica fixa e filas que nunca andam, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+7 more)
 
-### Community 620 - "CommercialConditions.tsx"
+### Community 620 - "PLB-10 — Tributos incluídos ou pendentes na proposta"
 Cohesion: 0.14
-Nodes (19): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLB-10 — Tributos incluídos ou pendentes na proposta, Raio de impacto (+11 more)
+Nodes (14): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLB-10 — Tributos incluídos ou pendentes na proposta, Raio de impacto (+6 more)
 
 ### Community 621 - "sentry.ts"
 Cohesion: 0.23
@@ -5128,8 +5168,8 @@ Cohesion: 0.18
 Nodes (8): public.check_order_constraints_trigger(), public.confirm_sicoob_order(), public.pa_budget_apply_state(), public.pa_budget_id_for_order(), public.prepare_sicoob_order_confirmation(), public.request_sicoob_order_approval(), public.tg_set_order_cost_center(), public.validate_sicoob_order_budget()
 
 ### Community 627 - "useRecentlyViewedStore.ts"
-Cohesion: 0.13
-Nodes (18): zustand, OracleVoiceBridge, useOracleVoiceBridge, ConfirmDialogOptions, ConfirmDialogState, ConfirmRequest, useConfirmDialogStore, NavigationHistoryItem (+10 more)
+Cohesion: 0.17
+Nodes (14): zustand, OracleVoiceBridge, useOracleVoiceBridge, NavigationHistoryItem, NavigationState, useNavigationStore, loadFromStorage(), RecentlyViewedActions (+6 more)
 
 ### Community 628 - "flows/p0/_mocks.ts"
 Cohesion: 0.33
@@ -5139,9 +5179,9 @@ Nodes (7): mockAllEdgeFunctions5xx(), mockCrmBridgeOffline(), mockCrmSyncFail(),
 Cohesion: 0.15
 Nodes (4): _load_snapshot_module(), SnapshotConnectionAndAPIFailureTests, fake_api(), SnapshotScrubTests
 
-### Community 630 - "ExportCollectionButton.tsx"
-Cohesion: 0.20
-Nodes (13): CollectionDetailHeader(), CollectionDetailHeaderProps, CollectionInfo, addProductCard(), addProductDetails(), addProductImage(), CollectionVariant, csvEscape() (+5 more)
+### Community 630 - "CartCompanyPickerDialog.tsx"
+Cohesion: 0.19
+Nodes (17): CartCompanyOption, fetchCartCompanyOptions(), fetchQuoteDirectoryCustomers(), CartCompanyPicker(), CartCompanyPickerProps, CompanyDirectoryList(), CompanyDirectoryListProps, DirectoryErrorNotice() (+9 more)
 
 ### Community 631 - "Index.tsx"
 Cohesion: 0.20
@@ -5187,9 +5227,9 @@ Nodes (23): CompatibilityBadge(), ItemAction(), ItemCard(), ItemCardProps, ItemI
 Cohesion: 0.19
 Nodes (15): AdminSkeleton, CATALOG_SKELETON_ROUTES, CatalogSkeleton, DashboardSkeleton, FALLBACK_MATCHERS, GenericSkeleton, getFallback(), OrdersSkeleton (+7 more)
 
-### Community 642 - "OrderIncidentsPanel.tsx"
-Cohesion: 0.18
-Nodes (16): camposDeTransicaoOk(), CATEGORIA_LABEL, IncidentActions(), IncidentCard(), IncidentesHeader(), IncidentesPlaceholder(), IncidentForm(), IncidentFormProps (+8 more)
+### Community 642 - "commercial-intelligence.test.ts"
+Cohesion: 0.11
+Nodes (7): BRL_COMPACT_FORMATTER, BRL_FORMATTER, formatCurrency(), formatPhone(), Filters, IntelligenceFilters, OrderItem
 
 ### Community 643 - "MfaEnrollmentDialog.tsx"
 Cohesion: 0.20
@@ -5203,9 +5243,9 @@ Nodes (16): CeilingBody(), CeilingBodyProps, competenceLabel(), CooperativaCeili
 Cohesion: 0.18
 Nodes (16): AddCommentInput, alterarVisibilidadeDoComentario(), alternarReacao(), buscarFeedback(), inserirComentario(), MAGIC_UP_FEEDBACK_KEY, MagicUpComment, MagicUpFeedback (+8 more)
 
-### Community 646 - "useProducts.ts"
+### Community 646 - "ClientsPage.tsx"
 Cohesion: 0.18
-Nodes (11): fuseOptions, applyProductFilters(), compareSearchRelevance(), filterByCategory(), filterByMaximumPrice(), filterByMinimumPrice(), matchesCategory(), shouldRetryCatalog() (+3 more)
+Nodes (16): ClientsPage, ClientsEmptyCard(), ClientsKpiSection(), ClientsListSection(), ClientsLoadingGrid(), ClientsPage(), ClientsToolbar(), contagensDaPagina() (+8 more)
 
 ### Community 647 - "useWebAuthn.ts"
 Cohesion: 0.18
@@ -5215,9 +5255,9 @@ Nodes (14): AuthenticateResult, deBase64Url(), mensagemDeErro(), nomeDoDispositi
 Cohesion: 0.21
 Nodes (16): COLD_START_BUFFER, DeferredColdStart, deferTransientError(), enqueueReport(), enrichedErrorMetadata(), ERROR_QUEUE, errorCategory(), ErrorReport (+8 more)
 
-### Community 649 - "ProductsManager.tsx"
-Cohesion: 0.29
-Nodes (11): ManagedProduct, ProductCurationDialog(), ProductFlags(), ProductPagination(), ProductRow(), ProductsManager(), ProductsState, ProductTableContent() (+3 more)
+### Community 649 - "useCollections.ts"
+Cohesion: 0.15
+Nodes (19): CollectionTableView.tsx (etapa 17), useCollections.ts (etapa 17), SelectionCheckboxProps, buildCollectionContentUpdates(), buildCollectionSharingUpdates(), buildNewCollection(), Collection, collectionColor() (+11 more)
 
 ### Community 650 - "useProductsListingLatencyAlert.ts"
 Cohesion: 0.18
@@ -5247,9 +5287,9 @@ Nodes (15): Acessibilidade (a11y), 🧪 Antes de abrir PR, Bitrix24, 🎓 Conven
 Cohesion: 0.12
 Nodes (15): 10. Textos, 11. Cor, 12. Vocabulário, 1. Tela aprovada, 3. Texto, 4. Espaço, 5. Forma, 6. Controles (+7 more)
 
-### Community 657 - "FlowFilterSections.tsx"
-Cohesion: 0.18
-Nodes (14): FlowFilterOptions, CHIP_SECTIONS, ChipSection(), ChipSectionConfig, GENDER_OPTIONS, OptionKey, PRICE_PRESETS, PriceInput() (+6 more)
+### Community 657 - "useClientAffinity.ts"
+Cohesion: 0.15
+Nodes (15): Estratégia híbrida real + mock, AffinityCategory, ClientAffinityResult, ClientTopProduct, demoAffinity(), deriveCategoryFromName(), MOCK_SUGGESTIONS, useClientAffinity() (+7 more)
 
 ### Community 658 - "executive-summary.ts"
 Cohesion: 0.23
@@ -5268,15 +5308,15 @@ Cohesion: 0.12
 Nodes (15): 1. Resumo Executivo, 2. Visão Geral do Sistema, 3. Perfis de Usuário e Governança, 4. Módulos de Destaque, 5. Lista de Edge Functions (~106), 6. Arquitetura de Segurança e Observabilidade, Comunicação & Notificação, IA & Multimodalidade (+7 more)
 
 ### Community 662 - "structuredLogger.ts"
-Cohesion: 0.17
-Nodes (13): 8. Gates de CI (Prevenção de Regressão), web-vitals, appendFields(), ClientLogger, createClientLogger(), emit(), emitToConsole(), forwardErrorToSentry() (+5 more)
+Cohesion: 0.19
+Nodes (12): 8. Gates de CI (Prevenção de Regressão), appendFields(), ClientLogger, createClientLogger(), emit(), emitToConsole(), forwardErrorToSentry(), LogEventContext (+4 more)
 
 ### Community 663 - "PLC-48 — Login por passkey/WebAuthn exposto na UI, mas desativado"
 Cohesion: 0.12
 Nodes (15): Medicao 2026-12-18 (cadeia conferida ponta a ponta), Medicao 2026-12-18 (cadeia conferida ponta a ponta), Medicao 2026-12-18 (cadeia conferida ponta a ponta), Medicao 2026-12-18 (cadeia conferida ponta a ponta), Camadas afetadas, Criterio de aceite, Dependencias, Estado final (+7 more)
 
 ### Community 664 - "domain/simulation.ts"
-Cohesion: 0.25
+Cohesion: 0.23
 Nodes (12): Decisão executada em 11/12/2026, ProductColor, SavedSimulation, SimulationClient, SimulationOption, SimulationProduct, SimulationResult, SimulationScenario (+4 more)
 
 ### Community 665 - "EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto"
@@ -5287,17 +5327,17 @@ Nodes (13): Camadas afetadas, Criterio de aceite, Dependencias, EDG-12 — `sync
 Cohesion: 0.27
 Nodes (10): ChatHeader(), ChatHeaderProps, ChatHistoryPanel(), ChatInputBar(), RequestExpertAnswerOptions, ExpertChatDialog(), ExpertChatDialogProps, FlowFilterPanel() (+2 more)
 
-### Community 667 - "reduced-app-navigation.test.tsx"
-Cohesion: 0.24
-Nodes (13): AdminConnectionsStub, AdminTelemetryStub, AdminThemesStub, AdminUsersStub, authState, DashboardStub, HomeStub, LoginStub (+5 more)
+### Community 667 - "bridgeAlertThresholds.ts"
+Cohesion: 0.15
+Nodes (12): AlertMetric, AlertSeverity, BridgeAlert, BridgeThresholds, current, DEFAULT_THRESHOLDS, emit(), listeners (+4 more)
 
 ### Community 668 - "AdminEvidenciaAprovacaoPage.tsx"
 Cohesion: 0.21
 Nodes (14): DB-12 e SIC-006 — rotação da chave de evidência e travas das tabelas legadas, DB-12 — evidência de aceite pública, SIC-006 — hierarquia legada, Verificação, AdminEvidenciaAprovacaoPage(), AlertaRotacao(), Cabecalho(), CampoVersao() (+6 more)
 
 ### Community 669 - "crm.ts"
-Cohesion: 0.10
-Nodes (17): 2. Substituto já em produção (PLC-42), 3. Fases de execução, 4. Regras, Substituição do Bitrix24 — plano de execução, QuoteCrmBadge(), QuoteCrmBadgeProps, CrmAddress, CrmCarrier (+9 more)
+Cohesion: 0.09
+Nodes (21): 2. Substituto já em produção (PLC-42), 3. Fases de execução, 4. Regras, Substituição do Bitrix24 — plano de execução, Branches pendentes reauditadas em 21/12/2026, Recuperações de dezembro/2026 (registro), PR #1069 — feat(db25): realtime do orçamento e guarda de cobertura sobre a main atual, garantirPapeisDoCluster() (+13 more)
 
 ### Community 670 - "2. Code Scanning (camada 4) — CodeQL"
 Cohesion: 0.12
@@ -5315,17 +5355,17 @@ Nodes (10): idx_crm_deals_created_at, idx_crm_deals_seller_user, public._backup_
 Cohesion: 0.18
 Nodes (16): allMatches(), byCount(), dockerfiles, envNames(), flags, git(), gitInfo, gitInfoCommit() (+8 more)
 
-### Community 674 - "CouponManager.tsx"
-Cohesion: 0.18
-Nodes (13): 1. Branches locais, Coupon, CouponDraft, CouponForm(), CouponFormProps, CouponManager(), CouponTable(), CouponTableProps (+5 more)
+### Community 674 - "ConnectionsPulseBar.tsx"
+Cohesion: 0.21
+Nodes (15): ConnectionsPulseBar(), MiniKpi(), MiniKpiProps, PulseData, PulseKpis(), PulseStatus(), pulseTones(), pulseValues() (+7 more)
 
 ### Community 675 - "check-realtime-coverage.mjs"
 Cohesion: 0.20
 Nodes (14): avaliar(), coletarAssinaturas(), ehComentario(), EXTENSOES, extrairAssinaturas(), linhaDe(), listarArquivos(), main() (+6 more)
 
-### Community 676 - "CostCentersPage.tsx"
-Cohesion: 0.26
-Nodes (13): CooperativaField(), cooperativaInicial(), CooperativaOption, CostCentersPage(), getErrorMessage(), listarCooperativas(), nomeDaCooperativa(), precisaEscolherCooperativa() (+5 more)
+### Community 676 - "OrderIncidentsPanel.tsx"
+Cohesion: 0.18
+Nodes (16): camposDeTransicaoOk(), CATEGORIA_LABEL, IncidentActions(), IncidentCard(), IncidentesHeader(), IncidentesPlaceholder(), IncidentForm(), IncidentFormProps (+8 more)
 
 ### Community 677 - "BridgeProductsPreviewPanel.tsx"
 Cohesion: 0.20
@@ -5335,9 +5375,9 @@ Nodes (15): ActiveBadge(), ActiveFilter, activeFilterCount(), BridgeProductsPrev
 Cohesion: 0.25
 Nodes (15): CacheEntries(), CacheEntry, CredentialCacheMetricsPanel(), fmtDuration(), fmtTs(), Kpi(), PanelContent(), PerName (+7 more)
 
-### Community 679 - "MockupColorSelector.tsx"
-Cohesion: 0.32
-Nodes (11): compareVariants(), firstImage(), formatStock(), LoadingProduct(), ProductLoaderAndColorSelector(), ProductNotFound(), Props, VariantColor() (+3 more)
+### Community 679 - "What You Must Do When Invoked"
+Cohesion: 0.12
+Nodes (16): Part A - Structural extraction for code files, Part C - Merge AST + semantic into final extraction, Step 1 - Ensure graphify is installed, Step 2 - Detect files, Step 3 - Extract entities and relationships, Step 4 - Build graph, cluster, analyze, generate outputs, Step 5 - Label communities, Step 6 - Generate Obsidian vault (opt-in) + HTML (+8 more)
 
 ### Community 680 - "ExpectedKeysMatchPanel.tsx"
 Cohesion: 0.18
@@ -5403,9 +5443,9 @@ Nodes (14): ApprovalDecision, APPROVED_STATUSES, calculateApprovalSla(), calcula
 Cohesion: 0.21
 Nodes (15): AuditEnterprisePage(), AuditErrorState(), AuditLoadingState(), AuditQueries, AuditSummaryCard(), describeCoverage(), describeHealth(), KpiCard() (+7 more)
 
-### Community 696 - "ApprovalPolicyTab.tsx"
+### Community 696 - "load-test.mjs"
 Cohesion: 0.26
-Nodes (15): ApprovalPolicyTab(), CurrentPolicyCell(), FlagCheckbox(), formatDateTime(), needsPreparation(), PolicyHistoryTable(), PolicyRuleBadges(), policyStatusAt() (+7 more)
+Nodes (9): recordTestSuiteRun(), resolveGitSha(), CONCURRENCY, MAX_ERROR_RATE, MAX_P95_MS, runLoadTest(), TOTAL_REQUESTS, envCompleto (+1 more)
 
 ### Community 697 - "BusinessIntelligencePage.tsx"
 Cohesion: 0.23
@@ -5443,17 +5483,17 @@ Nodes (12): As 27 sem tela: 25 vazias e 2 com dados, Cobertura de tabelas: vered
 Cohesion: 0.13
 Nodes (15): 1. Lista / tabela, 2.7 Como produtos maduros resolvem, 2. Formulário, 3. Títulos e textos, 4. Detalhe (pedido, orçamento), 5. Painel, 6. Catálogo, 7. Aprovação (+7 more)
 
-### Community 707 - "2. O que importa neste sistema"
-Cohesion: 0.13
-Nodes (15): 2.1 Para que serve, 2.2 Perfis, 2.3 Tarefas frequentes por perfil, 2.4 Onde é usado (o que o código indica), 2.5 Reconhecimento técnico, 2.6 Linha de base, 2. O que importa neste sistema, Agente (+7 more)
+### Community 707 - "Onda 2 — Fundação (tokens) (15)"
+Cohesion: 0.12
+Nodes (16): E059 — Criar os nomes de texto do padrão na configuração, E060 — Reduzir os cantos arredondados a 4, 12 e 14 px na configuração, E061 — Reduzir as sombras a três níveis na configuração, E062 — Ligar as camadas `--z-*` do tema na configuração, E063 — Criar a largura de página única (max-w-page), E064 — Escurecer o token muted-foreground do tema claro, E065 — Clarear o primary no tema escuro, E066 — Tornar o anel de foco visível no tema escuro (+8 more)
 
 ### Community 708 - "Tema 13 — Acessibilidade e navegação"
 Cohesion: 0.13
 Nodes (15): Alvos menores que 24 px, Botões e links sem nome, Campos sem rótulo, Clique sem teclado, Estado no endereço, Foco, Janelas feitas à mão, Linha de base (+7 more)
 
 ### Community 709 - "BRIEFING — AUDITORIA DE REFINAMENTO DE DESIGN + PLANO DE 150 ETAPAS"
-Cohesion: 0.13
-Nodes (15): BRIEFING — AUDITORIA DE REFINAMENTO DE DESIGN + PLANO DE 150 ETAPAS, COMO TRABALHAR, ENTREGÁVEIS em docs/auditoria-design/, FASE 0 — O QUE IMPORTA NESTE SISTEMA, FASE 1 — INVENTÁRIO EM NÚMEROS, FASE 2 — NA CADEIRA DO USUÁRIO, FASE 3 — PADRÃO-ALVO, FASE 4 — PLANO (+7 more)
+Cohesion: 0.07
+Nodes (25): 1. Resumo para o dono, 6. Cobertura, 8. Não verificado, AUDITORIA DE REFINAMENTO DE DESIGN — Brindes Sicoob V2, Como foi visto (leia antes de confiar nas fotos), Notas, O que o usuário vai perceber, Os 10 piores problemas (+17 more)
 
 ### Community 710 - "date-utils.ts"
 Cohesion: 0.27
@@ -5464,8 +5504,8 @@ Cohesion: 0.15
 Nodes (12): 🔐 Auth & RBAC, Convenções, Data Dictionary — Promo Gifts (Local Supabase), Domínios, Funções de DB críticas, 🤖 IA & Conversational, 🎨 Kits & Mockups, 🏢 Multi-tenant (preparado, pouco usado) (+4 more)
 
 ### Community 712 - "usePrintAreas.ts"
-Cohesion: 0.21
-Nodes (14): Arquivos citados aqui que não existem neste repositório, Consequência prática, areaDimensions(), areaLocation(), areaShape(), areaTechnique(), areaTechniqueId(), fetchPriceTechniques() (+6 more)
+Cohesion: 0.26
+Nodes (12): areaDimensions(), areaLocation(), areaShape(), areaTechnique(), areaTechniqueId(), fetchPriceTechniques(), fetchProductPrintAreas(), toPrintArea() (+4 more)
 
 ### Community 713 - "DOC-51 — "Instalar App" leva a rota inexistente (`/instalar` → 404)"
 Cohesion: 0.15
@@ -5483,12 +5523,12 @@ Nodes (14): 01 — Inventário do sistema e registro de cobertura, 1. Suposiçõ
 Cohesion: 0.28
 Nodes (12): Etapa 261 — Ensinar mudou-conteudo.mjs a ignorar o cabeçalho gerado, para o workflow não abrir PR vazia toda semana, Etapa 273 — Atualizar o snapshot OpenAPI automaticamente por PR, num job protegido da main, Etapa 287 — Gerar RELATORIO_CI.md e ensinar mudou-conteudo.mjs a comparar os dois markdown, CARIMBOS, IGNORADOS, limparFila(), limparHistoricoCron(), mudou() (+4 more)
 
-### Community 717 - "logisticsReportService.ts"
-Cohesion: 0.14
-Nodes (18): Paginação de remessas logísticas e histórico de orçamento (PRs #181 e #187), PR #181 — RECUPERAR, defineRoute(), ExtractRouteParams, RouteConfig, TypedRoute, listAllLogisticsOrders(), listShipmentsForOrders() (+10 more)
+### Community 717 - "orderService.ts"
+Cohesion: 0.09
+Nodes (23): Etapa 016 — Fazer o botao de aprovacao dentro da alcada pedir o status que o fluxo aceita, Paginação de remessas logísticas e histórico de orçamento (PRs #181 e #187), PR #181 — RECUPERAR, listAllLogisticsOrders(), listShipmentsForOrders(), listSicoobLogisticsTracking(), LOGISTICS_ORDER_STATUS_LIST, LOGISTICS_ORDER_STATUSES (+15 more)
 
 ### Community 718 - "Rotação de credenciais — Brindes Sicoob V2"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (14): Access token da Management API, Calendário, Checklist de fechamento, Classificação, Consumidores conhecidos, Contas E2E, Estado verificado em 07/10/2026, Evidência medida — 14/12/2026 (+6 more)
 
 ### Community 719 - "Matriz de cenários de RLS"
@@ -5516,8 +5556,8 @@ Cohesion: 0.14
 Nodes (13): arquivosTs(), AUTOMATICOS, CONSUMIDOS_FORA_DAS_EDGES, DOC, documentados, FUNCOES, lidos, RAIZ (+5 more)
 
 ### Community 725 - "check-seller-scope.mjs"
-Cohesion: 0.26
-Nodes (11): analyzeSource(), IGNORE_DIR, IGNORE_FILE_PATHS, main(), maskStrings(), scan(), SCOPE_SIGNALS, statementBounds() (+3 more)
+Cohesion: 0.22
+Nodes (12): analyzeSource(), IGNORE_DIR, IGNORE_FILE_PATHS, main(), maskStrings(), scan(), SCOPE_SIGNALS, statementBounds() (+4 more)
 
 ### Community 726 - "check-smoke-tags.mjs"
 Cohesion: 0.20
@@ -5527,13 +5567,13 @@ Nodes (13): analyzeSmokeSpec(), visit(), C, chain(), DESCRIBE_MODIFIERS, isFunct
 Cohesion: 0.39
 Nodes (6): estado(), local(), personalizacao(), respostaOk, rpc, tecnica()
 
-### Community 728 - "Banco de dados — referência para agentes"
-Cohesion: 0.18
-Nodes (10): Banco de dados — referência para agentes, Banco OFICIAL, Bancos que NÃO são este projeto, Edge functions e secrets, Incidentes que já custaram retrabalho, MCP de SQL — estado real, Migrations, Onde se trabalha (+2 more)
+### Community 728 - "contract-envelope.ts"
+Cohesion: 0.02
+Nodes (126): CR-07 — Edge function que confia em dado enviado pelo cliente ou dispensa autenticação, F-046 — validate-access decide allowlist de IP, bloqueio por cidade e lockout usando o IP que o próprio cliente manda no corpo, F-047 — market-intelligence-insights agrega quotes, orders e order_items de toda a plataforma com service_role para qualquer usuário logado, F-049 — log-login-attempt é público e aceita ip_address/success arbitrários, e validate-access usa essas linhas para bloquear acesso por IP, F-050 — Checagens de papel inline presas ao alias legado 'admin' invertem a fronteira dev/supervisor em quatro funções, F-060 — O gate de CI de autorização não verifica enforcement das categorias authenticated e service — 48 das 107 funções passam sem nenhuma prova de auth, F-104 — dropbox-list é público e aceita qualquer caminho: o Dropbox da empresa fica navegável sem login, F-107 — Whitelist de IP e de cidade decide com base no IP que o próprio navegador informa, e falha abrindo acesso (+118 more)
 
-### Community 729 - "BudgetCompetenceDialog.tsx"
-Cohesion: 0.24
-Nodes (13): AbertaNotice(), BlockerList(), BudgetCompetenceButton(), BudgetCompetenceDialog(), BudgetCompetenceDialogProps, CompetenceBudget, CompetenceDialogBody(), CompetenceDialogFooter() (+5 more)
+### Community 729 - "ProductMarketingSection.tsx"
+Cohesion: 0.26
+Nodes (11): CATEGORY_COLORS, CategoryHeader(), CategoryKey, CategoryOptions(), fetchAssignedTermIds(), MarketingCategory, MarketingCategoryGroup(), marketingOptionsState() (+3 more)
 
 ### Community 730 - "operationalMetrics.ts"
 Cohesion: 0.14
@@ -5547,13 +5587,13 @@ Nodes (17): BridgesLiveCard.tsx (etapa 17), useIncidentDetails.ts (etapa 17), av
 Cohesion: 0.15
 Nodes (24): BulkCheckbox(), HoverOverlay(), HoverOverlayProps, ImageBadges(), ImageTile(), ImageTypeInfo, MetaBadges(), Props (+16 more)
 
-### Community 733 - "useProductImageGallery.ts"
-Cohesion: 0.23
-Nodes (14): buildAltText(), externalImagePayload(), ImageRecordResult, matchesImageFilters(), nextDisplayOrder(), partitionPersistenceResults(), PersistedImageResult, resolveVariant() (+6 more)
+### Community 733 - "HorizontalStepper.tsx"
+Cohesion: 0.21
+Nodes (15): DesktopStep(), getStepState(), HorizontalStepper(), HorizontalStepperProps, MissingFieldsTooltip(), MobileStepper(), stepAriaLabel(), stepAttentionClass() (+7 more)
 
-### Community 734 - "What You Must Do When Invoked"
-Cohesion: 0.12
-Nodes (17): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 1 - Ensure graphify is installed, Step 2 - Detect files, Step 3 - Extract entities and relationships, Step 4 - Build graph, cluster, analyze, generate outputs, Step 5 - Label communities (+9 more)
+### Community 734 - "PLA-T001 — Manifesto de referência e ambientes"
+Cohesion: 0.11
+Nodes (16): Part B - Semantic extraction (parallel subagents), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T001 — Manifesto de referência e ambientes (+8 more)
 
 ### Community 735 - "CategorySidebarPanel.tsx"
 Cohesion: 0.24
@@ -5583,9 +5623,9 @@ Nodes (14): buildChartData(), ChartHeader(), EMPTY_KPIS, LoadingCard(), SalesCha
 Cohesion: 0.21
 Nodes (14): AddComment, CommentActions(), CommentEditor(), CommentItem(), CommentItemProps, CommentsContent(), CommentThread(), DeleteComment (+6 more)
 
-### Community 742 - "ADM-03 — Marketing: Newsletter e Campanhas (menu leva a 404)"
-Cohesion: 0.18
-Nodes (10): ADM-03 — Marketing: Newsletter e Campanhas (menu leva a 404), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+2 more)
+### Community 742 - "detect-new-device/index.ts"
+Cohesion: 0.07
+Nodes (37): ADM-03 — Marketing: Newsletter e Campanhas (menu leva a 404), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+29 more)
 
 ### Community 743 - "OrganizationContext.tsx"
 Cohesion: 0.22
@@ -5614,6 +5654,10 @@ Nodes (9): INCIDENT_CATEGORIES, INCIDENT_SOLUTIONS, INCIDENT_STATUSES, IncidentC
 ### Community 749 - "colorSorting.ts"
 Cohesion: 0.22
 Nodes (14): COLOR_GROUP_ORDER, containsAny(), DARK_MODIFIERS, DARK_SPECIFIC_COLORS, getColorGroup(), getLuminanceFromHex(), getLuminosityPriority(), LIGHT_MODIFIERS (+6 more)
+
+### Community 750 - "OrderConsolidationPanel.tsx"
+Cohesion: 0.29
+Nodes (9): AvailableQuotesColumn(), ConsolidationQuote, fetchConsolidationQuotes(), OrderConsolidationPanel(), PendingQuotesList(), Props, SelectedQuoteList(), SelectedQuotesColumn() (+1 more)
 
 ### Community 751 - "20260418175315_6317f072-62ee-49c8-af36-6c992764a582.sql"
 Cohesion: 0.25
@@ -5655,9 +5699,9 @@ Nodes (12): badgeToneClass(), cardToneClass(), deltaPresentation(), GuardrailRep
 Cohesion: 0.14
 Nodes (12): Auditoria de validação — 22/09/2026, CI e inventário, Correções validadas, Escopo e método, Evidências executadas, Fluxo comercial e módulos canônicos, Gaps ainda abertos, Outbox de aprovação (+4 more)
 
-### Community 761 - "usePhaseColors.ts"
-Cohesion: 0.34
-Nodes (13): usePhaseColors.ts (etapa 17), BaseHsl, bootingColors(), createPhaseColors(), errorColors(), getThemeHSL(), hsl(), hsla() (+5 more)
+### Community 761 - "QuoteListCellRenderer.tsx"
+Cohesion: 0.18
+Nodes (5): CELL_RENDERERS, CellRenderer, formatCurrency(), statusConfig, valueCell()
 
 ### Community 762 - "useProductImages.ts"
 Cohesion: 0.21
@@ -5668,44 +5712,44 @@ Cohesion: 0.14
 Nodes (12): 1. Métricas de Recuperação (RTO / RPO), 2.1 Como medir em vez de acreditar, 2. Estratégia de Backup (SSOT), 3. Cenários de Falha e Resposta, 4. Testes de DR, 5. Ligar o versionamento de bucket (procedimento), A. Indisponibilidade Regional (Cloud Provider), B. Corrupção de Dados / Erro Humano (+4 more)
 
 ### Community 764 - "suppliers-from-singu.ts"
-Cohesion: 0.21
-Nodes (13): Estado real conferido, fetchSuppliersFromEspelho(), fetchTarifasFromEspelho(), fetchTransportadorasFromEspelho(), LinhaEspelhoFornecedor, nomeDaLinha(), preenchido(), STATUS_INATIVO (+5 more)
+Cohesion: 0.22
+Nodes (12): Estado real conferido, fetchTarifasFromEspelho(), fetchTransportadorasFromEspelho(), LinhaEspelhoFornecedor, nomeDaLinha(), preenchido(), STATUS_INATIVO, supplierFromEspelho() (+4 more)
 
 ### Community 765 - "EDG-55 — Capacidade esgotada: teto de funções do plano Supabase batido"
 Cohesion: 0.14
 Nodes (13): Auditoria de vagas — CONCLUÍDA em 14/12/2026, Camadas afetadas, Caminhos possíveis, do mais barato ao mais caro, Como reconferir a auditoria, Criterio de aceite, Dependencias, EDG-55 — Capacidade esgotada: teto de funções do plano Supabase batido, Estado final (+5 more)
 
-### Community 766 - "product-colors.ts"
-Cohesion: 0.30
-Nodes (11): COLOR_GROUP_KEYWORDS, detectColorGroup(), findKnownHex(), firstText(), KNOWN_COLOR_HEX, normalizeColorObject(), normalizeColors(), NORMALIZED_HEX_MAP (+3 more)
+### Community 766 - "Estado real conferido"
+Cohesion: 0.25
+Nodes (13): Estado real conferido, Verificação, COLOR_GROUP_KEYWORDS, detectColorGroup(), findKnownHex(), firstText(), KNOWN_COLOR_HEX, normalizeColorObject() (+5 more)
 
 ### Community 767 - "Detalhamento por Letra"
 Cohesion: 0.14
 Nodes (13): A — Aprovação (Próximo Passo), C — Contexto, Detalhamento por Letra, E — Escopo, Método COOPERA — Qualificação B2B para Venda Cooperativista, O — Ocasião e Prazo, O — Orçamento, O que é o Método COOPERA (+5 more)
 
-### Community 768 - "DB-01 — Passivo de 491 divergências de ledger (repositório × banco)"
-Cohesion: 0.18
-Nodes (10): Camadas afetadas, Criterio de aceite, DB-01 — Passivo de 491 divergências de ledger (repositório × banco), Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+2 more)
+### Community 768 - "LayoutActions"
+Cohesion: 0.19
+Nodes (16): MockupEmptyState(), approvalProduct(), dimensionValue(), firstMaterial(), LayoutActions(), layoutProduct(), layoutSeller(), layoutTechnique() (+8 more)
 
-### Community 769 - "Onda 2 — Fluxos principais quebrados"
-Cohesion: 0.10
-Nodes (20): Etapa 037 — Recusar update_password, update_email e delete quando o usuário alvo é dev e quem chama não é dev, Etapa 038 — Remover os domínios da Lovable e o cdn.gpteng.co das três cópias da CSP, Etapa 039 — Fechar os buckets qa-evidences e personalization-images-secondary e trocar as policies anônimas de leitura, Etapa 040 — Registrar a data de consentimento da newsletter em coluna própria, sem fabricar consentimento antigo, Etapa 041 — Apagar tentativas de login com mais de 90 dias no mesmo cron de limpeza de segurança, Etapa 042 — Mascarar e-mail, CPF/CNPJ e telefone antes de qualquer coisa sair pelo logger do front, Etapa 043 — Provar em Postgres descartável que supervisor e dev leem a verba, com dois atores novos no cenário de QA, Etapa 045 — Criar migration que converte pa_category_thresholds.category_id para UUID com chave estrangeira para product_categories (+12 more)
+### Community 769 - "usePhaseColors.ts"
+Cohesion: 0.32
+Nodes (14): usePhaseColors.ts (etapa 17), BaseHsl, bootingColors(), createPhaseColors(), errorColors(), getThemeHSL(), hsl(), hsla() (+6 more)
 
-### Community 770 - "QuotesKanbanPage.tsx"
-Cohesion: 0.31
-Nodes (10): E137 · Temperatura no Kanban de orçamentos, react-day-picker, ActiveQuoteFilters(), getDateRangeLabel(), quoteMatchesDateRange(), quoteMatchesFilters(), quoteMatchesSearch(), QuoteRow (+2 more)
+### Community 770 - "SearchWithSuggestions.tsx"
+Cohesion: 0.20
+Nodes (13): HighlightMatch, HighlightMatchProps, KeyboardContext, SearchControl(), SearchControlActions(), SearchControlProps, SearchWithSuggestions(), SearchWithSuggestionsProps (+5 more)
 
 ### Community 771 - "useCategoriesTree.ts"
-Cohesion: 0.16
-Nodes (15): 1. Mapa das dependências restantes, CategoryIcon, CategoryNode, CategoryOption, CategoryTreeItem, HIDDEN_CATEGORIES, useCategoriesTree(), useCategorySelection() (+7 more)
+Cohesion: 0.10
+Nodes (23): 1. Mapa das dependências restantes, CategoryIcon, CategoryNode, CategoryOption, CategoryTreeItem, HIDDEN_CATEGORIES, useCategoriesTree(), useCategorySelection() (+15 more)
 
 ### Community 772 - "DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)"
 Cohesion: 0.18
 Nodes (9): 📝 **CHECKLIST DE IMPLEMENTAÇÃO**, ✅ **Tarefas Obrigatórias:**, 🔧 **Tarefas Opcionais (Recomendadas):**, Camadas afetadas, Criterio de aceite, DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo), Estado final, O que faltava (auditoria) (+1 more)
 
-### Community 773 - "GlobalCommandBar.tsx"
-Cohesion: 0.14
-Nodes (16): `src/components/command/GlobalCommandBar.tsx` + `commandActions.tsx` + `ThemeContext.tsx` (etapa 17, 6 → 0 erros), CommandActionGroup(), CommandActionGroupProps, buildActions(), BuildActionsParams, CommandAction, RECENT_ITEMS_KEY, RecentItem (+8 more)
+### Community 773 - "check-migration-immutability.test.ts"
+Cohesion: 0.17
+Nodes (13): Arquivos, Fontes SQL, Regras humanas, regras_negocio — regras de negócio para agentes de IA, Rodar local, Testes, commit(), git() (+5 more)
 
 ### Community 774 - "feature-flags.ts"
 Cohesion: 0.24
@@ -5728,8 +5772,8 @@ Cohesion: 0.11
 Nodes (13): fs, lines, map, serviceData, allKnown, externalTables, findings, missing (+5 more)
 
 ### Community 779 - "pptxGenerator.ts"
-Cohesion: 0.28
-Nodes (12): addBusinessSector(), addClientAffinity(), addDemoWatermark(), addIndustryComparison(), addIndustryTrends(), Args, C, fmtBRL() (+4 more)
+Cohesion: 0.25
+Nodes (13): pptxgenjs, addBusinessSector(), addClientAffinity(), addDemoWatermark(), addIndustryComparison(), addIndustryTrends(), Args, C (+5 more)
 
 ### Community 780 - "convencoes"
 Cohesion: 0.16
@@ -5743,9 +5787,9 @@ Nodes (10): actor_sql(), carregar_backfill(), centro_do_pedido(), command(), est
 Cohesion: 0.21
 Nodes (13): AdminDataTable(), AdminDataTableProps, Column, DataGrid(), DataGridProps, DataTableRow, pageNumber(), Pagination() (+5 more)
 
-### Community 783 - "HeaderSeveritySummary.tsx"
-Cohesion: 0.22
-Nodes (13): ActivePulse(), buildSeverityPills(), HeaderSeveritySummary(), LEVEL_NAME, pillAria(), PillCounter(), PillDef, severityCounts() (+5 more)
+### Community 783 - "BudgetCompetenceDialog.tsx"
+Cohesion: 0.24
+Nodes (13): AbertaNotice(), BlockerList(), BudgetCompetenceButton(), BudgetCompetenceDialog(), BudgetCompetenceDialogProps, CompetenceBudget, CompetenceDialogBody(), CompetenceDialogFooter() (+5 more)
 
 ### Community 784 - "RotationHistoryDialog.tsx"
 Cohesion: 0.29
@@ -5767,9 +5811,13 @@ Nodes (13): AlertRow(), BridgeAlertsCard(), BridgeAlertsContent(), BridgeAlertsH
 Cohesion: 0.24
 Nodes (12): categoriasSemFonte(), ClientHealthHero(), HealthUnavailableCard(), Props, renderHealthState(), resolveOportunidadeDeCategoria(), TIER_STYLES, ConfirmQuoteSuggestionsModal() (+4 more)
 
-### Community 790 - "UnmetDemandCard.tsx"
-Cohesion: 0.22
-Nodes (12): aggregatePage(), cursorFilter(), loadUnmetDemand(), nextCursor(), UnmetDemandCursor, UnmetDemandItem, UnmetDemandResult, UnmetDemandRow (+4 more)
+### Community 789 - "ErrorBoundary.tsx"
+Cohesion: 0.18
+Nodes (7): ErrorActions(), ErrorBoundary, ErrorDebugDetails(), ErrorFallback(), ErrorFallbackProps, Props, State
+
+### Community 790 - "ConversionFunnel.tsx"
+Cohesion: 0.18
+Nodes (15): AnalyticsClient, buildStages(), ConversionFunnel(), ConversionFunnelProps, CountQueryResult, fetchFunnel(), FunnelData, FunnelRows() (+7 more)
 
 ### Community 791 - "BoxSelector.tsx"
 Cohesion: 0.24
@@ -5779,17 +5827,17 @@ Nodes (13): AdvancedFilters(), AdvancedFiltersProps, BoxList(), BoxListProps, bo
 Cohesion: 0.24
 Nodes (13): AcoesDoComentario(), BotoesDeReacao(), CorpoDoRetorno(), dataDoComentario(), FalhaDeLeitura(), FormularioDeComentario(), LinhaDeComentario(), ListaDeComentarios() (+5 more)
 
-### Community 793 - "CredentialsSourceFilterContext.tsx"
-Cohesion: 0.29
-Nodes (10): CredentialsSourceFilter(), Props, SourceChips(), sourceCounts(), CredentialSource, CredentialsSourceFilterContext, CredentialsSourceFilterProvider(), Ctx (+2 more)
+### Community 793 - "OrderCostCenterAllocation.tsx"
+Cohesion: 0.24
+Nodes (13): AllocationFooter(), AllocationNotices(), AllocationRow(), AllocationSumWarning(), AllocationTotalBadge(), getErrorMessage(), OrderCostCenterAllocation(), Props (+5 more)
 
 ### Community 794 - "QuoteRowQuickActions.tsx"
 Cohesion: 0.25
 Nodes (12): DuplicateDialog(), QuickAction(), QuoteRowQuickActions(), QuoteRowQuickActionsProps, useDuplicateDialog(), buildQuoteWhatsappUrl(), ClientFields(), publicProposalLink() (+4 more)
 
-### Community 795 - "useExternalSimulator.ts"
-Cohesion: 0.20
-Nodes (7): ExternalPrintArea, ExternalProduct, GroupedPrintArea, invokeExternalDb(), ProductImageRecord, useExternalPrintAreas(), useExternalProductSearch()
+### Community 795 - "fetch-print-areas.ts"
+Cohesion: 0.35
+Nodes (11): calculatedArea(), collectPriceTableIds(), definedOr(), displayAreaName(), fetchPrintAreasFromProduct(), fetchRawPrintAreas(), fetchTechniquesById(), mapPrintArea() (+3 more)
 
 ### Community 796 - "use-toast.ts"
 Cohesion: 0.21
@@ -5840,8 +5888,8 @@ Cohesion: 0.23
 Nodes (13): activateInvitation(), fetchInvitation(), InvitationAction(), InvitationContent(), InvitationContentProps, InvitationDetails(), InvitationHeader(), InvitationIdentity() (+5 more)
 
 ### Community 808 - "TrendsPage.tsx"
-Cohesion: 0.07
-Nodes (48): Etapa 190 — Tirar os dados ficticios de Tendencias de dentro de src/pages sem perder o modo demo, AggregatedProduct, AggregatedSearch, buildCivilTrendWindow(), DailyTrendData, KpiSnapshot, TrendsHeatmapData, COLOR_CLASSES (+40 more)
+Cohesion: 0.10
+Nodes (31): Etapa 190 — Tirar os dados ficticios de Tendencias de dentro de src/pages sem perder o modo demo, useRefetchOnRevision(), buildMockHotSearches(), buildMockTopProductFamilies(), DateRange, DemoBadge(), EMPTY_KPI, getTrendsSubtitle() (+23 more)
 
 ### Community 809 - "publicFavoriteListService.ts"
 Cohesion: 0.26
@@ -5883,9 +5931,9 @@ Nodes (12): idx_espelho_colaboradores_cargo, idx_espelho_colaboradores_email, id
 Cohesion: 0.20
 Nodes (7): idx_fk_sicoob_order_artwork_versions_mockup_fkey, idx_sicoob_order_artwork_item, public.require_sicoob_artwork_before_production(), public.sicoob_order_artwork_version_changes, tr_protect_sicoob_order_artwork_version, tr_require_sicoob_artwork_before_production, ux_sicoob_order_artwork_latest_scope
 
-### Community 819 - "useWorkspaceNotifications-cache-freshness.test.tsx"
-Cohesion: 0.16
-Nodes (6): limitMock, loadHookAndMetrics(), SEED, STABLE_USER, DeterministicClock, installDeterministicClock()
+### Community 819 - "useWorkspaceNotifications-unread-count.test.tsx"
+Cohesion: 0.04
+Nodes (36): limitMock, loadHookAndMetrics(), SEED, STABLE_USER, limitMock, loadHookAndMetrics(), SEED, STABLE_USER (+28 more)
 
 ### Community 820 - "pa-budgets-authority-fixture.sql"
 Cohesion: 0.22
@@ -5900,7 +5948,7 @@ Cohesion: 0.17
 Nodes (4): idx_web_vitals_metric_created, idx_web_vitals_page_metric, public.get_web_vitals_regression(), public.get_web_vitals_summary()
 
 ### Community 823 - "main.tsx"
-Cohesion: 0.18
+Cohesion: 0.16
 Nodes (6): authEntryPaths, earlyRuntimeErrors, onEarlyError(), onEarlyRejection(), queueEarlyRuntimeError(), rootElement
 
 ### Community 824 - "Temas 4, 5, 7, 8, 9 e 11 — Fontes, texto, espaço, forma, largura e ícones"
@@ -5915,9 +5963,9 @@ Nodes (13): Badge — 1.244 usos em 560 arquivos, Button — 2.048 usos em 702 a
 Cohesion: 0.15
 Nodes (13): E125 — Avisar quando a carteira de verba não carregou, em vez de mostrar R$ 0,00, E126 — Separar "não carregou" de "nenhum pedido" na lista de pedidos Sicoob, E127 — Mostrar carregando, não encontrado e erro no detalhe do pedido Sicoob, E128 — Avisar falha de carga na fila de aprovações do gestor, E129 — Trocar as 4 caixas do navegador por diálogos do portal, com motivo obrigatório na recusa, E130 — Avisar quando uma alteração no carrinho não foi gravada, E131 — Avisar quando o catálogo não carregou, E132 — Pedir confirmação antes de aprovar o orçamento do PA (+5 more)
 
-### Community 827 - "LogoPreviewCanvas.tsx"
-Cohesion: 0.27
-Nodes (12): logoTechniqueFilters.ts (etapa 17), colorConfigLabel(), getIndicatorBackground(), isProcessedLogo(), logoAppearance(), LogoLayer(), LogoPreviewCanvas(), LogoPreviewCanvasProps (+4 more)
+### Community 827 - "F10 · Superpoderes de venda (E091–E100)"
+Cohesion: 0.15
+Nodes (13): E091 · Mockup relâmpago, E092 · Foto vira produto, E093 · Áudio vira texto e vira análise, E094 · Três kits em um clique, E095 · Orçamento nascido da conversa, E096 · Dossiê para o comitê, E097 · Contagem regressiva honesta, E098 · Mapa do comitê de compra (+5 more)
 
 ### Community 828 - "useComparisonStore.ts"
 Cohesion: 0.26
@@ -5927,41 +5975,45 @@ Nodes (12): NoveltyProductGrid.tsx (etapa 17), applyState(), CompareItem, Compar
 Cohesion: 0.15
 Nodes (13): 3.10 Cores e Variações, 3.11 Ramo de Atividade, 3.12 Fornecedores, 3.1 Catálogo de Produtos, 3.2 Virtualização, 3.3 Personalização de Produtos, 3.4 Registro de Produtos, 3.5 Histórico de Preços (+5 more)
 
-### Community 830 - "ProductFlagsSection.tsx"
-Cohesion: 0.27
-Nodes (10): daysToExpiry(), EXPIRY_OPTIONS, ExpiryKey, expiryToOption(), FLAG_CONFIG, FlagConfig, FlagExpiry(), formatRemaining() (+2 more)
+### Community 830 - "CredentialsSourceFilterContext.tsx"
+Cohesion: 0.23
+Nodes (12): CredentialSourceBadge(), Props, CredentialsSourceFilter(), Props, SourceChips(), sourceCounts(), CredentialSource, CredentialsSourceFilterContext (+4 more)
 
 ### Community 831 - "PLA-T012 — Gates honestos e obrigatórios"
 Cohesion: 0.15
 Nodes (12): Camadas afetadas, Checks agregadores sao obrigatorios, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T012 — Gates honestos e obrigatórios (+4 more)
 
 ### Community 832 - "PLA-T043 — Logout, revogação e troca de unidade"
-Cohesion: 0.20
-Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T043 — Logout, revogação e troca de unidade, Raio de impacto (+1 more)
+Cohesion: 0.18
+Nodes (10): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T043 — Logout, revogação e troca de unidade, Raio de impacto (+2 more)
 
 ### Community 833 - "FreightEstimator.tsx"
-Cohesion: 0.33
-Nodes (10): Elo estimador → orçamento (22/12/2026), cotacaoParaOrcamento(), DestinationCarriers(), destinoParaOrcamento(), FreightBudgetAction(), FreightEstimator(), FreightEstimatorProps, FreightResult() (+2 more)
+Cohesion: 0.16
+Nodes (17): Camadas afetadas, Criterio de aceite, Elo estimador → orçamento (22/12/2026), Estado final, PLB-09 — Frete por destino (tabela fixa), Regras de negocio, FreightMethodTable(), FreightTableEditor() (+9 more)
 
 ### Community 834 - "Plano de implementação do portal Sicoob"
-Cohesion: 0.15
+Cohesion: 0.22
 Nodes (9): Arquivos, Artefatos históricos E001–E100, Base da proposta, Como acompanhar, Plano de correções em 150 etapas — 27/09/2026, Plano de implementação do portal Sicoob, Regra de conclusão, Revisão atual — 12/09/2026 (+1 more)
 
 ### Community 835 - "E021 — Mapeamento de Políticas do WhatsApp"
 Cohesion: 0.15
 Nodes (12): 1. Regra da Meta de 15/01/2026, 2. Por que o Sussurro é CONFORME, 3. Risco Residual — Evolution API (Baileys Unofficial), 4. Estratégia de Mitigação — ChannelAdapter, 5. Regras de Conteúdo — O que a IA Nunca Pode Sugerir, 6. Monitoramento — Detecção de Sinais de Ban Iminente, Alertas automáticos (implementar no E029), E021 — Mapeamento de Políticas do WhatsApp (+4 more)
 
-### Community 836 - "load-test.mjs"
-Cohesion: 0.26
-Nodes (9): recordTestSuiteRun(), resolveGitSha(), CONCURRENCY, MAX_ERROR_RATE, MAX_P95_MS, runLoadTest(), TOTAL_REQUESTS, envCompleto (+1 more)
+### Community 836 - "authIntegrityService.ts"
+Cohesion: 0.24
+Nodes (11): AUTH_INTEGRITY_MAX_EMAIL_LENGTH, AUTH_INTEGRITY_MAX_EMAILS, AuthIntegrityInputError, AuthIntegrityResult, AuthIntegrityVerdict, checkAuthIntegrity(), log, mensagemDoErro() (+3 more)
 
 ### Community 837 - "NoveltyStatsCards.tsx"
 Cohesion: 0.24
 Nodes (12): Etapa 138 — Padronizar a escala das colunas de dinheiro em numeric(14,2), LoadingStats(), normalizeStats(), NoveltyStats, NoveltyStatsCards(), numeric(), StatCard(), StatCardProps (+4 more)
 
+### Community 838 - "useProductImageGallery.ts"
+Cohesion: 0.23
+Nodes (14): buildAltText(), externalImagePayload(), ImageRecordResult, matchesImageFilters(), nextDisplayOrder(), partitionPersistenceResults(), PersistedImageResult, resolveVariant() (+6 more)
+
 ### Community 839 - "Persistência do Kit Builder: 13 lacunas confirmadas contra a PR #119"
-Cohesion: 0.12
-Nodes (16): Autosave e salvamento manual não compartilham fila nem alvo, Autosave e salvamento manual não compartilham fila nem alvo, Autosave não está ligado a guarda de saída de página, Baseline adotado quando o kit termina de carregar (flag enabled), CAS por updated_at (trava otimista) ao atualizar custom_kits, isDirty exposto e guarda de saída no Kit Maker, Modo template continua gravando em custom_kits por autosave, Não existe adoção de baseline assíncrona com geração esperada (adoptBaseline) (+8 more)
+Cohesion: 0.13
+Nodes (14): Autosave e salvamento manual não compartilham fila nem alvo, Autosave e salvamento manual não compartilham fila nem alvo, Autosave não está ligado a guarda de saída de página, Baseline adotado quando o kit termina de carregar (flag enabled), CAS por updated_at (trava otimista) ao atualizar custom_kits, isDirty exposto e guarda de saída no Kit Maker, Modo template continua gravando em custom_kits por autosave, Não existe adoção de baseline assíncrona com geração esperada (adoptBaseline) (+6 more)
 
 ### Community 840 - "public.get_connections_hub_operational_evidence"
 Cohesion: 0.15
@@ -5975,9 +6027,9 @@ Nodes (12): background_color, categories, description, display, icons, id, name,
 Cohesion: 0.18
 Nodes (3): 🔧 Troubleshooting, AutoRecoveringView(), EnhancedErrorBoundary
 
-### Community 844 - "SalesGoalsCard.tsx"
-Cohesion: 0.29
-Nodes (10): ActiveGoal(), DaysRemaining(), EmptyGoal(), formatGoalCurrency(), GOAL_TYPE_LABELS, GoalDialog(), GoalMetric(), INITIAL_GOAL (+2 more)
+### Community 844 - "ExportCollectionButton.tsx"
+Cohesion: 0.20
+Nodes (13): CollectionDetailHeader(), CollectionDetailHeaderProps, CollectionInfo, addProductCard(), addProductDetails(), addProductImage(), CollectionVariant, csvEscape() (+5 more)
 
 ### Community 845 - "rotas.cjs"
 Cohesion: 0.15
@@ -5988,20 +6040,20 @@ Cohesion: 0.29
 Nodes (9): asJson, client, CLAIM_STATUS, classifyArchive(), classifyReplication(), classifyVersioning(), DR_CLAIMS, evaluateClaims() (+1 more)
 
 ### Community 847 - "log"
-Cohesion: 0.21
-Nodes (10): api(), api_section(), _connect(), log(), record_error(), run_gen_types(), run_pg_dump(), deco() (+2 more)
+Cohesion: 0.18
+Nodes (11): api(), api_section(), _connect(), introspect_api(), log(), record_error(), run_gen_types(), run_pg_dump() (+3 more)
 
-### Community 848 - "ClientDetailPage.tsx"
-Cohesion: 0.27
-Nodes (12): ClientDetailPage, ClientDetailPage(), ClientHistory, ClientNotFound(), ClientOrders(), ClientStats(), ClientTopProducts(), ConsultaFalhou() (+4 more)
+### Community 848 - "UnmetDemandCard.tsx"
+Cohesion: 0.22
+Nodes (12): aggregatePage(), cursorFilter(), loadUnmetDemand(), nextCursor(), UnmetDemandCursor, UnmetDemandItem, UnmetDemandResult, UnmetDemandRow (+4 more)
 
 ### Community 849 - "CredentialsChangedBanner.tsx"
 Cohesion: 0.24
 Nodes (12): CredentialsChangedBanner(), CredentialsChangedBannerProps, descreverMudanca(), diffSnapshots(), Listar, PendingChange, revalidarUmaVez(), SecretRow (+4 more)
 
-### Community 850 - "OwnershipRepairDialog.tsx"
-Cohesion: 0.21
-Nodes (11): ACTION_META, AppliedRepairAlert(), OwnershipRepairDialog(), applyRepair(), invoke(), runDryRun(), Props, RepairAction (+3 more)
+### Community 850 - "OwnershipRepairDialog"
+Cohesion: 0.38
+Nodes (6): AppliedRepairAlert(), OwnershipRepairDialog(), applyRepair(), invoke(), runDryRun(), Stat()
 
 ### Community 851 - "useProductsManager.ts"
 Cohesion: 0.26
@@ -6015,9 +6067,9 @@ Nodes (11): CabecalhoConcessao(), CorpoConcessoes(), dataHora(), FullScopeGrants
 Cohesion: 0.21
 Nodes (12): BatchHistory(), BatchHistoryProps, DEFAULT_STATUS_BADGE, fetchProfiles(), HighImpactAlert(), migrationValidation(), OPERATIONS, ProfileLite (+4 more)
 
-### Community 854 - "SupplierFormDialog.tsx"
+### Community 854 - "CouponManager.tsx"
 Cohesion: 0.20
-Nodes (15): booleanDefault(), carrierName(), cnpjLookupDisabled(), dialogTitle(), fieldNumber(), fieldText(), loadingIcon(), parseOptionalFloat() (+7 more)
+Nodes (12): Coupon, CouponDraft, CouponForm(), CouponFormProps, CouponManager(), CouponTable(), CouponTableProps, EMPTY_COUPON (+4 more)
 
 ### Community 855 - "ResolveProductsSelectComparisonCard.tsx"
 Cohesion: 0.27
@@ -6031,9 +6083,9 @@ Nodes (12): analyzePassword(), BreachMessage(), BreachStatus(), BreachStatusProp
 Cohesion: 0.27
 Nodes (12): buildNoticeCopy(), carriedOverCopy(), CartApprovalThresholdNotice(), CartThresholdItem, exactCopy(), futureCompetenceAlert(), missingCompetenceAlert(), missingCopy() (+4 more)
 
-### Community 858 - "PublicComparisonPage.tsx"
-Cohesion: 0.29
-Nodes (10): EMOJIS, getOrCreateAnonId(), parseCompareItems(), ProductDetail, ProductImage(), ProductVariant(), PublicComparison, PublicComparisonPage() (+2 more)
+### Community 858 - "Casos de Teste E2E por Papel"
+Cohesion: 0.17
+Nodes (11): 1. Gerente PA (GP) — conta `qa+gerente@sicoob.test`, 2. Gestor Compras (GC) — aprovador do fluxo Sicoob, 3. Conta de teste, Casos de Teste E2E por Papel, Rotas reais (fonte: `src/App.tsx` e `src/routes/config/sicoob.ts`), TC-GC-01: Aprovação individual no Kanban, TC-GC-02: Escopo de leitura por papel, TC-GP-01: Configurar Notificações (+3 more)
 
 ### Community 859 - "KitConflictAlerts.tsx"
 Cohesion: 0.26
@@ -6075,9 +6127,9 @@ Nodes (11): boundsCache, calculateDetectedBounds(), DEFAULT_BOUNDS, DetectorOpti
 Cohesion: 0.18
 Nodes (8): ALL_KNOWN_EVENTS, WEBHOOK_EVENTS_CATALOG, WebhookEvent, WebhookEventGroup, getEventSamplePayload(), isoNow(), SamplePayload, SAMPLES
 
-### Community 869 - "FE-112 — Rascunho do orcamento perdia 14 campos e trocar de orcamento herdava o anterior"
-Cohesion: 0.20
-Nodes (9): 1. O rascunho guardava 8 de 22 campos, 2. Trocar de orcamento na mesma montagem herdava o anterior, 3. Importacao do simulador jogava fora a localizacao da gravacao, Estado final, Estado real conferido (18/12/2026), Evidencia verificada, FE-112 — Rascunho do orcamento perdia 14 campos e trocar de orcamento herdava o anterior, O que foi feito (+1 more)
+### Community 869 - "TrendsCharts.tsx"
+Cohesion: 0.19
+Nodes (12): ActivityChartProps, DailyTrend, ProductsTabContent(), ProductsTabProps, SearchesTabContent(), SearchesTabProps, tooltipStyle, TrendProduct (+4 more)
 
 ### Community 870 - "usePlatformFailureAlert.ts"
 Cohesion: 0.26
@@ -6111,13 +6163,13 @@ Nodes (12): FavoriteItem, FavoritesActions, FavoritesState, FavoritesStore, Favo
 Cohesion: 0.28
 Nodes (12): exportProductPdf(), formatBool(), formatCurrency(), formatDimension(), formatOptionalNumber(), getAutoTable(), getJsPDF(), hasMarketingData() (+4 more)
 
-### Community 878 - "QuoteListCellRenderer.tsx"
-Cohesion: 0.18
-Nodes (5): CELL_RENDERERS, CellRenderer, formatCurrency(), statusConfig, valueCell()
+### Community 878 - "LogoPreviewCanvas.tsx"
+Cohesion: 0.27
+Nodes (12): logoTechniqueFilters.ts (etapa 17), colorConfigLabel(), getIndicatorBackground(), isProcessedLogo(), logoAppearance(), LogoLayer(), LogoPreviewCanvas(), LogoPreviewCanvasProps (+4 more)
 
-### Community 879 - "step-up-otp-delivery.ts"
-Cohesion: 0.40
-Nodes (4): deliverStepUpOtp(), DeliveryOptions, StepUpOtpDelivery, StepUpOtpDeliveryResult
+### Community 879 - "Fase C — Corrigir as referências código→banco quebradas ao vivo (Etapas 9-20)"
+Cohesion: 0.15
+Nodes (13): Etapa 10 — Aplicar `create_quote_version_atomic` (migration + followup já escritos), Etapa 11 — Aplicar `check_rls_enabled`/`get_enum_values` (migration já escrita), Etapa 12 — Reauditar ACL/RLS de tudo aplicado nas Etapas 9-11 com o método correto, Etapa 13 — Varredura dirigida "migration existe, nunca aplicada" para os itens restantes, Etapa 14 — `sicoob_budgets`: confirmar identidade com `cooperativa_budgets`, Etapa 15 — `products`/`companies` nos call-sites locais: apontar para o client externo, Etapa 16 — Corrigir os 2 buckets errados (mecânico), Etapa 17 — `set_config` em `mcp-keys-revoke`: criar wrapper exposto corretamente (+5 more)
 
 ### Community 880 - "20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql"
 Cohesion: 0.26
@@ -6159,17 +6211,17 @@ Nodes (7): auth.users, public.append_quote_history_note(), public.quote_history,
 Cohesion: 0.15
 Nodes (12): compilerOptions, allowJs, checkJs, isolatedModules, moduleResolution, noEmit, paths, types (+4 more)
 
-### Community 890 - "gerar.unit.mjs"
-Cohesion: 0.22
-Nodes (6): fixture(), GERADOR, isolatedFixture(), out, root, w()
+### Community 890 - "AdminPerformancePage.tsx"
+Cohesion: 0.26
+Nodes (12): AdminPerformancePage(), getChartColor(), getRating(), getRatingColor(), PerformanceChart(), PerformanceChartRow, PerformanceDashboard(), PerformanceRecommendations() (+4 more)
 
-### Community 891 - "Casos de Teste E2E por Papel"
-Cohesion: 0.29
-Nodes (6): 2. Gestor Compras (GC) — aprovador do fluxo Sicoob, 3. Conta de teste, Casos de Teste E2E por Papel, Rotas reais (fonte: `src/App.tsx` e `src/routes/config/sicoob.ts`), TC-GC-01: Aprovação individual no Kanban, TC-GC-02: Escopo de leitura por papel
+### Community 891 - "FE-093 — Componentes de pedido órfãos"
+Cohesion: 0.13
+Nodes (16): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-093 — Componentes de pedido órfãos, O que falta (auditoria), Raio de impacto (+8 more)
 
 ### Community 892 - "crm-nativo.test.ts"
-Cohesion: 0.05
-Nodes (25): candidateSyncBranches, headers, openBotMisrouted, openBotPrs, recentBotPrs, recentMisrouted, report, since (+17 more)
+Cohesion: 0.17
+Nodes (9): CORTE_CRM_DEALS, CORTE_DESLIGAMENTO, CORTE_RPC, DEALS, DESLIGAMENTO, LIMPO, MAPA, RPC (+1 more)
 
 ### Community 893 - "customization.ts"
 Cohesion: 0.18
@@ -6188,20 +6240,20 @@ Cohesion: 0.17
 Nodes (11): Camadas afetadas, Criterio de aceite, Dependencias, DOC-05 — Restrição por IP/geolocalização: validação no cliente, depois do login, e liberando em caso de falha, Estado final, Estado real conferido, Estado real conferido em 2026-12-12 (producao), Estado real conferido em 2026-12-15 (producao) (+3 more)
 
 ### Community 897 - "FE-030 — Selos de inteligência de mercado com dados fictícios na página do produto"
-Cohesion: 0.17
-Nodes (11): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido (18/12/2026), FE-030 — Selos de inteligência de mercado com dados fictícios na página do produto, O que falta (auditoria), O que NÃO foi feito (continua aberto) (+3 more)
-
-### Community 898 - "FE-031 — Histórico de preço do produto não exibido"
 Cohesion: 0.18
-Nodes (11): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-031 — Histórico de preço do produto não exibido, O que falta (auditoria), Raio de impacto (+3 more)
+Nodes (10): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido (18/12/2026), FE-030 — Selos de inteligência de mercado com dados fictícios na página do produto, O que falta (auditoria), O que NÃO foi feito (continua aberto) (+2 more)
+
+### Community 898 - "FavoritesPage.tsx"
+Cohesion: 0.31
+Nodes (12): Etapa 208 — Quebrar src/pages/FavoritesPage.tsx (783 linhas) e baixar o baseline, FavoriteFilterOptions, FavoriteNoteMeta, FavoritePriceMeta, filterFavoriteProducts(), hasPriceDrop(), loadGridColumns(), loadSort() (+4 more)
 
 ### Community 899 - "FE-061 — Alertas de queda de preço sem agendamento"
 Cohesion: 0.17
 Nodes (11): Ainda pendente, Camadas afetadas, Causa raiz, Correcao de 23/12/2026: a ficha anterior estava errada, Correcao (PR #1189), Criterio de aceite, Estado real conferido (22-23/12/2026), FE-061 — Alertas de queda de preço sem agendamento (+3 more)
 
-### Community 900 - "check-route-error-element.mjs"
-Cohesion: 0.20
-Nodes (9): asJson, IGNORE_DIR, IGNORE_FILE_SUFFIX, isAllowed(), ROOT, RULES, SRC, violations (+1 more)
+### Community 900 - "F03 · Conformidade, LGPD e regras do WhatsApp (E021–E030)"
+Cohesion: 0.18
+Nodes (11): E021 · Princípio inegociável: a IA sussurra, o vendedor fala, E022 · Base legal e relatório de impacto (RIPD), E023 · Transparência ao cliente, E024 · Mascarar dados pessoais antes da IA, E025 · Contrato com o provedor de IA, E026 · Retenção e descarte, E027 · Conformidade com a política do WhatsApp Business, E028 · Risco do canal não oficial (+3 more)
 
 ### Community 901 - "SIC-022 — Ciclo de verba incompleto (reserva, compromisso, consumo), sem fechamento nem livro de eventos"
 Cohesion: 0.17
@@ -6219,28 +6271,28 @@ Nodes (11): 1. Contexto, 2. Comparativo dos Acordos de Processamento de Dados (D
 Cohesion: 0.17
 Nodes (11): 1. Visão Geral dos Controles, 2. C1 — RLS: Row Level Security, 3. C2 — Pseudonimização antes do LLM, 4. C3 — Filtro de PII no Prompt, 5. C4 — Criptografia em Repouso, 6. C5 — TLS em Trânsito, 7. C6 — Rate Limiting de Chamadas LLM, 8. C7 — Logging de Acesso a `copilot_messages` (+3 more)
 
-### Community 905 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
-Cohesion: 0.22
-Nodes (8): Catálogo externo, E2E e QA, Edge functions, Escopo de vendedor — é gate de CI, não convenção, Papéis e RBAC, Preço defasado (price freshness), Regras de domínio que o código não deixa óbvio — referência para agentes, UI
+### Community 905 - "supabase-mock.ts"
+Cohesion: 0.28
+Nodes (5): createSupabaseMock(), MockOptions, MutationCall, SupabaseMock, UpdateCall
 
 ### Community 906 - "ImportExportManager.tsx"
-Cohesion: 0.16
-Nodes (16): papaparse, ColumnDefinition, downloadFile(), ImportError, ImportExportManager(), ImportExportManagerProps, ImportFooter(), parseCsv() (+8 more)
+Cohesion: 0.13
+Nodes (19): F-137 — Quando o orcamento nao pode ser enviado, a tela lista os campos pendentes como chaves internas (prazo_pagamento, valor_frete) embora o mapa em portugues ja exista, papaparse, ColumnDefinition, downloadFile(), ImportError, ImportExportManager(), ImportExportManagerProps, ImportFooter() (+11 more)
 
 ### Community 907 - "simular-kit-orcamento-sicoob.py"
 Cohesion: 0.29
 Nodes (10): Etapa 296 — Fazer o secure-upload falhar fechado quando VIRUSTOTAL_API_KEY não existir e parar de registrar auditoria afirmando verificação que não houve, call_rpc(), checked_at(), command(), items_payload(), kit_payload(), personalizations_payload(), request_hash() (+2 more)
 
-### Community 908 - "ProductsContext.tsx"
-Cohesion: 0.25
-Nodes (9): `FavoritesPage.tsx` (etapa 17, 8 → 0 erros — achado: import de `Product` errado propagado em 4 arquivos), PR #145 — RECUPERAR, fetchProductBatches(), ProductsProvider(), ProductsContext, ProductsContextType, useProductsContext(), useProductsContextSafe() (+1 more)
+### Community 908 - "check-edge-allowlist-coverage.mjs"
+Cohesion: 0.32
+Nodes (11): CAMINHO_BASELINE, comparar(), detectarInvocadas(), EXTENSOES, lerArquivos(), lerBaseline(), listarFuncoes(), medirFuro() (+3 more)
 
 ### Community 909 - "🚀 1. Funcionalidades MAPEADAS (Prioridade Máxima)"
 Cohesion: 0.17
 Nodes (11): 🚀 1. Funcionalidades MAPEADAS (Prioridade Máxima), 🚫 2. Funcionalidades IGNORADAS (Fora de Escopo / Legado), 📊 3. Mapeamento de Transição, 🎯 Alinhamento de Escopo: Portal Sicoob Brindes, 🛍️ Catálogo & Produtos, 🔐 Estrutura Sicoob (Multi-tenant), 🎮 Gamificação & Rewards, 🔌 Integrações Legadas (+3 more)
 
 ### Community 910 - "EnhancedErrorBoundary.tsx"
-Cohesion: 0.26
+Cohesion: 0.29
 Nodes (10): ErrorActions(), ErrorActionsProps, ErrorDetails(), ErrorDetailsProps, ErrorHero(), ErrorMessage(), FullErrorView(), FullErrorViewProps (+2 more)
 
 ### Community 911 - "public.sicoob_campaigns"
@@ -6255,9 +6307,9 @@ Nodes (9): ExternalTag, fetchProductTags(), fetchTags(), ProductTag, ProductTags
 Cohesion: 0.20
 Nodes (12): changelogTopo, composes, countLines(), docsRaiz, docTitle(), envExample, pyImportados, pyReqs (+4 more)
 
-### Community 914 - "KitCompositionCard.tsx"
-Cohesion: 0.27
-Nodes (9): BoxSummary(), ItemPersonalization, ItemStockBadge(), KitBox, KitCompositionCardProps, KitItem, KitItemRow(), KitItemRowProps (+1 more)
+### Community 914 - "db-performance-audit.mjs"
+Cohesion: 0.35
+Nodes (9): collectNodeTypes(), EXPLAIN_OPTIONS, inspectPlanOutput(), parseJsonPlan(), QUERIES_TO_EXPLAIN, RPC_ERROR_PREFIX, TABLES_TO_EXPLAIN, runExplain() (+1 more)
 
 ### Community 915 - "gerar-repo.mjs"
 Cohesion: 0.23
@@ -6271,13 +6323,13 @@ Nodes (4): public.profiles, public.sicoob_actor_is_active(), public.user_roles, 
 Cohesion: 0.24
 Nodes (10): BASE_URL, checkHealthFunction(), checkPublicRoutes(), checkStaticRoutes(), log(), PUBLIC_ROUTES, REQUIRED_ROUTES, results (+2 more)
 
-### Community 918 - "KitPresentablePreview.tsx"
-Cohesion: 0.36
-Nodes (9): buildNarrative(), CompositionItem(), KitComposition(), KitPresentablePreview(), KitPresentablePreviewProps, PresentationHeader(), PricingSummary(), SharePresentation() (+1 more)
+### Community 918 - "RetestButton.tsx"
+Cohesion: 0.29
+Nodes (11): DisabledKind, isTypingElement(), matchesShortcut(), readPersistedCooldown(), resolveDisabledKind(), RetestButton(), RetestButtonProps, retestLabel() (+3 more)
 
-### Community 919 - "VoiceTranscriptPanel.tsx"
-Cohesion: 0.33
-Nodes (9): ACTION_META, ActionIcon(), ActionMetaKey, AgentResponse(), getActionMeta(), Transcript(), VoiceError(), VoiceTranscriptPanel() (+1 more)
+### Community 919 - "SupplierTable.tsx"
+Cohesion: 0.28
+Nodes (9): NewSupplierButton(), SupplierListHeader(), SupplierListHeaderProps, SuppliersManager(), SupplierActions(), SupplierContact(), SupplierIdentity(), SupplierRow() (+1 more)
 
 ### Community 920 - "VolumeValidation.tsx"
 Cohesion: 0.29
@@ -6288,8 +6340,8 @@ Cohesion: 0.29
 Nodes (11): copyText(), EdgeFunctionLogsPanel(), ExpandedLogRow(), fmtBytes(), fmtTime(), LogsTableBody(), LogSummaryRow(), RequestIdButton() (+3 more)
 
 ### Community 922 - "ClientComparator.tsx"
-Cohesion: 0.16
-Nodes (19): CategoryMetric(), ClientColumn(), ClientComparator(), comparisonScore(), comparisonTier(), fmtBRL(), formatDaysSinceOrder(), metricTitle() (+11 more)
+Cohesion: 0.30
+Nodes (11): CategoryMetric(), ClientColumn(), ClientComparator(), comparisonScore(), comparisonTier(), fmtBRL(), formatDaysSinceOrder(), metricTitle() (+3 more)
 
 ### Community 923 - "ClientOverview360.tsx"
 Cohesion: 0.33
@@ -6324,24 +6376,24 @@ Cohesion: 0.24
 Nodes (11): ActionKey, actions, categoryIcons, CustomizationDialog(), IndicationDialog(), ModalType, NichesDialog(), PriceDialog() (+3 more)
 
 ### Community 931 - "CR-06 — Cache de dados por usuário sem a identidade na chave"
-Cohesion: 0.22
-Nodes (9): CR-06 — Cache de dados por usuário sem a identidade na chave, F-028 — Cache do React Query sobrevive à troca de conta na mesma aba: 10 queries de dado por usuário usam queryKey sem o userId e o logout nunca limpa o QueryClient, F-029 — Logout apaga favoritos e comparação do localStorage mas não zera os stores em memória — o próximo usuário continua vendo os do anterior, F-032 — Três abas da mesma página admin compartilham as queryKeys ["cooperativas"] e ["postos_atendimento"] com queryFn de formatos diferentes; os selects de Central e Tema ficam vazios no cache hit, F-034 — useSicoobOrdersOptimistic escreve o estado otimista em ["sicoob_orders_list"], chave exata que a lista de pedidos não usa — metade do otimismo é escrita morta, F-035 — useSmartAlerts é um mock com alertas fixos exportado no barrel de hooks e dividindo a queryKey ["smart-alerts"] com o painel real do Gestor de Compras, Etapa 201 — Dar chave de cache própria a cada consulta de alertas inteligentes, fetchSmartAlerts() (+1 more)
+Cohesion: 0.20
+Nodes (10): CR-06 — Cache de dados por usuário sem a identidade na chave, F-028 — Cache do React Query sobrevive à troca de conta na mesma aba: 10 queries de dado por usuário usam queryKey sem o userId e o logout nunca limpa o QueryClient, F-032 — Três abas da mesma página admin compartilham as queryKeys ["cooperativas"] e ["postos_atendimento"] com queryFn de formatos diferentes; os selects de Central e Tema ficam vazios no cache hit, F-034 — useSicoobOrdersOptimistic escreve o estado otimista em ["sicoob_orders_list"], chave exata que a lista de pedidos não usa — metade do otimismo é escrita morta, F-035 — useSmartAlerts é um mock com alertas fixos exportado no barrel de hooks e dividindo a queryKey ["smart-alerts"] com o painel real do Gestor de Compras, Etapa 201 — Dar chave de cache própria a cada consulta de alertas inteligentes, AlertRow(), SmartAlertsWidget() (+2 more)
 
 ### Community 932 - "QuoteNextActionBanner.tsx"
 Cohesion: 0.21
 Nodes (11): ActionContent, ActionVariant, APPROVED_STATUSES, PENDING_STATUSES, pendingDescription(), QuoteNextActionBanner(), QuoteNextActionBannerProps, REJECTED_STATUSES (+3 more)
 
-### Community 933 - "SearchWithSuggestions.tsx"
-Cohesion: 0.27
-Nodes (11): KeyboardContext, SearchControl(), SearchControlActions(), SearchControlProps, SearchWithSuggestions(), SearchWithSuggestionsProps, SuggestionsList(), useDebouncedSearch() (+3 more)
+### Community 933 - "orderExportUtils.ts"
+Cohesion: 0.11
+Nodes (19): jspdf-autotable, exportOrdersToPDF(), ExportRow, exportToPDF(), formatPDFCell(), getAutoTable(), getJsPDF(), ORDER_EXPORT_COLUMNS (+11 more)
 
 ### Community 934 - "PushNotificationSettings.tsx"
 Cohesion: 0.30
 Nodes (11): AcaoStatus, AlertTypeRow(), descricaoStatus(), EnabledNotificationSettings(), PermissionDeniedNotice(), PushHeader(), PushNotificationSettings(), PushStatus() (+3 more)
 
 ### Community 935 - "OrderLogisticsTab.tsx"
-Cohesion: 0.27
-Nodes (11): DELIVERY_IMAGE_EXTENSIONS, DeliveryProofCard(), LogisticsActionsContext, LogisticsInfo(), OrderLogisticsTab(), OrderLogisticsTabProps, ShipmentSummary(), TrackingCard() (+3 more)
+Cohesion: 0.24
+Nodes (14): DELIVERY_IMAGE_EXTENSIONS, DeliveryProofCard(), forecastError(), formatForecast(), LogisticsActionsContext, LogisticsInfo(), OrderLogisticsTab(), OrderLogisticsTabProps (+6 more)
 
 ### Community 936 - "SettlementAuditCard.tsx"
 Cohesion: 0.29
@@ -6364,8 +6416,8 @@ Cohesion: 0.32
 Nodes (11): buildFallbackFilters(), fetchFallbackProducts(), fetchGroupProducts(), fetchProductsByIds(), fetchRelationshipProducts(), findSimilarProducts(), LightweightProduct, mapLightweightToSimilarItem() (+3 more)
 
 ### Community 941 - "useSmartNavigation.ts"
-Cohesion: 0.18
-Nodes (15): O bloqueio de arquitetura caiu, O que a reauditoria achou de genuinamente perdido, Reauditoria de 02/12/2026 — o backlog deste ledger está fechado, GlobalExitGuard(), BackNavigationDeps, caminhoDeSaida(), goBackStack, isCriticalPathname() (+7 more)
+Cohesion: 0.21
+Nodes (13): 6 relatórios de execução, só nessa ref, Lacuna nova: a branch de produção pré-re-raiz, Os 6 restantes (conferidos em 19/11/2026), BackNavigationDeps, caminhoDeSaida(), goBackStack, isCriticalPathname(), performBackNavigation() (+5 more)
 
 ### Community 942 - "useSparklineSales.tsx"
 Cohesion: 0.23
@@ -6375,9 +6427,9 @@ Nodes (10): buildDailySeries(), fetchSparklineRecords(), fetchSupplierSparklineB
 Cohesion: 0.29
 Nodes (10): alreadyPrewarmedThisSession(), cooldownIsActive(), crmSummary(), markSessionPrewarmed(), pingBridge(), pingCrmBridge(), PREWARM_TABLES, prewarmExternalDb() (+2 more)
 
-### Community 944 - "fetch-print-areas.ts"
-Cohesion: 0.35
-Nodes (11): calculatedArea(), collectPriceTableIds(), definedOr(), displayAreaName(), fetchPrintAreasFromProduct(), fetchRawPrintAreas(), fetchTechniquesById(), mapPrintArea() (+3 more)
+### Community 944 - "rerank.ts"
+Cohesion: 0.27
+Nodes (6): `src/lib/security/rls-denial-logger.ts` (etapa 17, 6 → 0 erros), Etapa 22 — RPCs de consulta e apoio, CandidatoCatalogo, ClienteRpc, LinhaRanqueada, ranquearCandidatos()
 
 ### Community 945 - "qa-seed.ts"
 Cohesion: 0.24
@@ -6399,17 +6451,17 @@ Nodes (11): ConfirmPasswordInput(), LoadingTokenView(), PasswordInput(), ResetFo
 Cohesion: 0.27
 Nodes (11): availabilityLabel(), Budget, BudgetFilter(), BUDGETS, CatalogResults(), CatalogResultsProps, CatalogSkeleton(), formatBRL() (+3 more)
 
-### Community 950 - "authIntegrityService.ts"
-Cohesion: 0.24
-Nodes (11): AUTH_INTEGRITY_MAX_EMAIL_LENGTH, AUTH_INTEGRITY_MAX_EMAILS, AuthIntegrityInputError, AuthIntegrityResult, AuthIntegrityVerdict, checkAuthIntegrity(), log, mensagemDoErro() (+3 more)
+### Community 950 - "ordersReport.ts"
+Cohesion: 0.19
+Nodes (10): ALL_CAMPAIGNS, buildExportRows(), buildSummaryRows(), campaignName(), fetchAllOrdersInRange(), fetchOrdersPage(), NO_CAMPAIGN, SicoobReportOrder (+2 more)
 
 ### Community 951 - "salesGoalService.ts"
 Cohesion: 0.26
 Nodes (8): endOfMonth(), fetchCurrentMonthlyGoal(), fetchMonthlyGoalsFor(), GoalProgress, SalesGoal, startOfMonth(), UpsertGoalInput, upsertMonthlyGoal()
 
 ### Community 952 - "sicoob/orders.ts"
-Cohesion: 0.17
-Nodes (11): ORDER_STATUS_CONFIG, ORDER_STATUS_OPTIONS, OrderStatus, SICOOB_VALID_TRANSITIONS, SicoobApprovalRequest, SicoobBudget, SicoobOrderComment, SicoobOrderItem (+3 more)
+Cohesion: 0.09
+Nodes (21): 1. Workflow principal (`public.orders`), 2. Workflow Sicoob (`public.sicoob_orders`), 3. Auditoria e timeline, 4. Testes, Cadeia de status, Origem do mapa no banco, Origem do mapa no banco, Tabela de transições permitidas (+13 more)
 
 ### Community 953 - "laser-logo-processor.ts"
 Cohesion: 0.29
@@ -6455,21 +6507,21 @@ Nodes (10): ARQUIVOS_DE_CONSTANTES, caminhosMontadosEmApp(), constantesDeRota(),
 Cohesion: 0.26
 Nodes (9): public.can_manage_quotes(), public.get_user_org_ids(), public.organization_members, public.quote_history, public.quote_item_personalizations, public.quote_items, public.quotes, public.user_roles (+1 more)
 
-### Community 964 - "requestId.ts"
-Cohesion: 0.22
-Nodes (8): RFC-4122, 1. Correlação ponta-a-ponta (`request_id`), uuid, injectRequestId(), newRequestId(), newTraceparent(), REQUEST_ID_HEADER, TRACEPARENT_HEADER
+### Community 964 - "Observabilidade — Promo Gifts"
+Cohesion: 0.10
+Nodes (18): RFC-4122, 10. Gates de CI (Prevenção de Regressão), 11. Retornos antecipados nas Edge Functions, 1. Correlação ponta-a-ponta (`request_id`), 3. Webhooks — métricas e dashboard, 4. Alertas Sentry, 5. Rotas críticas instrumentadas (client), 6. Como debugar uma falha (+10 more)
 
 ### Community 965 - "ADM-10 — Dashboard Executivo e metas de vendas desligados"
 Cohesion: 0.14
-Nodes (15): ADM-10 — Dashboard Executivo e metas de vendas desligados, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+7 more)
+Nodes (14): ADM-10 — Dashboard Executivo e metas de vendas desligados, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+6 more)
 
 ### Community 966 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
 Nodes (10): 1. O que o sistema faz e para quem (1 parágrafo), 2. Atores / perfis e o que cada um pode fazer, 3. Entidades principais e o que significam (glossário do negócio), 4. Ciclo de vida / estados e transições permitidas, 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos), 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano), 7. Integrações: o que entra, o que sai, o que acontece se falhar, 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê) (+2 more)
 
-### Community 967 - "useComparisonScore.ts"
-Cohesion: 0.27
-Nodes (10): StepUpload.tsx + ComparisonPresentationLauncher.tsx (etapa 17), ComparisonProduct, ComparisonScoreWeights, DEFAULT_SCORE_WEIGHTS, metricAt(), normalizeHigherBetter(), normalizeLowerBetter(), prazoDias() (+2 more)
+### Community 967 - "BulkImportDialog.tsx"
+Cohesion: 0.07
+Nodes (56): StepUpload.tsx + ComparisonPresentationLauncher.tsx (etapa 17), 1. Importação em massa de produtos — 6 arquivos, sem destino de gravação, 2. Reordenar colunas da comparação — exige trocar a tabela por grid, Órfãos de `src/` que dependem de decisão do dono (2026-12-13), downloadBlob(), ImportErrors(), StepComplete(), StepCompleteProps (+48 more)
 
 ### Community 968 - "Fluxo de Deploy — Promo Brindes"
 Cohesion: 0.18
@@ -6491,9 +6543,9 @@ Nodes (11): 2.10 Sugestões Contextuais, 2.1 Chat com Especialista IA, 2.2 Recom
 Cohesion: 0.18
 Nodes (10): ✅ Benefícios, 🎨 Componentes Melhorados, EmptyState, ErrorMessage, Exemplo: Clientes, Exemplo: Produtos, 📚 Guia de Uso dos Hooks, LoadingSkeleton (+2 more)
 
-### Community 973 - "Observabilidade — Promo Gifts"
-Cohesion: 0.18
-Nodes (10): 10. Gates de CI (Prevenção de Regressão), 11. Retornos antecipados nas Edge Functions, 3. Webhooks — métricas e dashboard, 4. Alertas Sentry, 5. Rotas críticas instrumentadas (client), 6. Como debugar uma falha, 7. App Health Dashboard (`/admin/telemetria`), 9. Onboarding Prático: Do Frontend ao Sentry (+2 more)
+### Community 973 - "useVariantStock.ts"
+Cohesion: 0.32
+Nodes (11): Bug de produção revelado pelo QA-02, fetchAndProcessStockData(), buildStockSummary(), countStatuses(), filterStockProducts(), hasStatusFilter(), matchesStockSearch(), matchesStockStatus() (+3 more)
 
 ### Community 974 - "Onboarding — Promo Gifts (Setup < 4h)"
 Cohesion: 0.18
@@ -6511,9 +6563,9 @@ Nodes (10): ADM-08 — Painéis "Auditoria Enterprise" e "Evidências" com núme
 Cohesion: 0.18
 Nodes (10): ADM-11 — Rotas administrativas sem ponto de entrada, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+2 more)
 
-### Community 978 - "SellerCrmMapPanel.tsx"
-Cohesion: 0.21
-Nodes (14): Decisão, CrmDealsPanel(), CrmTab(), LinkForm(), LinkList(), LinkRow(), SellerCrmMapPanel(), SellerMap (+6 more)
+### Community 978 - "ProductsManager.tsx"
+Cohesion: 0.29
+Nodes (11): ManagedProduct, ProductCurationDialog(), ProductFlags(), ProductPagination(), ProductRow(), ProductsManager(), ProductsState, ProductTableContent() (+3 more)
 
 ### Community 979 - "DB-28 — Painel de saúde de segurança com status fixo"
 Cohesion: 0.18
@@ -6539,9 +6591,9 @@ Nodes (10): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Es
 Cohesion: 0.20
 Nodes (10): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-112 — Comparar kits e dados mock do construtor sem uso, O que falta (auditoria), Raio de impacto (+2 more)
 
-### Community 985 - "usePulseBarStatus.ts"
-Cohesion: 0.35
-Nodes (10): calculateDeliveryRate(), countStaleSecrets(), criticalReasons(), derivePulsePresentation(), fetchPulseSignals(), fetchStatus(), numberOrZero(), pluralSuffix() (+2 more)
+### Community 985 - "WebhookPlaygroundPanel.tsx"
+Cohesion: 0.11
+Nodes (22): Abas (5), Connections Hub — `/admin/conexoes`, Crons, Edge functions (6), Onda 13 — classe enterprise (10/10 ⇒ 11/10), Tabelas (7), FailureWindowCard(), FailureWindowInfo() (+14 more)
 
 ### Community 986 - "PLA-T024 — RLS por papel e unidade (matriz positiva e negativa)"
 Cohesion: 0.18
@@ -6607,13 +6659,13 @@ Nodes (11): Bloco 04 — Sistema visual, E031 — Definir direção visual com a
 Cohesion: 0.18
 Nodes (11): Bloco 05 — Catálogo e decisão, E041 — Redesenhar a experiência de acesso, E042 — Criar início orientado às pendências, E043 — Implementar listagem de catálogo útil, E044 — Implementar busca com recuperação de intenção, E045 — Implementar filtros acessíveis e persistentes, E046 — Construir página de produto para decisão, E047 — Especificar personalização sem ambiguidade (+3 more)
 
-### Community 1002 - "Bloco 06 — Campanhas e propostas"
-Cohesion: 0.18
-Nodes (11): Bloco 06 — Campanhas e propostas, E051 — Criar briefing de campanha e necessidade, E052 — Planejar campanhas e marcos de prazo, E053 — Organizar biblioteca de marcas e arquivos, E054 — Produzir prova técnica da personalização, E055 — Construir kits com composição verificável, E056 — Planejar distribuição por PA e destino, E057 — Criar carrinho de solicitação institucional (+3 more)
+### Community 1002 - "Plano de implementação do portal Sicoob em 100 etapas"
+Cohesion: 0.06
+Nodes (31): Bloco 06 — Campanhas e propostas, Bloco 07 — Governança e aprovações, Compromissos do produto, Critérios de qualidade transversais, Dez blocos de implementação, E051 — Criar briefing de campanha e necessidade, E052 — Planejar campanhas e marcos de prazo, E053 — Organizar biblioteca de marcas e arquivos (+23 more)
 
-### Community 1003 - "Bloco 07 — Governança e aprovações"
-Cohesion: 0.18
-Nodes (11): Bloco 07 — Governança e aprovações, E061 — Formalizar a solicitação de compra, E062 — Construir a experiência de verba e saldo, E063 — Criar fila de aprovações orientada a decisão, E064 — Implementar decisão financeira compreensível, E065 — Implementar aprovação formal da arte, E066 — Tratar exceções sem perder governança, E067 — Administrar substituições e delegações temporárias (+3 more)
+### Community 1003 - "TemplateSelector.tsx"
+Cohesion: 0.21
+Nodes (9): sizeConfig, TemplateArea, TemplatePreview(), TemplatePreviewExpandedProps, TemplatePreviewProps, ProductTemplate, TemplateArea, TemplateSelector() (+1 more)
 
 ### Community 1004 - "Bloco 08 — Execução e pós-compra"
 Cohesion: 0.18
@@ -6675,9 +6727,9 @@ Nodes (11): Fase 12 — Logística, distribuição e pós-entrega, P111 — Corr
 Cohesion: 0.18
 Nodes (11): Fase 13 — Campanhas, finanças e operação administrativa, P121 — Estruturar briefing institucional de campanha, P122 — Implementar marcos regressivos de campanha, P123 — Resolver colaboração Magic Up, P124 — Completar ciclo financeiro de verba, P125 — Tratar competência e virada de período, P126 — Conciliar notas, pagamentos e entregas, P127 — Ligar views administrativas ao painel (+3 more)
 
-### Community 1019 - "Plano de correções e melhorias — 150 etapas"
-Cohesion: 0.11
-Nodes (18): Como executar e encerrar, Controle dos artefatos, Etapas detalhadas, Fase 14 — Experiência de loja, marca e acessibilidade, Fontes de execução, Frentes e marcos, Objetivo e limites, P131 — Validar jornada com compradores e marketing (+10 more)
+### Community 1019 - "Fase 14 — Experiência de loja, marca e acessibilidade"
+Cohesion: 0.18
+Nodes (11): Fase 14 — Experiência de loja, marca e acessibilidade, P131 — Validar jornada com compradores e marketing, P132 — Homologar identidade visual Sicoob, P133 — Consolidar arquitetura de loja e navegação, P134 — Aprimorar cards e página de produto, P135 — Refinar carrinho, editor e resumo comercial, P136 — Padronizar estados de interface e feedback, P137 — Auditar acessibilidade ponta a ponta (+3 more)
 
 ### Community 1020 - "Fase 15 — Qualidade integrada, release e operação real"
 Cohesion: 0.18
@@ -6691,9 +6743,9 @@ Nodes (10): Antes de montar a proposta, Banco de Próxima Melhor Pergunta — M�
 Cohesion: 0.18
 Nodes (11): E001 · Escrever a tese de valor em uma página, E002 · Mapear a jornada real de venda no WhatsApp, E003 · Medir a linha de base dos últimos 90 dias, E004 · Dissecar o melhor vendedor, E005 · Desenhar as personas do comprador cooperativista, E006 · Montar o calendário cooperativista de ocasiões, E007 · Benchmark de mercado: o que copiar e o que superar, E008 · Definir a métrica principal e as métricas de proteção (+3 more)
 
-### Community 1023 - "F03 · Conformidade, LGPD e regras do WhatsApp (E021–E030)"
+### Community 1023 - "As 150 etapas"
 Cohesion: 0.18
-Nodes (11): E021 · Princípio inegociável: a IA sussurra, o vendedor fala, E022 · Base legal e relatório de impacto (RIPD), E023 · Transparência ao cliente, E024 · Mascarar dados pessoais antes da IA, E025 · Contrato com o provedor de IA, E026 · Retenção e descarte, E027 · Conformidade com a política do WhatsApp Business, E028 · Risco do canal não oficial (+3 more)
+Nodes (11): As 150 etapas, E131 · Sinais de uso das sugestões, E132 · Atribuição de resultado, E133 · Playbook vivo, E134 · Ciclo mensal de melhoria, E135 · Bitrix: resumo na timeline, E136 · Bitrix: tarefa do próximo passo, E138 · Prova técnica para ligações (+3 more)
 
 ### Community 1024 - "F04 · Canal WhatsApp e modelo de dados (E031–E040)"
 Cohesion: 0.18
@@ -6723,9 +6775,9 @@ Nodes (11): E111 · Conjunto de avaliação de 300 situações, E112 · Rubrica 
 Cohesion: 0.18
 Nodes (11): E121 · Orçamento de tempo por etapa, E122 · Escolher modelo por tarefa, E123 · Cache de prompt, E124 · Só analisar quando vale a pena, E125 · Cotas e teto de gasto, E126 · Tabela de preço dos modelos atualizada, E127 · Rastreio de ponta a ponta, E128 · Teste de carga (+3 more)
 
-### Community 1031 - "F14 · Aprendizado contínuo e integrações (E131–E140)"
-Cohesion: 0.20
-Nodes (10): E131 · Sinais de uso das sugestões, E132 · Atribuição de resultado, E133 · Playbook vivo, E134 · Ciclo mensal de melhoria, E135 · Bitrix: resumo na timeline, E136 · Bitrix: tarefa do próximo passo, E138 · Prova técnica para ligações, E139 · Exportação de dados do copiloto (+2 more)
+### Community 1031 - "DB-01 — Passivo de 491 divergências de ledger (repositório × banco)"
+Cohesion: 0.18
+Nodes (10): Camadas afetadas, Criterio de aceite, DB-01 — Passivo de 491 divergências de ledger (repositório × banco), Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+2 more)
 
 ### Community 1032 - "F15 · Piloto, lançamento e escala (E141–E150)"
 Cohesion: 0.18
@@ -6763,9 +6815,9 @@ Nodes (11): Fase 07 — Kits, embalagem e recompra, T061 — Concluir templates,
 Cohesion: 0.18
 Nodes (11): Fase 09 — Logística, campanhas e finanças, T081 — Fechar paginação e distribuição logística, T082 — Implementar importação assistida de destinos, T083 — Reconfirmar estoque e registrar expedição, T084 — Integrar rastreio e recebimento, T085 — Concluir avarias, devoluções e cancelamentos, T086 — Estruturar campanha e cronograma regressivo, T087 — Completar ciclo financeiro da verba (+3 more)
 
-### Community 1041 - "ManagerNotificationChannelsCard.tsx"
-Cohesion: 0.27
-Nodes (10): CampoWebhookProps, CampoWebhookSlack(), FormularioDeCanais(), FormularioProps, LinhaDeCanal(), LinhaDeCanalProps, MANAGER_NOTIFICATION_CONFIG_QUERY_KEY, ManagerNotificationChannelsCard() (+2 more)
+### Community 1041 - "QA-62 — `error-monitor` não publicado nem agendado; alerta só dentro do app"
+Cohesion: 0.18
+Nodes (10): Atualização 09/12/2026 — `qa-block-monitor` religado (fonte e tela; publicação com o dono), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), QA-62 — `error-monitor` não publicado nem agendado; alerta só dentro do app (+2 more)
 
 ### Community 1042 - "Post-Mortem — [Título do Incidente]"
 Cohesion: 0.18
@@ -6776,32 +6828,32 @@ Cohesion: 0.44
 Nodes (6): Etapa 036 — Aceitar na tela de nova senha apenas o evento de recuperação, removendo a leitura do token pelo fragmento da URL, Etapa 297 — Fazer o webhook-dispatcher recusar a entrega quando o secret_ref do webhook não resolver em variável de ambiente, nas duas ocorrências, expectContract(), expectInOrder(), filesRecursively(), source()
 
 ### Community 1044 - "managerStatsService.ts"
-Cohesion: 0.39
-Nodes (6): Métricas reais do Gestor de Compras (fim de métrica fictícia) — PR #157, GestorOrderSummary, GestorStats, getCooperativeDashboardStats(), loadBudgetTotals(), loadRecentOrders()
-
-### Community 1045 - "useSeverityChangeNotifier.ts"
 Cohesion: 0.33
-Nodes (10): DEFAULT_STATE, isAlertSeverity(), loadState(), resetSeverityNotifierState(), saveState(), SEV_TITLE, shouldNotify(), showSeverityToast() (+2 more)
+Nodes (7): Etapa 132 — Fixar em teste que nenhum leitor de pa_budgets volta a usar o fuso local, Métricas reais do Gestor de Compras (fim de métrica fictícia) — PR #157, GestorOrderSummary, GestorStats, getCooperativeDashboardStats(), loadBudgetTotals(), loadRecentOrders()
 
-### Community 1046 - "Cada descarte derrubado, por extenso"
-Cohesion: 0.09
-Nodes (18): Recuperado nesta leva (PR #453), Cada descarte derrubado, por extenso, D11. scripts/deploy-edge-functions.mjs da pr/119, D12. scripts/lib/edge-runtime-contract.mjs (pr/119), D13. src/routes/app-router.tsx da pr/119 (+ src/App.tsx enxuto), D14. PR #318 — branch claude/fix-prod-cors-audit-261118-1034 (backport CORS do #287 para admin-audit-hook), D15. completude do inventário — cruzamento das 77 branches de `origin` com o ledger `docs/RECUPERACAO/` (branch `claude/docs-ledger-recuperacao-261118-1600`), D3. PR #149 (ref `pr/149`, commits 1c7fb0baa, 6995ff5b1, 6e9b1c76f, a090aa703) — veredito anterior: NADA A RECUPERAR (+10 more)
+### Community 1045 - "PackagingModal.tsx"
+Cohesion: 0.31
+Nodes (10): contextLabels, DimensionItem(), formatDimension(), PackagingContext, PackagingDimensions(), PackagingImage(), PackagingModal(), PackagingModalProps (+2 more)
 
-### Community 1047 - "Descartados com evidência"
+### Community 1046 - "uxMetrics.ts"
 Cohesion: 0.18
-Nodes (10): Conclusão, Descartados com evidência, Migrations — 38 de 2025 e 8 de 2026 (todas absorvidas), Outros sem consumidor (7), Recuperado e ligado, Relatórios de auditoria antigos (20 arquivos), Ruído de ferramenta e segredo (60 arquivos), Testes E2E da arquitetura antiga (24) (+2 more)
+Nodes (7): Recuperado nesta leva (PR #453), D13. src/routes/app-router.tsx da pr/119 (+ src/App.tsx enxuto), counters, resetUxMetrics(), UxMetric, CLIENT_DETAIL_ROUTE, clientDetailPath()
 
-### Community 1048 - "AdminSingularesPage.tsx"
-Cohesion: 0.24
-Nodes (9): AdminSingularesPage(), CentralOption, PaCountCell(), PaCountCellProps, SingularFormData, SingularFormDialog(), SingularFormDialogProps, SingularRow (+1 more)
+### Community 1047 - "validate-lovable-sync-target.mjs"
+Cohesion: 0.18
+Nodes (9): candidateSyncBranches, headers, openBotMisrouted, openBotPrs, recentBotPrs, recentMisrouted, report, since (+1 more)
+
+### Community 1048 - "excelExport.ts"
+Cohesion: 0.27
+Nodes (7): ExcelColumn, ExcelExportConfig, exportMultipleSheets(), exportToExcel(), formatValue(), getNestedValue(), getXLSX()
 
 ### Community 1049 - "dropdown-menu.tsx"
 Cohesion: 0.18
 Nodes (9): @radix-ui/react-dropdown-menu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuSubContent (+1 more)
 
-### Community 1050 - "personalizationExport.ts"
-Cohesion: 0.27
-Nodes (9): ComponentInfo, ExportData, exportToExcel(), exportToPDF(), getAutoTable(), getJsPDF(), getXLSX(), LocationInfo (+1 more)
+### Community 1050 - "ProductVariantSelector.tsx"
+Cohesion: 0.29
+Nodes (10): VariantStep(), ColorGroup(), FlatVariant(), groupVariants(), ProductVariantSelector(), ProductVariantSelectorProps, SelectionSummary(), SIZE_ORDER (+2 more)
 
 ### Community 1051 - "simular-aval-singular-fora-do-pa.sql"
 Cohesion: 0.31
@@ -6816,7 +6868,7 @@ Cohesion: 0.25
 Nodes (6): idx_cron_dispatch_runs_queued_request, idx_cron_dispatch_runs_state, public.collect_cron_dispatch_results(), public.cron_dispatch_runs, public.dispatch_error_monitor(), public.dispatch_inbound_webhook_processor()
 
 ### Community 1054 - "AuthEntry.tsx"
-Cohesion: 0.35
+Cohesion: 0.24
 Nodes (9): AuthEntry(), DeferredNotifications(), EnterPortal(), ResetPassword, RouteFallback(), Sonner, SSOCallbackPage, Toaster (+1 more)
 
 ### Community 1055 - "FieldSourceDrillDownDialog.tsx"
@@ -6831,17 +6883,17 @@ Nodes (10): formatRelative(), LastSyncHeader(), LastSyncRunPanel(), SyncContent(
 Cohesion: 0.36
 Nodes (10): bootBadgeFor(), copyToClipboard(), describeListError(), formatTime(), isHealthyResponse(), ListErrorAlert(), responseErrorMessage(), SampleRequestIdButton() (+2 more)
 
-### Community 1058 - "external-db-telemetry.ts"
-Cohesion: 0.27
-Nodes (8): classifyErrorKind(), COLD_START_PATTERNS, detectPlatformFailure(), emitTelemetry(), ErrorKind, SLOW_QUERY_THRESHOLD_MS, TelemetryMeta, VERY_SLOW_QUERY_THRESHOLD_MS
+### Community 1058 - "usePulseBarStatus.ts"
+Cohesion: 0.35
+Nodes (10): calculateDeliveryRate(), countStaleSecrets(), criticalReasons(), derivePulsePresentation(), fetchPulseSignals(), fetchStatus(), numberOrZero(), pluralSuffix() (+2 more)
 
-### Community 1059 - "retry-backoff.ts"
+### Community 1059 - "useSeverityChangeNotifier.ts"
 Cohesion: 0.33
-Nodes (8): DEFAULT_TRANSIENT_PATTERNS, isTransientError(), nextDelayMs(), RetryOptions, RetryResult, retrySupabaseCall(), retryWithBackoff(), sleep()
+Nodes (10): DEFAULT_STATE, isAlertSeverity(), loadState(), resetSeverityNotifierState(), saveState(), SEV_TITLE, shouldNotify(), showSeverityToast() (+2 more)
 
-### Community 1060 - "Onda 8 — Navegação e acessibilidade (8)"
-Cohesion: 0.22
-Nodes (9): E137 — Dar nome aos itens do menu recolhido, E138 — Marcar um único item ativo no menu, E139 — Abrir o grupo do menu quando a tela está em um subitem, E140 — Remover a segunda seta de voltar ao lado do título das telas internas, E141 — Usar os nomes do menu no caminho das telas, E142 — Dar nome às caixas de seleção de orçamento, item e permissão, E143 — Permitir abrir o orçamento da lista pelo teclado, E144 — Guardar a busca de clientes no endereço (+1 more)
+### Community 1060 - "StepPreview.tsx"
+Cohesion: 0.33
+Nodes (10): countPreviewRows(), DatabaseStatus(), ImportModeSelector(), mappedRawValue(), PreviewCounts, PreviewRow(), PreviewSummary(), PreviewTable() (+2 more)
 
 ### Community 1061 - "ProductsListingLatencyAlert.tsx"
 Cohesion: 0.33
@@ -6852,8 +6904,8 @@ Cohesion: 0.36
 Nodes (7): actor(), command(), issue(), new_governed_quote(), new_quote(), prepare_governance_prerequisites(), sql()
 
 ### Community 1063 - "SortableCartItem.tsx"
-Cohesion: 0.21
-Nodes (12): @dnd-kit/utilities, SortableItemProps, CartActionsMenu(), CartActionsMenuProps, CartItemDetails(), CartItemDetailsProps, ColorBadge(), formatCurrency() (+4 more)
+Cohesion: 0.29
+Nodes (10): CartActionsMenu(), CartActionsMenuProps, CartItemDetails(), CartItemDetailsProps, ColorBadge(), formatCurrency(), ProductImage(), SortableCartItem (+2 more)
 
 ### Community 1064 - "SortableProductItem.tsx"
 Cohesion: 0.29
@@ -6879,9 +6931,9 @@ Nodes (10): focusVariation(), MagicUpVariationComparator(), MagicUpVariationComp
 Cohesion: 0.27
 Nodes (10): AnimatedDots(), GeneratingOverlay(), GeneratingOverlayProps, GENERATION_STEPS, GenerationStep(), GenerationStepProps, OverlayHeader(), stepAt() (+2 more)
 
-### Community 1070 - "Plano de implementação do portal Sicoob em 100 etapas"
-Cohesion: 0.22
-Nodes (9): Compromissos do produto, Critérios de qualidade transversais, Dez blocos de implementação, Etapas e checklists, Marcos de liberação, Ordem, dependências e capacidade, Plano de implementação do portal Sicoob em 100 etapas, Referências (+1 more)
+### Community 1070 - "CustomizationOptions.tsx"
+Cohesion: 0.29
+Nodes (10): ColorOption, ColorOptions(), CustomizationOptions(), EmptyOptions(), LoadingOptions(), OptionsError(), PricingResult, SizeOption (+2 more)
 
 ### Community 1071 - "MaskedSuffixBadge.tsx"
 Cohesion: 0.36
@@ -6891,13 +6943,13 @@ Nodes (9): FallbackExplanation(), hasPositiveLength(), isFallbackSuffix(), Maske
 Cohesion: 0.31
 Nodes (10): FormField(), FulfillmentForm, isFormDirty(), LoadingCard(), Logistics, LogisticsForm(), OrderFulfillmentManager(), OrderFulfillmentManagerProps (+2 more)
 
-### Community 1073 - "As 100 etapas"
-Cohesion: 0.22
-Nodes (9): As 100 etapas, Critério final de encerramento, Marcos e caminhos de execução, O que precisa ser resolvido primeiro, Plano de encerramento da implantação em 100 etapas, Rastreabilidade e arquivos de acompanhamento, Regras para executar sem perder escopo, Responsáveis, decisão e evidência (+1 more)
+### Community 1073 - "VideoGrid.tsx"
+Cohesion: 0.35
+Nodes (10): formatBytes(), LinkingPanel(), VariantDots(), VideoActions(), VideoBadges(), VideoCard(), VideoGrid(), VideoInfoBar() (+2 more)
 
 ### Community 1074 - "Ledger de recuperação — trabalho de agentes fora da `main`"
-Cohesion: 0.22
-Nodes (9): A regra, Como atualizar este documento, Decisões revistas, Ledger de recuperação — trabalho de agentes fora da `main`, O que a segunda rodada mudou, O que falta, em ordem, O que já voltou nesta sessão, Onde está cada coisa (+1 more)
+Cohesion: 0.15
+Nodes (14): A regra, Como atualizar este documento, Decisões revistas, Ledger de recuperação — trabalho de agentes fora da `main`, O bloqueio de arquitetura caiu, O que a reauditoria achou de genuinamente perdido, O que a segunda rodada mudou, O que falta, em ordem (+6 more)
 
 ### Community 1075 - "DB-09 — Trilha de auditoria de ações do orçamento não ligada"
 Cohesion: 0.20
@@ -6912,16 +6964,16 @@ Cohesion: 0.35
 Nodes (10): calcPersTotal(), discountValue(), formatCurrency(), OptionalTotalRow(), personalizationTotal(), QuoteTotalsSummary(), QuoteTotalsSummaryProps, shippingLabel() (+2 more)
 
 ### Community 1078 - "ReorderCatalogValidityBanner.tsx"
-Cohesion: 0.31
-Nodes (10): CatalogValidityContent(), formatDateTime(), isCatalogExpired(), ReorderCatalogState, ReorderCatalogValidityBanner(), ReorderCatalogValidityBannerProps, RevalidateButton(), revalidateCatalog() (+2 more)
+Cohesion: 0.23
+Nodes (14): CatalogValidityContent(), formatDateTime(), isCatalogExpired(), PriceChangedItem, PriceChangedItems(), ReorderCatalogState, ReorderCatalogValidityBanner(), ReorderCatalogValidityBannerProps (+6 more)
 
 ### Community 1079 - "check-migration-immutability.mjs"
 Cohesion: 0.31
 Nodes (8): allLines, base, diff, resolveBaseCommit(), ROOT, runGit(), verifiedRef(), violations
 
-### Community 1080 - "coverage-ratchet.mjs"
-Cohesion: 0.22
-Nodes (6): atual, atualizar, baseline, falhas, medido, METRICAS
+### Community 1080 - "price-tables.ts"
+Cohesion: 0.33
+Nodes (10): fetchPromobrindPriceTables(), filterByColors(), filterByMaximum(), filterByQuantity(), findBestPriceTable(), mapPriceTable(), nullableNumber(), numericOr() (+2 more)
 
 ### Community 1081 - "useBlogPosts.ts"
 Cohesion: 0.27
@@ -6939,9 +6991,9 @@ Nodes (9): categoryFetchErrorMessage(), CategoryProductsResponse, keepEmptyProdu
 Cohesion: 0.20
 Nodes (10): asObject(), PERIOD_DAYS, summarizeTestSuiteRun(), TEST_SUITE_TYPE_LABELS, TEST_SUITE_TYPES, TestSuitePeriod, TestSuiteRun, TestSuiteRunSummary (+2 more)
 
-### Community 1085 - "price-tables.ts"
-Cohesion: 0.33
-Nodes (10): fetchPromobrindPriceTables(), filterByColors(), filterByMaximum(), filterByQuantity(), findBestPriceTable(), mapPriceTable(), nullableNumber(), numericOr() (+2 more)
+### Community 1085 - "AdminRoute.tsx"
+Cohesion: 0.14
+Nodes (19): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-014 — "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md`, O que falta (auditoria), Raio de impacto (+11 more)
 
 ### Community 1086 - "CircuitBreaker"
 Cohesion: 0.25
@@ -6963,29 +7015,29 @@ Nodes (10): ActionPayload, applyItemAction(), ApplyOutcome, BRIDGE_FAILURE_PATTE
 Cohesion: 0.27
 Nodes (10): errorReport(), fetchRegressionGuardrail(), GuardrailDeltas, GuardrailReport, GuardrailStatus, GuardrailWindow, isRecord(), parseGuardrailReport() (+2 more)
 
-### Community 1091 - "ref_services"
-Cohesion: 0.01
-Nodes (143): Estado final, Estado real conferido em 2026-12-15 (repositorio), DealRow(), formatValue(), stageVariant(), AuthIntegrityCard(), ErroAlert(), ResultList() (+135 more)
+### Community 1091 - "useRBAC.tsx"
+Cohesion: 0.11
+Nodes (20): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, Estado real conferido em 2026-12-15 (repositorio), O que falta (auditoria), QA-01 — Gate de cobertura de 80% restrito a 9 arquivos (+12 more)
 
-### Community 1092 - "DevAccessDeniedPage.tsx"
-Cohesion: 0.31
-Nodes (8): AccessRequestButton(), DevAccessDeniedPage(), DevAccessDeniedPageProps, DevAccessUserRole, getRoleCopy(), isAgentRole(), RoleCopy, SUPERVISOR_AREAS
+### Community 1092 - "ProductSearch.tsx"
+Cohesion: 0.40
+Nodes (10): NoSearchResults(), ProductResults(), ProductSearch(), ProductThumbnail(), RecentProductList(), recentToProduct(), SearchField(), SearchLoading() (+2 more)
 
 ### Community 1093 - "quoteItemArtVersionService.ts"
 Cohesion: 0.22
 Nodes (6): ArtReviewStatus, fetchQuoteItemCurrentSpec(), fetchSpecSnapshot(), QuoteItemSpecSnapshot, SPEC_FIELDS, uploadQuoteItemArtVersion()
 
-### Community 1094 - "excelExport.ts"
+### Community 1094 - "SellerDiscountLimitsAdminPage.tsx"
 Cohesion: 0.27
-Nodes (7): ExcelColumn, ExcelExportConfig, exportMultipleSheets(), exportToExcel(), formatValue(), getNestedValue(), getXLSX()
+Nodes (10): ExceededRequest, ImpactPill(), ImpactRow, KpiCard(), SellerDiscountLimitsAdminPage(), SellerEdit, SellerIdentity(), SellerImpact() (+2 more)
 
 ### Community 1095 - "product-sorting.ts"
 Cohesion: 0.27
 Nodes (8): BASIC_COMPARATORS, fallbackSalesScore(), ProductComparator, productStock(), promoSalesComparator(), SortOptions, supplierMetrics(), supplierSalesComparator()
 
-### Community 1096 - "ImageFilterBar.tsx"
-Cohesion: 0.36
-Nodes (8): ImageFilterBar(), Props, TypeFilters(), VariantFilters(), ViewModeFilters(), Props, FilterMode, GalleryStats
+### Community 1096 - "FiltersPage"
+Cohesion: 0.20
+Nodes (10): Correcao da evidencia — 18/12/2026, useProductAnalytics(), applyVoiceAction(), applyVoiceFilter(), applyVoiceNavigate(), applyVoiceSearch(), applyVoiceSort(), FiltersContent() (+2 more)
 
 ### Community 1097 - "20251214202150_2537b013-3d76-49df-b2a9-1b345cc14878.sql"
 Cohesion: 0.31
@@ -7048,8 +7100,8 @@ Cohesion: 0.18
 Nodes (11): idx_query_telemetry_cache_hit_created, idx_query_telemetry_created, idx_query_telemetry_error_kind_created, idx_query_telemetry_op_table_created, idx_query_telemetry_platform_failures, idx_query_telemetry_request_id, idx_query_telemetry_retry_count_created, idx_query_telemetry_severity (+3 more)
 
 ### Community 1112 - "useClientSeasonality.test.tsx"
-Cohesion: 0.18
-Nodes (8): CLIENTE, { rpc, fetchIndustryPeerIds }, SETOR_AMOSTRA_PARCIAL, SETOR_COBRE_PICOS, SETOR_DUAS_EMPRESAS, SETOR_TRES_EMPRESAS, SETOR_UMA_EMPRESA, SETOR_ZERADO
+Cohesion: 0.17
+Nodes (9): fetchIndustryPeerIds(), CLIENTE, { rpc, fetchIndustryPeerIds }, SETOR_AMOSTRA_PARCIAL, SETOR_COBRE_PICOS, SETOR_DUAS_EMPRESAS, SETOR_TRES_EMPRESAS, SETOR_UMA_EMPRESA (+1 more)
 
 ### Community 1113 - "audit-controls-fixture.sql"
 Cohesion: 0.18
@@ -7071,9 +7123,9 @@ Nodes (10): 1. Tarefas passo a passo, 2. Janelas e painéis medidos, 3. As 10 he
 Cohesion: 0.20
 Nodes (9): 1. Categorias de Conectores, 2. Infraestrutura Técnica, 3. Monitoramento, 🏦 Bancos de Dados, 🏢 Bitrix24 / SalesPro, Inventário de Conectores e Integrações — Connections Hub, 🔌 MCP (Model Context Protocol), 🤖 n8n (Automações) (+1 more)
 
-### Community 1118 - "kit-og-image.ts"
-Cohesion: 0.31
-Nodes (9): kit-og-image.ts (etapa 17), drawItemsCount(), drawTruncatedLine(), generateKitOgImage(), kitColor(), KitOgInput, shade(), TextLayout (+1 more)
+### Community 1118 - "ADM-06 — "Promover Agente" leva a 404"
+Cohesion: 0.20
+Nodes (9): ADM-06 — "Promover Agente" leva a 404, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
 ### Community 1119 - "VariantForm.tsx"
 Cohesion: 0.36
@@ -7411,9 +7463,9 @@ Nodes (9): Camadas afetadas, Criterio de aceite, DB-43 — IDs do `pg_net` recic
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-01 — PDF, link público de aprovação e versões do orçamento sem caminho na interface, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1203 - "GoogleLoginButton.tsx"
-Cohesion: 0.28
-Nodes (8): configuracaoDaEnv(), CONFIGURACOES, GoogleLoginButton(), NomeConfiguracao, PROVIDER_SUPABASE, ROTULO, Status, useCorporateLogin()
+### Community 1203 - "Lote `soltos` (ref `origin-arquivo/soltos-20261130`) — triagem definitiva"
+Cohesion: 0.33
+Nodes (5): Auditoria do schema do catálogo (evidência), Lote `soltos` (ref `origin-arquivo/soltos-20261130`) — triagem definitiva, Pendências que este lote revelou (não são deste escopo), Recuperados e finalizados (10 arquivos), Varredura de `scripts/` nas refs arquivadas (53 arquivos ausentes na `main`)
 
 ### Community 1204 - "DOC-03 — Flow em "modo CRM" (análise do cliente) inalcançável"
 Cohesion: 0.20
@@ -7499,9 +7551,9 @@ Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-28 — E-mail
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-29 — Funções de rotina declaradas como "pg_cron" sem agendamento, Estado final, Estado real conferido (09/12/2026), O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1225 - "DOC-30 — Botão "Executar auditoria agora" (auditoria de propriedade) sempre falha"
-Cohesion: 0.20
-Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-30 — Botão "Executar auditoria agora" (auditoria de propriedade) sempre falha, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
+### Community 1225 - "useTechniquePricingOptions.ts"
+Cohesion: 0.22
+Nodes (8): F-125 — Simulador abre disparando até 100 invocações simultâneas da edge external-db-bridge, uma por técnica, ColorOption, extractPriceTableRecords(), PriceTableEntry, PriceTablePayload, SizeOption, TechniquePricingInfo, useMultipleTechniquePricing()
 
 ### Community 1226 - "DOC-31 — Métricas de entrega de webhooks e painel `/admin/observabilidade`"
 Cohesion: 0.20
@@ -7583,9 +7635,9 @@ Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-49 — Audito
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-50 — ROUTES.md desatualizado e páginas planejadas sem rota, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1246 - "DOC-52 — Menu do usuário: item "Ajuda" sem ação"
-Cohesion: 0.20
-Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-52 — Menu do usuário: item "Ajuda" sem ação, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
+### Community 1246 - "ChurnRiskBanner.tsx"
+Cohesion: 0.36
+Nodes (8): `backup/local-rascunho-20261031` — PARCIAL · pode apagar: NÃO, buildReactivationHook(), buildWhatsappMessage(), ChurnRiskBanner(), ContactCta(), getRiskTheme(), Props, resetSchemaStatsForTests()
 
 ### Community 1247 - "DOC-53 — INVENTARIO v2: rotas e perfis inexistentes"
 Cohesion: 0.20
@@ -7991,9 +8043,9 @@ Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Est
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-140 — Tendências abre com dados fictícios para todos, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1348 - "FiltersPage"
+### Community 1348 - "🗺️ Mapa Automático de Rotas"
 Cohesion: 0.20
-Nodes (10): Correcao da evidencia — 18/12/2026, useProductAnalytics(), applyVoiceAction(), applyVoiceFilter(), applyVoiceNavigate(), applyVoiceSearch(), applyVoiceSort(), FiltersContent() (+2 more)
+Nodes (9): 🗺️ Mapa Automático de Rotas, 📂 Seção: ADMIN, 📂 Seção: DEV, 📂 Seção: PRODUCTS, 📂 Seção: PUBLIC, 📂 Seção: QUOTES, 📂 Seção: SICOOB, 📂 Seção: SICOOB-RBAC (+1 more)
 
 ### Community 1349 - "FE-141 — Inteligência Comercial: oportunidades e tendência de receita sem tela"
 Cohesion: 0.20
@@ -8284,8 +8336,8 @@ Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T055 — Escolha e fornecedor único, Raio de impacto (+1 more)
 
 ### Community 1421 - "PLA-T056 — Verba na aprovação (servidor e exceção)"
-Cohesion: 0.09
-Nodes (21): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T056 — Verba na aprovação (servidor e exceção), Prova em Postgres descartável (16.15), 8 cenários (+13 more)
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, PLA-T056 — Verba na aprovação (servidor e exceção), Prova em Postgres descartável (16.15), 8 cenários, Raio de impacto (+1 more)
 
 ### Community 1422 - "PLA-T057 — Homologar governança entre cooperativas"
 Cohesion: 0.20
@@ -8423,9 +8475,9 @@ Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Est
 Cohesion: 0.20
 Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T094 — Desempenho por jornada, Raio de impacto (+1 more)
 
-### Community 1456 - "OrderConsolidationPanel.tsx"
-Cohesion: 0.21
-Nodes (12): jszip, AvailableQuotesColumn(), ConsolidationQuote, fetchConsolidationQuotes(), OrderConsolidationPanel(), PendingQuotesList(), Props, SelectedQuoteList() (+4 more)
+### Community 1456 - "OrderCommentsTab.tsx"
+Cohesion: 0.33
+Nodes (10): ComentarioItem(), filtrarGestores(), GestorMencionavel, iniciais(), ListaComentarios(), MencaoMenu(), OrderCommentsTab(), OrderCommentsTabProps (+2 more)
 
 ### Community 1457 - "PLA-T096 — Regressão e compra sintética integral"
 Cohesion: 0.20
@@ -9467,9 +9519,9 @@ Nodes (9): 1. Diagrama do Fluxo Completo (Mermaid), 2. Diagrama ASCII, 3. Palavr
 Cohesion: 0.20
 Nodes (9): Aprovações, Condições de Falha (impedem o G1), E030 — Portão G1: Checklist de Conformidade, Histórico de Revisões do Checklist, LGPD, Operacional, Segurança, Trilha de Auditoria (+1 more)
 
-### Community 1717 - "LimitIncreaseApprovalsCard.tsx"
-Cohesion: 0.36
-Nodes (8): delta(), describeQueryError(), formatRequestedAt(), LIMIT_INCREASE_APPROVALS_QUERY_KEY, LimitIncreaseApprovalsCard(), LimitIncreaseList(), LimitIncreaseRequest, LimitIncreaseRow()
+### Community 1717 - "StorefrontDemoPage.tsx"
+Cohesion: 0.22
+Nodes (8): budgetRanges, categories, occasions, Product, ProductImage(), products, purchaseSteps, StorefrontDemoPage()
 
 ### Community 1718 - "Copiloto de vendas "Sussurro" — plano preservado, não executado"
 Cohesion: 0.20
@@ -9479,33 +9531,33 @@ Nodes (9): Copiloto de vendas "Sussurro" — plano preservado, não executado, D
 Cohesion: 0.20
 Nodes (10): CR-12 — Funcionalidade construída e nunca ligada, F-012 — Ativar/desativar template de kit não dá retorno nenhum e falha em silêncio, F-019 — 17 páginas em src/pages nunca são montadas nem importadas (~4.200 linhas), incluindo duplicatas em sombra das telas que a rota realmente usa, F-021 — 17 paginas completas existem sem rota registrada; a orfa QuoteDetailPage e a unica consumidora de 4 telas de aprovacao, versoes, comentarios e historico de orcamento, F-022 — Componentes de regra de negocio Sicoob prontos e nunca montados: fila de aprovacao de desconto, limites de desconto do vendedor, banner de verba estourada e painel de aprovacao piloto, F-023 — Hooks, services e libs inalcancaveis, incluindo o servico de cifra de PII, o audit-logger de acoes de admin e as feature flags, F-026 — Favoritos e comparacao tem duas implementacoes gravando na mesma chave de localStorage, com formatos incompativeis, F-027 — 18 barris index.ts que ninguem consome e pares de componentes homonimos duplicados, com o lado morto mantendo copia divergente (+2 more)
 
-### Community 1720 - "useOrderPilotApprovals.ts"
-Cohesion: 0.31
-Nodes (8): ALLOWED_ARTWORK_EXTENSIONS, ALLOWED_ARTWORK_TYPES, artworkQueryKey(), assertArtworkFile(), OrderArtworkItem, orderArtworkItemsQueryKey(), OrderPilotApproval, useOrderPilotApprovals()
+### Community 1720 - "ADM-22 — Push de segurança só com a aba aberta (sem Web Push)"
+Cohesion: 0.20
+Nodes (9): ADM-22 — Push de segurança só com a aba aberta (sem Web Push), Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1721 - "Passagem de bastão — sessão de 01–02/12/2026"
-Cohesion: 0.08
-Nodes (23): 1. Componentes base × estados, 2. Telas de tarefa frequente, 3. Ações destrutivas, 4. Botão assíncrono sem estado de envio: onde mais concentra, 5. Consultas que engolem ou ignoram o erro, Linha de base, Tema 12 — Estados, confirmação e retorno, 2. O que está aberto ou empurrado e **ainda precisa de dono** (+15 more)
+### Community 1721 - "ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal"
+Cohesion: 0.20
+Nodes (9): ADM-27 — Preferências de notificação: WhatsApp e e-mail interno ainda sem canal, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
-### Community 1722 - "AdminEstruturaLegadaPage.tsx"
-Cohesion: 0.39
-Nodes (8): AdminEstruturaLegadaPage(), ConclusaoBadge(), Divergencias(), LoadError(), LoadingBlocks(), MODELO_ATUAL_LINKS, ModeloAtual(), TabelasLegadas()
+### Community 1722 - "DOC-52 — Menu do usuário: item "Ajuda" sem ação"
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-52 — Menu do usuário: item "Ajuda" sem ação, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
 ### Community 1723 - "test-restore.mjs"
-Cohesion: 0.13
-Nodes (25): Achado, Falha do primeiro `APLICAR` (run 48198530459, 09/12/2026) e correção, Lote 2 — migrations repetíveis registradas no runner (09/12/2026), O que este PR faz, O que fica aberto (decisao do dono), Preflight contra produção e republicações (09/12/2026), Proximo passo operacional, Resgate das migrations orfas (auditoria de descartes, 08-09/12/2026) (+17 more)
+Cohesion: 0.26
+Nodes (16): collectCounts(), compare(), docker(), dumpDatabase(), hashFile(), main(), pgEnv(), prepareContainer() (+8 more)
 
-### Community 1724 - "🗺️ Mapa Automático de Rotas"
+### Community 1724 - "EDG-10 — `bitrix-sync` sem chamador e com ações de deal não implementadas"
 Cohesion: 0.20
-Nodes (9): 🗺️ Mapa Automático de Rotas, 📂 Seção: ADMIN, 📂 Seção: DEV, 📂 Seção: PRODUCTS, 📂 Seção: PUBLIC, 📂 Seção: QUOTES, 📂 Seção: SICOOB, 📂 Seção: SICOOB-RBAC (+1 more)
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, EDG-10 — `bitrix-sync` sem chamador e com ações de deal não implementadas, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+1 more)
 
 ### Community 1725 - "Runbook — Incidente de RLS (acesso indevido ou negado em massa)"
 Cohesion: 0.20
 Nodes (9): 1. Antes de tudo: descobrir se é regra errada ou ataque, 2. Ler o que o monitor já coletou, 3. Negação indevida (usuário deveria ver e não vê), 4. Exposição indevida (usuário vê o que não deveria) — URGENTE, 5. Fechar o incidente, Limites conhecidos, Runbook — Incidente de RLS (acesso indevido ou negado em massa), AdminSegurancaAcessoPage() (+1 more)
 
-### Community 1726 - "crm-company-fixture.ts"
-Cohesion: 0.36
-Nodes (9): assertAllowedDestination(), crmBase(), CrmCompany, ensureSeededCart(), fetchFirstCrmCompany(), pickCompany(), SeededCart, signIn() (+1 more)
+### Community 1726 - "15-favorites-spa-navigation.spec.ts"
+Cohesion: 0.09
+Nodes (21): getToggleButton(), gotoOrSkip(), toggleZoneWithKeyboard(), ZoneId, ZONES, addFirstProductToCart(), ensureActiveCart(), firstCatalogCard() (+13 more)
 
 ### Community 1728 - "useKitBuilderQuote.ts"
 Cohesion: 0.25
@@ -9547,45 +9599,45 @@ Nodes (9): CR-08 — Policy de RLS que não filtra o que promete, F-038 — Verb
 Cohesion: 0.36
 Nodes (9): CorpoDoCard(), FalhaDeLeitura(), Historico(), ListaDeBlocos(), QaBlockMonitorCard(), quando(), ROTULO_DE_BLOCO, ROTULO_DE_ORIGEM (+1 more)
 
-### Community 1738 - "ChurnRiskBanner.tsx"
-Cohesion: 0.27
-Nodes (10): `backup/local-rascunho-20261031` — PARCIAL · pode apagar: NÃO, D2. PR #4 (ref `pr/4`, tip f94a92241, 11/09/2026) — 3.376 arquivos auditados contra origin/main (ca76bcdbb, 18/11/2026), useZoneCommandPalette(), buildReactivationHook(), buildWhatsappMessage(), ChurnRiskBanner(), ContactCta(), getRiskTheme() (+2 more)
+### Community 1738 - "public-endpoint-guard.ts"
+Cohesion: 0.02
+Nodes (108): NotificationSettingsTab.tsx (etapa 17), Camadas afetadas, Criterio de aceite, DOC-25 — Inteligência de mercado: limpeza diária do cache e validação Zod, Estado final, Estado real conferido (22/12/2026), O que faltava (auditoria), Regras de negocio (+100 more)
 
 ### Community 1739 - "MarketIntelligenceInsightsCard.tsx"
 Cohesion: 0.33
 Nodes (9): InsightData(), InsightHighlights(), InsightResponse, InsightRow(), InsightsContent(), InsightsHeader(), MarketIntelligenceInsightsCard(), Props (+1 more)
 
-### Community 1740 - "KitHealthCard.tsx"
-Cohesion: 0.31
-Nodes (9): calculateHealthScore(), HistoricalComparison(), HistoricalComparisonProps, HistoricalRow, KitHealthCard(), KitHealthCardProps, kitHealthMetrics(), percentile() (+1 more)
+### Community 1740 - "PLA-T042 — Formato, retenção e concorrência entre abas"
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), PLA-T042 — Formato, retenção e concorrência entre abas, Raio de impacto (+1 more)
 
 ### Community 1741 - "WizardSteps.tsx"
 Cohesion: 0.33
 Nodes (9): getStepIndicatorClass(), getStepSummary(), StepConnector(), StepItem(), StepLabel(), STEPS, StepStatusIcon(), WizardSteps() (+1 more)
 
-### Community 1742 - "MultiAreaManager.tsx"
-Cohesion: 0.22
-Nodes (16): AreaCard(), AreaMetadata(), AreaName(), ColorCount(), ExistingLogo(), LogoFileInput(), NewLogo(), RemoveAreaButton() (+8 more)
+### Community 1742 - "QA-11 — Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções"
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), QA-11 — Gate E2E praticamente nunca verde: 2 sucessos em 677 execuções, Raio de impacto (+1 more)
 
 ### Community 1743 - "KeyboardShortcuts.tsx"
 Cohesion: 0.42
 Nodes (8): hasCommandModifier(), isTypingTarget(), KeyboardShortcutsProps, keyIs(), runDownloadShortcut(), runGenerateShortcut(), runResetShortcut(), useKeyboardShortcuts()
 
-### Community 1744 - "LogoSizeControls.tsx"
+### Community 1744 - "SIC-006 — Tabelas de hierarquia duplicadas sem decisão"
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que foi entregue, Raio de impacto, Regras de negocio (+1 more)
+
+### Community 1745 - "DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação"
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, DOC-02 — "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação, Estado real conferido, O que falta (auditoria), Raio de impacto, Regras de negocio (+1 more)
+
+### Community 1746 - "CR-11 — Gate de CI que termina com sucesso sem verificar o que promete"
+Cohesion: 0.22
+Nodes (9): CR-11 — Gate de CI que termina com sucesso sem verificar o que promete, F-053 — A allowlist de publicação cobre 14 das 107 funções, mas 89 estão declaradas como 'deployed' sem nenhum workflow que as publique, F-092 — Todos os 10 checks obrigatórios são pulados quando o autor da PR é `Copilot`, e check pulado conta como aprovado na branch protection, F-095 — E2E autenticado e teste de RLS de orçamento nunca chegam a rodar: o environment `e2e-qa` não tem nenhum secret nem a variável exigida, F-096 — `Validar origem confiável` é check obrigatório que não executa nenhum passo em PR — nunca pode falhar, F-097 — vercel.json (publicador real) não tem X-Frame-Options nem as regras de cache do public/_headers, e o teste de paridade só compara a CSP, F-099 — Cinco VITE_* lidas pelo código não constam do único exemplo de env de produção, entre elas o interruptor único do Sentry (falha silenciosa = zero telemetria de erro), F-100 — AGENTS.md declara números e uma frequência que o repositório contradiz, e `check:agents-md` (check obrigatório) não verifica nenhum deles (+1 more)
+
+### Community 1747 - "KitHealthCard.tsx"
 Cohesion: 0.31
-Nodes (9): EngravingArea(), EngravingAreaProps, firstSliderValue(), LogoScale(), LogoScaleProps, LogoSizeControls(), LogoSizeControlsProps, NumericControl() (+1 more)
-
-### Community 1745 - "techniqueColorUtils.ts"
-Cohesion: 0.24
-Nodes (9): classifyTechnique(), DIGITAL_TERMS, includesAny(), LASER_TERMS, LASER_UV_TERMS, LaserTone, SERIGRAPHY_TERMS, TechniqueCategory (+1 more)
-
-### Community 1746 - "simular-financeiro-arte-sicoob.py"
-Cohesion: 0.33
-Nodes (5): actor_sql(), command(), rls_actor_sql(), service_sql(), sql()
-
-### Community 1747 - "rls-integration-tests/index.ts"
-Cohesion: 0.25
-Nodes (5): CaseResult, classify(), Expect, Op, runCase()
+Nodes (9): calculateHealthScore(), HistoricalComparison(), HistoricalComparisonProps, HistoricalRow, KitHealthCard(), KitHealthCardProps, kitHealthMetrics(), percentile() (+1 more)
 
 ### Community 1748 - "ProductHoverPreview.tsx"
 Cohesion: 0.36
@@ -9595,9 +9647,9 @@ Nodes (9): ColorPreview(), formatPrice(), MaterialPreview(), prazoDeEntrega(), P
 Cohesion: 0.22
 Nodes (8): contractMigration, grantsMigration, legacyInsertMigration, mainWorkflow, migration, migrationApplicator, selectPolicyMigration, sicoobWorkflow
 
-### Community 1750 - "ref_components"
+### Community 1750 - "lucide-react"
 Cohesion: 0.01
-Nodes (256): Etapa 26 — Corrigir as 37 referências de runtime a objetos inexistentes ⏳ (parcial — 4 corrigidas, 5 achados reais confirmados ao vivo pendentes em 16/09/2026), lucide-react, @radix-ui/react-checkbox, @radix-ui/react-radio-group, ConnectionStatus, CredentialField, CredentialItem(), CredentialItemProps (+248 more)
+Nodes (164): Etapa 26 — Corrigir as 37 referências de runtime a objetos inexistentes ⏳ (parcial — 4 corrigidas, 5 achados reais confirmados ao vivo pendentes em 16/09/2026), lucide-react, @radix-ui/react-checkbox, @radix-ui/react-radio-group, AutoTestIntervalCard(), formatLabel(), INTERVAL_OPTIONS, IntervalInfoTooltip() (+156 more)
 
 ### Community 1751 - "StatCard.tsx"
 Cohesion: 0.27
@@ -9623,9 +9675,9 @@ Nodes (9): handleAltNavigation(), handleCartShortcut(), handleKitChord(), handle
 Cohesion: 0.31
 Nodes (9): camposGravaveis(), excluirCase(), listarCases(), mensagemDeFalhaNoCase(), PORTFOLIO_ITEMS_KEY, PortfolioItem, salvarCase(), SavePortfolioItemInput (+1 more)
 
-### Community 1757 - "useProductFreshnessOverride.ts"
-Cohesion: 0.27
-Nodes (8): ALLOWED_FRESHNESS_THRESHOLDS, FreshnessThreshold, ProductFreshnessOverride, QK(), QK_ALL, useDeleteFreshnessOverride(), useProductFreshnessOverride(), useUpsertFreshnessOverride()
+### Community 1757 - "RelatedProducts.tsx"
+Cohesion: 0.33
+Nodes (9): ProductCards(), ProductMiniCard(), recommendationScore(), recommendedFor(), RecommendedProducts(), RecommendedProductsProps, RelatedProducts(), RelatedProductsProps (+1 more)
 
 ### Community 1758 - "ai-error-copy.ts"
 Cohesion: 0.31
@@ -9659,9 +9711,9 @@ Nodes (9): adaptCustomizationOptions(), adaptLocation(), adaptOption(), nullable
 Cohesion: 0.33
 Nodes (9): base64UrlParaBytes(), chaveParaBase64(), desinscreverPush(), detectarDispositivo(), inscreverPush(), inscricaoAtiva(), pushSuportadoNoNavegador(), ResultadoInscricao (+1 more)
 
-### Community 1766 - "quote-status-config.ts"
+### Community 1766 - "SIC-053 — Preços do orçamento sem autoridade no servidor"
 Cohesion: 0.20
-Nodes (4): EDITABLE_QUOTE_STATUSES, QUOTE_STATUS_CONFIG, QUOTE_STATUSES_REQUIRING_DRAFT_RESET, QuoteStatusConfig
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto, Regras de negocio (+1 more)
 
 ### Community 1767 - "orderBudgetProjection.ts"
 Cohesion: 0.29
@@ -9684,8 +9736,8 @@ Cohesion: 0.20
 Nodes (9): AdvancedFilterState, CategoryOption, ColorGroupData, ColorOption, MaterialOption, StockFilterOption, SupplierOption, TagData (+1 more)
 
 ### Community 1772 - "ramo-atividade.ts"
-Cohesion: 0.17
-Nodes (11): SegmentoCheckbox.tsx (etapa 17), ProdutoRamoAtividade, RamoAtividade, RamoAtividadeFilho, RamoAtividadeFilhoInput, RamoAtividadeFilters, RamoAtividadeFilterState, RamoAtividadeGroup (+3 more)
+Cohesion: 0.20
+Nodes (9): ProdutoRamoAtividade, RamoAtividade, RamoAtividadeFilho, RamoAtividadeFilhoInput, RamoAtividadeFilters, RamoAtividadeFilterState, RamoAtividadeGroup, RamoAtividadeHierarquia (+1 more)
 
 ### Community 1773 - "20251214183243_14916945-c09e-42a0-bdf1-8972c41f9210.sql"
 Cohesion: 0.31
@@ -9755,13 +9807,13 @@ Nodes (10): idx_mcp_api_keys_rotated_from, idx_mcp_auto_rev_key, idx_mcp_auto_re
 Cohesion: 0.27
 Nodes (8): cadeia(), initialKit, insert, leituraVersao, maybeSingle, selectTabela, single, update
 
-### Community 1792 - "OrderActionDialog.tsx"
-Cohesion: 0.36
-Nodes (7): Etapa 295 — Substituir o prompt() nativo de rejeição da fila do gestor por diálogo com mínimo de 10 caracteres, repassar a mensagem do servidor e tratar falha de carregamento da lista, ActionFooter(), ActionFooterProps, ActionHeader(), OrderActionDialog(), OrderActionDialogProps, SignaturePanel()
-
-### Community 1793 - "assistant-message-window.ts"
+### Community 1792 - "OrderDestinationDistributionCard.tsx"
 Cohesion: 0.31
-Nodes (8): AssistantMessageLike, EXPERT_CHAT_MAX_CONTENT_LENGTH, EXPERT_CHAT_MAX_MESSAGE_LENGTH, EXPERT_CHAT_MAX_MESSAGES, fitsContract(), normalizeMessages(), recentWindow(), selectExpertChatMessages()
+Nodes (9): BalanceSummary(), distributedByItem(), DistributionRow, DistributionRowEditor(), DistributionRowEditorProps, emptyRow(), OrderDestinationDistributionCard(), OrderDestinationDistributionCardProps (+1 more)
+
+### Community 1793 - "MockupDialogs"
+Cohesion: 0.22
+Nodes (9): DeleteDialogProps, DeleteMockupDialog(), TechniqueChangeDialog(), TechniqueChangeDialogProps, AIMockupAssistant, colorConfigMessage(), confirmColorConfig(), MockupDialogs() (+1 more)
 
 ### Community 1794 - "sicoob-cross-cooperative-rls-fixture.sql"
 Cohesion: 0.27
@@ -9779,9 +9831,9 @@ Nodes (7): on_approval_request_created, public.profiles, public.sicoob_approval_
 Cohesion: 0.29
 Nodes (8): public.pa_budgets, public.postos_atendimento, public.profiles, public.sicoob_approval_requests, public.sicoob_budget_audit, public.sicoob_manager_audit, public.sicoob_orders, public.user_roles
 
-### Community 1798 - "useWorkspaceNotifications-cache-invalidation.test.tsx"
+### Community 1798 - "Resgate das migrations orfas (auditoria de descartes, 08-09/12/2026)"
 Cohesion: 0.20
-Nodes (9): deleteEqMock, deleteMock, limitMock, loadHook(), SEED, STABLE_USER, updateEqEqMock, updateEqMock (+1 more)
+Nodes (9): Achado, Falha do primeiro `APLICAR` (run 48198530459, 09/12/2026) e correção, Lote 2 — migrations repetíveis registradas no runner (09/12/2026), O que este PR faz, O que fica aberto (decisao do dono), Preflight contra produção e republicações (09/12/2026), Proximo passo operacional, Resgate das migrations orfas (auditoria de descartes, 08-09/12/2026) (+1 more)
 
 ### Community 1799 - "🔐 Autenticação: Passkeys (WebAuthn) — Guia de Implementação Full 10/10"
 Cohesion: 0.22
@@ -9791,53 +9843,53 @@ Nodes (8): 1. Desafio (Challenge) no Backend, 2. Verificação de Atestação (R
 Cohesion: 0.22
 Nodes (9): 17.1 Componentes Base, 17.2 Layout e Navegação, 17.3 Animações e Efeitos, 17.4 Drag and Drop, 17.5 Componentes Comuns, 17.6 Loading States, 17.7 Responsive e Mobile, 17.8 Toast e Dialogs (+1 more)
 
-### Community 1801 - "useWorkspaceNotifications-unread-count.test.tsx"
-Cohesion: 0.20
-Nodes (6): cacheScenarios, limitMock, loadHookAndMetrics(), networkScenarios, SeedRow, STABLE_USER
+### Community 1801 - "simular-identidade-itens-orcamento.py"
+Cohesion: 0.29
+Nodes (5): actor_sql(), command(), item_rows(), rpc(), sql()
 
-### Community 1802 - "ExternalCollectionCard.tsx"
-Cohesion: 0.46
-Nodes (7): CollectionImage(), DuplicateCollectionButton(), ExternalCollectionCard(), ExternalCollectionCardProps, GridCollectionCard(), GridCollectionDetails(), ListCollectionCard()
+### Community 1802 - "KitPresentablePreview.tsx"
+Cohesion: 0.36
+Nodes (9): buildNarrative(), CompositionItem(), KitComposition(), KitPresentablePreview(), KitPresentablePreviewProps, PresentationHeader(), PricingSummary(), SharePresentation() (+1 more)
 
-### Community 1803 - "RestrictedRouteNotice.tsx"
-Cohesion: 0.43
-Nodes (7): CollapsedRestrictedNotice(), ExpandedRestrictedNotice(), isRouteBlocked(), NoticeViewProps, RequiredRole(), RestrictedRouteNotice(), RestrictedRouteNoticeProps
+### Community 1803 - "LogoSizeControls.tsx"
+Cohesion: 0.31
+Nodes (9): EngravingArea(), EngravingAreaProps, firstSliderValue(), LogoScale(), LogoScaleProps, LogoSizeControls(), LogoSizeControlsProps, NumericControl() (+1 more)
 
-### Community 1804 - "SimilarProducts.tsx"
-Cohesion: 0.43
-Nodes (7): enrichSimilarItems(), SimilarHeader(), SimilarLoading(), SimilarProductCard, SimilarProducts(), SimilarProductsProps, SimilarScroller()
+### Community 1804 - "useStockChartData.ts"
+Cohesion: 0.33
+Nodes (9): buildChartData(), DEMAND_LABEL, demandLevel(), MarketDemandLevel, selectBestVelocity(), useCommercialInsights(), useStockChartData(), useStockSources() (+1 more)
 
 ### Community 1805 - "DOC-18 — Gerador de mockups: templates de posicionamento e upload de arquivo de arte"
-Cohesion: 0.22
-Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, DOC-18 — Gerador de mockups: templates de posicionamento e upload de arquivo de arte, Estado final, Estado real conferido, Raio de impacto, Regras de negocio
+Cohesion: 0.14
+Nodes (13): Camadas afetadas, Criterio de aceite, Dependencias, DOC-18 — Gerador de mockups: templates de posicionamento e upload de arquivo de arte, Estado final, Estado real conferido, O que falta (auditoria), Raio de impacto (+5 more)
 
-### Community 1806 - "materialService"
-Cohesion: 0.33
-Nodes (3): `VoiceTranscriptPanel.tsx` (etapa 17, 8 → 0 erros), O que falta (auditoria), materialService
+### Community 1806 - "SicoobApprovalReconciliationPage.tsx"
+Cohesion: 0.31
+Nodes (9): Delivery, DeliveryCard(), Dispatch, DispatchHistory(), invoke(), ROTULO_DESPACHO, SicoobApprovalReconciliationPage(), WorkerHealth (+1 more)
 
 ### Community 1807 - "🔗 20. INTEGRAÇÕES"
 Cohesion: 0.22
 Nodes (9): 20.1 Supabase (Lovable Cloud), 20.2 Banco de Dados Externo (Promobrind), 20.3 CRM nativo, 20.4 Lovable AI Gateway, 20.5 Dropbox, 20.6 GitHub, 20.7 Email, 20.8 Webhooks (+1 more)
 
 ### Community 1808 - "FE-121 — Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados"
-Cohesion: 0.20
-Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-121 — Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados, O que falta (auditoria), Raio de impacto (+1 more)
-
-### Community 1809 - "PLA-T042 — Formato, retenção e concorrência entre abas"
 Cohesion: 0.22
-Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, O que falta (auditoria), PLA-T042 — Formato, retenção e concorrência entre abas, Raio de impacto, Regras de negocio
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-121 — Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados, Raio de impacto, Regras de negocio
+
+### Community 1809 - "techniqueColorUtils.ts"
+Cohesion: 0.24
+Nodes (9): classifyTechnique(), DIGITAL_TERMS, includesAny(), LASER_TERMS, LASER_UV_TERMS, LaserTone, SERIGRAPHY_TERMS, TechniqueCategory (+1 more)
 
 ### Community 1810 - "FE-003 — Links para `/catalogo` (rota inexistente)"
 Cohesion: 0.22
 Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-003 — Links para `/catalogo` (rota inexistente), Raio de impacto, Regras de negocio
 
 ### Community 1811 - "PLC-47 — Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)"
-Cohesion: 0.10
-Nodes (17): Camadas afetadas, Criterio de aceite, Dependencias, Estado real conferido, FE-005 — `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrados, O que falta (auditoria), Raio de impacto, Regras de negocio (+9 more)
+Cohesion: 0.20
+Nodes (9): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido (18/12/2026), Evidencia verificada, O que foi feito, PLC-47 — Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403) (+1 more)
 
-### Community 1812 - "QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste)"
+### Community 1812 - "TrendsKpiCards.tsx"
 Cohesion: 0.22
-Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, O que falta (auditoria), QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste), Raio de impacto, Regras de negocio
+Nodes (9): COLOR_CLASSES, ColorKey, DeltaBadge(), ITEMS, KpiData, KpiItem, TrendsKpiCards(), TrendsKpiCardsProps (+1 more)
 
 ### Community 1813 - "E024 — Política de Retenção de Dados"
 Cohesion: 0.22
@@ -9860,8 +9912,8 @@ Cohesion: 0.36
 Nodes (7): Etapa 202 — Eliminar as tres copias de calcPersTotal e fazer quote-calculations reexportar o modulo unico, calculateItemCost(), calculateItemPersonalizationCost(), calculateItemPersonalizationTotal(), calculateItemTotal(), calculateQuoteTotals(), QuoteTotalsInput
 
 ### Community 1818 - "CircuitBreaker"
-Cohesion: 0.22
-Nodes (6): breakers, CircuitBreaker, CircuitBreakerOptions, CircuitState, getCircuitBreaker(), invokeEdgeFunction()
+Cohesion: 0.14
+Nodes (12): Etapa 042 — Mascarar e-mail, CPF/CNPJ e telefone antes de qualquer coisa sair pelo logger do front, breakers, CircuitBreaker, CircuitBreakerOptions, CircuitState, getCircuitBreaker(), invokeEdgeFunction(), extractData() (+4 more)
 
 ### Community 1819 - "Runbook — Migration no banco canônico"
 Cohesion: 0.22
@@ -9872,8 +9924,8 @@ Cohesion: 0.22
 Nodes (8): 1. Como usar o Security Center, 2. Quando acionar "Forçar logout global", 3. Como interpretar Anomalias 24h, 4. Resposta rápida a incidente (IP suspeito), 5. Escalation path, 6. Checklist pós-incidente, 7. Referências internas, Security Runbook — Promo Gifts
 
 ### Community 1821 - "useTelemetryData.ts"
-Cohesion: 0.13
-Nodes (15): exportCSV(), aggregateTimeline(), getBucketMs(), getTimeThreshold(), rankTopOffenders(), TableStatLike, TelemetryRowLike, TimelineBucket (+7 more)
+Cohesion: 0.16
+Nodes (12): aggregateTimeline(), getBucketMs(), getTimeThreshold(), rankTopOffenders(), TableStatLike, TelemetryRowLike, TimelineBucket, SeverityFilter (+4 more)
 
 ### Community 1822 - "20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql"
 Cohesion: 0.31
@@ -9891,9 +9943,9 @@ Nodes (5): vaul, DrawerContent, DrawerDescription, DrawerOverlay, DrawerTitle
 Cohesion: 0.39
 Nodes (9): demand(), exportsName(), globFiles(), markUsed(), parse(), visit(), reach(), resolveSpec() (+1 more)
 
-### Community 1826 - "PLA-T095 — Segurança e privacidade integradas"
-Cohesion: 0.22
-Nodes (8): Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido (18/12/2026), Medido e deliberadamente mantido: as outras consumidoras do catálogo, O que falta, PLA-T095 — Segurança e privacidade integradas, Regras de negocio
+### Community 1826 - "EmptySearchState.tsx"
+Cohesion: 0.31
+Nodes (8): buildActions(), EmptySearchState, EmptySearchStateProps, getRecentSearches(), NoResultsHeader(), RecentSearches(), SearchAction, SearchActions()
 
 ### Community 1827 - "simular-recompra-sicoob.py"
 Cohesion: 0.33
@@ -9907,17 +9959,17 @@ Nodes (4): public.pa_budgets, public.profiles, public.quotes, zzzz_quote_respect
 Cohesion: 0.39
 Nodes (7): ActiveTab, QuoteTemplatesPage(), TemplatesContent(), TemplatesHeader(), TemplatesListContent(), viewCopy(), ViewMode
 
-### Community 1830 - "BrandArtworkQueuePage.tsx"
-Cohesion: 0.43
-Nodes (7): ArtworkDecision, assinarArquivo(), BrandArtworkQueuePage(), FeedbackDialog(), getErrorMessage(), isPdf(), QueueRow()
+### Community 1830 - "useProductFreshnessOverride.ts"
+Cohesion: 0.27
+Nodes (8): ALLOWED_FRESHNESS_THRESHOLDS, FreshnessThreshold, ProductFreshnessOverride, QK(), QK_ALL, useDeleteFreshnessOverride(), useProductFreshnessOverride(), useUpsertFreshnessOverride()
 
-### Community 1831 - "StatsPopover.test.tsx"
-Cohesion: 0.29
-Nodes (4): makeProduct(), makeProducts(), MockProduct, StatItem
+### Community 1831 - "CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente"
+Cohesion: 0.09
+Nodes (23): 8. Retorno, CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente, F-005 — Cinco botões sem handler em telas de verba, pedido e cadastro — clicar não faz nada, F-006 — Carteira do PA mostra "Saldo Disponível R$ 0,00" sem distinguir carregando, erro e verba não alocada, F-009 — Detalhe do pedido renderiza tela em branco quando o pedido não existe ou a consulta falha, F-010 — Fila de aprovações rejeita com prompt() nativo sem validar o motivo, e engole a mensagem de erro do banco, F-011 — Formulário de verba do /admin/verbas sem validação e com parseFloat que vira NaN, escondendo o motivo real da recusa do banco, F-013 — Nome do PA no painel de verba é extraído do nome do usuário por split de string, caindo em "Minha Agência" (+15 more)
 
-### Community 1832 - "AutoRevocationsPanel.tsx"
-Cohesion: 0.36
-Nodes (7): AutoRevocationItem(), AutoRevocationsContent(), AutoRevocationsPanel(), SOURCE_META, AutoRevocationRow, RawRow, useAutoRevocations()
+### Community 1832 - "Regras de domínio que o código não deixa óbvio — referência para agentes"
+Cohesion: 0.22
+Nodes (8): Catálogo externo, E2E e QA, Edge functions, Escopo de vendedor — é gate de CI, não convenção, Papéis e RBAC, Preço defasado (price freshness), Regras de domínio que o código não deixa óbvio — referência para agentes, UI
 
 ### Community 1833 - "SecurityAnalytics.tsx"
 Cohesion: 0.33
@@ -9931,13 +9983,13 @@ Nodes (8): CorpoDoHistorico(), duracaoLegivel(), FalhaDeLeitura(), LinhaDeExecuc
 Cohesion: 0.42
 Nodes (8): Contagens(), CorpoDoPainel(), dataLegivel(), FalhaDeLeitura(), LinhaDeEvento(), ROTULO_DE_EVENTO, rotuloDoEvento(), UsageEventsPanel()
 
-### Community 1836 - "matrix-automated.spec.ts"
-Cohesion: 0.43
-Nodes (5): PERMISSION_MATRIX, PermissionRoute, resolvePath(), Role, Role
+### Community 1836 - "columns"
+Cohesion: 0.22
+Nodes (5): E022 — Dar largura mínima de 220 px aos cartões da grade do Catálogo, OrdersPage.tsx (etapa 17), QuoteKanbanBoard.tsx (etapa 17), columns(), mocks
 
-### Community 1837 - "CatalogHeader.tsx"
-Cohesion: 0.43
-Nodes (6): CatalogHeader(), CatalogHeaderProps, CatalogSearchHistory(), CatalogSearchHistoryProps, productCountLabel(), shouldFocusCatalogSearch()
+### Community 1837 - "auth-utils.ts"
+Cohesion: 0.25
+Nodes (6): auth-utils.ts (etapa 17), FLOW_GREETINGS, getDefaultRouteByRole(), getGreeting(), getRandomGreeting(), ROLE_HIERARCHY
 
 ### Community 1838 - "ProductPreviewPanel.tsx"
 Cohesion: 0.42
@@ -9955,41 +10007,41 @@ Nodes (8): daysLabel(), FavoritesTrashView(), formatDaysLeft(), TrashCard(), Tra
 Cohesion: 0.39
 Nodes (8): CachedSizesWarning(), EmptySizesState(), getSizeOrder(), RetryButton(), SIZE_ORDER, SizeFilter(), SizeFilterProps, SizeOptions()
 
-### Community 1842 - "IdentitySuggestionButton.tsx"
-Cohesion: 0.06
-Nodes (38): Onda Inteligência & Colaboração, canSuggestIdentity(), getIcon(), IdentitySuggestionButton(), Props, SuggestIdentityButton(), SuggestIdentityButtonProps, SuggestionCard() (+30 more)
+### Community 1842 - "useKitShare.ts"
+Cohesion: 0.12
+Nodes (20): Onda Cliente-Facing & Operacional, displayKitName(), KitShareLinkDialog(), Props, TokenRow(), TokenRowProps, ClientViewedBadge(), KitBadges() (+12 more)
 
 ### Community 1843 - "KitPersonalizationPreview.tsx"
 Cohesion: 0.31
 Nodes (8): KitPersonalizationPreview(), KitPersonalizationPreviewProps, PersonalizationConfig, PersonalizationRow(), PersonalizationRowProps, PersonalizationSummary(), PersonalizationSummaryProps, PreviewHeader()
 
-### Community 1844 - "KitComposition.test.tsx"
-Cohesion: 0.29
-Nodes (4): ITEM_A, ITEM_B, ITEM_C, PACKAGING
+### Community 1844 - "ADM-17 — Página de exemplos de desafio MFA (dev) sem rota"
+Cohesion: 0.22
+Nodes (8): ADM-17 — Página de exemplos de desafio MFA (dev) sem rota, Camadas afetadas, Criterio de aceite, Dependencias, Estado final, O que falta (auditoria), Raio de impacto, Regras de negocio
 
-### Community 1845 - "PriceFreshnessThresholdEditor.tsx"
-Cohesion: 0.39
-Nodes (8): AllOverridesLink(), PriceFreshnessThresholdEditor(), Props, resolveInitialThreshold(), ThresholdActions(), ThresholdOptions(), ThresholdPanel(), ThresholdTrigger()
+### Community 1845 - "DB-45 — Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, DB-45 — Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta, Dependencias, Estado real conferido, O que falta (auditoria), Raio de impacto, Regras de negocio
 
 ### Community 1846 - "SingleVariantPicker.tsx"
 Cohesion: 0.39
 Nodes (8): formatVariantQuantity(), SingleVariantPicker(), SingleVariantPickerProps, SkipVariantButton(), VariantButton(), VariantImage(), VariantLoading(), VariantStock()
 
-### Community 1847 - "Security Best Practices"
-Cohesion: 0.29
-Nodes (6): API Security, Authentication, Browser Security Headers, Data Protection, Monitoring, Security Best Practices
+### Community 1847 - "FE-005 — `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrados"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado real conferido, FE-005 — `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrados, O que falta (auditoria), Raio de impacto, Regras de negocio
 
 ### Community 1848 - "QuoteProductColorSelector.tsx"
 Cohesion: 0.42
 Nodes (8): formatStock(), LoadingVariants(), QuoteProductColorSelector(), QuoteProductColorSelectorProps, VariantChoices(), VariantOption(), VariantStock(), VariantThumbnail()
 
-### Community 1849 - "ReplenishmentStatsCards.tsx"
-Cohesion: 0.33
-Nodes (8): ReplenishmentStatsCards(), StatCard(), StatCardProps, StatsErrorState(), StatsLoadingSkeleton(), StatVariant, useCountUp(), VARIANT_STYLES
+### Community 1849 - "PLA-T039 — Publicar o lote de orçamentos corrigido (frontend correspondente)"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado real conferido, O que falta (auditoria), PLA-T039 — Publicar o lote de orçamentos corrigido (frontend correspondente), Raio de impacto, Regras de negocio
 
-### Community 1850 - "MfaChallengeDialog.tsx"
-Cohesion: 0.31
-Nodes (7): ChallengeContent(), ChallengeContentProps, MfaChallengeDialog(), MfaChallengeDialogProps, useMfaChallenge(), verify(), useMfaFactorId()
+### Community 1850 - "PLA-T095 — Segurança e privacidade integradas"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido (18/12/2026), Medido e deliberadamente mantido: as outras consumidoras do catálogo, O que falta, PLA-T095 — Segurança e privacidade integradas, Regras de negocio
 
 ### Community 1851 - "TwoFactorSetup.tsx"
 Cohesion: 0.36
@@ -10003,17 +10055,17 @@ Nodes (6): PaginationContent, PaginationItem, PaginationLink(), PaginationLinkPr
 Cohesion: 0.22
 Nodes (8): Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow
 
-### Community 1854 - "useComparisonShortcuts.ts"
+### Community 1854 - "AutoRevocationsPanel.tsx"
 Cohesion: 0.36
-Nodes (8): handleClearComparison(), handleComparisonChord(), handleProductFocus(), handleToggle(), isEditableTarget(), LastKey, Options, useComparisonShortcuts()
+Nodes (7): AutoRevocationItem(), AutoRevocationsContent(), AutoRevocationsPanel(), SOURCE_META, AutoRevocationRow, RawRow, useAutoRevocations()
 
 ### Community 1855 - "useContextualSuggestions.ts"
 Cohesion: 0.28
 Nodes (8): ContextualSuggestion, getFilterBasedSuggestions(), getTimeBasedSuggestions(), ROUTE_PATTERNS, RouteContext, SECTION_SUGGESTIONS, useContextualSuggestions(), UseContextualSuggestionsOptions
 
-### Community 1856 - "useGenericFuzzySearch.ts"
-Cohesion: 0.28
-Nodes (8): ClientSearchItem, FuzzyKey, FuzzyKeyConfig, FuzzySearchOptions, QuoteSearchItem, useClientFuzzySearch(), useGenericFuzzySearch(), useQuoteFuzzySearch()
+### Community 1856 - "MobileProductActions.tsx"
+Cohesion: 0.36
+Nodes (8): createWizardProduct(), firstText(), MobileActionsBar(), MobileProductActions, MobileProductActionsProps, quoteUrl(), shareProduct(), WizardSelections
 
 ### Community 1857 - "useGitHubConfigDrift.ts"
 Cohesion: 0.28
@@ -10023,9 +10075,9 @@ Nodes (8): ArquivoConfig, ConferenciaConfig, CorpoDeErro, invocar(), mensagemDoE
 Cohesion: 0.31
 Nodes (8): ChallengeFn, classifyStepUpError(), invokeFullScopeFunction(), InvokeFullScopeOptions, InvokeFullScopeResult, isDevRoleFailure(), responseFailed(), StepUpErrorKind
 
-### Community 1859 - "gestor-self-service-routes.test.ts"
-Cohesion: 0.29
-Nodes (5): ALERTAS, GUARDA_VERBA, INSERT_VERBA, POLITICA_ALERTAS, SIDEBAR
+### Community 1859 - "QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste)"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, O que falta (auditoria), QA-02 — Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para dentro do teste), Raio de impacto, Regras de negocio
 
 ### Community 1860 - "budgetCloseBlockers.ts"
 Cohesion: 0.22
@@ -10035,24 +10087,24 @@ Nodes (4): BudgetCloseBlocker, ConciliacaoResumo, ROTULOS_BLOQUEIO, ROTULOS_RECE
 Cohesion: 0.28
 Nodes (6): clearSecretsManagerSamples(), emit(), listeners, recordSecretsManagerCall(), samples, SecretsManagerCallSample
 
-### Community 1862 - "supabase-js-version-spread.test.ts"
-Cohesion: 0.29
-Nodes (6): arquivosDe(), contagem, OCORRENCIAS, TETO_POR_VERSAO_ANTIGA, VERSOES_CONHECIDAS, VERSOES_MODERNAS
+### Community 1862 - "As 100 etapas"
+Cohesion: 0.22
+Nodes (9): As 100 etapas, Critério final de encerramento, Marcos e caminhos de execução, O que precisa ser resolvido primeiro, Plano de encerramento da implantação em 100 etapas, Rastreabilidade e arquivos de acompanhamento, Regras para executar sem perder escopo, Responsáveis, decisão e evidência (+1 more)
 
 ### Community 1863 - "useUsageEvents.ts"
 Cohesion: 0.31
 Nodes (8): contarPorEvento(), inicioDaJanela(), LIMITE_DE_LINHAS, listarEventos(), USAGE_EVENTS_KEY, UsageEvent, UsageEventCount, useUsageEvents()
 
-### Community 1864 - "SellerDashboardPage.tsx"
-Cohesion: 0.42
-Nodes (8): RecentActivity(), SellerDashboardPage(), SellerError(), SellerHeader(), SellerLoading(), SellerStats, SellerSummary(), TopClients()
+### Community 1864 - "FE-120 — Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado real conferido, FE-120 — Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados, O que falta (auditoria), Raio de impacto, Regras de negocio
 
 ### Community 1865 - "quoteCrmSync.ts"
 Cohesion: 0.31
 Nodes (6): CRM_SYNC_ELIGIBLE_STATUSES, FALLBACK_BY_CODE, QuoteCrmSyncError, QuoteCrmSyncResult, readRpcFailure(), syncQuoteToCrm()
 
 ### Community 1866 - "fulfillmentService.ts"
-Cohesion: 0.31
+Cohesion: 0.27
 Nodes (8): hasShipmentDetails(), hasShipmentIdentity(), isNullableString(), parseShipment(), ShipmentResponse, ShipmentRpc, sicoobFulfillmentService, UpdateSicoobShipmentInput
 
 ### Community 1867 - "managerNotificationConfigService.ts"
@@ -10061,7 +10113,7 @@ Nodes (8): ConfigRow, DEFAULT_MANAGER_NOTIFICATION_CONFIG, ManagerNotificationCo
 
 ### Community 1868 - "LogoColorAnalyzer.tsx"
 Cohesion: 0.18
-Nodes (13): ColorRow(), ColorRowProps, LogoColorAnalyzerProps, PantoneDropdown(), PantoneDropdownProps, deltaE(), findNearestPantone(), getBestPantoneMatch() (+5 more)
+Nodes (14): ColorRow(), ColorRowProps, LogoColorAnalyzer(), LogoColorAnalyzerProps, PantoneDropdown(), PantoneDropdownProps, deltaE(), findNearestPantone() (+6 more)
 
 ### Community 1869 - "undoToast.tsx"
 Cohesion: 0.25
@@ -10075,13 +10127,13 @@ Nodes (6): Aplicar migrations autorizadas, Estado e limites, Publicador oficial 
 Cohesion: 0.48
 Nodes (5): as_actor(), command(), register(), scalar(), sql()
 
-### Community 1872 - "simular-verba-e-sla-sicoob.py"
-Cohesion: 0.38
-Nodes (3): command(), sql(), verificar()
+### Community 1872 - "PLA-T087 — Ciclo financeiro da verba"
+Cohesion: 0.22
+Nodes (8): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, O que falta (auditoria), PLA-T087 — Ciclo financeiro da verba, Raio de impacto, Regras de negocio
 
-### Community 1873 - "Runbook: aplicar DDL via MCP corretamente"
-Cohesion: 0.33
-Nodes (6): O que deu errado uma vez (não repetir), Passo a passo, Por que isso importa mais do que parece, Quando isto se aplica, Regra, Runbook: aplicar DDL via MCP corretamente
+### Community 1873 - "SellerDashboardPage.tsx"
+Cohesion: 0.42
+Nodes (8): RecentActivity(), SellerDashboardPage(), SellerError(), SellerHeader(), SellerLoading(), SellerStats, SellerSummary(), TopClients()
 
 ### Community 1874 - "20251214185703_ccfe43ae-d38d-40bd-a327-56e2c378b26e.sql"
 Cohesion: 0.33
@@ -10195,9 +10247,9 @@ Nodes (9): admin_audit_log_y2027_m02_action_idx, admin_audit_log_y2027_m02_creat
 Cohesion: 0.22
 Nodes (9): idx_step_up_challenges_expires, idx_step_up_challenges_user, idx_step_up_tokens_challenge_id, idx_step_up_tokens_hash, idx_step_up_tokens_user, public.mark_step_up_password_verified(), public.step_up_challenges, public.step_up_tokens (+1 more)
 
-### Community 1908 - "card.tsx"
-Cohesion: 0.29
-Nodes (6): Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle
+### Community 1908 - "SortableColumnWrapper.tsx"
+Cohesion: 0.25
+Nodes (7): @dnd-kit/utilities, SortableItemProps, SortableColumn(), SortableColumnProps, SortableColumnsProviderProps, SortableColumnWrapper(), SortableColumnWrapperProps
 
 ### Community 1909 - "sicoob-centrais-cadastro-fixture.sql"
 Cohesion: 0.28
@@ -10211,9 +10263,9 @@ Nodes (7): auth.users, public.order_consolidations, public.postos_atendimento, p
 Cohesion: 0.22
 Nodes (5): public.profiles, public.quote_history, public.quotes, public.user_roles, public.workspace_notifications
 
-### Community 1912 - "scheduled-edge-deploy-parity.test.ts"
-Cohesion: 0.22
-Nodes (5): migrationDir, RETIRADAS_COM_O_CRON, root, verifyScriptPath, workflowPath
+### Community 1912 - "catalog-url-aliases.ts"
+Cohesion: 0.28
+Nodes (8): Etapa 276 — Fazer o piso global de src/** e os 80% dos 9 arquivos críticos coexistirem no vitest.config.ts, CatalogUrlAliases, dedupe(), readCatalogUrlAliases(), SORT_ALIASES, splitValues(), VIEW_MODE_ALIASES, lines()
 
 ### Community 1913 - "setup-ref-warning-capture.ts"
 Cohesion: 0.25
@@ -10239,9 +10291,9 @@ Nodes (7): Automações (`scripts/`), Comandos, Divergências doc↔realidade co
 Cohesion: 0.25
 Nodes (3): useTechniquePricing.ts (etapa 17), findMatchingTable(), mockRecords
 
-### Community 1919 - "pagination.ts"
-Cohesion: 0.31
-Nodes (6): loadAllTrendActivity(), nextCursor(), TrendActivityCursor, TrendActivityPage, trendCursorFilter(), TRENDS_INSIGHTS_PAGE_SIZE
+### Community 1919 - "ImageFilterBar.tsx"
+Cohesion: 0.36
+Nodes (8): ImageFilterBar(), Props, TypeFilters(), VariantFilters(), ViewModeFilters(), Props, FilterMode, GalleryStats
 
 ### Community 1920 - "FE-151 — Relatórios agendados: código pronto, envio bloqueado por segredo"
 Cohesion: 0.25
@@ -10255,9 +10307,9 @@ Nodes (7): 1. Rotulo errado: o total exibido como se fosse o acrescimo, 2. Verba
 Cohesion: 0.29
 Nodes (7): CooperaField, CooperaState, parseProductsFromScope(), QuoteContext, SuggestedProduct, useCopilotQuote(), UseCopilotQuoteReturn
 
-### Community 1923 - "Guia de testes"
-Cohesion: 0.33
-Nodes (6): Critério de evidência, Guia de testes, Playwright (navegador), Pré-requisitos, Suíte Deno (Edge Functions), Suíte Vitest
+### Community 1923 - "GoogleLoginButton.tsx"
+Cohesion: 0.28
+Nodes (8): configuracaoDaEnv(), CONFIGURACOES, GoogleLoginButton(), NomeConfiguracao, PROVIDER_SUPABASE, ROTULO, Status, useCorporateLogin()
 
 ### Community 1924 - "DevChallengeContext.tsx"
 Cohesion: 0.33
@@ -10271,9 +10323,9 @@ Nodes (7): Nome invalido (1), O que ainda nao da para provar, O que mudou, Passi
 Cohesion: 0.25
 Nodes (7): 1. Preço unitário do item (`quote_items.unit_price`), 2. Custos de personalização (`quote_item_personalizations`), 3. Alçadas e aprovação, 4. Frete, 5. Histórico, 6. Tributos da proposta (`quotes.taxes_included` / `taxes_pending`), Regras de preço e custo do orçamento
 
-### Community 1927 - "Runbook — Deploy de Edge Function"
-Cohesion: 0.25
-Nodes (7): Antes de publicar, Armadilhas que já custaram caro, Depois de publicar, Publicar, Reverter, Runbook — Deploy de Edge Function, Topologia
+### Community 1927 - "RUNBOOK.md"
+Cohesion: 0.08
+Nodes (19): Deploy de backend — manual e com confirmação, Deploy do front — Vercel é o publicador oficial (decidido em 08/11/2026), Env vars e CSP, Integrações externas, Runner self-hosted, Serviços (deploy, domínios, integrações) — referência para agentes, Como disparar, Fatos medidos (2026-12-13) (+11 more)
 
 ### Community 1928 - "Sincronizacao entre sistemas"
 Cohesion: 0.25
@@ -10307,17 +10359,17 @@ Nodes (4): idx_magic_up_public_shares_campaign_id, idx_magic_up_public_shares_ge
 Cohesion: 0.20
 Nodes (9): braces, require, result, verifyBracesPatch(), ALLOWED_ADVISORIES, ALLOWLIST, collectAdvisoryIds(), isFullyAllowlisted() (+1 more)
 
-### Community 1936 - "simular-alcada-superior-sicoob.py"
-Cohesion: 0.46
-Nodes (6): command(), main(), pedido(), pode(), scalar(), sql()
+### Community 1936 - "IdentitySuggestionButton.tsx"
+Cohesion: 0.33
+Nodes (8): canSuggestIdentity(), getIcon(), IdentitySuggestionButton(), Props, SuggestIdentityButton(), SuggestIdentityButtonProps, SuggestionCard(), SuggestionCardProps
 
 ### Community 1937 - "simular-outbox-aprovacao.py"
 Cohesion: 0.43
 Nodes (6): claim(), command(), finish(), new_request(), scalar(), sql()
 
-### Community 1938 - "DevRoute.test.tsx"
-Cohesion: 0.31
-Nodes (8): baseAuthShape, mockUseAuth, PathProbe(), Persona, renderAgente(), renderProtected(), renderSupervisor(), TECH_ROUTES
+### Community 1938 - "Fase H — Validação final (Etapas 39-45)"
+Cohesion: 0.25
+Nodes (8): Etapa 39 — Rerun completo do `check-runtime-refs.mjs`, Etapa 40 — Suite de testes pós-correção, Etapa 41 — Teste manual dos fluxos críticos corrigidos, Etapa 42 — Confirmar `main` == branch de trabalho pós-merge, Etapa 43 — Confirmar reparo do ledger para o escopo desta rodada, Etapa 44 — Nota de mudanças para stakeholders externos, Etapa 45 — Atualizar CHANGELOG/nota de release, Fase H — Validação final (Etapas 39-45)
 
 ### Community 1939 - "publish.sh"
 Cohesion: 0.46
@@ -10331,69 +10383,69 @@ Nodes (7): AuditState, BlockedAuditRows(), DevAccessAuditAlert(), formattedRunTi
 Cohesion: 0.29
 Nodes (4): aiWorkflowRunner, Context, WorkflowRunResult, WorkflowStepResult
 
-### Community 1942 - "20251227100008_product_price_history.sql"
-Cohesion: 0.38
-Nodes (4): idx_price_history_date, idx_price_history_product, product_price_history, trigger_log_price
+### Community 1942 - "products"
+Cohesion: 0.07
+Nodes (27): Ação imediata necessária, Contagem de achados por severidade, Inventário resumido, Sumário Executivo — Auditoria Front-end ↔ DB (Promo_Gifts), SyncedZoomGallery.tsx (etapa 17), Camadas afetadas, Criterio de aceite, Dependencias (+19 more)
 
-### Community 1943 - "ci-health-snapshot.mjs"
-Cohesion: 0.33
-Nodes (3): baseline, coberturaExecucao, snapshot
-
-### Community 1944 - "Fase H — Validação final (Etapas 39-45)"
+### Community 1943 - "CR-09 — Webhook sem assinatura, sem idempotência e sem consumidor"
 Cohesion: 0.25
-Nodes (8): Etapa 39 — Rerun completo do `check-runtime-refs.mjs`, Etapa 40 — Suite de testes pós-correção, Etapa 41 — Teste manual dos fluxos críticos corrigidos, Etapa 42 — Confirmar `main` == branch de trabalho pós-merge, Etapa 43 — Confirmar reparo do ledger para o escopo desta rodada, Etapa 44 — Nota de mudanças para stakeholders externos, Etapa 45 — Atualizar CHANGELOG/nota de release, Fase H — Validação final (Etapas 39-45)
+Nodes (8): CR-09 — Webhook sem assinatura, sem idempotência e sem consumidor, F-062 — webhook-dispatcher entrega o payload sem assinatura HMAC, e conta como sucesso, quando o secret_ref do webhook não resolve em env, F-063 — webhook-dispatcher dorme até 155s dentro do handler para fazer backoff, estourando o tempo de execução e duplicando entregas, F-069 — webhook-inbound grava o payload de até 1 MiB de chamador não autenticado antes de validar o HMAC, F-102 — Webhook criado em /admin/conexoes nunca funciona: o segredo HMAC é env var que o dono não consegue provisionar, F-111 — Entrega de webhook de saída não tem chave de idempotência e espera o backoff dentro da própria função, F-112 — Webhook de entrada responde "recebido" mas nada no portal consome o evento, F-113 — O único caminho de e-mail sem Idempotency-Key é o transacional, que pode duplicar no timeout
 
-### Community 1945 - "CR-03 — A alçada e a competência da verba são decididas em lugares diferentes, com fontes diferentes"
-Cohesion: 0.25
-Nodes (8): CR-03 — A alçada e a competência da verba são decididas em lugares diferentes, com fontes diferentes, F-000 — Alçada por categoria nunca dispara: pa_category_thresholds.category_id é INTEGER e product_categories.id é UUID, F-001 — Aba "Por Categoria" do /admin/verbas nunca carrega: fetchCategoryData não roda na montagem, deixando a tabela e o select de Categoria vazios, F-041 — Botao de aprovar aparece para quem o banco recusa: comprador_pac, gestor fora da cooperativa do pedido e autoaprovacao, F-076 — A escalação para a Diretoria é um booleano enviado pelo cliente; o limiar por cooperativa configurado no admin não é lido por nenhuma função, F-082 — Limite de alçada por categoria nunca dispara: pa_category_thresholds.category_id é INTEGER contra product_categories.id UUID, F-084 — sicoob_orders.status é texto livre sem CHECK nem enum, e a RPC de transição grava qualquer string, F-088 — Pedido pode ficar com total_amount NULL, o que anula o CHECK de reconciliação de valores e faz a alçada ler zero
+### Community 1944 - "useLogoProcessing.ts"
+Cohesion: 0.28
+Nodes (8): createProcessingTask(), ProcessingSetters, trackProcessing(), useLogoProcessing(), LogoPositionEditorProps, DialogBodyProps, TechniqueColorConfigDialogProps, TechniqueColorConfig
+
+### Community 1945 - "OrderTrackingTimeline.tsx"
+Cohesion: 0.28
+Nodes (7): MultiLevelTracker(), MultiLevelTrackerProps, Step, OrderTrackingTimeline(), OrderTrackingTimelineProps, TRACKING_STATUSES, TrackingStep
 
 ### Community 1946 - "ConfirmDialog.tsx"
-Cohesion: 0.43
-Nodes (7): ConfirmDialog(), ConfirmDialogProps, DeleteConfirmDialog(), LoadingIcon(), scopedTestId(), UnsavedChangesDialog(), variantConfig
+Cohesion: 0.13
+Nodes (12): UX Onda 1 e 2: guardas de navegação (bloqueio central de saída com alterações não salvas), confirmação unificada (fim do confirm() nativo) e restauração de scroll / histórico de navegação, isCriticalPath(), ConfirmDialog(), ConfirmDialogProps, DeleteConfirmDialog(), LoadingIcon(), scopedTestId(), UnsavedChangesDialog() (+4 more)
 
 ### Community 1947 - "QuickListPicker.tsx"
 Cohesion: 0.43
 Nodes (7): ColorSwatch(), ContextName(), CreateListControl(), ListOption(), ProductContext(), Props, QuickListPicker()
 
-### Community 1948 - "ImageUploadArea.tsx"
-Cohesion: 0.60
-Nodes (5): ImageDropZone(), ImageTypeSelect(), ImageUploadArea(), UploadContextBadge(), VariantSelect()
+### Community 1948 - "Como ler `banco.json`"
+Cohesion: 0.25
+Nodes (6): Como ler `banco.json`, Como ler `rotas.json`, Estado real do projeto — inventário gerado, linhas(), clienteFalso(), builder
 
 ### Community 1949 - "ProductDimensions.tsx"
 Cohesion: 0.39
 Nodes (7): buildSpecs(), formatCapacity(), formatWeight(), ProductDimensions(), ProductDimensionsProps, SpecItem(), SpecItemProps
 
-### Community 1950 - "FilterSection.tsx"
-Cohesion: 0.40
-Nodes (5): FilterSection(), SECTION_ICON_COLORS, SECTION_TOOLTIPS, SectionHeader(), SectionHeaderProps
+### Community 1950 - "UpcomingDatesWidget.tsx"
+Cohesion: 0.39
+Nodes (8): CompactDateCard(), countdownClass(), DateCardProps, FullDateCard(), fullDateCardClass(), getDaysUntilText(), UpcomingDatesWidget(), UpcomingDatesWidgetProps
 
 ### Community 1951 - "QuoteSummary.tsx"
 Cohesion: 0.50
 Nodes (7): CommercialTerms(), DiscountRow(), formatCurrency(), marginColor(), Profitability(), QuoteSummary(), QuoteSummaryProps
 
-### Community 1952 - "BICategoryFocusContext.tsx"
+### Community 1952 - "PriceFreshnessThresholdEditor.tsx"
+Cohesion: 0.39
+Nodes (8): AllOverridesLink(), PriceFreshnessThresholdEditor(), Props, resolveInitialThreshold(), ThresholdActions(), ThresholdOptions(), ThresholdPanel(), ThresholdTrigger()
+
+### Community 1953 - "ReplenishmentStatsCards.tsx"
 Cohesion: 0.33
-Nodes (3): BICategoryFocusContext, BICategoryFocusContextValue, FocusedCategorySlug
+Nodes (8): ReplenishmentStatsCards(), StatCard(), StatCardProps, StatsErrorState(), StatsLoadingSkeleton(), StatVariant, useCountUp(), VARIANT_STYLES
 
-### Community 1953 - "useBridgeMetrics.ts"
-Cohesion: 0.33
-Nodes (4): BridgeMetricsFilter, BridgeMetricsTab, EMPTY, EMPTY_LT
+### Community 1954 - "OrderPilotApprovalsTab.tsx"
+Cohesion: 0.36
+Nodes (8): ArtworkScopeSelect(), ArtworkScopeSelectProps, ArtworkUploadCard(), ArtworkUploadCardProps, ArtworkVersionChanges(), describeScope(), OrderPilotApprovalsTab(), OrderPilotApprovalsTabProps
 
-### Community 1954 - "CmsSections.tsx"
-Cohesion: 0.60
-Nodes (5): booleano(), CmsSections(), ConteudoDaSecao(), SecaoHtml(), texto()
-
-### Community 1955 - "ref_contexts"
-Cohesion: 0.01
-Nodes (127): O que falta, ApprovalBadge(), DiscountApprovalHeaderBadge(), QUERY_KEY, useDiscountApprovalRealtime(), APRESENTACAO, descreverAlcance(), FeatureToggle() (+119 more)
+### Community 1955 - "PilotApprovalPanel.tsx"
+Cohesion: 0.31
+Nodes (8): ApprovalContent(), mayUploadPilot(), PILOT_STATUS, PilotApprovalPanel(), PilotApprovalPanelProps, PilotHeader(), PilotUpload(), ReviewActions()
 
 ### Community 1956 - "useExternalCollections.ts"
 Cohesion: 0.32
 Nodes (5): ExternalCollection, ExternalCollectionProduct, useExternalCollectionMutations(), useExternalCollections(), useExternalCollectionsManager()
 
-### Community 1957 - "variant-matching.ts"
-Cohesion: 0.53
-Nodes (5): ColorLike, findMatchingColorIndex(), hexDistance(), normalizeColorName(), parseHex()
+### Community 1957 - "CommercialConditions.tsx"
+Cohesion: 0.50
+Nodes (8): CommercialConditions(), CommercialConditionsProps, DeliveryConditions(), fieldError(), PaymentConditions(), RequiredMark(), ShippingConditions(), TaxConditions()
 
 ### Community 1958 - "useKitWizardShortcuts.ts"
 Cohesion: 0.39
@@ -10431,17 +10483,17 @@ Nodes (7): adaptPrintAreaRow(), adaptPrintAreaRows(), NormalizedPrintAreaRow, pi
 Cohesion: 0.36
 Nodes (7): basicValidationError(), getFileSignature(), hasValidSignature(), MAGIC_NUMBERS, validateFile(), ValidationOptions, ValidationResult
 
-### Community 1967 - "onboarding-targets.test.ts"
-Cohesion: 0.40
-Nodes (5): sources, SRC, targetExists(), targetId(), walk()
+### Community 1967 - "ref_constants"
+Cohesion: 0.14
+Nodes (9): sources, SRC, targetExists(), targetId(), walk(), SICOOB_STATUSES, arquivosFonte(), fontesComDataTour() (+1 more)
 
 ### Community 1968 - "product-catalog.ts"
 Cohesion: 0.25
 Nodes (7): KitComponent, Product, ProductColor, ProductFilters, ProductLightweight, ProductVariation, ProductVideo
 
-### Community 1969 - "tecnica-unificada.ts"
-Cohesion: 0.10
-Nodes (16): CustomizationPriceTableRaw, PersonalizationTechniqueRaw, ClientResponse, Quote, QuoteInput, QuoteItem, QuoteItemInput, QuoteStatus (+8 more)
+### Community 1969 - "quote.ts"
+Cohesion: 0.29
+Nodes (7): ClientResponse, Quote, QuoteInput, QuoteItem, QuoteItemInput, QuoteStatus, QuoteWithItems
 
 ### Community 1970 - "cloudflare-stream.ts"
 Cohesion: 0.46
@@ -10451,9 +10503,9 @@ Nodes (7): appendThumbnailOptions(), CloudflareEmbedOptions, CloudflareThumbnail
 Cohesion: 0.32
 Nodes (6): DEFAULT_PRICE_FRESHNESS_THRESHOLD_DAYS, formatPriceDateLong(), formatRelativeDays(), getPriceFreshness(), PriceFreshness, PriceFreshnessStatus
 
-### Community 1972 - "Documentação do Portal de Brindes Sicoob V2"
-Cohesion: 0.40
-Nodes (5): Comece por aqui, Documentação do Portal de Brindes Sicoob V2, Planos e auditorias, Referências por assunto, Regras de segurança operacional
+### Community 1972 - "useComparisonScore.ts"
+Cohesion: 0.33
+Nodes (8): ComparisonProduct, ComparisonScoreWeights, DEFAULT_SCORE_WEIGHTS, metricAt(), normalizeHigherBetter(), normalizeLowerBetter(), prazoDias(), useComparisonScore()
 
 ### Community 1973 - "20251215002803_1c29a752-89f0-406e-ba83-9332854de192.sql"
 Cohesion: 0.36
@@ -10523,17 +10575,17 @@ Nodes (3): close_sicoob_order_sla, public.refresh_sicoob_order_sla_status(), set
 Cohesion: 0.32
 Nodes (4): idx_health_probe_runs_probed_at, public.collect_sicoob_portal_health(), public.health_probe_runs, public.probe_sicoob_portal_health()
 
-### Community 1994 - "useQuoteConsolidations.ts"
-Cohesion: 0.50
-Nodes (4): buscarConsolidacoesDaSingular(), QUOTE_CONSOLIDATIONS_KEY, QuoteConsolidationRow, useQuoteConsolidations()
+### Community 1994 - "PlatformFailureCards.tsx"
+Cohesion: 0.43
+Nodes (7): DeltaIndicator(), FailureCardsContent(), FailureMetrics, FailureRateCard(), PlatformFailureCards(), statusClass(), statusForRate()
 
 ### Community 1995 - "SecretField.test.tsx"
 Cohesion: 0.08
 Nodes (11): axe, diagnosis, partialDiagnosis, rotateSecretMock, setSecretMock, getRotationHistoryMock, rotateSecretMock, setSecretMock (+3 more)
 
-### Community 1996 - "useDeliveryReceiptEvents.ts"
-Cohesion: 0.50
-Nodes (4): buscarRecebimentosDaAlocacao(), DELIVERY_RECEIPT_EVENTS_KEY, DeliveryReceiptEvent, useDeliveryReceiptEvents()
+### Community 1996 - "rls-denial-logger.ts"
+Cohesion: 0.33
+Nodes (8): currentEndpoint(), currentUserAgent(), isRlsDenialError(), logRlsDenial(), LogRlsDenialContext, logRlsDenialIfApplicable, rlsLogParams(), RlsOperation
 
 ### Community 1997 - "useLoginAttempts.test.ts"
 Cohesion: 0.25
@@ -10547,9 +10599,9 @@ Nodes (3): h, PNG_BYTES, selectChain
 Cohesion: 0.29
 Nodes (6): aprovados(), getCooperativeDashboardStats, loadManagerApprovalHistory, loadPurchasingOrders, pedidos(), statsCompletas
 
-### Community 2000 - "component-media.test.ts"
-Cohesion: 0.29
-Nodes (6): canWrite(), CODE, isAdmin(), Role, ROLES, SQL
+### Community 2000 - "recommendation-criteria.ts"
+Cohesion: 0.31
+Nodes (8): CriteriaContext, CriteriaProduct, inPriceBand(), PRICE_BAND, recommendationCriteria(), RecommendationCriterion, sameCategory(), wasPurchased()
 
 ### Community 2001 - "access-log-marketing-acl-fixture.sql"
 Cohesion: 0.39
@@ -10567,9 +10619,9 @@ Nodes (6): public.notifications, public.sicoob_budget_audit, public.telemetry_qu
 Cohesion: 0.29
 Nodes (6): ADR 0003 — Validação Zod Obrigatória em Edge Functions, Consequências, Contexto, Decisão, Estado de aplica??o (2026-12-06), Padrão
 
-### Community 2005 - "Serviços (deploy, domínios, integrações) — referência para agentes"
-Cohesion: 0.29
-Nodes (6): Deploy de backend — manual e com confirmação, Deploy do front — Vercel é o publicador oficial (decidido em 08/11/2026), Env vars e CSP, Integrações externas, Runner self-hosted, Serviços (deploy, domínios, integrações) — referência para agentes
+### Community 2005 - "pendenciasService.ts"
+Cohesion: 0.31
+Nodes (7): countDecidableApprovals(), db, GestorPendencias, INCIDENTS_AWAITING_STAFF, IncidentsQuery, loadGestorPendencias(), PendingIncident
 
 ### Community 2006 - "pantone-coated.ts"
 Cohesion: 0.29
@@ -10591,17 +10643,25 @@ Nodes (6): Criterio de aceite, DB-46 — RLS de comentario do pedido sem escopo 
 Cohesion: 0.50
 Nodes (4): FavoritesUrlIntent, INTENCAO_VAZIA, lerIntencaoDeFavoritos(), useFavoritesUrlIntent()
 
-### Community 2011 - "PLB-31 — PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificação"
-Cohesion: 0.29
-Nodes (6): Camadas afetadas, Criterio de aceite, Estado final, Estado real conferido, O que faltava (auditoria), PLB-31 — PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificação
+### Community 2011 - "AdminEstruturaLegadaPage.tsx"
+Cohesion: 0.39
+Nodes (8): AdminEstruturaLegadaPage(), ConclusaoBadge(), Divergencias(), LoadError(), LoadingBlocks(), MODELO_ATUAL_LINKS, ModeloAtual(), TabelasLegadas()
 
-### Community 2013 - "CR-15 — Interação que exige mouse e rótulo que não existe"
-Cohesion: 0.29
-Nodes (7): CR-15 — Interação que exige mouse e rótulo que não existe, F-133 — Produto do catalogo e pedido Sicoob so abrem com clique de mouse: o card/linha e um elemento sem papel, sem foco e sem tecla, F-139 — O mesmo conceito aparece como 'verba', 'orçamento' e 'orçamentária' — e 'Orçamentos' no menu já significa proposta comercial, F-140 — eslint-plugin-jsx-a11y está instalado e carregado, mas só 1 das ~30 regras está ligada — e a regra de rótulo trava o ESLint, então nada de acessibilidade é barrado no CI, F-141 — Botões só de ícone sem nome acessível nas telas Sicoob roteadas (voltar, limpar seleção, anexar comentário), F-142 — O botão de fechar de todo painel lateral (Sheet) anuncia 'Close' em inglês, contra a política de idioma do projeto, F-143 — Abas administrativas com 6 a 8 itens usam TabsList sem rolagem nem quebra de linha — no celular as últimas abas tendem a ficar fora da tela
+### Community 2012 - "OrganizationSwitcher.tsx"
+Cohesion: 0.39
+Nodes (7): CreateOrganizationDialog(), OrganizationContext, OrganizationMenu(), OrganizationsList(), OrganizationSwitcher(), OrganizationSwitcherProps, useCreateOrganization()
 
-### Community 2015 - "PR #3"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #3, Tentativa de refutação
+### Community 2013 - "Garimpo dos arquivos apagados pela PR #1246"
+Cohesion: 0.11
+Nodes (24): Classes C (devolvidas ao caminho original nesta PR), Garimpo dos arquivos apagados pela PR #1246, Pendência registrada, LoadingState(), MockupConfigPanel(), enrichSimilarItems(), SimilarHeader(), SimilarLoading() (+16 more)
+
+### Community 2014 - "pagination.ts"
+Cohesion: 0.31
+Nodes (6): loadAllTrendActivity(), nextCursor(), TrendActivityCursor, TrendActivityPage, trendCursorFilter(), TRENDS_INSIGHTS_PAGE_SIZE
+
+### Community 2015 - "scheduled-edge-deploy-parity.test.ts"
+Cohesion: 0.22
+Nodes (5): migrationDir, RETIRADAS_COM_O_CRON, root, verifyScriptPath, workflowPath
 
 ### Community 2016 - "PRs fechadas sem merge e branches remotas — triagem 2026-12-09"
 Cohesion: 0.29
@@ -10619,9 +10679,9 @@ Nodes (3): public.validate_discount_before_pending(), quote_discount_guard, quot
 Cohesion: 0.29
 Nodes (3): webhook_dispatch_discounts, webhook_dispatch_kit_shares, webhook_dispatch_orders
 
-### Community 2020 - "PR #80"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #80, Tentativa de refutação
+### Community 2020 - "mfa-enrollment-sem-redirect.test.tsx"
+Cohesion: 0.25
+Nodes (6): adminRouteTree(), authState, mfaMock, refreshAAL, renderAdminRoute(), supervisorSemMfa
 
 ### Community 2021 - "Seller-scope checker"
 Cohesion: 0.29
@@ -10631,17 +10691,21 @@ Nodes (6): Allowlist explícita, Comandos, Por que não confiar só no RLS?, Sel
 Cohesion: 0.29
 Nodes (6): Arquitetura Proposta, Exemplo de Teste (Roadmap), Ferramenta, Objetivo, Próximos Passos, 🤝 Testes de Contrato: Pact (Consumer-Driven Contracts)
 
-### Community 2024 - "route"
-Cohesion: 0.29
-Nodes (5): protectedRoutes, publicRoutes, route(), Wrapper(), Wrapper()
+### Community 2023 - "simular-recompra-arte-aprovada.py"
+Cohesion: 0.43
+Nodes (6): art_of(), command(), reorder(), reorder_with(), scalar(), sql()
+
+### Community 2024 - "ColdVsWarmCrmCard.tsx"
+Cohesion: 0.39
+Nodes (7): ColdVsWarmCrmCard(), DiagSnapshot, fmtAge(), fmtMs(), functionUrl, tone(), WarmBadge()
 
 ### Community 2025 - "Brindes_Sicoob_V2 — Regras da Casa (Hermes) — suplemento"
 Cohesion: 0.29
 Nodes (6): Barreiras (cadeado físico), Brindes_Sicoob_V2 — Regras da Casa (Hermes) — suplemento, Comandos usuais, Identidade, Padrão de Chat (Hermes) — subpasta por sessão, Regra de Ouro (casa do Joaquim)
 
-### Community 2026 - "PR #82"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #82, Tentativa de refutação
+### Community 2026 - "AppLogsTable.tsx"
+Cohesion: 0.39
+Nodes (7): AppLog, AppLogRow(), AppLogsBody(), AppLogsFilters(), AppLogsResponse, AppLogsTable(), SeverityBadge()
 
 ### Community 2027 - "overrides"
 Cohesion: 0.29
@@ -10651,33 +10715,33 @@ Nodes (7): overrides, braces, dompurify, minimatch, postcss-selector-parser, sou
 Cohesion: 0.29
 Nodes (3): idx_quote_history_user_id, idx_quote_templates_seller_id, idx_seller_discount_limits_user_id
 
-### Community 2030 - "PR #85"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #85, Tentativa de refutação
+### Community 2030 - "OrderHistoryTimeline.tsx"
+Cohesion: 0.46
+Nodes (7): DossierBody(), LoadFailure(), OrderHistoryTimeline(), OrderHistoryTimelineProps, QuoteOrigin(), TimelineEvent(), TimelineEvents()
 
 ### Community 2031 - "useRoleMigration.ts"
 Cohesion: 0.25
 Nodes (6): AppRole, BatchRow, BatchStatus, ItemRow, ItemStatus, MigrationItemInput
 
-### Community 2032 - "PR #137"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #137, Tentativa de refutação
+### Community 2032 - "ProductsContext.tsx"
+Cohesion: 0.39
+Nodes (6): fetchProductBatches(), ProductsProvider(), ProductsContext, ProductsContextType, useProductsContext(), useProductsContextSafe()
 
-### Community 2033 - "PR #185"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #185, Tentativa de refutação
+### Community 2033 - "useOrderLogisticsTracking.ts"
+Cohesion: 0.39
+Nodes (7): buscarDetalhes(), mensagemDeFalhaNaEntrega(), ORDER_LOGISTICS_TRACKING_KEY, OrderLogisticsTracking, salvarDetalhes(), SaveOrderLogisticsTrackingInput, useOrderLogisticsTracking()
 
 ### Community 2034 - "build_function_callers"
 Cohesion: 0.15
 Nodes (7): build_function_callers(), is_caller_source(), prepare_output_directory(), rx_name_keys(), scan_code_files(), sql_without_routine_declarations(), valid_previous_snapshot()
 
-### Community 2035 - "PR #228"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #228, Tentativa de refutação
+### Community 2035 - "useDeviceDetection.ts"
+Cohesion: 0.43
+Nodes (7): DeviceInfo, generateDeviceFingerprint(), getBrowserName(), getDeviceInfo(), getDeviceType(), getOSName(), useDeviceDetection()
 
-### Community 2036 - "costCenterService.ts"
-Cohesion: 0.50
-Nodes (3): CostCenter, costCenterService, OrderAllocation
+### Community 2036 - "route-matrix.ts"
+Cohesion: 0.29
+Nodes (6): findInconsistencies(), RBAC_ROUTES, RbacRouteEntry, RouteGuard, routeInconsistencies(), RouteRole
 
 ### Community 2037 - "Política de Segurança"
 Cohesion: 0.29
@@ -10687,21 +10751,29 @@ Nodes (6): 🛡️ Escopo, 🚫 O que NÃO fazer, Política de Segurança, 🏆 
 Cohesion: 0.29
 Nodes (6): 1. Organização, 2. Papéis e Permissões, Como Recriar o Ambiente, Estrutura de Teste Criada pelo Seed, Módulo Sicoob - Documentação de Usuários de Teste, Variáveis de Ambiente (Opcionais)
 
-### Community 2039 - "ExternalConnectionsSyncLogPanel.tsx"
-Cohesion: 0.43
-Nodes (6): ALVOS_MONITORADOS, badgeVariant(), ExternalConnectionsSyncLogPanel, fetchUltimasExecucoes(), LinhaExecucao(), SincronizacaoExecucao
+### Community 2039 - "ref_components"
+Cohesion: 0.00
+Nodes (252): { from, rpc, listOrders }, jest-axe, react-dom, @testing-library/jest-dom, @testing-library/react, @testing-library/user-event, Props, Step (+244 more)
+
+### Community 2042 - "AiTables.tsx"
+Cohesion: 0.32
+Nodes (7): AiTables(), AiTablesProps, formatCurrency(), formatNumber(), LogEntry, ModelStats, UserStats
 
 ### Community 2043 - "RiskTooltip.tsx"
 Cohesion: 0.48
 Nodes (6): isPositive(), RiskMovement(), RiskTooltip, RiskTooltipDatum, RiskTooltipProps, StockValue()
 
-### Community 2045 - "logoTechniqueFilters.ts"
-Cohesion: 0.38
-Nodes (5): clamp(), DEFAULT_TECHNIQUE_FILTER, TECHNIQUE_FILTERS, TECHNIQUE_MATCH_ORDER, useLogoDrag()
+### Community 2044 - "ConfigurationPanel"
+Cohesion: 0.25
+Nodes (8): BatchResults(), ConfigurationPanel(), GeneratorWorkspace(), MockupConfigPanel, MockupResultCard, PreviewColumn(), ResultCard(), updateProductSelection()
 
-### Community 2046 - "MockupWizard.tsx"
+### Community 2045 - "BrandArtworkQueuePage.tsx"
 Cohesion: 0.43
-Nodes (6): DesktopWizardStep(), MockupWizard, MockupWizardProps, MockupWizardStep, WizardStepCircle(), WizardStepLabel()
+Nodes (7): ArtworkDecision, assinarArquivo(), BrandArtworkQueuePage(), FeedbackDialog(), getErrorMessage(), isPdf(), QueueRow()
+
+### Community 2048 - "FE-499 — Aprovacao de desconto sumiu da tela do orcamento"
+Cohesion: 0.29
+Nodes (6): Criterio de aceite, Estado final, Estado real conferido (18/12/2026), FE-499 — Aprovacao de desconto sumiu da tela do orcamento, O que foi feito, useCanRespondDiscountApproval()
 
 ### Community 2049 - "QuoteProductCustomization.tsx"
 Cohesion: 0.48
@@ -10711,9 +10783,13 @@ Nodes (6): ConfirmedPersonalizations(), fmt(), QuoteProductCustomization(), Quot
 Cohesion: 0.32
 Nodes (5): idx_quote_comments_created, idx_quote_comments_quote, quote_comments, idx_quote_comments_created, idx_quote_comments_quote
 
-### Community 2052 - "Onda 3 — Fontes e proporções globais (6)"
+### Community 2051 - "Etapa 158 — Espelhar no front os tres ramos que o banco exige para aprovar pedido, numa funcao pura testada"
+Cohesion: 0.48
+Nodes (6): Etapa 158 — Espelhar no front os tres ramos que o banco exige para aprovar pedido, numa funcao pura testada, canManageSicoobOrderFulfillment(), hasAnyRole(), sameDefinedId(), SicoobOrderActor, SicoobOrderScope
+
+### Community 2052 - "quoteStatusTransition.ts"
 Cohesion: 0.29
-Nodes (7): E074 — Tirar a fonte Inter do carregamento e usar uma só letra nos temas, E075 — Tirar os pesos 550, 650 e 750 do tema claro, E076 — Remover o peso 450 imposto a todo p, span, label, td, th e li, E077 — Fixar os títulos sem tamanho definido em 24, 18, 16 e 14 px, E078 — Tirar a entrelinha de 1,625 imposta a todo p, span e div, E079 — Fazer o CardTitle nascer com 16 px, o tamanho de título de cartão, Onda 3 — Fontes e proporções globais (6)
+Nodes (5): PR #84 — NADA_A_RECUPERAR, ApproveWithPdfArgs, BulkStatusArgs, QuoteStatusTransition, updateQuoteStatusAtomically()
 
 ### Community 2053 - "useIPValidation.ts"
 Cohesion: 0.43
@@ -10742,6 +10818,10 @@ Nodes (3): ColorSummary, StockEntry, VariantWithStock
 ### Community 2059 - "useVoiceCommandHistory.ts"
 Cohesion: 0.43
 Nodes (6): CommandPattern, detectCommandType(), normalizeCommand(), useVoiceCommandHistory(), UseVoiceCommandHistoryReturn, VoiceCommandRecord
+
+### Community 2060 - "11. Validação Direta ao Banco — Queries em Produção (2026-10-22)"
+Cohesion: 0.29
+Nodes (7): 11.1 RLS — Cobertura Total ✅, 11.2 SECURITY DEFINER — Zero Privilege Escalation Risk ✅, 11.3 ACL das Funções de Favoritos Públicos ✅, 11.4 Auditoria da ACL — Zero Violations ✅, 11.5 Migrations PR #106 e Ledger ✅, 11.6 Resumo Executivo, 11. Validação Direta ao Banco — Queries em Produção (2026-10-22)
 
 ### Community 2061 - "carriers-for-destination.ts"
 Cohesion: 0.38
@@ -10879,13 +10959,13 @@ Nodes (4): atalhosPublicados(), IMPLEMENTACOES, ler(), raiz
 Cohesion: 0.33
 Nodes (5): Baseline de MCP, Codex CLI neste repositório, Multi-agente, Ordem de leitura, Skill do repo
 
-### Community 2116 - "🎯 FASE 2: Páginas Principais (3-5 dias)"
-Cohesion: 0.33
-Nodes (6): **2.1: Dashboard**, **2.2: Produtos**, **2.3: Orçamentos (Quotes)**, **2.4: Pedidos (Orders)**, **2.5: Clientes**, 🎯 FASE 2: Páginas Principais (3-5 dias)
+### Community 2116 - "HardeningHealthCard.tsx"
+Cohesion: 0.43
+Nodes (6): CheckItem, HardeningCheckList(), hardeningChecks(), HardeningHealthCard(), HardeningStatus, useHardeningHealth()
 
-### Community 2117 - "🎯 FASE 3: Features Avançadas (5-7 dias)"
+### Community 2117 - "HighLimitTelemetryCard.tsx"
 Cohesion: 0.33
-Nodes (6): **3.1: Geração de Mockups com IA**, **3.2: Aprovação Pública de Orçamentos**, **3.3: Módulo de Pagamentos**, **3.4: Relatórios e Analytics**, **3.5: Gerenciamento de Usuários**, 🎯 FASE 3: Features Avançadas (5-7 dias)
+Nodes (6): CHART_TOOLTIP_STYLE, ERROR_COLORS, ERROR_KINDS_FOR_STACK, formatTick(), HighLimitTelemetryCard(), RANGE_LABEL
 
 ### Community 2118 - "ADR 0001 — SSOT em Banco Externo (Catálogo & CRM)"
 Cohesion: 0.33
@@ -10907,6 +10987,10 @@ Nodes (5): 🌐 Diagrama C4 — Arquitetura do Sistema, Entidades Principais, N�
 Cohesion: 0.33
 Nodes (5): 🗄️ Diagrama Entidade-Relacionamento (ER), Núcleo de Vendas, Organização Sicoob, Segurança e Governança, Tabelas Principais
 
+### Community 2123 - "Plano de correções e melhorias — 150 etapas"
+Cohesion: 0.29
+Nodes (7): Como executar e encerrar, Controle dos artefatos, Etapas detalhadas, Fontes de execução, Frentes e marcos, Objetivo e limites, Plano de correções e melhorias — 150 etapas
+
 ### Community 2124 - "supplier-colors.ts"
 Cohesion: 0.40
 Nodes (5): supplier-colors.ts (etapa 17), getSupplierBadgeClasses(), getSupplierColors(), SUPPLIER_COLORS, SupplierColorConfig
@@ -10923,17 +11007,21 @@ Nodes (5): Estado final, Estado real conferido (18/12/2026), Evidencia verificad
 Cohesion: 0.33
 Nodes (5): Backend, Frontend, Monitoring, Performance Optimization, Targets (Google Core Web Vitals — official thresholds)
 
-### Community 2129 - "buildCustomKitInsert.ts"
-Cohesion: 0.40
-Nodes (5): Dependência não registrada e sem guarda: o lockfile da main prende 57 pacotes (48 de produção, 9 dev) ao registry privado de terceiro `europe-west1-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache`. Os 10 workflows que rodam `npm ci` dependem desse host de fornecedor continuar público; não há `.npmrc`, nenhum doc e nenhum gate de CI que detecte isso. A PR #137 diagnosticou exatamente isso e parou aí — a conclusão que ela construiu em cima (npm ci impossível) está errada hoje e NÃO deve ser recuperada; o que falta é a metade não feita: normalizar os 57 `resolved` para `registry.npmjs.org` (mantendo os `integrity`, que já existem em todas as 57) ou registrar a dependência explicitamente e adicionar uma checagem que falhe se o lockfile apontar para host fora de `registry.npmjs.org`. Risco é de disponibilidade/vendor-lock, não de tamper., PR #137 — NADA_A_RECUPERAR, buildCustomKitInsert(), CustomKitInsertPayload, resolved()
+### Community 2129 - "CatalogHeader.tsx"
+Cohesion: 0.43
+Nodes (6): CatalogHeader(), CatalogHeaderProps, CatalogSearchHistory(), CatalogSearchHistoryProps, productCountLabel(), shouldFocusCatalogSearch()
 
-### Community 2130 - "useFavorites.ts"
-Cohesion: 0.50
-Nodes (4): FavoriteItem, parseFavorites(), useFavorites(), UseFavoritesOptions
+### Community 2130 - "logoTechniqueFilters.ts"
+Cohesion: 0.38
+Nodes (5): clamp(), DEFAULT_TECHNIQUE_FILTER, TECHNIQUE_FILTERS, TECHNIQUE_MATCH_ORDER, useLogoDrag()
 
 ### Community 2131 - "🛡️ Cronograma de Segurança e Monitoramento"
 Cohesion: 0.33
 Nodes (5): 1. Monitoramento de Uptime (Externo), 2. Pen Tests (Testes de Intrusão), 3. Rotação de Credenciais, 🛡️ Cronograma de Segurança e Monitoramento, Meta (SLA)
+
+### Community 2133 - "PerformanceReportPanel.tsx"
+Cohesion: 0.38
+Nodes (6): PerformanceReport, PerformanceReportPanel(), PlanNode, planSummary(), ROLE_OPTIONS, topNode()
 
 ### Community 2134 - "Remoção da edge function `migrate-helper`"
 Cohesion: 0.33
@@ -10947,21 +11035,33 @@ Nodes (3): idx_catalog_marketing_terms_created_by, idx_catalog_marketing_terms_u
 Cohesion: 0.47
 Nodes (3): component_media_uma_capa_por_componente, idx_component_media_componente_ordem, trg_component_media_updated_at
 
-### Community 2139 - "Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026"
-Cohesion: 0.33
-Nodes (6): 1. O deploy de edge functions já morreu por política de Actions, não por Docker Hub, 2. O `Processing Request` do Copilot já foi diagnosticado: firewall da action, 3. Medição de 28/10/2026: 16 funções publicadas divergiam do repositório, 4.1. Causa encontrada e publicação executada em 18/11/2026, 4. Medição nova, de 18/11/2026: 11 das 28 funções medidas divergem, Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026
+### Community 2138 - "KitStockForecastCard.tsx"
+Cohesion: 0.48
+Nodes (6): ForecastLookupError(), ForecastRiskCard(), formatDate(), KitStockForecastCard(), Props, StockReadyCard()
 
-### Community 2141 - "SkipToContent.tsx"
+### Community 2139 - "stockAlerts.ts"
+Cohesion: 0.43
+Nodes (6): AlertBase, generateStockAlerts(), predictedAlert(), STATUS_ALERTS, statusAlert(), variantAlerts()
+
+### Community 2140 - "createApprovalData"
+Cohesion: 0.29
+Nodes (7): approvalPersonalization(), clientName(), createApprovalData(), createLayoutCaptureRequest(), documentNumber(), pantoneName(), techniqueLocation()
+
+### Community 2141 - "Proteção da branch `main`"
 Cohesion: 0.33
-Nodes (5): defaultLinks, SkipLink, SkipLinkProps, SkipToContent, SkipToContentProps
+Nodes (5): Configuração alvo, Estado configurado em 31/10/2026, Estado observado em 22/09/2026 (histórico — superado abaixo), Proteção da branch `main`, Validação após configurar
 
 ### Community 2142 - "useWebVitals.ts"
-Cohesion: 0.53
-Nodes (5): getDeviceType(), metricSeverity(), persistMetric(), useWebVitals(), WebVitalsConfig
+Cohesion: 0.43
+Nodes (6): web-vitals, getDeviceType(), metricSeverity(), persistMetric(), useWebVitals(), WebVitalsConfig
 
 ### Community 2144 - "usePositionHistory.ts"
 Cohesion: 0.47
 Nodes (5): isEditableTarget(), PositionState, requestedHistoryAction(), usePositionHistory(), UsePositionHistoryOptions
+
+### Community 2145 - "inbound-webhook-processor/index.ts"
+Cohesion: 0.24
+Nodes (8): entregar(), ErroDefinitivo, EventoReivindicado, InboundRouteDecision, InboundRouteInput, MAX_EVENT_TYPE_LENGTH, normalizeIdentifier(), routeInboundEvent()
 
 ### Community 2147 - "dev-route-telemetry.ts"
 Cohesion: 0.40
@@ -10983,9 +11083,9 @@ Nodes (5): CANAIS_CATALOGO, CanalCatalogoUi, encontrarCanal(), NomeCanal, valida
 Cohesion: 0.47
 Nodes (4): dismissTopmostOverlay(), hasOpenOverlay(), isInteractivePopperWrapper(), OPEN_OVERLAY_SELECTOR
 
-### Community 2152 - "QuoteViewPage"
-Cohesion: 0.09
-Nodes (21): Camadas afetadas, Criterio de aceite, Dependencias, Estado final, Estado real conferido, FE-001 — Detalhe do orçamento reduzido; página completa sem acesso, O que falta (auditoria), Raio de impacto (+13 more)
+### Community 2152 - "check-edge-request-id-propagation.mjs"
+Cohesion: 0.48
+Nodes (6): checkInternalCalls(), checkLogger(), checkResponsePropagation(), CRITICAL_EDGES, main(), readSource()
 
 ### Community 2153 - "sensitive-masking.ts"
 Cohesion: 0.40
@@ -11003,6 +11103,10 @@ Nodes (5): ajustarDiferenca(), AllocationPayloadItem, AllocationRowInput, buildA
 Cohesion: 0.33
 Nodes (3): SLA_APPROVAL_STAGES, SLA_CYCLE_STATUSES, SlaHistoryEvent
 
+### Community 2157 - "edge-published-drift-gate.mjs"
+Cohesion: 0.57
+Nodes (5): classificar(), montarResumo(), principal(), SEVERIDADE, severidadeDe()
+
 ### Community 2158 - "quoteConsolidationService.ts"
 Cohesion: 0.33
 Nodes (4): ConsolidatedOrder, CONSOLIDATION_CONVERTED_EVENT, ConsolidationFailure, DispatchResult
@@ -11010,6 +11114,10 @@ Nodes (4): ConsolidatedOrder, CONSOLIDATION_CONVERTED_EVENT, ConsolidationFailur
 ### Community 2159 - "approvalDelegationService.ts"
 Cohesion: 0.33
 Nodes (4): ApprovalDelegation, DelegationCandidate, DelegationRow, sicoobApprovalDelegationService
+
+### Community 2160 - "simular-verba-e-sla-sicoob.py"
+Cohesion: 0.38
+Nodes (3): command(), sql(), verificar()
 
 ### Community 2161 - "parseAiResponse.ts"
 Cohesion: 0.47
@@ -11107,21 +11215,29 @@ Nodes (6): idx_quote_comments_created_at, idx_quote_comments_parent_id, idx_quot
 Cohesion: 0.33
 Nodes (6): idx_seller_cart_items_cart_id, idx_seller_carts_seller_id, public.seller_cart_items, public.seller_carts, trg_owner__seller_carts__seller_id, update_seller_carts_updated_at
 
-### Community 2210 - "useWorkspaceNotifications-badge-render-log.test.tsx"
-Cohesion: 0.29
-Nodes (4): limitMock, loadHookAndMetrics(), SEED, STABLE_USER
+### Community 2206 - "buildCustomKitInsert.ts"
+Cohesion: 0.40
+Nodes (5): Dependência não registrada e sem guarda: o lockfile da main prende 57 pacotes (48 de produção, 9 dev) ao registry privado de terceiro `europe-west1-npm.pkg.dev/lovable-core-prod/sandbox-npm-cache`. Os 10 workflows que rodam `npm ci` dependem desse host de fornecedor continuar público; não há `.npmrc`, nenhum doc e nenhum gate de CI que detecte isso. A PR #137 diagnosticou exatamente isso e parou aí — a conclusão que ela construiu em cima (npm ci impossível) está errada hoje e NÃO deve ser recuperada; o que falta é a metade não feita: normalizar os 57 `resolved` para `registry.npmjs.org` (mantendo os `integrity`, que já existem em todas as 57) ou registrar a dependência explicitamente e adicionar uma checagem que falhe se o lockfile apontar para host fora de `registry.npmjs.org`. Risco é de disponibilidade/vendor-lock, não de tamper., PR #137 — NADA_A_RECUPERAR, buildCustomKitInsert(), CustomKitInsertPayload, resolved()
 
-### Community 2211 - "Atualização dos PRs e bloqueios — 2026-10-29"
-Cohesion: 0.29
-Nodes (7): Atualização de checks após o snapshot anterior — 2026-10-29, Atualização dos PRs e bloqueios — 2026-10-29, Bloqueio de merge e banco, E2E e ação do owner, Estado da `main`, PR #164 — dependências e compatibilidade Zod, PR #165 — somente workflows
+### Community 2207 - "simular-notificacao-decisao-singular.py"
+Cohesion: 0.60
+Nodes (4): command(), decidir(), notificacoes(), sql()
+
+### Community 2210 - "ExternalConnectionsSyncLogPanel.tsx"
+Cohesion: 0.43
+Nodes (6): ALVOS_MONITORADOS, badgeVariant(), ExternalConnectionsSyncLogPanel, fetchUltimasExecucoes(), LinhaExecucao(), SincronizacaoExecucao
+
+### Community 2211 - "RecentAuditTable.tsx"
+Cohesion: 0.43
+Nodes (6): AuditEntry, auditMatchesFilter(), auditMatchesSearch(), Label(), ProfileLite, RecentAuditTable()
 
 ### Community 2212 - "📦 Módulos Principais"
 Cohesion: 0.29
 Nodes (7): 1. Catálogo (`/` e `/filtros`), 2. Simulador de Preços (`/simulador`), 3. Criador de Orçamentos (`/orcamentos/novo`), 4. Flow — Assistente IA, 5. Montador de Kits (`/montar-kit`), 6. Dashboard BI (`/bi`), 📦 Módulos Principais
 
-### Community 2213 - "check-edge-request-id-propagation.mjs"
-Cohesion: 0.48
-Nodes (6): checkInternalCalls(), checkLogger(), checkResponsePropagation(), CRITICAL_EDGES, main(), readSource()
+### Community 2213 - "MockupWizard.tsx"
+Cohesion: 0.43
+Nodes (6): DesktopWizardStep(), MockupWizard, MockupWizardProps, MockupWizardStep, WizardStepCircle(), WizardStepLabel()
 
 ### Community 2214 - "RLS Test Suite"
 Cohesion: 0.33
@@ -11135,17 +11251,21 @@ Nodes (4): CHILD_POLICY_SNAPSHOT, EXPECTED_POLICIES, POLICY_SNAPSHOT, PolicyExpe
 Cohesion: 0.40
 Nodes (4): imports, hono, mcp-lite, nodeModulesDir
 
-### Community 2219 - "📊 CATEGORIES (Categorias)"
-Cohesion: 0.40
-Nodes (5): 📊 CATEGORIES (Categorias), **Policy 1: org_members_view_categories**, **Policy 2: org_admins_create_categories**, **Policy 3: org_admins_update_categories**, **Policy 4: org_admins_delete_categories**
+### Community 2218 - "GlobalRefreshFromDbButton.tsx"
+Cohesion: 0.47
+Nodes (5): GlobalRefreshFromDbButton(), onKey(), GlobalRefreshFromDbButtonProps, isRefreshShortcut(), reportRefresh()
 
-### Community 2220 - "💰 QUOTES (Orçamentos)"
-Cohesion: 0.40
-Nodes (5): **Policy 1: org_members_view_quotes**, **Policy 2: org_members_create_quotes**, **Policy 3: org_members_update_own_quotes**, **Policy 4: org_admins_delete_quotes**, 💰 QUOTES (Orçamentos)
+### Community 2219 - "ImageUploadArea.tsx"
+Cohesion: 0.60
+Nodes (5): ImageDropZone(), ImageTypeSelect(), ImageUploadArea(), UploadContextBadge(), VariantSelect()
 
-### Community 2221 - "🎯 FASE 1: Setup Inicial (1-2 dias)"
-Cohesion: 0.40
-Nodes (5): **1.1: Criar primeira Organization**, **1.2: Implementar OrganizationContext**, **1.3: Criar hooks customizados**, **1.4: Adicionar OrganizationSwitcher**, 🎯 FASE 1: Setup Inicial (1-2 dias)
+### Community 2220 - "SkipToContent.tsx"
+Cohesion: 0.33
+Nodes (5): defaultLinks, SkipLink, SkipLinkProps, SkipToContent, SkipToContentProps
+
+### Community 2221 - "CommemorativeDateFilter.tsx"
+Cohesion: 0.47
+Nodes (5): CommemorativeDateFilter(), CommemorativeDateFilterProps, CommemorativeDateItem(), CommemorativeDateItemProps, getDaysUntilText()
 
 ### Community 2222 - "ADR 0004 — Plataforma Fechada (No Public Signup)"
 Cohesion: 0.40
@@ -11155,9 +11275,9 @@ Nodes (4): ADR 0004 — Plataforma Fechada (No Public Signup), Consequências, C
 Cohesion: 0.40
 Nodes (4): ADR 0005 — Circuit Breaker em Bridges Externas, Consequências, Contexto, Decisão
 
-### Community 2224 - "edge-published-drift-gate.mjs"
-Cohesion: 0.57
-Nodes (5): classificar(), montarResumo(), principal(), SEVERIDADE, severidadeDe()
+### Community 2224 - "useBIDossierExport.ts"
+Cohesion: 0.53
+Nodes (5): DossierSourceErrors, evaluateDossierReadiness(), listFailedDossierSources(), requiresIndustryData(), useBIDossierExport
 
 ### Community 2225 - "Helpers semânticos de RBAC (RLS)"
 Cohesion: 0.40
@@ -11179,6 +11299,14 @@ Nodes (4): Checklist, Evidência verificada, O que muda, Tipo de mudança
 Cohesion: 0.40
 Nodes (4): Estado atual, O que fazer (dono, infra), Por que não pode voltar como está, Runner self-hosted — **DESATIVADO, não reutilize**
 
+### Community 2233 - "ReplenishmentBadge.tsx"
+Cohesion: 0.48
+Nodes (6): ReplenishmentBadge(), ReplenishmentBadgeCompact(), ReplenishmentBadgeProps, replenishmentLabel(), replenishmentSize(), replenishmentVariant()
+
+### Community 2234 - "router-utils.ts"
+Cohesion: 0.40
+Nodes (4): defineRoute(), ExtractRouteParams, RouteConfig, TypedRoute
+
 ### Community 2235 - "Comandos (na raiz do repositório, com `node_modules` instalado)"
 Cohesion: 0.40
 Nodes (4): auditoria-orfaos, Comandos (na raiz do repositório, com `node_modules` instalado), Limitações conhecidas, Regras que o `scan.cjs` aplica
@@ -11195,29 +11323,41 @@ Nodes (3): docker_mandatory(), is_true(), simular-governanca-orcamento.sh script
 Cohesion: 0.40
 Nodes (3): budgetRanges, CatalogStorefrontHeroProps, purchaseIntents
 
-### Community 2239 - "WeeklyActivityHeatmap.tsx"
-Cohesion: 0.50
-Nodes (4): parseLocalDate(), WeeklyActivityHeatmap(), WeeklyActivityHeatmapProps, WeeklyActivityRow
+### Community 2239 - "useQuoteFunnel.ts"
+Cohesion: 0.47
+Nodes (5): FunnelStage, quoteCycleDays(), QuoteFunnelData, useQuoteFunnel(), wasViewed()
 
-### Community 2240 - "useLogoProcessing.ts"
-Cohesion: 0.60
-Nodes (4): createProcessingTask(), ProcessingSetters, trackProcessing(), useLogoProcessing()
+### Community 2240 - "Validação do plano de 50 etapas — correções encontradas (2026-09-13)"
+Cohesion: 0.40
+Nodes (5): Achado novo, fora do plano original, Achados que invalidam etapas do plano original, Correções aplicadas nesta sessão, Pendências que ficaram de fora desta rodada (motivo), Validação do plano de 50 etapas — correções encontradas (2026-09-13)
+
+### Community 2241 - "card.tsx"
+Cohesion: 0.29
+Nodes (6): Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle
 
 ### Community 2242 - "QuoteClientInfo.tsx"
 Cohesion: 0.60
 Nodes (4): CompanyInfo(), ContactInfo(), QuoteClientInfo(), QuoteClientInfoProps
 
-### Community 2243 - "ProductVideoGallery.tsx"
-Cohesion: 0.17
-Nodes (17): ConfirmDeleteDialog(), Props, GalleryFilters(), GalleryState, PreviewVideo, ProductVideoGalleryProps, ThumbnailButton(), VariantFilter() (+9 more)
+### Community 2243 - "useRetestCooldownSetting.ts"
+Cohesion: 0.33
+Nodes (6): broadcast(), listeners, RETEST_COOLDOWN_PRESETS_MS, RetestCooldownPreset, SettingRow, useRetestCooldownSetting()
 
 ### Community 2244 - "useCatalogRealStats.ts"
 Cohesion: 0.50
 Nodes (4): CatalogRealStats, HIDDEN_CATEGORY_PATTERNS, isHiddenCategory(), useCatalogRealStats()
 
+### Community 2246 - "💰 22. SIMULADOR DE PREÇOS"
+Cohesion: 0.40
+Nodes (5): 22.1 Simulador Wizard (Principal), 22.2 Simulador de Preços (Compacto), 22.3 Simulador de Personalização (Legacy), 22.4 Gravação e Técnicas de Preço, 💰 22. SIMULADOR DE PREÇOS
+
 ### Community 2247 - "useScrollLockFix.ts"
 Cohesion: 0.70
 Nodes (4): cleanupScrollLock(), hasActiveOverlay(), resetScrollStyles(), useScrollLockFix()
+
+### Community 2248 - "📁 10. COLEÇÕES E FAVORITOS"
+Cohesion: 0.40
+Nodes (5): 10.1 Sistema de Favoritos, 10.2 Coleções de Produtos, 10.3 Comparação de Produtos, 10.4 Visualizados Recentemente, 📁 10. COLEÇÕES E FAVORITOS
 
 ### Community 2249 - "speechSynthesisFallback.ts"
 Cohesion: 0.60
@@ -11383,9 +11523,13 @@ Nodes (5): idx_expert_conversations_seller_id, idx_expert_messages_conversation_
 Cohesion: 0.40
 Nodes (4): idx_sicoob_approval_worker_dispatch_state, idx_sicoob_approval_worker_queued_request, public.monitor_sicoob_approval_worker(), public.sicoob_approval_worker_dispatches
 
-### Community 2330 - "Onda 7 — Experiência de uso e consistência"
-Cohesion: 0.67
-Nodes (3): Etapa 219 — Dar contrato de teclado ao card do kanban de pedidos e travar a regressao com teste de acessibilidade, Onda 7 — Experiência de uso e consistência, getCardInteractionClass()
+### Community 2327 - "orderDossierExport.ts"
+Cohesion: 0.27
+Nodes (12): AutoTableDocument, buildDossier(), commercialBreakdown(), currency(), ExportDossierOptions, exportOrderDossier(), exportsInProgress, fitY() (+4 more)
+
+### Community 2330 - "KitComposition.test.tsx"
+Cohesion: 0.29
+Nodes (4): ITEM_A, ITEM_B, ITEM_C, PACKAGING
 
 ### Community 2333 - "Inventário Visual de Skins — Skins Factory"
 Cohesion: 0.33
@@ -11403,6 +11547,10 @@ Nodes (4): public.product_component_locations, public.product_components, public
 Cohesion: 0.50
 Nodes (4): public.pa_notification_settings, public.profiles, public.sicoob_approval_requests, public.sicoob_orders
 
+### Community 2337 - "tabs.tsx"
+Cohesion: 0.40
+Nodes (4): @radix-ui/react-tabs, TabsContent, TabsList, TabsTrigger
+
 ### Community 2338 - "Brindes Sicoob V2 — convenções"
 Cohesion: 0.50
 Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
@@ -11411,21 +11559,25 @@ Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
 Cohesion: 0.50
 Nodes (3): Brindes Sicoob V2 — convenções, Commits, Código
 
-### Community 2340 - "🎯 Funções Helper"
+### Community 2340 - "QuotesFunnelChart.tsx"
 Cohesion: 0.50
-Nodes (4): **1. user_is_org_member()**, **2. is_org_admin()**, **3. is_org_owner_or_admin()**, 🎯 Funções Helper
+Nodes (4): FunnelStage, FunnelStageRow(), QuotesFunnelChart(), QuotesFunnelChartProps
 
-### Community 2341 - "🧪 Como Testar Policies"
+### Community 2341 - "useQuoteConsolidations.ts"
 Cohesion: 0.50
-Nodes (4): 🧪 Como Testar Policies, **Teste 1: Member vê apenas dados da própria org**, **Teste 2: Member não pode deletar**, **Teste 3: Admin pode gerenciar**
+Nodes (4): buscarConsolidacoesDaSingular(), QUOTE_CONSOLIDATIONS_KEY, QuoteConsolidationRow, useQuoteConsolidations()
 
-### Community 2342 - "⭐ PRODUCT_REVIEWS"
+### Community 2342 - "useFavorites.ts"
 Cohesion: 0.50
-Nodes (4): **Policy 1: org_members_view_product_reviews**, **Policy 2: authenticated_create_reviews**, **Policy 3: users_manage_own_reviews**, ⭐ PRODUCT_REVIEWS
+Nodes (4): FavoriteItem, parseFavorites(), useFavorites(), UseFavoritesOptions
 
-### Community 2343 - "🎯 FASE 6: Testes e Qualidade (3-4 dias)"
+### Community 2343 - "expert-chat-message-schema.test.ts"
+Cohesion: 0.60
+Nodes (3): EXPERT_CHAT_CLIENT_MESSAGE_ROLES, EXPERT_CHAT_MESSAGE_MAX_CHARS, ClientMessageSchema
+
+### Community 2344 - "👤 29. ADMINISTRAÇÃO"
 Cohesion: 0.50
-Nodes (4): **6.1: Testes Unitários**, **6.2: Testes E2E**, **6.3: Testes de RLS**, 🎯 FASE 6: Testes e Qualidade (3-4 dias)
+Nodes (4): 29.1 Painel Admin, 29.2 Perfil do Usuário, 29.3 Status do Sistema, 👤 29. ADMINISTRAÇÃO
 
 ### Community 2345 - "Lote 2 — análises 2026-10-07 (`analises/Brindes_Sicoob_V2`)"
 Cohesion: 0.50
@@ -11443,13 +11595,29 @@ Nodes (3): 05 — Progresso da execução, Achados novos, Etapas que o código j
 Cohesion: 0.50
 Nodes (3): Branches locais arquivadas (2026-12-08), Como recuperar, Inventario
 
+### Community 2353 - "ProposalTotals.tsx"
+Cohesion: 0.90
+Nodes (4): DiscountHighlight(), fmt(), ProposalTotals(), TotalHighlight()
+
 ### Community 2354 - "☁️ Infraestrutura como Código (IaC) — Promo Brindes"
 Cohesion: 0.50
 Nodes (3): Estrutura, ☁️ Infraestrutura como Código (IaC) — Promo Brindes, Uso (Roadmap 10/10)
 
-### Community 2361 - "CommemorativeDateFilter.tsx"
-Cohesion: 0.47
-Nodes (5): CommemorativeDateFilter(), CommemorativeDateFilterProps, CommemorativeDateItem(), CommemorativeDateItemProps, getDaysUntilText()
+### Community 2361 - "useComparisonWeights.ts"
+Cohesion: 0.50
+Nodes (4): ComparisonWeights, DEFAULT_WEIGHTS, parseComparisonWeights(), useComparisonWeights()
+
+### Community 2362 - "🧠 34. INTELIGÊNCIA DE MERCADO (`/inteligencia-comercial`)"
+Cohesion: 0.50
+Nodes (4): 🧠 34. INTELIGÊNCIA DE MERCADO (`/inteligencia-comercial`), Backend, Componentes, Performance
+
+### Community 2363 - "useSearchTelemetry.ts"
+Cohesion: 0.60
+Nodes (4): deveRegistrar(), EntradaDeTelemetriaDeBusca, termoRegistravel(), useSearchTelemetry()
+
+### Community 2364 - "Suíte E2E por rota"
+Cohesion: 0.50
+Nodes (3): Como rodar, Padrão por rota (8 casos), Suíte E2E por rota
 
 ### Community 2365 - "isSrc"
 Cohesion: 0.50
@@ -11458,6 +11626,10 @@ Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 ### Community 2366 - "tsconfig.probe.34358.json"
 Cohesion: 0.50
 Nodes (3): extends, include, ./tsconfig.app.json
+
+### Community 2367 - "InvitationEventsTimeline.test.tsx"
+Cohesion: 0.33
+Nodes (3): chamadas, estado, evento
 
 ### Community 2368 - "usePasswordBreachCheck.tsx"
 Cohesion: 0.67
@@ -11471,9 +11643,13 @@ Nodes (3): ErroDeFuncaoInterpretado, interpretarErroDeFuncao(), lerStatus()
 Cohesion: 0.50
 Nodes (3): CUSTOM_KIT_STATUS, CUSTOM_KIT_STATUS_LABELS, CustomKitStatus
 
-### Community 2374 - "useWorkspaceNotifications-cache-persistence.test.tsx"
-Cohesion: 0.33
-Nodes (4): limitMock, loadHookAndMetrics(), SEED, STABLE_USER
+### Community 2373 - "campaignService.quotes.test.ts"
+Cohesion: 0.40
+Nodes (3): makeChain(), chain, mocks
+
+### Community 2374 - "sicoobBudgetService.test.ts"
+Cohesion: 0.40
+Nodes (3): makeChain(), chain, mocks
 
 ### Community 2376 - "campaignExport.ts"
 Cohesion: 0.67
@@ -11507,77 +11683,113 @@ Nodes (3): idx_fk_limit_increase_requests_approved_by_fkey, idx_fk_limit_increas
 Cohesion: 0.50
 Nodes (3): Decisão, Migrations-esqueleto de 2025-12-28 (DB-02), Situação medida
 
-### Community 2446 - "useWorkspaceNotifications-fetch-error.test.tsx"
+### Community 2446 - "Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026"
 Cohesion: 0.33
-Nodes (3): limitMock, loadHookAndMetrics(), STABLE_USER
+Nodes (6): 1. O deploy de edge functions já morreu por política de Actions, não por Docker Hub, 2. O `Processing Request` do Copilot já foi diagnosticado: firewall da action, 3. Medição de 28/10/2026: 16 funções publicadas divergiam do repositório, 4.1. Causa encontrada e publicação executada em 18/11/2026, 4. Medição nova, de 18/11/2026: 11 das 28 funções medidas divergem, Causas de CI recuperadas das PRs #149 e #158 — registrado em 18/11/2026
 
-### Community 2448 - "👀 PRODUCT_VIEWS (Analytics)"
+### Community 2448 - "scroll-area.tsx"
 Cohesion: 0.67
-Nodes (3): **Policy 1: authenticated_view_product_views**, **Policy 2: authenticated_create_product_views**, 👀 PRODUCT_VIEWS (Analytics)
+Nodes (3): @radix-ui/react-scroll-area, ScrollArea, ScrollBar
 
-### Community 2449 - "💵 PRODUCT_PRICE_HISTORY"
+### Community 2450 - "client-export.ts"
 Cohesion: 0.67
-Nodes (3): **Policy 1: org_members_view_price_history**, **Policy 2: system_create_price_history**, 💵 PRODUCT_PRICE_HISTORY
+Nodes (3): buildClientExportRows(), CLIENT_EXPORT_COLUMNS, formatClientDate()
 
-### Community 2450 - "📦 PRODUCTS (Produtos)"
+### Community 2454 - "RlsAuditPanel.tsx"
+Cohesion: 0.47
+Nodes (5): AuditResponse, AuditResults(), RlsAuditPanel(), ScenarioGroup(), ScenarioResult
+
+### Community 2455 - "⚡ 15. PERFORMANCE E CACHE"
 Cohesion: 0.67
-Nodes (3): **Policy 1: org_members_view_products**, **Policy 2: org_admins_manage_products**, 📦 PRODUCTS (Produtos)
+Nodes (3): 15.1 Caching, 15.2 Rate Limit Dashboard, ⚡ 15. PERFORMANCE E CACHE
 
-### Community 2451 - "🏭 SUPPLIERS (Fornecedores)"
+### Community 2456 - "documentIngestService.ts"
+Cohesion: 0.50
+Nodes (3): IngestedDocument, sicoobDocumentIngestService, SicoobDocumentPurpose
+
+### Community 2457 - "🛡️ 19. TRATAMENTO DE ERROS"
 Cohesion: 0.67
-Nodes (3): **Policy 1: org_members_view_suppliers**, **Policy 2: org_admins_manage_suppliers**, 🏭 SUPPLIERS (Fornecedores)
-
-### Community 2452 - "@/hooks/useWorkspaceNotifications"
-Cohesion: 0.33
-Nodes (4): limitMock, loadHook(), SAMPLE_NOTIFICATIONS, STABLE_USER
-
-### Community 2453 - "Validação do plano de 50 etapas — correções encontradas (2026-09-13)"
-Cohesion: 0.40
-Nodes (5): Achado novo, fora do plano original, Achados que invalidam etapas do plano original, Correções aplicadas nesta sessão, Pendências que ficaram de fora desta rodada (motivo), Validação do plano de 50 etapas — correções encontradas (2026-09-13)
-
-### Community 2458 - "useVoiceHistory.ts"
-Cohesion: 0.60
-Nodes (4): loadHistory(), saveHistory(), useVoiceHistory(), VoiceHistoryEntry
+Nodes (3): 19.1 Error Boundaries, 19.2 Error Handlers, 🛡️ 19. TRATAMENTO DE ERROS
 
 ### Community 2459 - "usage-telemetry.ts"
 Cohesion: 0.50
 Nodes (4): caminhoAtual(), EVENTO_ORCAMENTO_CRIADO, EVENTO_RECOMPRA, registrarEventoDeUso()
 
-### Community 2474 - "expert-chat/index.ts"
-Cohesion: 0.04
-Nodes (69): PR #119 — RECUPERAR, DEMO_CLIENT_ID, DEMO_COMPANY, isDemoClient(), authenticateRequest(), applyProductFilters(), clampExpansionTerms(), ClientData (+61 more)
+### Community 3083 - "OrderStatsBar.tsx"
+Cohesion: 0.48
+Nodes (6): `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), CartoesDeEstatisticas(), OrderStatsBar(), StatCard(), StatsReloading(), StatsUnavailable()
 
-### Community 3084 - "Suíte E2E por rota"
+### Community 3085 - "redact"
 Cohesion: 0.50
-Nodes (3): Como rodar, Padrão por rota (8 casos), Suíte E2E por rota
+Nodes (3): redact(), scrub(), scrub_value()
 
-### Community 3095 - "PR #158"
-Cohesion: 0.67
-Nodes (3): Evidência, PR #158, Tentativa de refutação
+### Community 3087 - "KpiCard.tsx"
+Cohesion: 0.53
+Nodes (5): getCardTone(), getIconTone(), getValueTone(), KpiCard(), KpiCardProps
 
-### Community 3096 - "PR #160"
+### Community 3090 - "variant-matching.ts"
+Cohesion: 0.53
+Nodes (5): ColorLike, findMatchingColorIndex(), hexDistance(), normalizeColorName(), parseHex()
+
+### Community 3094 - "suppliers-from-singu.test.ts"
+Cohesion: 0.33
+Nodes (5): eqMock, limitMock, linhaBase, orderMock, selectMock
+
+### Community 3096 - "crmDealsService.test.ts"
+Cohesion: 0.33
+Nodes (4): from, order, range, select
+
+### Community 3099 - "SupplierSelect.tsx"
+Cohesion: 0.40
+Nodes (5): Supplier, SupplierOptions(), SupplierPopoverContent(), SupplierSelectProps, SupplierTrigger()
+
+### Community 3100 - "AuthIntegrityCard.tsx"
+Cohesion: 0.70
+Nodes (4): AuthIntegrityCard(), ErroAlert(), ResultList(), VerdictBadge()
+
+### Community 3101 - "WeeklyActivityHeatmap.tsx"
+Cohesion: 0.50
+Nodes (4): parseLocalDate(), WeeklyActivityHeatmap(), WeeklyActivityHeatmapProps, WeeklyActivityRow
+
+### Community 3108 - "useCustomizationPrice.ts"
+Cohesion: 0.50
+Nodes (3): buildPriceRpcParams(), CalculatePriceParamsV6, useCustomizationPriceCalculator()
+
+### Community 3110 - "orderFinancials.ts"
+Cohesion: 0.50
+Nodes (4): committedStatuses, isCommittedSicoobOrder(), SICOOB_COMMITTED_ORDER_STATUSES, sumCommittedSicoobOrders()
+
+### Community 3115 - "📊 8. ANALYTICS E BI"
+Cohesion: 0.50
+Nodes (4): 8.1 Dashboard Customizável, 8.3 Tendências, 8.4 Analytics de Produtos, 📊 8. ANALYTICS E BI
+
+### Community 3116 - "quoteExportUtils.ts"
 Cohesion: 0.67
-Nodes (3): Evidência, PR #160, Tentativa de refutação
+Nodes (3): jszip, downloadBlob(), exportQuotesAsZip()
+
+### Community 3118 - "🔍 21. BUSCA E FILTROS"
+Cohesion: 0.67
+Nodes (3): 21.1 Busca Global, 21.2 Filtros Avançados, 🔍 21. BUSCA E FILTROS
 
 ## Knowledge Gaps
-- **16134 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+16129 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 21376 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **824 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **16217 isolated node(s):** `session-start.sh script`, `PATH`, `$schema`, `style`, `rsc` (+16212 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 21495 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **819 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `ref_lib`, `QuoteProductCustomization.tsx`, `ref_integrations`, `MyClientsWidget.tsx`, `useIPValidation.ts`, `useQuoteAccessLog.ts`, `RlsIntegrationTestsDialog.tsx`, `ref_pages`, `react-router-dom`, `BundleSuggestions.tsx`, `framer-motion`, `date-fns`, `useSupplierComparison.ts`, `useVoiceCommandHistory.ts`, `AdminCooperativasPage.tsx`, `SupabaseConnectionsTab.tsx`, `Verificação esperada de cada item do backlog`, `MockupGenerator.tsx`, `useExternalDatabase.ts`, `AdminTelemetriaPage.tsx`, `useClientsComparison.ts`, `OrdersKanbanPage.tsx`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `sonner`, `NoveltyProductGrid.tsx`, `package.json`, `ref_types`, `AnomalyCards.tsx`, `ProductFormStepContent.tsx`, `ui/index.ts`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `tecnicas/index.ts`, `McpKeyDetailsDrawer.tsx`, `useFavorites.ts`, `route-guards-ref-warning.test.tsx`, `Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)`, `PromptGenerator.tsx`, `useGravacaoV2.ts`, `KitBuilderPage`, `useSuppliersManager.ts`, `SkipToContent.tsx`, `ConnectionsOverviewTable.tsx`, `useWebVitals.ts`, `usePositionHistory.ts`, `useScroll.ts`, `ConnectionTestHistoryPanel.tsx`, `index.tsx`, `products/index.ts`, `ProductCard.tsx`, `AdvancedPriceSearchPage.tsx`, `KitSummary.tsx`, `SecurityDashboardSections.tsx`, `dev.ts`, `App.tsx`, `AIChat.tsx`, `CmsSectionFormDialog.tsx`, `FilterPanel.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `useQuoteInitialization.ts`, `useGlobalSearch.ts`, `ProductFormFullscreen.tsx`, `ProductTableView.tsx`, `FiltersPage.tsx`, `useMagicUpGeneration.ts`, `Arquivos finais`, `orders/OrdersPage.tsx`, `PublicCollectionPage.tsx`, `useProductsLightweight.ts`, `useMockupGenerator.ts`, `SicoobInvitationsPage.tsx`, `magic-up-result-panel-keyboard.test.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `GlobalSearchPaletteView.tsx`, `filters-page-helpers.ts`, `orders/OrderDetailPage.tsx`, `CatalogToolbar.tsx`, `ProductEngravingSection.tsx`, `useSimulatorWizard.ts`, `useWorkspaceNotifications.tsx`, `useVoiceAgent.ts`, `FavoritesPage`, `MainLayout.tsx`, `StockHistoryChart.tsx`, `CompanySearchDropdown.tsx`, `ProductGallery.tsx`, `PromotionDialog.tsx`, `useLogoProcessing.ts`, `SocialProof.tsx`, `ProductPersonalizationManager.tsx`, `ProductVideoGallery.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `useDebounce.ts`, `useUserManagement`, `useScrollLockFix.ts`, `VoiceOrb.tsx`, `RolePermissionsPage.tsx`, `ComparePage.tsx`, `OrderCostCenterAllocation.tsx`, `useQuoteBuilderState.ts`, `InboundEventsPanel.tsx`, `McpAuditRow.tsx`, `FlowFilterPanel.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `MockupHistoryPanel.tsx`, `ProposalSections.tsx`, `ProductDetail.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `QuoteViewPage.tsx`, `AppHealthDashboard.tsx`, `ConfigurationPanelV6.tsx`, `useColorEnrichment.ts`, `NotificationWebhooksPanel.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `useClientHealthScore.ts`, `CompareTableView.tsx`, `a11y/index.ts`, `SidebarReorganized.tsx`, `SystemStatusPage.tsx`, `useQuoteViewData.ts`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `PropostaComercialTailwind.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `MockupTemplatesMenu.tsx`, `sidebar.tsx`, `QuotesListPage.tsx`, `QuoteAutoSave.tsx`, `AuditEvidenceDashboard.tsx`, `PAWalletPage.tsx`, `form.tsx`, `ChatMessageList.tsx`, `useFilterPanelState.ts`, `ProductRiskDetail.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `ProductDetailHeroSections.tsx`, `AutoTestJobStatusCard.tsx`, `useExpertChat.ts`, `MockupConfigPanel.tsx`, `TechniqueSLACard.tsx`, `QuantityAndResult.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `useReplenishments.ts`, `CampaignsPage.tsx`, `pricing/simulator/index.ts`, `quotes/useQuotes.ts`, `BIAiCopilot.tsx`, `ProductCardImage.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `ProductSupplierSection.tsx`, `usePasswordBreachCheck.tsx`, `CollectionDetailPage.tsx`, `IntegrationsHealthCard.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupProductSelector.tsx`, `QuantityPriceCalculator.tsx`, `ProductListItem.tsx`, `ModelosTab.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `SellerDiscountLimitsAdminPage.tsx`, `QuickAddToQuote.tsx`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `BlogPostFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `InlinePriceCalculator.tsx`, `ref_utils`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `AdImageResult.tsx`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `useMagicUpState.ts`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `ProductMarketingSection.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `chart.tsx`, `magic-up-onda5.test.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `ProductPriceSimulator.tsx`, `KitTemplatesMetricsPage.tsx`, `useAutoSave.ts`, `CategoriesManager.tsx`, `SidebarNavGroup.tsx`, `useFavoriteQuickAdd.ts`, `MicroInteractions.tsx`, `useVoiceHistory.ts`, `CatalogContent.tsx`, `ProductKitComponentsSection.tsx`, `StockFilterToolbar.tsx`, `useRamoAtividadeFilho.ts`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `proposalPdfReactGenerator.ts`, `useQuoteHistory.ts`, `ArtFileUpload.tsx`, `EnrichedOrdersTimeline.tsx`, `KitTemplatePreviewDialog.tsx`, `CrmDealDialog.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ProductClassificationSection.tsx`, `ClientSeasonalityHeatmap.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `ProposalProductTable.tsx`, `ActiveIpsList.tsx`, `AuthContext.tsx`, `OrderInvoicesTab.tsx`, `PublicFavoriteListPage.tsx`, `ProductVariantsSection.tsx`, `CartUtilComponents.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `stockFetcher.ts`, `useConnectionTester.ts`, `Production Hardening Baseline`, `GlobalSearchIdleState.tsx`, `QuoteOrderBadge.tsx`, `ProductSparkline.tsx`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `CreateListDialog.tsx`, `@dnd-kit/sortable`, `IncidentTimeline72h.tsx`, `ProductFiltersBar.tsx`, `VideoGrid.tsx`, `useProductVariants.ts`, `KitCard.tsx`, `useClientBI.ts`, `SupplierRiskPanel.tsx`, `PresentationMode.tsx`, `FloatingParticles.tsx`, `quote-url-prefill.ts`, `useMockupTechniques.ts`, `useSupplierFiscalData.ts`, `GlobalSearchPalette.tsx`, `MagicUpResultPanel.tsx`, `PdfGenerationDialog.tsx`, `useSecretsManager.ts`, `DraggableQuoteItems.tsx`, `SearchResultGroups.tsx`, `telemetry-logs-connections-access.test.ts`, `TrendsCharts.tsx`, `KitIdentityPicker.tsx`, `recharts`, `CardSourceDiagnostic.tsx`, `SeverityFilterContext.tsx`, `ProductMaterialsSection.tsx`, `ExecutiveSummaryButton.tsx`, `BulkImportPanel.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `useCatalogRelationFilters.ts`, `CredentialsSourceIndicator.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `TestDashboard.tsx`, `IssueMcpKeyForm.tsx`, `MockupPromptManager.tsx`, `Lacunas apontadas e derrubadas na refutação`, `MeuPerfilPage.tsx`, `ProductImageGallery.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `OrderDeliveryDetailsCard.tsx`, `useKitBuilder.ts`, `useProductsByColor.ts`, `AdminTestSuitesPage.tsx`, `ForceGlobalLogoutDialog.tsx`, `route-no-error-element.test.tsx`, `QuoteSignaturePad.tsx`, `WorkflowCanvas.tsx`, `QuoteHistoryPanel.tsx`, `ExportCollectionButton.tsx`, `Index.tsx`, `useClientCategoryAffinity.ts`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `GroupAccordionItem.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `SkeletonLoaders.tsx`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `CooperativaCeilingCard.tsx`, `useProducts.ts`, `useWebAuthn.ts`, `ProductsManager.tsx`, `TechniqueTooltip.tsx`, `reduced-app-navigation.test.tsx`, `AdminEvidenciaAprovacaoPage.tsx`, `CouponManager.tsx`, `CostCentersPage.tsx`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `MockupColorSelector.tsx`, `ExpectedKeysMatchPanel.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `layout/index.ts`, `MaterialBadge.tsx`, `BudgetAuditCard.tsx`, `useAIRecommendations.ts`, `useGravacaoPriceV2.ts`, `useProductIntelligenceBadges.ts`, `useScheduledReports.ts`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `DOC-51 — "Instalar App" leva a rota inexistente (`/instalar` → 404)`, `logisticsReportService.ts`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `ImageGrid.tsx`, `useProductImageGallery.ts`, `CategorySidebarPanel.tsx`, `OptimizedImage.tsx`, `TrendsForecastChart.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `OrganizationContext.tsx`, `useLivePricePreview.ts`, `useMaterialTypes.ts`, `useConnectionTester.test.tsx`, `RegressionGuardrailBanner.tsx`, `usePhaseColors.ts`, `🆘 Plano de Recuperação de Desastres (DR)`, `QuotesKanbanPage.tsx`, `useCategoriesTree.ts`, `GlobalCommandBar.tsx`, `AdminDataTable.tsx`, `RotationHistoryDialog.tsx`, `useProductVideoGallery.ts`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `CredentialsSourceFilterContext.tsx`, `QuoteRowQuickActions.tsx`, `use-toast.ts`, `useDiscountApproval.ts`, `useTechniqueRecommendations.ts`, `QARunDetailPage.tsx`, `useFiltersSelectionMode.ts`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsPage.tsx`, `main.tsx`, `LogoPreviewCanvas.tsx`, `FreightEstimator.tsx`, `NoveltyStatsCards.tsx`, `SalesGoalsCard.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `OwnershipRepairDialog.tsx`, `useProductsManager.ts`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `SupplierFormDialog.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `PublicComparisonPage.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `useCatalogMarketing.ts`, `usePlatformFailureAlert.ts`, `QuoteListCellRenderer.tsx`, `DevRoute.tsx`, `ImportExportManager.tsx`, `ProductsContext.tsx`, `EnhancedErrorBoundary.tsx`, `ProductTagsSection.tsx`, `KitPresentablePreview.tsx`, `VoiceTranscriptPanel.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `BulkAddToCartModal.tsx`, `AIComparisonAdvisor.tsx`, `PageTransition.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `ProductQuickActions.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `useSmartNavigation.ts`, `useSparklineSales.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `useComparisonScore.ts`, `SellerCrmMapPanel.tsx`, `ManagerNotificationChannelsCard.tsx`, `useSeverityChangeNotifier.ts`, `AdminSingularesPage.tsx`, `dropdown-menu.tsx`, `AuthEntry.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `ProductLinkRenderer.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `OrderFulfillmentManager.tsx`, `ReorderCatalogValidityBanner.tsx`, `useConnectionsOverviewFilters.ts`, `useProductsByCategory.ts`, `AdminLoginAttemptsPage.tsx`, `useOptimizationQueue.ts`, `ref_services`, `DevAccessDeniedPage.tsx`, `VariantForm.tsx`, `AccessManagement.tsx`, `GoogleLoginButton.tsx`, `OrderConsolidationPanel.tsx`, `PriceSparkline.tsx`, `LimitIncreaseApprovalsCard.tsx`, `useKitBuilderQuote.ts`, `alert-dialog.tsx`, `ProductRamosSection.tsx`, `MarketIntelligenceInsightsCard.tsx`, `MultiAreaManager.tsx`, `KeyboardShortcuts.tsx`, `ProductHoverPreview.tsx`, `ref_components`, `useSeasonalPeakNotifications.ts`, `useVoiceSearchAction.ts`, `useErrorHandler.ts`, `useGlobalShortcuts.ts`, `visibility-scope.ts`, `ExternalDatabaseTest.tsx`, `useKitAutoSave.test.tsx`, `OrderActionDialog.tsx`, `SimilarProducts.tsx`, `useTelemetryData.ts`, `select.tsx`, `drawer.tsx`, `QuoteTemplatesPage.tsx`, `BrandArtworkQueuePage.tsx`, `SecurityAnalytics.tsx`, `CatalogHeader.tsx`, `ProductPreviewPanel.tsx`, `useComparisonSync.ts`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `IdentitySuggestionButton.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `QuoteProductColorSelector.tsx`, `ReplenishmentStatsCards.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `pagination.tsx`, `table.tsx`, `useComparisonShortcuts.ts`, `useContextualSuggestions.ts`, `useGenericFuzzySearch.ts`, `LogoColorAnalyzer.tsx`, `card.tsx`, `useCopilotQuote.ts`, `DevChallengeContext.tsx`, `DevAccessAuditAlert.tsx`, `QuickListPicker.tsx`, `ImageUploadArea.tsx`, `ProductDimensions.tsx`, `FilterSection.tsx`, `BICategoryFocusContext.tsx`, `useBridgeMetrics.ts`, `ref_contexts`, `useKitWizardShortcuts.ts`, `KitBuilderHeader.tsx`, `SecretField.test.tsx`, `GestorCompras.metrics.test.tsx`, `useFavoritesUrlIntent.ts`, `useRoleMigration.ts`, `ExternalConnectionsSyncLogPanel.tsx`, `RiskTooltip.tsx`, `logoTechniqueFilters.ts`, `MockupWizard.tsx`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
-- **Why does `vitest` connect `ref_lib` to `react`, `ref_integrations`, `ref_node_fs`, `structured-logger.ts`, `ClientSeasonalityHeatmap.industry-error.test.tsx`, `ref_pages`, `react-router-dom`, `privileged-client-data-guards.test.ts`, `ref_node_assert`, `ref_npm_supabase`, `ref_node_child_process`, `_contracts.ts`, `Validação do plano — sessão 2026-09-14`, `mcp-keys-issue/index.ts`, `telemetry-logs-connections-access.test.ts`, `validate.ts`, `gotoAndSettle`, `Onda 3 — Integridade de dados e regras de negócio`, `ref_node_crypto`, `cli.mjs`, `handler.ts`, `webhook-dispatcher/index.ts`, `ProductLinkRenderer.tsx`, `ref_node_url`, `notification-template-render.ts`, `plano-melhorias.mjs`, `sicoob-document-ingest/index.ts`, `sonner`, `package.json`, `help-center-shortcuts.test.ts`, `ref_types`, `ref_services`, `bi-share-dossier/index.ts`, `push-subscription.test.ts`, `dump-schema-baseline.mjs`, `useCommercialIntelligence.ts`, `sicoob-reorder/index.ts`, `e2e-feature-summary.mjs`, `route-guards-ref-warning.test.tsx`, `Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)`, `useClientSeasonality.test.tsx`, `builder`, `rotina.mjs`, `authenticated`, `Auditoria de cobertura — Smoke E2E`, `autofix/run.mjs`, `route-no-error-element.test.tsx`, `verify-supabase-functions-published.mjs`, `sentry.ts`, `dev.ts`, `parseAiResponse.ts`, `edge-contracts.ts`, `automation.mjs`, `20251227100009_sql_optimizations.sql`, `error`, `graphify-local.mjs`, `useWebAuthn.ts`, `Justificativa de cada PR`, `cleanup-client.ts`, `reduced-app-navigation.test.tsx`, `magic-up-result-panel-keyboard.test.tsx`, `useReplenishments.test.ts`, `useWorkspaceNotifications-badge-render-log.test.tsx`, `check-realtime-coverage.mjs`, `github-fix-config.test.ts`, `CatalogToolbar.tsx`, `rls-seller-policies.spec.ts`, `process-scheduled-reports/index.ts`, `QuoteService.ts`, `useUserManagement`, `process-queue/index.ts`, `trends-projections.ts`, `search-analytics-reconciliation.test.ts`, `ref_components`, `useWizardPricing.recalculo.test.tsx`, `check-smoke-tags.mjs`, `check-critical-test-skip-budget.test.ts`, `Estado real conferido`, `useConnectionTester.test.tsx`, `useKitAutoSave.test.tsx`, `DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)`, `useWorkspaceNotifications-cache-invalidation.test.tsx`, `useWorkspaceNotifications-unread-count.test.tsx`, `confirma.cjs`, `report-data.ts`, `useQuoteAccessLog.test.ts`, `StatsPopover.test.tsx`, `gerar-manifesto-ambientes.mjs`, `log-login-attempt/index.ts`, `useWorkspaceNotifications-cache-freshness.test.tsx`, `KitComposition.test.tsx`, `check-edge-published-source.mjs`, `validations/index.ts`, `check-edge-authorization.mjs`, `gestor-self-service-routes.test.ts`, `load-test.mjs`, `useWorkspaceNotifications-cache-persistence.test.tsx`, `supabase-js-version-spread.test.ts`, `dr-claims.lib.mjs`, `auth.setup.ts`, `external-db-aliases.ts`, `ref_utils`, `useGlobalSearch-expanded-search.test.ts`, `scheduled-edge-deploy-parity.test.ts`, `setup-ref-warning-capture.ts`, `crm-nativo.test.ts`, `useTechniquePricing.test.ts`, `pagination.ts`, `magic-up-onda5.test.tsx`, `useWorkspaceNotifications-fetch-error.test.tsx`, `check-npm-audit.mjs`, `DevRoute.test.tsx`, `@/hooks/useWorkspaceNotifications`, `ref_contexts`, `expert-chat/index.ts`, `onboarding-targets.test.ts`, `PriceFreshnessBadge.colorAndIcon.test.tsx`, `PriceFreshnessBadge.thresholdHosts.test.tsx`, `hub-notificacoes-edge.test.ts`, `tests/p0/_mocks.ts`, `app-router-parity.test.tsx`, `SecretField.test.tsx`, `useLoginAttempts.test.ts`, `component-media-api.test.ts`, `AuthContext.tsx`, `GestorCompras.metrics.test.tsx`, `component-media.test.ts`, `KitIsometricPreview.tsx`, `migration-health-check.test.ts`, `aiRecommendationsJsonParsing.test.ts`, `external-db-bridge-telemetry.test.ts`, `route`, `rbac-routes-integrity.test.ts`?**
-  _High betweenness centrality (0.071) - this node is a cross-community bridge._
-- **Why does `lucide-react` connect `ref_components` to `ref_lib`, `react`, `QuoteProductCustomization.tsx`, `ref_integrations`, `MyClientsWidget.tsx`, `RlsIntegrationTestsDialog.tsx`, `ref_pages`, `react-router-dom`, `BundleSuggestions.tsx`, `framer-motion`, `date-fns`, `AdminCooperativasPage.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `AdminTelemetriaPage.tsx`, `OrdersKanbanPage.tsx`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `sonner`, `NoveltyProductGrid.tsx`, `package.json`, `ref_types`, `AnomalyCards.tsx`, `ProductFormStepContent.tsx`, `ui/index.ts`, `useNewSupplierForm.ts`, `BudgetsTab.tsx`, `McpKeyDetailsDrawer.tsx`, `useSecurityLevels.ts`, `ConversionFunnel.tsx`, `PromptGenerator.tsx`, `KitBuilderPage`, `ConnectionsOverviewTable.tsx`, `ConnectionTestHistoryPanel.tsx`, `index.tsx`, `products/index.ts`, `ProductCard.tsx`, `AdvancedPriceSearchPage.tsx`, `KitSummary.tsx`, `SecurityDashboardSections.tsx`, `App.tsx`, `AIChat.tsx`, `FilterPanel.tsx`, `lib/index.ts`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `ProductFormFullscreen.tsx`, `ProductTableView.tsx`, `FiltersPage.tsx`, `Arquivos finais`, `orders/OrdersPage.tsx`, `PublicCollectionPage.tsx`, `SicoobInvitationsPage.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `GlobalSearchPaletteView.tsx`, `orders/OrderDetailPage.tsx`, `CatalogToolbar.tsx`, `ProductEngravingSection.tsx`, `FavoritesPage`, `StockHistoryChart.tsx`, `CompanySearchDropdown.tsx`, `CatalogStorefrontHero.tsx`, `PromotionDialog.tsx`, `WeeklyActivityHeatmap.tsx`, `ProductGallery.tsx`, `SocialProof.tsx`, `ProductPersonalizationManager.tsx`, `ProductVideoGallery.tsx`, `VariantGridMatrix.tsx`, `QuoteClientInfo.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `VoiceOrb.tsx`, `RolePermissionsPage.tsx`, `ComparePage.tsx`, `OrderCostCenterAllocation.tsx`, `InboundEventsPanel.tsx`, `McpAuditRow.tsx`, `FlowFilterPanel.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `MockupHistoryPanel.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `QuoteViewPage.tsx`, `AppHealthDashboard.tsx`, `ConfigurationPanelV6.tsx`, `NotificationWebhooksPanel.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `CompareTableView.tsx`, `MagicUpConfigPanel.tsx`, `SidebarReorganized.tsx`, `SystemStatusPage.tsx`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `MockupTemplatesMenu.tsx`, ``feat/pdf-playwright-scripts-art-261108-0516` — liberada: sim`, `sidebar.tsx`, `QuotesListPage.tsx`, `QuoteAutoSave.tsx`, `BudgetEntriesDialog.tsx`, `AuditEvidenceDashboard.tsx`, `PAWalletPage.tsx`, `form.tsx`, `ChatMessageList.tsx`, `ProductRiskDetail.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `ProductDetailHeroSections.tsx`, `AutoTestJobStatusCard.tsx`, `MockupConfigPanel.tsx`, `TechniqueSLACard.tsx`, `QuantityAndResult.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `CampaignsPage.tsx`, `pricing/simulator/index.ts`, `BIAiCopilot.tsx`, `QuoteAccessLogCard.tsx`, `ProductCardImage.tsx`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `ProductSupplierSection.tsx`, `OrderBudgetIntelligence.tsx`, `CollectionDetailPage.tsx`, `IntegrationsHealthCard.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupProductSelector.tsx`, `QuantityPriceCalculator.tsx`, `ProductListItem.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `QuickAddToQuote.tsx`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `FavoritesSortBar.tsx`, `BlogPostFormDialog.tsx`, `suppliers-manager/types.ts`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `InlinePriceCalculator.tsx`, `ref_utils`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `ReplenishmentProductGrid.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `AdImageResult.tsx`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `ProductMarketingSection.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `PreflightPage.tsx`, `ProtectedRoute.tsx`, `ProductPriceSimulator.tsx`, `KitTemplatesMetricsPage.tsx`, `CategoriesManager.tsx`, `SidebarNavGroup.tsx`, `CatalogContent.tsx`, `ProductKitComponentsSection.tsx`, `StockFilterToolbar.tsx`, `GestorConsolidatedOrdersPage.tsx`, `AdminRoute.tsx`, `ArtFileUpload.tsx`, `EnrichedOrdersTimeline.tsx`, `KitTemplatePreviewDialog.tsx`, `CrmDealDialog.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ProductClassificationSection.tsx`, `ClientSeasonalityHeatmap.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `ProductPersonalizationRules.tsx`, `QuoteApprovalCard.tsx`, `ActiveIpsList.tsx`, `OrderInvoicesTab.tsx`, `PublicFavoriteListPage.tsx`, `IncidentDetailsDrawer.tsx`, `ProductVariantsSection.tsx`, `CartUtilComponents.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `Production Hardening Baseline`, `GlobalSearchIdleState.tsx`, `ConnectionsPulseBar.tsx`, `QuoteOrderBadge.tsx`, `ProductSparkline.tsx`, `ClientLookalikes.tsx`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `CreateListDialog.tsx`, `@dnd-kit/sortable`, `IncidentTimeline72h.tsx`, `ProductFiltersBar.tsx`, `VideoGrid.tsx`, `KitCard.tsx`, `SupplierRiskPanel.tsx`, `PresentationMode.tsx`, `GlobalSearchPalette.tsx`, `MagicUpResultPanel.tsx`, `PdfGenerationDialog.tsx`, `DraggableQuoteItems.tsx`, `SearchResultGroups.tsx`, `TrendsCharts.tsx`, `FE-095 — "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação`, `KitIdentityPicker.tsx`, `recharts`, `CardSourceDiagnostic.tsx`, `secretValidators.ts`, `SeverityFilterContext.tsx`, `ProductMaterialsSection.tsx`, `ExecutiveSummaryButton.tsx`, `BulkImportPanel.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `CredentialsSourceIndicator.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `TestDashboard.tsx`, `IssueMcpKeyForm.tsx`, `MockupPromptManager.tsx`, `MeuPerfilPage.tsx`, `ProductImageGallery.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `MagicUpBrandSafetyChecklist.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `QuoteStatusTimeline.tsx`, `OrderDeliveryDetailsCard.tsx`, `AdminTestSuitesPage.tsx`, `CollectionsPage.tsx`, `ForceGlobalLogoutDialog.tsx`, `QuoteSignaturePad.tsx`, `CommercialConditions.tsx`, `QuoteBuilderProductSearch.tsx`, `WorkflowCanvas.tsx`, `QuoteHistoryPanel.tsx`, `ExportCollectionButton.tsx`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `GroupAccordionItem.tsx`, `Roadmap de Favoritos — 10/10 absoluto ✅`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `OrderIncidentsPanel.tsx`, `MfaEnrollmentDialog.tsx`, `CooperativaCeilingCard.tsx`, `ProductsManager.tsx`, `TechniqueTooltip.tsx`, `EDG-12 — `sync-quote-bitrix`: fluxo ativo, porém incompleto`, `ExpertChatDialog.tsx`, `crm.ts`, `CouponManager.tsx`, `CostCentersPage.tsx`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `MockupColorSelector.tsx`, `ExpectedKeysMatchPanel.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `MaterialBadge.tsx`, `BudgetAuditCard.tsx`, `AuditEnterprisePage.tsx`, `ApprovalPolicyTab.tsx`, `BusinessIntelligencePage.tsx`, `carousel.tsx`, `BudgetCompetenceDialog.tsx`, `ImageGrid.tsx`, `CategorySidebarPanel.tsx`, `TrendsForecastChart.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `RegressionGuardrailBanner.tsx`, `QuotesKanbanPage.tsx`, `GlobalCommandBar.tsx`, `AdminDataTable.tsx`, `HeaderSeveritySummary.tsx`, `RotationHistoryDialog.tsx`, `useProductVideoGallery.ts`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `UnmetDemandCard.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `CredentialsSourceFilterContext.tsx`, `QuoteRowQuickActions.tsx`, `QARunDetailPage.tsx`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsPage.tsx`, `LogoPreviewCanvas.tsx`, `ProductFlagsSection.tsx`, `FreightEstimator.tsx`, `NoveltyStatsCards.tsx`, `SalesGoalsCard.tsx`, `ClientDetailPage.tsx`, `CredentialsChangedBanner.tsx`, `OwnershipRepairDialog.tsx`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `SupplierFormDialog.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `CartApprovalThresholdNotice.tsx`, `PublicComparisonPage.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `QuoteListCellRenderer.tsx`, `DevRoute.tsx`, `ImportExportManager.tsx`, `EnhancedErrorBoundary.tsx`, `ProductTagsSection.tsx`, `KitCompositionCard.tsx`, `KitPresentablePreview.tsx`, `VoiceTranscriptPanel.tsx`, `VolumeValidation.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `BulkAddToCartModal.tsx`, `AIComparisonAdvisor.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `ProductQuickActions.tsx`, `QuoteNextActionBanner.tsx`, `SearchWithSuggestions.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `MigrationHealthCard.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `ADM-10 — Dashboard Executivo e metas de vendas desligados`, `SellerCrmMapPanel.tsx`, `ManagerNotificationChannelsCard.tsx`, `AdminSingularesPage.tsx`, `dropdown-menu.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `ProductsListingLatencyAlert.tsx`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `ComparisonMobileView.tsx`, `ProductLinkRenderer.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `MaskedSuffixBadge.tsx`, `OrderFulfillmentManager.tsx`, `QuoteBuilderStepper.tsx`, `ReorderCatalogValidityBanner.tsx`, `AdminLoginAttemptsPage.tsx`, `ref_services`, `DevAccessDeniedPage.tsx`, `ImageFilterBar.tsx`, `VariantForm.tsx`, `AccessManagement.tsx`, `GoogleLoginButton.tsx`, `OrderConsolidationPanel.tsx`, `PriceSparkline.tsx`, `LimitIncreaseApprovalsCard.tsx`, `pages/OrderDetailPage.tsx`, `MonthlyHealthReportHistory.tsx`, `ProductRamosSection.tsx`, `QaBlockMonitorCard.tsx`, `ChurnRiskBanner.tsx`, `MarketIntelligenceInsightsCard.tsx`, `KitHealthCard.tsx`, `WizardSteps.tsx`, `MultiAreaManager.tsx`, `LogoSizeControls.tsx`, `ProductHoverPreview.tsx`, `StatCard.tsx`, `connection-error-copy.ts`, `ExternalDatabaseTest.tsx`, `OrderActionDialog.tsx`, `ExternalCollectionCard.tsx`, `RestrictedRouteNotice.tsx`, `SimilarProducts.tsx`, `QuoteValidityBanner.tsx`, `select.tsx`, `QuoteTemplatesPage.tsx`, `BrandArtworkQueuePage.tsx`, `AutoRevocationsPanel.tsx`, `SecurityAnalytics.tsx`, `OptimizationRunsPanel.tsx`, `UsageEventsPanel.tsx`, `CatalogHeader.tsx`, `ProductPreviewPanel.tsx`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `IdentitySuggestionButton.tsx`, `KitPersonalizationPreview.tsx`, `PriceFreshnessThresholdEditor.tsx`, `SingleVariantPicker.tsx`, `QuoteProductColorSelector.tsx`, `ReplenishmentStatsCards.tsx`, `MfaChallengeDialog.tsx`, `TwoFactorSetup.tsx`, `pagination.tsx`, `SellerDashboardPage.tsx`, `LogoColorAnalyzer.tsx`, `undoToast.tsx`, `DevAccessAuditAlert.tsx`, `ConfirmDialog.tsx`, `QuickListPicker.tsx`, `ImageUploadArea.tsx`, `ProductDimensions.tsx`, `FilterSection.tsx`, `QuoteSummary.tsx`, `ref_contexts`, `KitBuilderHeader.tsx`, `MockupWizard.tsx`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `ref_lib`, `QuoteProductCustomization.tsx`, `ref_integrations`, `date-fns`, `useIPValidation.ts`, `useQuoteAccessLog.ts`, `RlsIntegrationTestsDialog.tsx`, `ref_pages`, `react-router-dom`, `BundleSuggestions.tsx`, `framer-motion`, `QuoteApprovalLinkCard.tsx`, `useSupplierComparison.ts`, `useVoiceCommandHistory.ts`, `render-hook-providers.tsx`, `SupabaseConnectionsTab.tsx`, `MockupGenerator.tsx`, `useExternalDatabase.ts`, `AdminTelemetriaPage.tsx`, `useClientsComparison.ts`, `OrdersKanbanPage.tsx`, `SharePreviewDialog.tsx`, `SecretField.tsx`, `ref_stores`, `NoveltyProductGrid.tsx`, `package.json`, `AnomalyCards.tsx`, `ProductFormStepContent.tsx`, `HardeningHealthCard.tsx`, `HighLimitTelemetryCard.tsx`, `ui/index.ts`, `useNewSupplierForm.ts`, `ApprovalPolicyTab.tsx`, `tecnicas/index.ts`, `McpKeyDetailsDrawer.tsx`, `OrderService`, `CatalogHeader.tsx`, `SalesGoalsCard.tsx`, `logoTechniqueFilters.ts`, `PerformanceReportPanel.tsx`, `reduced-app-navigation.test.tsx`, `personalization/TechniqueSelector.tsx`, `PromptGenerator.tsx`, `useGravacaoV2.ts`, `KitBuilderPage`, `useSuppliersManager.ts`, `useWebVitals.ts`, `ConnectionsOverviewTable.tsx`, `usePositionHistory.ts`, `useScroll.ts`, `ConnectionTestHistoryPanel.tsx`, `ref_types`, `products/index.ts`, `ProductCard.tsx`, `AdvancedPriceSearchPage.tsx`, `GlobalSearch.tsx`, `SecurityDashboardSections.tsx`, `App.tsx`, `AIChat.tsx`, `CmsSectionFormDialog.tsx`, `FilterPanel.tsx`, `ProductQuickView.tsx`, `QuoteItemDetailSheet.tsx`, `useQuoteInitialization.ts`, `useGlobalSearch.ts`, `ProductFormFullscreen.tsx`, `ProductTableView.tsx`, `FiltersPage.tsx`, `useMagicUpState.ts`, `useFavoriteLists.ts`, `orders/OrdersPage.tsx`, `PublicCollectionPage.tsx`, `useProductsLightweight.ts`, `useMockupGenerator.ts`, `SicoobInvitationsPage.tsx`, `KitSummary.tsx`, `magic-up-result-panel-keyboard.test.tsx`, `PriceFreshnessBadge.tsx`, `useQuotesDashboard.ts`, `GlobalSearchPaletteView.tsx`, `ExternalConnectionsSyncLogPanel.tsx`, `RecentAuditTable.tsx`, `filters-page-helpers.ts`, `MockupWizard.tsx`, `orders/OrderDetailPage.tsx`, `ProductEngravingSection.tsx`, `useSimulatorWizard.ts`, `GlobalRefreshFromDbButton.tsx`, `ImageUploadArea.tsx`, `SkipToContent.tsx`, `useWorkspaceNotifications.tsx`, `useBIDossierExport.ts`, `useVoiceAgent.ts`, `MainLayout.tsx`, `router-utils.ts`, `CompanySearchDropdown.tsx`, `ProductGallery.tsx`, `PromotionDialog.tsx`, `useQuoteFunnel.ts`, `card.tsx`, `SocialProof.tsx`, `ProductPersonalizationManager.tsx`, `VariantGridMatrix.tsx`, `QuoteKanbanBoard.tsx`, `VoiceSearchOverlay.tsx`, `StepSpecs.tsx`, `useCatalogState.ts`, `useDebounce.ts`, `useRetestCooldownSetting.ts`, `useUserManagement`, `useScrollLockFix.ts`, `VoiceOrb.tsx`, `RolePermissionsPage.tsx`, `ComparePage.tsx`, `AdminVerbasPage.tsx`, `useQuoteBuilderState.ts`, `InboundEventsPanel.tsx`, `McpAuditRow.tsx`, `FlowFilterPanel.tsx`, `MarketIntelligenceChart.tsx`, `FutureStockDialog.tsx`, `MockupHistoryPanel.tsx`, `ProposalSections.tsx`, `ProductDetail.tsx`, `AdminProductFormPage.tsx`, `NotificationDrawer.tsx`, `AdminAiUsagePage.tsx`, `QuoteViewPage.tsx`, `AppHealthDashboard.tsx`, `ConfigurationPanelV6.tsx`, `useColorEnrichment.ts`, `NotificationWebhooksPanel.tsx`, `StepUpAttemptsPanel.tsx`, `StockDashboard.tsx`, `useClientHealthScore.ts`, `CompareTableView.tsx`, `a11y/index.ts`, `SidebarReorganized.tsx`, `SystemStatusPage.tsx`, `useQuoteViewData.ts`, `QuoteConsolidationPanel.tsx`, `OffscreenLayoutCapture.tsx`, `toast.tsx`, `command.tsx`, `ProductRegistrationForm.tsx`, `PropostaComercialTailwind.tsx`, `DataSourceDebugTab.tsx`, `MockupLayoutButtons.tsx`, `MockupTemplatesMenu.tsx`, `sidebar.tsx`, `QuoteAutoSave.tsx`, `AuditEvidenceDashboard.tsx`, `PAWalletPage.tsx`, `form.tsx`, `ChatMessageList.tsx`, `useFilterPanelState.ts`, `ProductRiskDetail.tsx`, `FutureStockModal.tsx`, `VisualSearchButton.tsx`, `AutoTestJobStatusCard.tsx`, `useExpertChat.ts`, `MockupConfigPanel.tsx`, `TechniqueSLACard.tsx`, `QuantityAndResult.tsx`, `QuoteTemplateForm.tsx`, `SmartSearchInput.tsx`, `tabs.tsx`, `useFavorites.ts`, `useReplenishments.ts`, `CampaignsPage.tsx`, `pricing/simulator/index.ts`, `quotes/useQuotes.ts`, `BIAiCopilot.tsx`, `ProductCardImage.tsx`, `infra-banners-prod.test.tsx`, `useComparisonWeights.ts`, `AccessSecurityManager.tsx`, `DiscountManagementPanel.tsx`, `ProductSupplierSection.tsx`, `useSearchTelemetry.ts`, `CartUtilComponents.tsx`, `usePasswordBreachCheck.tsx`, `CollectionDetailPage.tsx`, `IntegrationsHealthCard.tsx`, `PrintAreasManager.tsx`, `DatabaseIntegrityCard.tsx`, `ClientCategoryRadar.tsx`, `CartHeaderButton.tsx`, `MockupProductSelector.tsx`, `QuantityPriceCalculator.tsx`, `ProductListItem.tsx`, `ModelosTab.tsx`, `ProductMatchPage.tsx`, `SellerCartsPage.tsx`, `useCatalogFiltering.ts`, `GlobalCommandBar.tsx`, `AreaCard.tsx`, `QuickAddToQuote.tsx`, `OnboardingTour.tsx`, `ZoneQuickNav.tsx`, `BlogPostFormDialog.tsx`, `SupplierFormDialog.tsx`, `TechniqueTable.tsx`, `RoleAuditLogPanel.tsx`, `VariantRow.tsx`, `InlinePriceCalculator.tsx`, `ref_utils`, `QuoteBuilderSummaryColumn.tsx`, `QuoteVersionCompare.tsx`, `CatalogContent.tsx`, `GeoBlockingManager.tsx`, `NotificationOmnichannelPanel.tsx`, `SmartSuggestions.tsx`, `QuoteBuilderPage.tsx`, `Header.tsx`, `QuotesConfigurableList.tsx`, `AdImageResult.tsx`, `PasskeyManager.tsx`, `PublicKitViewPage.tsx`, `ClientVsIndustryComparison.tsx`, `AdminCooperativasPage.tsx`, `PortfolioItemsTab.tsx`, `ErrorDetailsDialog.tsx`, `BackButton.tsx`, `PersonalizationConfig.tsx`, `chart.tsx`, `magic-up-onda5.test.tsx`, `scroll-area.tsx`, `ProductImageGallery.tsx`, `ProductPriceSimulator.tsx`, `KitTemplatesMetricsPage.tsx`, `useAutoSave.ts`, `PreflightPage.tsx`, `CategoriesManager.tsx`, `SidebarNavGroup.tsx`, `RlsAuditPanel.tsx`, `MicroInteractions.tsx`, `useFavoriteQuickAdd.ts`, `useMagicUpGeneration.ts`, `ProductKitComponentsSection.tsx`, `StockFilterToolbar.tsx`, `useRamoAtividadeFilho.ts`, `GestorConsolidatedOrdersPage.tsx`, `ProtectedRoute.tsx`, `proposalPdfReactGenerator.ts`, `useQuoteHistory.ts`, `ArtFileUpload.tsx`, `EnrichedOrdersTimeline.tsx`, `KitTemplatePreviewDialog.tsx`, `CrmDealDialog.tsx`, `ConnectionsIncidentStrip.tsx`, `ConnectionTestDetailsDialog.tsx`, `KeysValidationTab.tsx`, `SmokeTestChecklist.tsx`, `api.ts`, `ProductClassificationSection.tsx`, `ClientSeasonalityHeatmap.tsx`, `BridgeMetricsOverlay.tsx`, `PresetsBar.tsx`, `StockAlertsIndicator.tsx`, `ProposalProductTable.tsx`, `ActiveIpsList.tsx`, `AuthContext.tsx`, `PublicFavoriteListPage.tsx`, `ProductVariantsSection.tsx`, `SimuladorWizard.tsx`, `ExportFavoritesButton.tsx`, `ProductRankingSearch.tsx`, `KitIsometricPreview.tsx`, `KitComponentCard.tsx`, `RamoAtividadeGroupAccordion.tsx`, `useConnectionTester.ts`, `GlobalSearchIdleState.tsx`, `jspdf`, `ProductSparkline.tsx`, `CategoryCascadeSelector.tsx`, `Auth.tsx`, `Arquivos finais`, `@dnd-kit/sortable`, `IncidentTimeline72h.tsx`, `ProductFiltersBar.tsx`, `ProductVideoGallery.tsx`, `useProductVariants.ts`, `SupplierRiskPanel.tsx`, `PresentationMode.tsx`, `FloatingParticles.tsx`, `quote-url-prefill.ts`, `useMockupTechniques.ts`, `useSupplierFiscalData.ts`, `TechniqueSelector.tsx`, `MagicUpResultPanel.tsx`, `PdfGenerationDialog.tsx`, `useSecretsManager.ts`, `DraggableQuoteItems.tsx`, `telemetry-logs-connections-access.test.ts`, `OrderActionDialog.tsx`, `KitIdentityPicker.tsx`, `recharts`, `CardSourceDiagnostic.tsx`, `SeverityFilterContext.tsx`, `MaterialGroupTree.tsx`, `ExecutiveSummaryButton.tsx`, `BulkImportPanel.tsx`, `IPRestrictionManager.tsx`, `OrderIncidentsTab.tsx`, `OrderPaymentReceiptsCard.tsx`, `useCatalogRelationFilters.ts`, `CredentialsSourceIndicator.tsx`, `AdminExternalDbPage.tsx`, `OwnershipAuditAdminPage.tsx`, `TestDashboard.tsx`, `McpTab.tsx`, `MockupPromptManager.tsx`, `Lacunas apontadas e derrubadas na refutação`, `MeuPerfilPage.tsx`, `OrderInvoicesTab.tsx`, `AdminCadastrosPage.tsx`, `ColorGroupFilter.tsx`, `CategoryRanking.tsx`, `LogoPositionEditor.tsx`, `TechniqueColorConfigDialog.tsx`, `ProductList.tsx`, `OrderDeliveryDetailsCard.tsx`, `useKitBuilder.ts`, `useProductsByColor.ts`, `AdminTestSuitesPage.tsx`, `ForceGlobalLogoutDialog.tsx`, `route-no-error-element.test.tsx`, `QuoteSignaturePad.tsx`, `WorkflowCanvas.tsx`, `QuoteHistoryPanel.tsx`, `CartCompanyPickerDialog.tsx`, `Index.tsx`, `useClientCategoryAffinity.ts`, `SecretImpactTooltip.tsx`, `TestAllConnectionsButton.tsx`, `GroupAccordionItem.tsx`, `BridgeCallDetailDrawer.tsx`, `IndustryTrendingProducts.tsx`, `ExternalCategoryFilter.tsx`, `components/kit-builder/index.ts`, `SkeletonLoaders.tsx`, `MfaEnrollmentDialog.tsx`, `CooperativaCeilingCard.tsx`, `ClientsPage.tsx`, `useWebAuthn.ts`, `useCollections.ts`, `TechniqueTooltip.tsx`, `AdminEvidenciaAprovacaoPage.tsx`, `OrderIncidentsPanel.tsx`, `BridgeProductsPreviewPanel.tsx`, `CredentialCacheMetricsPanel.tsx`, `ExpectedKeysMatchPanel.tsx`, `AuditHistory.tsx`, `InlineColorGroupFilter.tsx`, `layout/index.ts`, `MaterialBadge.tsx`, `BudgetAuditCard.tsx`, `useAIRecommendations.ts`, `useGravacaoPriceV2.ts`, `useProductIntelligenceBadges.ts`, `useScheduledReports.ts`, `AuditEnterprisePage.tsx`, `BusinessIntelligencePage.tsx`, `DOC-51 — "Instalar App" leva a rota inexistente (`/instalar` → 404)`, `carousel.tsx`, `ProductMarketingSection.tsx`, `ImageGrid.tsx`, `HorizontalStepper.tsx`, `CategorySidebarPanel.tsx`, `OptimizedImage.tsx`, `TrendsForecastChart.tsx`, `MockupClientSelector.tsx`, `SalesHistoryChart.tsx`, `QuoteCommentsSection.tsx`, `OrganizationContext.tsx`, `useLivePricePreview.ts`, `useMaterialTypes.ts`, `OrderConsolidationPanel.tsx`, `useConnectionTester.test.tsx`, `RegressionGuardrailBanner.tsx`, `QuoteListCellRenderer.tsx`, `🆘 Plano de Recuperação de Desastres (DR)`, `usePhaseColors.ts`, `SearchWithSuggestions.tsx`, `useCategoriesTree.ts`, `AdminDataTable.tsx`, `BudgetCompetenceDialog.tsx`, `RotationHistoryDialog.tsx`, `useProductVideoGallery.ts`, `BreakerStatusCard.tsx`, `BridgeAlertsCard.tsx`, `ClientHealthHero.tsx`, `ErrorBoundary.tsx`, `BoxSelector.tsx`, `MagicUpFeedbackPanel.tsx`, `OrderCostCenterAllocation.tsx`, `QuoteRowQuickActions.tsx`, `use-toast.ts`, `useDiscountApproval.ts`, `useTechniqueRecommendations.ts`, `QARunDetailPage.tsx`, `useFiltersSelectionMode.ts`, `KitLibraryPage.tsx`, `PADashboardPage.tsx`, `SicoobInvitationAcceptPage.tsx`, `TrendsPage.tsx`, `main.tsx`, `CredentialsSourceFilterContext.tsx`, `FreightEstimator.tsx`, `NoveltyStatsCards.tsx`, `useProductImageGallery.ts`, `ExportCollectionButton.tsx`, `CredentialsChangedBanner.tsx`, `useProductsManager.ts`, `FullScopeGrantsPanel.tsx`, `RoleMigrationPanel.tsx`, `CouponManager.tsx`, `ResolveProductsSelectComparisonCard.tsx`, `PasswordStrengthIndicator.tsx`, `KitConflictAlerts.tsx`, `SmartRecommendations.tsx`, `RamoAtividadeBadge.tsx`, `OrderAddItemDialog.tsx`, `useCatalogMarketing.ts`, `TrendsCharts.tsx`, `usePlatformFailureAlert.ts`, `LogoPreviewCanvas.tsx`, `AdminPerformancePage.tsx`, `FE-093 — Componentes de pedido órfãos`, `DevRoute.tsx`, `FavoritesPage.tsx`, `ImportExportManager.tsx`, `EnhancedErrorBoundary.tsx`, `ProductTagsSection.tsx`, `RetestButton.tsx`, `EdgeFunctionLogsPanel.tsx`, `ClientComparator.tsx`, `ClientOverview360.tsx`, `BulkAddToCartModal.tsx`, `AIComparisonAdvisor.tsx`, `PageTransition.tsx`, `IntelligenceFilterBar.tsx`, `SalesOverviewChart.tsx`, `ProductQuickActions.tsx`, `QuoteNextActionBanner.tsx`, `PushNotificationSettings.tsx`, `OrderLogisticsTab.tsx`, `SettlementAuditCard.tsx`, `useSmartNavigation.ts`, `useSparklineSales.tsx`, `ResetPassword.tsx`, `StorePage.tsx`, `BulkImportDialog.tsx`, `useVariantStock.ts`, `ProductsManager.tsx`, `WebhookPlaygroundPanel.tsx`, `TemplateSelector.tsx`, `OrderStatsBar.tsx`, `PackagingModal.tsx`, `dropdown-menu.tsx`, `ProductVariantSelector.tsx`, `SupplierSelect.tsx`, `AuthIntegrityCard.tsx`, `AuthEntry.tsx`, `FieldSourceDrillDownDialog.tsx`, `LastSyncRunPanel.tsx`, `SecretsManagerHealthPanel.tsx`, `useSeverityChangeNotifier.ts`, `useCustomizationPrice.ts`, `SortableCartItem.tsx`, `SortableProductItem.tsx`, `ProductLinkRenderer.tsx`, `StockAlertDialogs.tsx`, `MagicUpVariationComparator.tsx`, `GeneratingOverlay.tsx`, `CustomizationOptions.tsx`, `OrderFulfillmentManager.tsx`, `VideoGrid.tsx`, `ReorderCatalogValidityBanner.tsx`, `useConnectionsOverviewFilters.ts`, `useProductsByCategory.ts`, `AdminRoute.tsx`, `AdminLoginAttemptsPage.tsx`, `useOptimizationQueue.ts`, `useRBAC.tsx`, `ProductSearch.tsx`, `SellerDiscountLimitsAdminPage.tsx`, `VariantForm.tsx`, `AccessManagement.tsx`, `useTechniquePricingOptions.ts`, `OrderCommentsTab.tsx`, `PriceSparkline.tsx`, `StorefrontDemoPage.tsx`, `useKitBuilderQuote.ts`, `alert-dialog.tsx`, `ProductRamosSection.tsx`, `MarketIntelligenceInsightsCard.tsx`, `KeyboardShortcuts.tsx`, `ProductHoverPreview.tsx`, `lucide-react`, `useSeasonalPeakNotifications.ts`, `useVoiceSearchAction.ts`, `useErrorHandler.ts`, `useGlobalShortcuts.ts`, `RelatedProducts.tsx`, `visibility-scope.ts`, `ExternalDatabaseTest.tsx`, `useKitAutoSave.test.tsx`, `OrderDestinationDistributionCard.tsx`, `KitPresentablePreview.tsx`, `useStockChartData.ts`, `SicoobApprovalReconciliationPage.tsx`, `useTelemetryData.ts`, `select.tsx`, `drawer.tsx`, `EmptySearchState.tsx`, `QuoteTemplatesPage.tsx`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `SecurityAnalytics.tsx`, `ProductPreviewPanel.tsx`, `useComparisonSync.ts`, `FavoritesTrashView.tsx`, `SizeFilter.tsx`, `useKitShare.ts`, `KitPersonalizationPreview.tsx`, `SingleVariantPicker.tsx`, `QuoteProductColorSelector.tsx`, `TwoFactorSetup.tsx`, `pagination.tsx`, `table.tsx`, `useContextualSuggestions.ts`, `MobileProductActions.tsx`, `LogoColorAnalyzer.tsx`, `SortableColumnWrapper.tsx`, `useCopilotQuote.ts`, `GoogleLoginButton.tsx`, `DevChallengeContext.tsx`, `IdentitySuggestionButton.tsx`, `DevAccessAuditAlert.tsx`, `useLogoProcessing.ts`, `ConfirmDialog.tsx`, `QuickListPicker.tsx`, `ProductDimensions.tsx`, `PriceFreshnessThresholdEditor.tsx`, `ReplenishmentStatsCards.tsx`, `OrderPilotApprovalsTab.tsx`, `PilotApprovalPanel.tsx`, `useKitWizardShortcuts.ts`, `KitBuilderHeader.tsx`, `useComparisonScore.ts`, `PlatformFailureCards.tsx`, `SecretField.test.tsx`, `GestorCompras.metrics.test.tsx`, `useFavoritesUrlIntent.ts`, `OrganizationSwitcher.tsx`, `Garimpo dos arquivos apagados pela PR #1246`, `ColdVsWarmCrmCard.tsx`, `AppLogsTable.tsx`, `useRoleMigration.ts`, `ProductsContext.tsx`, `useDeviceDetection.ts`, `ref_components`, `RiskTooltip.tsx`, `BrandArtworkQueuePage.tsx`, `QuoteBuilderSummaryColumn.staleReactivity.test.tsx`, `useMarketIntelligenceMacro.order.test.tsx`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
+- **Why does `vitest` connect `ref_lib` to `react`, `ref_integrations`, `ref_node_fs`, `structured-logger.ts`, `render-hook-providers.tsx`, `ref_pages`, `react-router-dom`, `framer-motion`, `privileged-client-data-guards.test.ts`, `credentials.ts`, `ref_node_assert`, `ref_node_child_process`, `external-db-bridge/index.ts`, `_contracts.ts`, `Validação do plano — sessão 2026-09-14`, `request-id.ts`, `suppliers-from-singu.test.ts`, `validate.ts`, `telemetry-logs-connections-access.test.ts`, `crmDealsService.test.ts`, `Onda 3 — Integridade de dados e regras de negócio`, `ref_node_crypto`, `cli.mjs`, `handler.ts`, `webhook-dispatcher/index.ts`, `sicoob-reorder/index.ts`, `ProductLinkRenderer.tsx`, `ref_node_url`, `crm-db-bridge/index.ts`, `notification-template-render.ts`, `plano-melhorias.mjs`, `sicoob-document-ingest/index.ts`, `ref_stores`, `package.json`, `help-center-shortcuts.test.ts`, `StockFilterToolbar.test.tsx`, `bi-share-dossier/index.ts`, `push-subscription.test.ts`, `OrderService`, `e2e-feature-summary.mjs`, `reduced-app-navigation.test.tsx`, `useClientSeasonality.test.tsx`, `builder`, `rotina.mjs`, `Auditoria de cobertura — Smoke E2E`, `autofix/run.mjs`, `route-no-error-element.test.tsx`, `ref_types`, `check-edge-authorization.mjs`, `sentry.ts`, `parseAiResponse.ts`, `edge-contracts.ts`, `commercial-intelligence.test.ts`, `graphify-local.mjs`, `useWebAuthn.ts`, `@playwright/test`, `Justificativa de cada PR`, `cleanup-client.ts`, `magic-up-result-panel-keyboard.test.tsx`, `useReplenishments.test.ts`, `check-realtime-coverage.mjs`, `github-fix-config.test.ts`, `rls-seller-policies.spec.ts`, `send-scheduled-reports/index.ts`, `load-test.mjs`, `hub-notificacoes-edge.test.ts`, `QuoteService.ts`, `public-endpoint-guard.ts`, `useUserManagement`, `process-queue/index.ts`, `AdminVerbasPage.tsx`, `trends-queries.ts`, `search-analytics-reconciliation.test.ts`, `check-seller-scope.mjs`, `useWizardPricing.recalculo.test.tsx`, `contract-envelope.ts`, `check-smoke-tags.mjs`, `lucide-react`, `Cada descarte derrubado, por extenso`, `useConnectionTester.test.tsx`, `SidebarReorganized.tsx`, `useKitAutoSave.test.tsx`, `DOC-58 — Configuração global de locale e fuso (pt-BR / America/Sao_Paulo)`, `check-migration-immutability.test.ts`, `confirma.cjs`, `KitComposition.test.tsx`, `monthly-health-report/index.ts`, `useQuoteAccessLog.test.ts`, `expert-chat-message-schema.test.ts`, `gerar-manifesto-ambientes.mjs`, `log-login-attempt/index.ts`, `columns`, `useWorkspaceNotifications-unread-count.test.tsx`, `check-edge-published-source.mjs`, `infra-banners-prod.test.tsx`, `validations/index.ts`, `InvitationEventsTimeline.test.tsx`, `campaignService.quotes.test.ts`, `sicoobBudgetService.test.ts`, `dr-claims.lib.mjs`, `auth.setup.ts`, `ref_utils`, `useGlobalSearch-expanded-search.test.ts`, `setup-ref-warning-capture.ts`, `crm-nativo.test.ts`, `useTechniquePricing.test.ts`, `supabase-mock.ts`, `check-edge-allowlist-coverage.mjs`, `magic-up-onda5.test.tsx`, `check-npm-audit.mjs`, `db-performance-audit.mjs`, `migration-health-check.test.ts`, `assistant-context.test.ts`, `products`, `proposalPdfReactGenerator.ts`, `ref_constants`, `rerank.ts`, `PriceFreshnessBadge.colorAndIcon.test.tsx`, `PriceFreshnessBadge.thresholdHosts.test.tsx`, `tests/p0/_mocks.ts`, `app-router-parity.test.tsx`, `SecretField.test.tsx`, `useLoginAttempts.test.ts`, `component-media-api.test.ts`, `AuthContext.tsx`, `GestorCompras.metrics.test.tsx`, `KitIsometricPreview.tsx`, `pagination.ts`, `scheduled-edge-deploy-parity.test.ts`, `mfa-enrollment-sem-redirect.test.tsx`, `ref_components`, `QuoteBuilderSummaryColumn.staleReactivity.test.tsx`, `useMarketIntelligenceMacro.order.test.tsx`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
+- **Why does `Verificação esperada de cada item do backlog` connect `structured-logger.ts` to `error`, `CR-13 — Consulta sem limite, sem índice e em laço`, `ref_integrations`, `graphify-local.mjs`, `Onda 2 — Fluxos principais quebrados`, `date-fns`, `main`, `react-router-dom`, `ImportExportManager.tsx`, `.src`, `credentials.ts`, `ref_npm_supabase`, `useProductsLightweight.ts`, `request-id.ts`, `OrderActionDialog.tsx`, `Onda 3 — Integridade de dados e regras de negócio`, `ProtectedRoute.tsx`, `sicoob-reorder/index.ts`, `CR-14 — Erro técnico vazando para a tela e estado de carregamento ausente`, `webhook-dispatcher/index.ts`, `useClientsPortfolioKpis.ts`, `useVoiceAgent.ts`, `ProductCardImage.tsx`, `success`, `OrdersKanbanPage.tsx`, `sicoob/orders.ts`, `sicoob-document-ingest/index.ts`, `pagination.tsx`, `AdminRoute.tsx`, `role-policy.ts`, `maintenance/lib.mjs`, `useTechniquePricingOptions.ts`, `public-endpoint-guard.ts`, `AuthContext.tsx`, `orderService.ts`, `trends-queries.ts`, `e2e-feature-summary.mjs`, `contract-envelope.ts`, `Garimpo dos arquivos apagados pela PR #1246`, `check-eslint-baseline.mjs`, `authenticated`, `products-detail.ts`, `check-edge-authorization.mjs`, `sentry.ts`, `restricted-routes.ts`, `route-matrix.ts`, `automation.mjs`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `$schema` to the rest of the system?**
-  _16134 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _16217 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ref_lib` be split into smaller, more focused modules?**
-  _Cohesion score 0.003077966598837742 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0033177663811133715 - nodes in this community are weakly interconnected._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.01144990275425058 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.006882925134618725 - nodes in this community are weakly interconnected._
 - **Should `schema-baseline.sql` be split into smaller, more focused modules?**
   _Cohesion score 0.005484834197705485 - nodes in this community are weakly interconnected._
