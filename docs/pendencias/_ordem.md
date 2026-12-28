@@ -500,13 +500,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
 | 495 | ADM-25 | P3 | RESOLVIDA | `connection-test-runner.ts:414,416` le N8N_BASE_URL/N8N_API_KEY do banco e `pingN8n()` chama /healthz com X-N8N-API-KEY; disparo por evento fica para quando houver demanda |
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
-| 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
-| 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
+| 497 | ADM-29 | P3 | RESOLVIDA | Sem executor de otimização no projeto, `runOne` marca `skipped` com `reason: no_executor` em vez de fechar item como `done` |
+| 499 | ADM-31 | P3 | RESOLVIDA | `ai_workflows` com RLS (migration 20261207010000), `useWorkflowPersistence`, `AiWorkflowRunner` e edge `ai-workflow-step` |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | RESOLVIDA | Recomendações por ramo: `AdminRecomendacoesRamoPage` roteada em `/admin/recomendacoes-ramo` (App.tsx:145), `EmpiricalRecommendations.tsx` no consumo, hooks de leitura e mutacao e 2 migrations |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
-| 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
+| 509 | ADM-41 | P3 | RESOLVIDA | `useSmartAlerts` consulta `sicoob_orders`+`admin_settings` e `SmartAlertsWidget` está montado no dashboard (CustomizableDashboard.tsx:26,69) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
 | 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
