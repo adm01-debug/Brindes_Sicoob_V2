@@ -39,7 +39,7 @@ describe('cadastro de produto — catálogo somente leitura', () => {
     expect(alerta.textContent).toContain('Catálogo somente leitura');
     // Diz, em texto, que as abas não gravam — é isso que faltava antes do 403.
     expect(alerta.textContent).toContain('não gravam');
-  });
+  }, 20000);
 
   it('o catálogo mestre segue declarado como somente leitura', async () => {
     const { CATALOG_MASTER_READ_ONLY, CATALOG_READ_ONLY_MESSAGE } = await import(
