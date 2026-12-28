@@ -112,6 +112,11 @@ export const requiredFunctions = [
   'bi-share-dossier',
   'categories-api',
   'cnpj-lookup',
+  // EDG-26: cron `cleanup-notifications` (23 3 * * 0, migration
+  // 20261218240000_var102:83) chama esta edge via dispatch_internal_edge.
+  // Ficou fora da allowlist e o net.http_post recebia 404 toda semana sem
+  // o job falhar — expurgo nunca rodou.
+  'cleanup-notifications',
   'collections-public-react',
   'commemorative-dates',
   'comparisons-public-react',
