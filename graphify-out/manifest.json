@@ -1500,9 +1500,9 @@
     "semantic_hash": ""
   },
   "scripts/check-critical-test-skip-budget.mjs": {
-    "mtime": 1798240595.396311,
-    "seen": 1798251169.441923,
-    "ast_hash": "69c95f24bb8a94c0255055e105af1e99",
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.417091,
+    "ast_hash": "c80f24cde996f7ea7b7fd2bac939ad63",
     "semantic_hash": ""
   },
   "scripts/check-edge-authorization.mjs": {
@@ -1656,9 +1656,9 @@
     "semantic_hash": ""
   },
   "scripts/ci/escopo-codigo.mjs": {
-    "mtime": 1798240595.3979244,
-    "seen": 1798251169.4419522,
-    "ast_hash": "d3dc323aead775a9843ad3590eb990eb",
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.4174883,
+    "ast_hash": "7ac7ae44f716dd623c6fe021c9133b8c",
     "semantic_hash": ""
   },
   "scripts/ci/verify-supabase-functions-published.d.mts": {
@@ -1704,9 +1704,9 @@
     "semantic_hash": ""
   },
   "scripts/db/.check-runtime-refs-allowlist.json": {
-    "mtime": 1798240595.3979244,
-    "seen": 1798251169.44196,
-    "ast_hash": "afb1777823f76d5033fcc0058d9e76ac",
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4175944,
+    "ast_hash": "1becaf5721c194e6db34c5c50abbceb5",
     "semantic_hash": ""
   },
   "scripts/db/.inventory-cache.json": {
@@ -1752,9 +1752,9 @@
     "semantic_hash": ""
   },
   "scripts/db/check-runtime-refs.mjs": {
-    "mtime": 1798240595.3983345,
-    "seen": 1798251169.441968,
-    "ast_hash": "7aa1eefeb9c5754e0b38ba2bcc4df0cf",
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4177527,
+    "ast_hash": "be69a1be40f0fdf8c1c41af1d6721ab3",
     "semantic_hash": ""
   },
   "scripts/db/classify-migration-backlog.mjs": {
@@ -3678,9 +3678,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/products/ProductFormFullscreen.tsx": {
-    "mtime": 1798240595.4180872,
-    "seen": 1798251169.44227,
-    "ast_hash": "2cffde0f011a28a7d515e01dabc45a90",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.423889,
+    "ast_hash": "632eaa645cf6a3dfb7881e9c94f4a93b",
     "semantic_hash": ""
   },
   "src/components/admin/products/ProductFormHelpers.tsx": {
@@ -3768,9 +3768,9 @@
     "semantic_hash": ""
   },
   "src/components/admin/products/hooks/useProductFormDraft.ts": {
-    "mtime": 1798240595.4180872,
-    "seen": 1798251169.4422817,
-    "ast_hash": "9d46f725d1c615a1e38676b1f34459b9",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4241734,
+    "ast_hash": "130beffc4d0ee86a62333ad53d8b643c",
     "semantic_hash": ""
   },
   "src/components/admin/products/hooks/useSkuValidation.ts": {
@@ -4644,9 +4644,9 @@
     "semantic_hash": ""
   },
   "src/components/ai/AIRecommendationsPanel.tsx": {
-    "mtime": 1798240595.4251022,
-    "seen": 1798251169.4424515,
-    "ast_hash": "6f5f3379a894be83c534034c8ff4f2e2",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4272783,
+    "ast_hash": "f7891cc46fbb71dc4b47d8a1cf491d39",
     "semantic_hash": ""
   },
   "src/components/ai/index.ts": {
@@ -7164,9 +7164,9 @@
     "semantic_hash": ""
   },
   "src/components/orders/OrderHistoryTimeline.tsx": {
-    "mtime": 1798240595.4408257,
-    "seen": 1798251169.4428065,
-    "ast_hash": "996afcc4f185a2fb2f723a1ef85c62cf",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.435406,
+    "ast_hash": "a991ae1509d7169415b7d2d76251c25c",
     "semantic_hash": ""
   },
   "src/components/orders/OrderInvoicesManager.tsx": {
@@ -7632,9 +7632,9 @@
     "semantic_hash": ""
   },
   "src/components/products/PriceFreshnessThresholdEditor.tsx": {
-    "mtime": 1798240595.4435756,
-    "seen": 1798251169.4429002,
-    "ast_hash": "86e636a3db34e97bbd2826740e4fc5ba",
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4369779,
+    "ast_hash": "371a4a45c2f55409b612a4857a984217",
     "semantic_hash": ""
   },
   "src/components/products/PriceHistoryChart.tsx": {
@@ -7824,9 +7824,9 @@
     "semantic_hash": ""
   },
   "src/components/products/SmartRecommendations.tsx": {
-    "mtime": 1798240595.4435756,
-    "seen": 1798251169.4429314,
-    "ast_hash": "7564f6fd4ad64e17760c5f647be15a4c",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.437942,
+    "ast_hash": "7d10e30b2cca0638721ab6d8c0c32a95",
     "semantic_hash": ""
   },
   "src/components/products/StatsPopover.tsx": {
@@ -8094,9 +8094,9 @@
     "semantic_hash": ""
   },
   "src/components/quotes/QuoteAIRecommendationsDialog.tsx": {
-    "mtime": 1798240595.4468405,
-    "seen": 1798251169.4429688,
-    "ast_hash": "97c452873b6946baf446e603545deead",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4388707,
+    "ast_hash": "83a39ec663d4ef43ad1315a163b456f3",
     "semantic_hash": ""
   },
   "src/components/quotes/QuoteAccessLogCard.tsx": {
@@ -8406,9 +8406,9 @@
     "semantic_hash": ""
   },
   "src/components/quotes/ReorderCatalogValidityBanner.tsx": {
-    "mtime": 1798240595.4468405,
-    "seen": 1798251169.443013,
-    "ast_hash": "d800c707de880f52331f8515558c070c",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.439734,
+    "ast_hash": "0b2f1c7b6091e2d20516176e3d8d3c9a",
     "semantic_hash": ""
   },
   "src/components/quotes/SalesCoachCard.tsx": {
@@ -8970,9 +8970,9 @@
     "semantic_hash": ""
   },
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": {
-    "mtime": 1798240595.4525347,
-    "seen": 1798251169.4430885,
-    "ast_hash": "e2718089484ffe0c7847508d4439bef8",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4418607,
+    "ast_hash": "99d8d4349714345ca12b30dd889fb579",
     "semantic_hash": ""
   },
   "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx": {
@@ -9984,9 +9984,9 @@
     "semantic_hash": ""
   },
   "src/hooks/quote/useQuoteProductSearch.ts": {
-    "mtime": 1798240595.4582994,
-    "seen": 1798251169.4432437,
-    "ast_hash": "f1084984a2da94f66a55ccb05f637709",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4448571,
+    "ast_hash": "e951c1f7ae0fbe9152d043ea7b56bf89",
     "semantic_hash": ""
   },
   "src/hooks/quote/useQuoteUrlPrefill.ts": {
@@ -10278,9 +10278,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useAIRecommendations.ts": {
-    "mtime": 1798240595.4595766,
-    "seen": 1798251169.4432857,
-    "ast_hash": "17cf4f8e5532ea9eae4de51088362de2",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4459233,
+    "ast_hash": "f5bad57f2a69f1670b7e73ce93032fc8",
     "semantic_hash": ""
   },
   "src/hooks/useAccessSecurity.ts": {
@@ -10338,9 +10338,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useBulkImportFile.ts": {
-    "mtime": 1798240595.4595766,
-    "seen": 1798251169.4432945,
-    "ast_hash": "60e2547b79d98ff228d2be5ed90f9592",
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4460669,
+    "ast_hash": "c9fe65438ab38921cd1999b3356aec73",
     "semantic_hash": ""
   },
   "src/hooks/useBulkSelection.ts": {
@@ -11088,9 +11088,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useProductFreshnessOverride.ts": {
-    "mtime": 1798240595.4603808,
-    "seen": 1798251169.4434094,
-    "ast_hash": "7e9815de0a244b75c7f9a0ce867f528c",
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.448044,
+    "ast_hash": "363f93ddf9b02f8f8c846df1dd1e03b9",
     "semantic_hash": ""
   },
   "src/hooks/useProductFuzzySearch.ts": {
@@ -11142,9 +11142,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useProductRegistrationImport.ts": {
-    "mtime": 1798240595.4603808,
-    "seen": 1798251169.4434168,
-    "ast_hash": "a71d2c8ecad9a9062be90d8951a8cf98",
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.448169,
+    "ast_hash": "c722bbaa58c911c2db6300f587a5ba14",
     "semantic_hash": ""
   },
   "src/hooks/useProductSeoAI.ts": {
@@ -11226,9 +11226,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useQuoteBuilderState.ts": {
-    "mtime": 1798240595.4603808,
-    "seen": 1798251169.443428,
-    "ast_hash": "a48b8e8ab0456e3b9728159eb354ac4b",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4483788,
+    "ast_hash": "fa82065037c578d848ef6b2b0bd16ed6",
     "semantic_hash": ""
   },
   "src/hooks/useQuoteComments.ts": {
@@ -12042,9 +12042,9 @@
     "semantic_hash": ""
   },
   "src/lib/external-db/product-types.ts": {
-    "mtime": 1798240595.470267,
-    "seen": 1798251169.443549,
-    "ast_hash": "b6ffd80885f28b8f4c0cfc4793bd2bbe",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4508088,
+    "ast_hash": "cbcc46f652dff05d0ad6df5c287175ba",
     "semantic_hash": ""
   },
   "src/lib/external-db/products-detail.ts": {
@@ -13194,9 +13194,9 @@
     "semantic_hash": ""
   },
   "src/pages/QuoteBuilderPage.tsx": {
-    "mtime": 1798240595.475347,
-    "seen": 1798251169.4442496,
-    "ast_hash": "4c85ead92ce77184e458b0fc6c689a23",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.455317,
+    "ast_hash": "fda9326715e5a0baafed13b96a3d0612",
     "semantic_hash": ""
   },
   "src/pages/QuoteTemplatesPage.tsx": {
@@ -13422,9 +13422,9 @@
     "semantic_hash": ""
   },
   "src/pages/admin/AdminProductFormPage.tsx": {
-    "mtime": 1798240595.4794822,
-    "seen": 1798251169.4442918,
-    "ast_hash": "a2120bb1b6a8fa16dc584257aba034ac",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.455938,
+    "ast_hash": "67cc1422bd5ed0f2457077892b28d882",
     "semantic_hash": ""
   },
   "src/pages/admin/AdminPromoverUsuarioPage.tsx": {
@@ -14034,9 +14034,9 @@
     "semantic_hash": ""
   },
   "src/pages/sicoob/GestorDashboardPage.tsx": {
-    "mtime": 1798240595.485111,
-    "seen": 1798251169.4444122,
-    "ast_hash": "730138e3179da5bd8e9fa4358ad5b683",
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4589,
+    "ast_hash": "164e123907d1d79176d614e0c98cb3be",
     "semantic_hash": ""
   },
   "src/pages/sicoob/GestorDelegationsPage.tsx": {
@@ -14118,9 +14118,9 @@
     "semantic_hash": ""
   },
   "src/pages/sicoob/orders/OrderDetailPage.tsx": {
-    "mtime": 1798240595.4863749,
-    "seen": 1798251169.4444306,
-    "ast_hash": "472ccc2a895d17641838ce57cbc304d5",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.459306,
+    "ast_hash": "0727d01bdb6611102aeb66f4963f37ce",
     "semantic_hash": ""
   },
   "src/pages/sicoob/orders/OrdersKanbanPage.tsx": {
@@ -14340,9 +14340,9 @@
     "semantic_hash": ""
   },
   "src/services/quotes/quoteVersionService.ts": {
-    "mtime": 1798240595.4881053,
-    "seen": 1798251169.4444678,
-    "ast_hash": "7aae9bd169653fbd937fac41c50bec5f",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4600646,
+    "ast_hash": "bfa863ada6d20f4c80e9d6e97e116497",
     "semantic_hash": ""
   },
   "src/services/ramoAtividadeService.ts": {
@@ -14412,9 +14412,9 @@
     "semantic_hash": ""
   },
   "src/services/sicoob/fulfillmentService.ts": {
-    "mtime": 1798240595.4883766,
-    "seen": 1798251169.4444795,
-    "ast_hash": "ead877fb5cc8bdb135d867979927e919",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4603183,
+    "ast_hash": "bd58d80e34ad958d195282cb6bd5515d",
     "semantic_hash": ""
   },
   "src/services/sicoob/invitationEventsService.ts": {
@@ -14448,9 +14448,9 @@
     "semantic_hash": ""
   },
   "src/services/sicoob/orderService.ts": {
-    "mtime": 1798240595.4883766,
-    "seen": 1798251169.444486,
-    "ast_hash": "60ddabb010fef133f93c6dba745bd830",
+    "mtime": 1798383045.8294966,
+    "seen": 1798383141.460483,
+    "ast_hash": "25bd02fdf1ee603fe5d75c2a52b52805",
     "semantic_hash": ""
   },
   "src/services/sicoob/paBudgetCloseService.ts": {
@@ -14868,9 +14868,9 @@
     "semantic_hash": ""
   },
   "src/utils/sicoob/orderDossierExport.ts": {
-    "mtime": 1798240595.490293,
-    "seen": 1798251169.4445693,
-    "ast_hash": "d282b66ff06df01e74df2f1e72780c7d",
+    "mtime": 1798383045.8294966,
+    "seen": 1798383141.4620295,
+    "ast_hash": "bd23a45a2f1fd0d8abf45676936e86ee",
     "semantic_hash": ""
   },
   "src/utils/sicoob/orderFinancials.ts": {
@@ -16086,9 +16086,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/quote-price-attestation/contract.ts": {
-    "mtime": 1798240595.5000417,
-    "seen": 1798251169.4448078,
-    "ast_hash": "6f02460d9c87018adabd919fb0b60af6",
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4674332,
+    "ast_hash": "6cc803a7b3b7197fd441136f1a087ccd",
     "semantic_hash": ""
   },
   "supabase/functions/quote-price-attestation/handler.ts": {
@@ -16368,9 +16368,9 @@
     "semantic_hash": ""
   },
   "supabase/functions/sicoob-reorder/index.ts": {
-    "mtime": 1798246936.1197844,
-    "seen": 1798251169.4448888,
-    "ast_hash": "e002f59f01aa87bfc4ad5bb001ada2d4",
+    "mtime": 1798383045.8294966,
+    "seen": 1798383141.4686177,
+    "ast_hash": "7c674e76d989dba175d6c72ee3b6a21c",
     "semantic_hash": ""
   },
   "supabase/functions/sicoob-seed-debug/index.ts": {
@@ -21390,9 +21390,9 @@
     "semantic_hash": ""
   },
   "tests/components/PriceFreshnessAdminEntry.test.tsx": {
-    "mtime": 1798240595.5339606,
-    "seen": 1798251169.4459374,
-    "ast_hash": "e91bb93f5975e7b2a8165419bd2e71ab",
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4874096,
+    "ast_hash": "d6138acdc18f47fca30d8c048b74811a",
     "semantic_hash": ""
   },
   "tests/components/PriceFreshnessBadge.a11y.test.tsx": {
@@ -21636,9 +21636,9 @@
     "semantic_hash": ""
   },
   "tests/components/admin/ProductFormFullscreen.readonly.test.tsx": {
-    "mtime": 1798240595.5362477,
-    "seen": 1798251169.4459813,
-    "ast_hash": "fcd3f4fb7124789efd4b958afe433cdf",
+    "mtime": 1798383045.8294966,
+    "seen": 1798383141.4882555,
+    "ast_hash": "86c70e0b29d53cd995d13f6aa18ce1e4",
     "semantic_hash": ""
   },
   "tests/components/admin/ProductsManager.test.tsx": {
@@ -22422,9 +22422,9 @@
     "semantic_hash": ""
   },
   "tests/components/quotes/AIRecommendationsPanel.test.tsx": {
-    "mtime": 1798240595.541215,
-    "seen": 1798251169.4461315,
-    "ast_hash": "5779a7c38792c744a560ff9446a3e38e",
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4916182,
+    "ast_hash": "4367ff37f9ad02ebc9e3a0c83cc2ae7e",
     "semantic_hash": ""
   },
   "tests/components/quotes/CompanyContactSelector.test.tsx": {
@@ -22524,9 +22524,9 @@
     "semantic_hash": ""
   },
   "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx": {
-    "mtime": 1798240595.5416024,
-    "seen": 1798251169.4461517,
-    "ast_hash": "d72842e65cfd233b75ce0ecc21a84732",
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4919732,
+    "ast_hash": "248b1790613c5bc65478940d706e98cb",
     "semantic_hash": ""
   },
   "tests/components/render-helpers.tsx": {
@@ -22650,9 +22650,9 @@
     "semantic_hash": ""
   },
   "tests/components/sicoob/OrderOperationalTabs.test.tsx": {
-    "mtime": 1798240595.5425882,
-    "seen": 1798251169.446172,
-    "ast_hash": "11c10acd59fd42dc8d8bd72ddb75b7e5",
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4926095,
+    "ast_hash": "bfa839f833d67397962953e0e0f9323a",
     "semantic_hash": ""
   },
   "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx": {
@@ -23034,9 +23034,9 @@
     "semantic_hash": ""
   },
   "tests/edge-functions/quote-price-attestation.test.ts": {
-    "mtime": 1798240595.5439696,
-    "seen": 1798251169.4462452,
-    "ast_hash": "c5cd23459d3a6adf91e59e0999702308",
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4941645,
+    "ast_hash": "30488d4c1cff43d179bd5d418e3c3932",
     "semantic_hash": ""
   },
   "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts": {
@@ -23454,9 +23454,9 @@
     "semantic_hash": ""
   },
   "tests/hooks/useAIRecommendations.test.ts": {
-    "mtime": 1798240595.5470128,
-    "seen": 1798251169.446321,
-    "ast_hash": "1b3bdfeac91babdd7dfc12014a670c4a",
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4958444,
+    "ast_hash": "6e8b348d80bf33964c66ecd063160049",
     "semantic_hash": ""
   },
   "tests/hooks/useAccessSecurity.test.ts": {
@@ -24942,9 +24942,9 @@
     "semantic_hash": ""
   },
   "tests/lib/product-types.test.ts": {
-    "mtime": 1798240595.5544882,
-    "seen": 1798251169.4466417,
-    "ast_hash": "5c8b80723d69ec4530a748bd412b2237",
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.5022228,
+    "ast_hash": "b6e827ae57d454a45cb839831f43dfc7",
     "semantic_hash": ""
   },
   "tests/lib/purchasing-sla.test.ts": {
@@ -26736,9 +26736,9 @@
     "semantic_hash": ""
   },
   "tests/services/quoteVersionService.test.ts": {
-    "mtime": 1798240595.565119,
-    "seen": 1798251169.447002,
-    "ast_hash": "2520965cd23f88bce670b6c4e277bddb",
+    "mtime": 1798383045.8319967,
+    "seen": 1798383141.5095534,
+    "ast_hash": "424b7622bf6804e0b7a7ae5a47e58c34",
     "semantic_hash": ""
   },
   "tests/services/sales-goal-progress.test.ts": {
@@ -26802,9 +26802,9 @@
     "semantic_hash": ""
   },
   "tests/services/sicoobFulfillmentService.test.ts": {
-    "mtime": 1798240595.5654955,
-    "seen": 1798251169.4470131,
-    "ast_hash": "aa8b19cc7f3cd1c3920e58c9307d6f68",
+    "mtime": 1798383045.832324,
+    "seen": 1798383141.50986,
+    "ast_hash": "b77dc15920d2f1b832403e1efac630ed",
     "semantic_hash": ""
   },
   "tests/services/sicoobLogisticsReportService.test.ts": {
@@ -27372,9 +27372,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/automation-local.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471302,
-    "ast_hash": "7c6fa049f65a7f4e60b1e1a773dce65e",
+    "mtime": 1798378757.7216833,
+    "seen": 1798383141.5120215,
+    "ast_hash": "31cb8d23085efd9e95370e88677329fd",
     "semantic_hash": ""
   },
   ".github/workflows/branch-protection-sentinel.yml": {
@@ -27384,21 +27384,21 @@
     "semantic_hash": ""
   },
   ".github/workflows/bundle-check.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.447132,
-    "ast_hash": "3e8a4fc2be7550080ec50d06854292f6",
+    "mtime": 1798378757.7216833,
+    "seen": 1798383141.5120444,
+    "ast_hash": "1fd179fdd52a29da022474426698827d",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471338,
-    "ast_hash": "dc65f1dc2901bc1c44c0d8cc4c7c8f53",
+    "mtime": 1798378757.7230432,
+    "seen": 1798383141.5120473,
+    "ast_hash": "d9f0a34549bc69ca0f6802a5e8107c04",
     "semantic_hash": ""
   },
   ".github/workflows/codeql.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471352,
-    "ast_hash": "d304fd997f35527d61b2b5f6e053da58",
+    "mtime": 1798376865.09005,
+    "seen": 1798383141.51205,
+    "ast_hash": "c2977024bf8d5a28ec7d81d363440705",
     "semantic_hash": ""
   },
   ".github/workflows/contexto.yml": {
@@ -27414,9 +27414,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/dependency-review.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.447139,
-    "ast_hash": "03923004f1ad7a5ce7029a4b7f0d1421",
+    "mtime": 1798378757.7230432,
+    "seen": 1798383141.5120964,
+    "ast_hash": "c078f7c623a4fbd9e89cd238fc382c25",
     "semantic_hash": ""
   },
   ".github/workflows/deploy-sicoob-functions.yml": {
@@ -27432,9 +27432,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/e2e.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.447143,
-    "ast_hash": "6ad53c9996416787f536fdff1416f3c9",
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.5121431,
+    "ast_hash": "8e001da8b0c74bdbd81deaae491ec50a",
     "semantic_hash": ""
   },
   ".github/workflows/edge-published-drift.yml": {
@@ -27456,9 +27456,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/lighthouse.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471488,
-    "ast_hash": "2dba8d6fc834e00a4d8d472364d451a6",
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.5122075,
+    "ast_hash": "34afe5e57a5e1428185c11408717e757",
     "semantic_hash": ""
   },
   ".github/workflows/migration-ledger-drift.yml": {
@@ -27468,9 +27468,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/pipeline-entrega.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471512,
-    "ast_hash": "30933375e04e2cca8f8f20143dae0d64",
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.5122333,
+    "ast_hash": "2de9e935ede016bc7716fbeee860fbb5",
     "semantic_hash": ""
   },
   ".github/workflows/prova-de-restore.yml": {
@@ -27492,15 +27492,15 @@
     "semantic_hash": ""
   },
   ".github/workflows/security.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471557,
-    "ast_hash": "bd208535cb141f3f3bfa53a8877a804f",
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.5123005,
+    "ast_hash": "cde8a2fa0fbc41745a4a11f373779994",
     "semantic_hash": ""
   },
   ".github/workflows/sicoob-ci.yml": {
-    "mtime": 1798240595.1879764,
-    "seen": 1798251169.4471567,
-    "ast_hash": "456b78e417e565d32896c35e87552c91",
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.5123034,
+    "ast_hash": "914f40b368fb2ab001b866094d477ad3",
     "semantic_hash": ""
   },
   ".hermes.md": {
@@ -27666,9 +27666,9 @@
     "semantic_hash": ""
   },
   "docs/05_ROADMAP_PROXIMOS_PASSOS.md": {
-    "mtime": 1798240595.191699,
-    "seen": 1798251169.447192,
-    "ast_hash": "cc455dc9e03c7fb7d207b7ed3be95fa8",
+    "mtime": 1798383045.8187969,
+    "seen": 1798383141.5129292,
+    "ast_hash": "ce92c57cf5c60393db4cfcc1755180ac",
     "semantic_hash": ""
   },
   "docs/ACCESSIBILITY.md": {
@@ -28350,9 +28350,9 @@
     "semantic_hash": ""
   },
   "docs/order-workflow.md": {
-    "mtime": 1798240595.336586,
-    "seen": 1798251169.4473307,
-    "ast_hash": "13bd63d7ac9082a77e7b508611fd8e0f",
+    "mtime": 1798383045.8187969,
+    "seen": 1798383141.515593,
+    "ast_hash": "a49bde749ea0220a851e0b1570e301f5",
     "semantic_hash": ""
   },
   "docs/pendencias/ADM-01-gest-o-de-cat-logo-admin-produtos-fornecedores-g.md": {
@@ -32424,9 +32424,9 @@
     "semantic_hash": ""
   },
   "docs/pendencias/SIC-120-relat-rio-sicoob-sem-pagina-o-e-sem-os-recortes-.md": {
-    "mtime": 1798240595.3443806,
-    "seen": 1798251169.4482036,
-    "ast_hash": "f298aed7f92bd107ff9c32ad1e4bea42",
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.5310423,
+    "ast_hash": "24469e878dce602157d07628c4a4e9a9",
     "semantic_hash": ""
   },
   "docs/pendencias/SIC-121-painel-do-vendedor-sem-meta-nem-crescimento.md": {
@@ -33576,9 +33576,9 @@
     "semantic_hash": ""
   },
   "tests/hooks/product-import-local-base.test.ts": {
-    "mtime": 1798240595.5463357,
-    "seen": 1798251169.446294,
-    "ast_hash": "fdbbf060061b5a0021d3fd1f1b77340d",
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4951718,
+    "ast_hash": "83629d7154e540f6d56b6d20802b44a1",
     "semantic_hash": ""
   },
   "tests/hooks/useCrmCompanySelector.offline.test.tsx": {
@@ -33825,6 +33825,210 @@
     "mtime": 1798240595.378787,
     "seen": 1798251169.4482734,
     "ast_hash": "163bf752aa7164cc4bfae0a4f89c131a",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/BulkImportDialog.tsx": {
+    "mtime": 1798378757.7243152,
+    "seen": 1798383141.4237714,
+    "ast_hash": "33000ca24a56563d32db3161b7a5b7e3",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/bulk-import/StepComplete.tsx": {
+    "mtime": 1798378757.7243152,
+    "seen": 1798383141.4241629,
+    "ast_hash": "ee0f030ad1bb1f91cabe680c246e23ee",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/bulk-import/StepMapping.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.424166,
+    "ast_hash": "b5330ff5aad80e8c652837504803a070",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/bulk-import/StepPreview.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4241676,
+    "ast_hash": "8e6a4ace2f8bbb19c005f37e70cf26cb",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/bulk-import/StepUpload.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4241693,
+    "ast_hash": "61f3886885be32aa03b4e9ccc0b6d92c",
+    "semantic_hash": ""
+  },
+  "src/components/admin/products/bulk-import/types.ts": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4241707,
+    "ast_hash": "aac9d6febacdec69244fd977f5e408c9",
+    "semantic_hash": ""
+  },
+  "src/components/filters/SavedFilters.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.431346,
+    "ast_hash": "450af99a9b93c96312a70de91594b9da",
+    "semantic_hash": ""
+  },
+  "src/components/personalization/TechniqueSelector.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4359868,
+    "ast_hash": "b6a7ba78e9914e832ae7fc520f9261cd",
+    "semantic_hash": ""
+  },
+  "src/components/products/RelatedProducts.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4378617,
+    "ast_hash": "f44984707b773329e32427e88ff06a24",
+    "semantic_hash": ""
+  },
+  "src/components/search/GlobalSearch.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4401758,
+    "ast_hash": "ccb5a762c5a6da0c8e13d26c02ebc027",
+    "semantic_hash": ""
+  },
+  "src/components/search/SmartSuggestions.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4403136,
+    "ast_hash": "22b20bcc2466fea4eb6613eeb7653a57",
+    "semantic_hash": ""
+  },
+  "src/components/sicoob/PendenciasList.tsx": {
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4414928,
+    "ast_hash": "daa87d988d6029894c849bb5e719e823",
+    "semantic_hash": ""
+  },
+  "src/components/sicoob/ReportFilters.tsx": {
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.441495,
+    "ast_hash": "6d9611ca59b761dd0a072808410034c5",
+    "semantic_hash": ""
+  },
+  "src/hooks/useRecommendationCriteria.ts": {
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.448721,
+    "ast_hash": "b59eb73dec07ce5f6dfd52fe627f64e1",
+    "semantic_hash": ""
+  },
+  "src/lib/recommendation-criteria.ts": {
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.4531074,
+    "ast_hash": "4cde3c9c83ee76cd54269108f2a4e498",
+    "semantic_hash": ""
+  },
+  "src/lib/sicoob/ordersReport.ts": {
+    "mtime": 1798383045.8248732,
+    "seen": 1798383141.453714,
+    "ast_hash": "b35cfcc8424502d0c2a21e9557b2577c",
+    "semantic_hash": ""
+  },
+  "src/pages/GestorApprovalsPage.tsx": {
+    "mtime": 1798378757.7244272,
+    "seen": 1798383141.4547453,
+    "ast_hash": "0b367662594d9f3f05628fefa5ff0cc6",
+    "semantic_hash": ""
+  },
+  "src/services/sicoob/orderDossierService.ts": {
+    "mtime": 1798383045.8294966,
+    "seen": 1798383141.4604445,
+    "ast_hash": "932c9a8cf07a3ad8a6250f1b04e744e1",
+    "semantic_hash": ""
+  },
+  "src/services/sicoob/pendenciasService.ts": {
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.460521,
+    "ast_hash": "72e51f39383e63798fba89ad68a6c189",
+    "semantic_hash": ""
+  },
+  "tests/components/orders/OrderDossier.test.tsx": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4909875,
+    "ast_hash": "426b113674d9cb8a5657477aada6b12a",
+    "semantic_hash": ""
+  },
+  "tests/components/sicoob-pendencias-list.test.tsx": {
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4923587,
+    "ast_hash": "a4ca6bba2732cdc089db663b8725de2b",
+    "semantic_hash": ""
+  },
+  "tests/components/sicoob-pendencias-service.test.ts": {
+    "mtime": 1798376865.0902007,
+    "seen": 1798383141.4923604,
+    "ast_hash": "c30649dde1e207a301b2880bf202a55f",
+    "semantic_hash": ""
+  },
+  "tests/components/sicoob/OrderLogisticsTab.test.tsx": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4926054,
+    "ast_hash": "fe83b07b264c59bcbdba78e908ac53aa",
+    "semantic_hash": ""
+  },
+  "tests/hooks/useBulkImportFile.modelo.test.tsx": {
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4960077,
+    "ast_hash": "52c8f02f62b49fc2b1317b79337275eb",
+    "semantic_hash": ""
+  },
+  "tests/hooks/useDeleteFreshnessOverride.test.tsx": {
+    "mtime": 1798378757.7256832,
+    "seen": 1798383141.4969282,
+    "ast_hash": "939433baf9f0212b9f6e136ea983e69a",
+    "semantic_hash": ""
+  },
+  "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.4984407,
+    "ast_hash": "57a6eea7471e49cd5c9df90c59db3e04",
+    "semantic_hash": ""
+  },
+  "tests/lib/recommendation-criteria.test.ts": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.5026038,
+    "ast_hash": "441e749d22465c41d8ceb2de387a819d",
+    "semantic_hash": ""
+  },
+  "tests/pages/SicoobReportsPage.pdfScope.test.tsx": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.5048156,
+    "ast_hash": "c28f019ae54a47972c04f18e21bf1100",
+    "semantic_hash": ""
+  },
+  "tests/pages/quote-builder-reconsulta-rascunho.test.tsx": {
+    "mtime": 1798383045.830639,
+    "seen": 1798383141.5051956,
+    "ast_hash": "402017dc1c0a664a71c9ba520d11a695",
+    "semantic_hash": ""
+  },
+  "tests/pages/quote-builder-sugestoes-ia.test.tsx": {
+    "mtime": 1798383045.831933,
+    "seen": 1798383141.5052207,
+    "ast_hash": "e05efc654ab0d4a7fb589722a9013294",
+    "semantic_hash": ""
+  },
+  "tests/pages/sicoob-reports-orders.test.ts": {
+    "mtime": 1798383045.8319967,
+    "seen": 1798383141.5053356,
+    "ast_hash": "77cf999b29e92019a6072e7c7ffeb851",
+    "semantic_hash": ""
+  },
+  "tests/services/sicoob/orderService.revalidacao.test.ts": {
+    "mtime": 1798383045.8319967,
+    "seen": 1798383141.509744,
+    "ast_hash": "669ef95912caa82277416e3aee977041",
+    "semantic_hash": ""
+  },
+  ".github/actions/escopo/action.yml": {
+    "mtime": 1798378757.7216833,
+    "seen": 1798383141.5119305,
+    "ast_hash": "56b90281ef1ebb2e38b421efa3110775",
+    "semantic_hash": ""
+  },
+  "docs/garimpo/apagados-pr-1246.md": {
+    "mtime": 1798378757.7233176,
+    "seen": 1798383141.515561,
+    "ast_hash": "56406de2a3f84815763edff77ba04341",
     "semantic_hash": ""
   }
 }
