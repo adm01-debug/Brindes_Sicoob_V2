@@ -19,6 +19,27 @@ PRONTO (verificado em main e877d0c58).
 Nada. Os tres itens foram feitos: `ready` ja era gravado, `shared` e derivado do token de
 compartilhamento e o arquivamento existe ponta a ponta — ver "Estado final".
 
+## Achado de 23/12: o arquivamento foi implementado
+
+O "Estado final" anterior dizia que o arquivamento estava pendente porque
+`KitLibraryPage.tsx:319-321` e `useCustomKitPersistence.ts:112-120` excluiam o registro
+fisicamente. Conferido no codigo atual: **ja nao excluem.**
+
+- `src/hooks/useCustomKitPersistence.ts:137-171` — `archiveMutation` grava
+  `status = 'archived'` (ou `'ready'` ao restaurar) em vez de apagar.
+- `src/lib/kit-builder/status.ts:13` — `CUSTOM_KIT_STATUS.ARCHIVED`.
+- `src/pages/KitLibraryPage.tsx:144` — acao de arquivar no card.
+- `src/pages/KitLibraryPage.tsx:583` e `:587` — arquivar e restaurar ligados.
+- `src/pages/KitLibraryPage.tsx:685` — aba "Arquivados" na biblioteca.
+- `src/pages/KitLibraryPage.tsx:433-436` — kits arquivados saem da lista principal.
+- `src/pages/KitLibraryPage.tsx:252` — a tela explica: "Kits arquivados saem da
+  biblioteca sem serem apagados."
+
+`deleteMutation` ainda existe no hook (`:118-123`) com `isDeleting`, mas nao e chamado
+pela biblioteca — foi mantido para exclusao definitiva. Verificado por
+`grep -rn "deleteKit\|deleteMutation" src/`: nenhuma ocorrencia fora do proprio hook
+na biblioteca de kits.
+
 ## Camadas afetadas
 
 - 
@@ -41,7 +62,7 @@ compartilhamento e o arquivamento existe ponta a ponta — ver "Estado final".
 
 ## Estado final
 
-- PARCIAL em main e877d0c58 (salvar kit grava status valido e ciclo de status correto); arquivamento AINDA pendente: KitLibraryPage.tsx:319-321 e useCustomKitPersistence.ts:112-120 excluem fisicamente o registro; sem action de arquivar em src (`archived` so como enum/rotulo/comentario)
+- PRONTO — salvar kit grava status valido E o arquivamento existe ponta a ponta (acao, hook, aba e restauracao). Ver "Achado de 23/12".
 
 - **RESOLVIDO (remedido em 18/12/2026).** O residuo de arquivamento tambem foi fechado. O caminho existe
   inteiro, nao so o enum:

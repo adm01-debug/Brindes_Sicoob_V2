@@ -1,12 +1,15 @@
 # FE-170 — PWA não instalável e "Instalar App" leva a 404
 
 - Origem: 17. Layout, PWA, atalhos e onboarding (Frontend núcleo)
-- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO — conferido no codigo | Prioridade: P2 | Esforco: P
 - Impacto no negocio: PAs e gestores não conseguem instalar o portal no celular.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** `index.html:27-28` liga `rel="manifest"` a `/manifest.json` e declara
+`apple-touch-icon` (`/icon-192.png`); a rota `/instalar` esta registrada em `src/routes/config/tools.ts:17`
+apontando para o componente real `@/pages/PWAInstallPage`. O comentario acima da rota registra que antes ela
+nao existia e o toque caia no NotFound.
 
 ## O que falta (auditoria)
 

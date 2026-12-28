@@ -8,30 +8,24 @@ import { Sel } from '../../fixtures/selectors';
 import { mockEdgeFunctionFailure, mockAllEdgeFunctions5xx } from './_mocks';
 
 test.describe('P0 — Admin down', () => {
-  test.skip('full-op-diagnostics 500: tela de diagnóstico mostra retry, não tela branca', async ({
+  test('full-op-diagnostics 500: tela de diagnóstico mostra retry, não tela branca', async ({
     page,
   }) => {
     await mockEdgeFunctionFailure(page, 'full-op-diagnostics', 500, { error: 'boom' });
-    await gotoAndSettle(page, '/admin/diagnostico');
-    await expect(page.locator(Sel.app.errorBanner)).toBeVisible();
+    await gotoAndSettle(page, '/admin/seguranca/chaves');
+    await expect(page.locator(Sel.app.errorSurface).first()).toBeVisible();
   });
 
-  test.skip('connections-hub: MCP 401 marca conexão como erro com CTA reconectar', async ({
-    page,
-  }) => {
+  test('connections-hub: MCP 401 marca conexão como erro com CTA reconectar', async ({ page }) => {
     await mockEdgeFunctionFailure(page, 'connection-tester', 401, { error: 'auth' });
     await gotoAndSettle(page, '/admin/conexoes');
-    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible();
+    await expect(page.locator(Sel.app.errorSurface).first()).toBeVisible();
   });
 
-  test.skip('todas edge functions 503: admin não fica em loop infinito de loading', async ({
-    page,
-  }) => {
+  test('todas edge functions 503: admin não fica em loop infinito de loading', async ({ page }) => {
     await mockAllEdgeFunctions5xx(page);
-    await gotoAndSettle(page, '/admin');
-    await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible({
-      timeout: 8000,
-    });
+    await gotoAndSettle(page, '/admin/sicoob');
+    await expect(page.locator(Sel.app.errorSurface).first()).toBeVisible({ timeout: 8000 });
   });
 
   test.fixme('MCP keys: revogação automática refletida na UI sem F5', async () => {});

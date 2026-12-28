@@ -53,6 +53,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           fetch-depth: 0
 
       - name: Run Gitleaks
@@ -63,3 +64,23 @@ jobs:
           # corrompido e restaurava o binário fora de /tmp.
           GITLEAKS_VERSION: '8.30.1'
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: 'false'
+
+  # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
+  # Este workflow roda por schedule e nao tinha notificacao nenhuma — a falha
+  # ficava so na aba Actions.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - npm-audit
+      - gitleaks
+    if: failure() || cancelled()
+    # O `issues: write` mora no job chamado; aqui a permissao tambem precisa
+    # existir, senao o GITHUB_TOKEN chega sem `issues` e a issue nao abre.
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: security
+      workflow_nome: security
+    secrets: inherit

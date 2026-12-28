@@ -35,3 +35,17 @@ versionar conteúdo e tratar itens removidos ou alterados.
 ## Estado final
 
 - NAO INICIADO
+
+## Fechamento em 26/12/2026
+
+- **RESOLVIDO.** O kit agora tem trilha de versões e registra o item que saiu.
+- `supabase/migrations/20261227120000_pla_t061_versionamento_de_kits.sql` cria
+  `kit_template_versions` (fotografia imutável do kit a cada gravação, com preço) e
+  `kit_template_item_changes` (`entrou` / `saiu` / `quantidade` / `preco`, com o valor anterior
+  e o novo). RLS ligada, leitura para `authenticated`, **sem política de escrita**: a trilha só
+  recebe linha pelo trigger `trg_kit_templates_versiona`, nunca pelo cliente.
+- Nada é apagado fisicamente: o item removido continua na versão anterior, então um orçamento
+  antigo pode ser explicado depois.
+- Prova: `scripts/qa/simular-versionamento-kits.py` — **12 casos, APROVADO** em PostgreSQL
+  descartável: criar gera v1, editar gera v2 com o preço antigo preservado, saída/entrada/
+  quantidade/preço registrados certos, e mudar campo que não é conteúdo não cria versão.

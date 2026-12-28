@@ -50,6 +50,9 @@ vi.mock("@/contexts/AuthContext", () => ({
     session: { access_token: "mock-token" },
     loading: false,
     signOut: vi.fn(),
+    // `rolesRaw` e `string[]` no contrato real (`AuthContext.tsx:33`) e varias telas
+    // chamam `.some()/.includes()` direto nele; sem o campo o mock quebra essas telas.
+    rolesRaw: [] as string[],
   }),
   AuthProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));

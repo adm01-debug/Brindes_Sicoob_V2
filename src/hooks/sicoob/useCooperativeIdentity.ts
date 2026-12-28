@@ -22,6 +22,10 @@ export interface CooperativeIdentity {
   cidade: string | null;
   uf: string | null;
   temaNome: string | null;
+  /** SIC-005: marca da Central a que a Singular pertence (`sicoob_centrais`). */
+  centralNome: string | null;
+  centralCor: string | null;
+  centralLogoUrl: string | null;
 }
 
 interface CooperativaRow {
@@ -31,16 +35,44 @@ interface CooperativaRow {
   cidade: string | null;
   uf: string | null;
   sicoob_tema_id: string | null;
+  central_id: string | null;
+}
+
+interface CentralRow {
+  id: string;
+  name: string;
+  primary_color: string | null;
+  logo_url: string | null;
 }
 
 async function fetchCooperativa(id: string): Promise<CooperativaRow | null> {
   const { data, error } = await supabase
     .from("cooperativas")
-    .select("id, nome, codigo, cidade, uf, sicoob_tema_id")
+    .select("id, nome, codigo, cidade, uf, sicoob_tema_id, central_id")
     .eq("id", id)
     .maybeSingle();
   if (error) throw error;
   return (data as CooperativaRow | null) ?? null;
+}
+
+async function fetchCentral(id: string): Promise<CentralRow | null> {
+  const { data, error } = await supabase
+    .from("sicoob_centrais")
+    .select("id, name, primary_color, logo_url")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return (data as CentralRow | null) ?? null;
+}
+
+async function fetchTemaNome(id: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from("sicoob_temas")
+    .select("name")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.name ?? null;
 }
 
 export function useCooperativeIdentity() {
@@ -54,36 +86,46 @@ export function useCooperativeIdentity() {
   });
 
   const temaId = query.data?.sicoob_tema_id ?? null;
+  const centralId = query.data?.central_id ?? null;
+
+  const centralQuery = useQuery({
+    queryKey: ["cooperative_central", centralId],
+    enabled: Boolean(centralId),
+    staleTime: 30 * 60 * 1000,
+    queryFn: () => fetchCentral(centralId as string),
+  });
 
   const temaQuery = useQuery({
     queryKey: ["cooperative_theme_name", temaId],
     enabled: Boolean(temaId),
     staleTime: 30 * 60 * 1000,
-    queryFn: async (): Promise<string | null> => {
-      const { data, error } = await supabase
-        .from("sicoob_temas")
-        .select("name")
-        .eq("id", temaId as string)
-        .maybeSingle();
-      if (error) throw error;
-      return data?.name ?? null;
-    },
+    queryFn: () => fetchTemaNome(temaId as string),
   });
 
-  const identity: CooperativeIdentity | null = query.data
-    ? {
-        id: query.data.id,
-        nome: query.data.nome,
-        codigo: query.data.codigo,
-        cidade: query.data.cidade,
-        uf: query.data.uf,
-        temaNome: temaQuery.data ?? null,
-      }
-    : null;
+  const identity = montarIdentidade(query.data, temaQuery.data, centralQuery.data);
 
   return {
     identity,
     isLoading: Boolean(cooperativaId) && query.isLoading,
     error: query.error as Error | null,
+  };
+}
+/** SIC-005: junta a cooperativa, o rotulo do tema de catalogo e a marca da Central. */
+function montarIdentidade(
+  cooperativa: CooperativaRow | null | undefined,
+  temaNome: string | null | undefined,
+  central: CentralRow | null | undefined,
+): CooperativeIdentity | null {
+  if (!cooperativa) return null;
+  return {
+    id: cooperativa.id,
+    nome: cooperativa.nome,
+    codigo: cooperativa.codigo,
+    cidade: cooperativa.cidade,
+    uf: cooperativa.uf,
+    temaNome: temaNome ?? null,
+    centralNome: central?.name ?? null,
+    centralCor: central?.primary_color ?? null,
+    centralLogoUrl: central?.logo_url ?? null,
   };
 }

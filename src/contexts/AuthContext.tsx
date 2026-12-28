@@ -9,6 +9,7 @@ import { authDebug, authDebugError, summarizeSession, summarizeUser } from "@/li
 import { getRandomGreeting, getHighestRole } from "@/lib/auth/auth-utils";
 import { useUserRoles } from "@/hooks/auth/useUserRoles";
 import { useUserProfile } from "@/hooks/auth/useUserProfile";
+import { lerContextoAtivo } from "@/services/unitContextService";
 import { useAuthAAL } from "@/hooks/auth/useAuthAAL";
 import { useRecentlyViewedStore } from "@/stores/useRecentlyViewedStore";
 import { resetUxMetrics } from "@/lib/uxMetrics";
@@ -502,8 +503,28 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
   const canManage = useMemo(() => isSupervisorOrAbove, [isSupervisorOrAbove]);
 
-  const cooperativaId = useMemo(() => profile?.cooperativa_id || null, [profile?.cooperativa_id]);
-  const paId = useMemo(() => profile?.pa_id || null, [profile?.pa_id]);
+  // SIC-015: o vinculo principal de profiles e o padrao; quando o usuario troca
+  // de unidade, `user_active_unit` passa a valer e as policies do banco ja
+  // respondem pelo contexto ativo. Aqui so espelhamos a mesma escolha na UI.
+  const [contextoAtivo, setContextoAtivo] = useState<{ cooperativaId: string; paId: string | null } | null>(null);
+
+  useEffect(() => {
+    if (!user) { setContextoAtivo(null); return; }
+    let cancelado = false;
+    lerContextoAtivo()
+      .then((ctx) => { if (!cancelado) setContextoAtivo(ctx); })
+      .catch(() => { if (!cancelado) setContextoAtivo(null); });
+    return () => { cancelado = true; };
+  }, [user]);
+
+  const cooperativaId = useMemo(
+    () => contextoAtivo?.cooperativaId ?? (profile?.cooperativa_id || null),
+    [contextoAtivo?.cooperativaId, profile?.cooperativa_id],
+  );
+  const paId = useMemo(
+    () => contextoAtivo?.paId ?? (profile?.pa_id || null),
+    [contextoAtivo?.paId, profile?.pa_id],
+  );
 
   const value = useMemo((): AuthContextType => ({
     user,

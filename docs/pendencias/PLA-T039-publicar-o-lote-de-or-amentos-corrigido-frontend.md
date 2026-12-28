@@ -48,3 +48,24 @@ amarrar o deploy do frontend ao SHA e registrar no manifesto (T001).
   as tres metas presentes em `dist/index.html`.
 - Nenhum codigo de `src/` referencia constante de build, entao a suite do
   Vitest nao precisou de `define` novo.
+
+## Execucao (PLA-T039 fechada)
+
+O `version.json` ja existia e a producao ja o serve. Faltava **alguem conferir**:
+o `--conferir` do manifesto nunca rodou em CI, e o manifesto estava parado em
+`e90d778fd` desde 12/12 — 15 dias sem ninguem perceber.
+
+| O que foi feito | Evidencia |
+| --- | --- |
+| `scripts/release/verificar-deploy-sha.mjs`: compara o SHA servido em `/version.json` com o esperado, aceita prefixo >= 7 hex, sai 1 em divergencia ou leitura falha | `compararSha("5b64e2114", "5b64e2114b97...")` passa; `""` e `"abc"` recusados |
+| Campo real lido da producao: **`shaCurto`** (camelCase), nao `sha_curto` | `curl https://brindes-sicoob-v2.vercel.app/version.json` => `{"sha":"5b64e2114...","shaCurto":"5b64e2114",...}` |
+| Producao serve `5b64e2114`; se o esperado for o SHA da branch, o script acusa divergencia | rodado contra a URL real: passa com `5b64e2114`, falha com o HEAD |
+| `schema-baseline-drift.yml` passa a rodar `gerar-manifesto-ambientes.mjs --conferir` (offline) | `actionlint` exit 0; `--conferir` exit 0 |
+| Manifesto regravado no SHA atual | `gerado: sha 9da0c0966, 101 edges na allowlist, 797 migrations (278 autorizadas)` |
+| Teste `tests/scripts/platao-p-t039-deploy-amarrado-ao-sha.test.ts` | 7/7 |
+
+Prova negativa: removendo `corpo?.shaCurto ?? ` da leitura do script => **1 falha**
+(sobra o `sha_curto` inexistente, o script passaria a nunca comparar). Restaurado => 7/7.
+
+Nao verificado: o script nao foi ligado a um job com URL de producao — o workflow
+que o chamaria e mudanca de CI (regra 8) e vai na PR desta branch.

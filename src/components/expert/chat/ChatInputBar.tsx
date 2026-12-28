@@ -2,12 +2,15 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Send, Loader2, Mic, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useEffect, useRef, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
 import {
   isWebSpeechSupported,
   startWebSpeech,
   stopWebSpeech,
 } from "@/hooks/voice/webSpeechFallback";
+import { CommitStrategy, useScribe } from "@elevenlabs/react";
+import { getScribeToken } from "@/hooks/voice/scribeTokenCache";
+import { logger } from "@/lib/logger";
 
 interface ChatInputBarProps {
   input: string;
@@ -44,8 +47,39 @@ export function ChatInputBar({
     [],
   );
 
-  const handleVoiceInput = () => {
-    stopWebSpeech();
+  // ADM-56: o ditado do Flow usava só a Web Speech API — a transcrição do
+  // navegador, sem pontuação e pior que a do agente de voz. Agora tenta o
+  // ElevenLabs Scribe (o mesmo do agente) e cai para a Web Speech quando ele
+  // falha. O commit do Scribe fecha a sessão sozinho, então a escuta é de uso
+  // único: microfone aberto sem ninguém ouvindo não pode ficar.
+  const [ouvindoPeloScribe, setOuvindoPeloScribe] = useState(false);
+
+  const enviarTextoPorVoz = (texto: string) => {
+    setInput(texto);
+    isFromVoiceRef.current = true;
+    setIsFromVoice(true);
+    if (envioPorVozRef.current !== null) clearTimeout(envioPorVozRef.current);
+    envioPorVozRef.current = setTimeout(() => {
+      envioPorVozRef.current = null;
+      const sendBtn = document.querySelector('[data-oracle-send]') as HTMLButtonElement | null;
+      sendBtn?.click();
+    }, 100);
+  };
+
+  const scribe = useScribe({
+    onPartialTranscript: (data: { text: string }) => setInput(data.text),
+    onCommittedTranscript: (data: { text: string }) => {
+      setOuvindoPeloScribe(false);
+      if (data.text.trim()) enviarTextoPorVoz(data.text.trim());
+    },
+    onError: () => {
+      // Falha do Scribe não pode deixar o usuário sem ditado.
+      setOuvindoPeloScribe(false);
+      iniciarWebSpeech();
+    },
+  });
+
+  const iniciarWebSpeech = () => {
     if (isWebSpeechSupported() === false) {
       toast.error("Seu navegador não suporta reconhecimento de voz");
       return;
@@ -55,23 +89,37 @@ export function ChatInputBar({
     startWebSpeech({
       onSessionStarted: () => {},
       onPartialTranscript: (texto) => setInput(texto),
-      onCommittedTranscript: (texto) => {
-        setInput(texto);
-        isFromVoiceRef.current = true;
-        setIsFromVoice(true);
-        if (envioPorVozRef.current !== null) clearTimeout(envioPorVozRef.current);
-        envioPorVozRef.current = setTimeout(() => {
-          envioPorVozRef.current = null;
-          const sendBtn = document.querySelector('[data-oracle-send]') as HTMLButtonElement | null;
-          sendBtn?.click();
-        }, 100);
-      },
+      onCommittedTranscript: (texto) => enviarTextoPorVoz(texto),
       onError: (erro) => {
         // Permissão negada, rede ou falta de fala chegam com a causa real.
         toast.error("Não foi possível captar o áudio", { description: erro.message });
       },
       onDisconnect: () => {},
     });
+  };
+
+  const handleVoiceInput = async () => {
+    stopWebSpeech();
+    if (scribe.isConnected) {
+      scribe.disconnect();
+      setOuvindoPeloScribe(false);
+      return;
+    }
+
+    toast.info("🎙️ Ouvindo… fale agora", { duration: 3000 });
+    try {
+      const token = await getScribeToken();
+      await scribe.connect({
+        token,
+        microphone: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        commitStrategy: CommitStrategy.VAD,
+      });
+      setOuvindoPeloScribe(true);
+    } catch (erro) {
+      logger.log("[Flow] Scribe indisponível, usando Web Speech", erro);
+      setOuvindoPeloScribe(false);
+      iniciarWebSpeech();
+    }
   };
 
   return (
@@ -92,7 +140,8 @@ export function ChatInputBar({
           className="flex-1 min-h-[40px] max-h-[120px] rounded-xl border border-border/30 bg-muted/20 text-sm px-3 py-2.5 resize-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary/20 focus-visible:border-primary/25 transition-all placeholder:text-muted-foreground/40 disabled:opacity-50" />
         {!input.trim() && !isLoading && (
           <Button variant="ghost" size="icon" onClick={handleVoiceInput} aria-label="Entrada por voz"
-            className="h-10 w-10 rounded-xl shrink-0 text-muted-foreground hover:text-primary hover:bg-primary/10">
+            aria-pressed={ouvindoPeloScribe}
+            className={`h-10 w-10 rounded-xl shrink-0 hover:bg-primary/10 ${ouvindoPeloScribe ? "text-primary bg-primary/10 animate-pulse" : "text-muted-foreground hover:text-primary"}`}>
             <Mic className="h-5 w-5" />
           </Button>
         )}

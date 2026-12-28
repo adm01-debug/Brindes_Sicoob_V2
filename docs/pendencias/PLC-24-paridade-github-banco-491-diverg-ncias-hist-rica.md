@@ -110,3 +110,47 @@ script geram o mesmo arquivo.
 O que continua aberto nesta pendência é só a curadoria semântica, arquivo a arquivo, das ~460
 migrations fora do ledger: exige provar o efeito no banco antes de mover para `migrations_archive/`,
 e o objetivo de reconstrução já está garantido pelo `schema-baseline.sql`.
+
+## Objeto da pendência resolvido por execução (2026-12-24)
+
+O objetivo declarado na fonte única — "ninguém consegue reconstruir o banco" — **não se sustenta mais**.
+
+`supabase/schema-baseline.sql` restaurado num Postgres 16 vazio, com os pré-requisitos que a plataforma Supabase fornece e um projeto novo não tem (roles `anon`/`authenticated`/`service_role`/`supabase_admin`, schemas `auth` e `extensions`, `CREATE EXTENSION pgcrypto SCHEMA extensions`, stubs `auth.uid()/role()/jwt()`), reproduz produção **contagem a contagem**:
+
+| Objeto | Produção (baseline) | Restaurado |
+| --- | --- | --- |
+| Policies | 678 | **678** |
+| Tabelas | 268 | **268** |
+| Funções | 469 | **469** |
+| Gatilhos | 227 | **227** |
+| Tabelas com RLS | 268 | **268** |
+
+Duas únicas mensagens, ambas benignas e explicadas: `transaction_timeout` (parâmetro do PG 17, o container é 16) e `schema "public" already exists`.
+
+**Detalhe que enganava a medição:** `grep -ci "^ERROR"` num log de `psql -f` devolve ~0, porque o psql prefixa cada erro com `psql:/caminho:linha:`. Contando `ERROR:` a execução inicial acusava **772 erros** — 654 deles `schema "auth" does not exist` — e apenas 22 das 678 policies. A causa é `scripts/db/dump-schema-baseline.mjs:38` (`const SCHEMAS = ["public"]`).
+
+### O que continua aberto
+
+Só a curadoria semântica, uma a uma, das ~460 migrations fora do ledger. É arrumação de acervo, não impedimento de reconstrução: a capacidade de reconstruir está provada acima.
+
+## Remedido em 2026-12-24 (offline, sobre esta branch)
+
+Os três critérios de aceite técnico estão fechados; resta só a curadoria de acervo.
+
+1. **Job de `db diff` de schema**: existe e roda — `.github/workflows/schema-baseline-drift.yml:91`
+   executa `node scripts/db/dump-schema-baseline.mjs --check` e falha com instrução de correção
+   (linha 97) quando produção diverge do `supabase/schema-baseline.sql` versionado.
+2. **Migrations sem corpo**: o relatório falava em 19. Medi o diretório inteiro: **801 arquivos,
+   exatamente 1 sem corpo** — `20260504155449_2b27f38c-e3c0-44ba-ae53-eb6a72c626e6.sql`
+   (contém só comentário). As outras 18 foram preenchidas por agentes posteriores.
+3. **Reconstrução do banco**: provada contagem a contagem na seção acima (678 policies, 268 tabelas,
+   469 funções, 227 gatilhos).
+
+### O que não fecha nesta sessão (e por quê)
+
+A curadoria semântica das ~460 migrations fora do ledger exige ler o catálogo de produção para provar
+que o objeto sobreviveu por outra migration antes de mover o arquivo para `migrations_archive/`.
+**NÃO VERIFICADO**: esta sessão não tem credencial do Supabase (`SUPABASE_DB_URL`/`SUPABASE_ACCESS_TOKEN`).
+Empurrar 460 arquivos para o arquivo morto por heurística repetiria o erro do agente de 16/09, que
+classificou 42 de 503 e deixou os 461 restantes sem evidência — exatamente o que `classify-migrations-manifest.mjs:11-13`
+documenta como motivo de existir.

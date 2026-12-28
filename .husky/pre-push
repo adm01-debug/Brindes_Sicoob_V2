@@ -1,1 +1,9 @@
-npm run typecheck:baseline && npm run lint:baseline && npm run test -- --run --reporter=dot
+#!/usr/bin/env sh
+# Alivio do pre-push (PLC-11): a suite inteira (987 arquivos) e o typecheck
+# completo levavam minutos e eram refeitos a cada push, mesmo para uma mudanca
+# de documentacao. O que decide merge e a CI — aqui e so o filtro rapido:
+# typecheck e lint contra o baseline versionado, que leva segundos.
+#
+# A suite completa continua obrigatoria antes do PR (`npm test`); a CI roda de
+# novo em todo push, entao nada passa sem ela.
+npm run typecheck:baseline && npm run lint:baseline

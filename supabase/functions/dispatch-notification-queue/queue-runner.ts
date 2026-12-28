@@ -9,6 +9,7 @@ import {
 } from "./notification-channels.ts";
 import { enviarEmailNotificacoes, type EmailNotificacao } from "./notification-email.ts";
 import { enviarWhatsappNotificacoes } from "./notification-whatsapp.ts";
+import { enviarSmsNotificacoes } from "./notification-sms.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -19,15 +20,32 @@ export interface RunnerDeps {
   buscarEmail: (userId: string) => Promise<string | undefined>;
   /** Telefone do colaborador (`profiles.phone`), destino do WhatsApp. */
   buscarWhatsapp: (userId: string) => Promise<string | undefined>;
+  /**
+   * Telefone do colaborador para SMS, em ordem de preferencia: o que ele mesmo
+   * cadastrou em `notification_preferences.phone_number`, senao `profiles.phone`.
+   * Ausente = SMS nao configurado nesta instalacao.
+   */
+  buscarTelefoneSms?: (userId: string) => Promise<string | undefined>;
   inserirNoApp: (userId: string, notificacao: EmailNotificacao) => Promise<void>;
   marcarAgendada: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
+  /**
+   * PLA-T047: o destinatário ainda está vigente? `profiles.is_active` sem
+   * `deleted_at`. Ausente = não filtra (compatibilidade com chamadas antigas).
+   * Sem esta guarda, um colaborador desligado continuava recebendo o aviso da
+   * cooperativa por e-mail, WhatsApp e SMS.
+   */
+  destinatarioAtivo?: (userId: string) => Promise<boolean>;
   /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
-  canalAtivo?: (canal: "email" | "whatsapp") => Promise<boolean>;
+  canalAtivo?: (canal: "email" | "whatsapp" | "sms") => Promise<boolean>;
   resendKey: string | undefined;
   /** Porta unica de recado de maquina no WhatsApp (Zapp Web V2). */
   zappUrl?: string;
+  /** EDG-23: credencial Twilio (segredo da edge, nunca no banco). */
+  twilioAccountSid?: string;
+  twilioAuthToken?: string;
+  twilioFrom?: string;
   zappSecret?: string;
   fetcher?: typeof fetch;
   agora?: Date;
@@ -54,7 +72,7 @@ export interface RunnerResultado {
 
 /** Resultado por canal de uma entrega — cada um vira uma linha em `notification_logs`. */
 export interface EntregaCanal {
-  channel: "email" | "whatsapp";
+  channel: "email" | "whatsapp" | "sms";
   status: "success" | "skipped" | "error";
   motivo?: string;
 }
@@ -68,6 +86,16 @@ async function entregar(
 ): Promise<{ status: "success" | "skipped" | "error"; motivo?: string; canais: EntregaCanal[] }> {
   const prefs = await deps.buscarPreferencias(userId);
   const canais = canaisHabilitados(prefs);
+
+  // PLA-T047: desligado não recebe aviso. A checagem vem antes do sino e de
+  // qualquer canal externo — inclusive do WhatsApp, que é o mais intrusivo.
+  if (deps.destinatarioAtivo && !(await deps.destinatarioAtivo(userId))) {
+    return {
+      status: "skipped",
+      motivo: "destinatario_inativo",
+      canais: [],
+    };
+  }
 
   for (const n of notificacoes) {
     await deps.inserirNoApp(userId, n);
@@ -107,6 +135,29 @@ async function entregar(
           { telefone, email },
           notificacoes,
           `whatsapp:${idempotencyKey}`,
+          deps.fetcher,
+        ),
+      });
+    }
+  }
+
+  // EDG-23: SMS e o canal mais caro e o menos usado; so sai quando o
+  // colaborador liga E a instalacao tem Twilio configurado. Respeita o Nao
+  // Perturbe como o WhatsApp.
+  if (canais.includes("sms")) {
+    if (dentroDoDnd(prefs, deps.agora)) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "nao_perturbe" });
+    } else if (deps.canalAtivo && !(await deps.canalAtivo("sms"))) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "canal_desativado" });
+    } else {
+      const telefone = deps.buscarTelefoneSms ? await deps.buscarTelefoneSms(userId) : undefined;
+      entregas.push({
+        channel: "sms",
+        ...await enviarSmsNotificacoes(
+          { accountSid: deps.twilioAccountSid, authToken: deps.twilioAuthToken, from: deps.twilioFrom },
+          { telefone },
+          notificacoes,
+          `sms:${idempotencyKey}`,
           deps.fetcher,
         ),
       });

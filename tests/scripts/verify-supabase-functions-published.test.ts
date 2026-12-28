@@ -131,7 +131,11 @@ describe('verifyPublishedFunctions', () => {
     // -3 em 21/12/2026 (PLC-42): o Bitrix24 saiu do runtime — `bitrix-sync`,
     // `sync-quote-bitrix` e `retry-quote-bitrix-sync` foram apagadas junto com o
     // espelho; o CRM nativo (`crm_deals` + RPC `sync_quote_to_crm`) faz o papel.
-    expect(requiredFunctions).toHaveLength(100);
+    // +2 em 24/12/2026 (EDG-26/EDG-34): `cleanup-notifications` despublicada mas
+    // agendada no cron `23 3 * * 0` — o http_post recebia 404 toda semana em
+    // silencio (o gate de cron 4c passou a acusar); `recheck-file-scans` roda a
+    // cada 15 min pelo cron e sem allowlist nunca seria remedida nem republicada.
+    expect(requiredFunctions).toHaveLength(102);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',

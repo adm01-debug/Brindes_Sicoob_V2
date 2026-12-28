@@ -11,7 +11,7 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
-import { routeInboundEvent } from "../webhook-inbound/router.ts";
+import { ehFonteDeCrm, routeInboundEvent } from "../webhook-inbound/router.ts";
 
 const LOTE_PADRAO = 20;
 const MAX_TENTATIVAS_PADRAO = 5;
@@ -68,6 +68,37 @@ async function entregar(
   throw new Error(`webhook-dispatcher ${resposta.status}: ${texto}`);
 }
 
+/**
+ * EDG-13: evento de CRM vira negocio no sistema proprio.
+ *
+ * Quando a fonte e de CRM, o payload entra em `crm_deals` pela mesma regra da
+ * RPC e o evento NAO vai para o dispatcher — a automacao externa nao deve
+ * reprocessar um negocio que ja e nosso. Devolve o handler gravado na fila.
+ */
+async function aplicarEventoDeCrm(
+  supabase: { rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }> },
+  evento: EventoReivindicado,
+): Promise<{ outcome: "handled" | "skipped"; handler: string; motivo: string | null }> {
+  const { data, error } = await supabase.rpc("apply_crm_deal_event", {
+    p_source_system: evento.source_system,
+    p_event_type: evento.event_type,
+    p_payload: evento.payload,
+    p_inbound_event_id: evento.id,
+  });
+
+  if (error) {
+    return { outcome: "skipped", handler: "apply_crm_deal_event", motivo: error.message };
+  }
+
+  const resposta = (data ?? {}) as { ok?: boolean; error?: string; acao?: string };
+  const aceito = resposta.ok !== false;
+  return {
+    outcome: aceito ? "handled" : "skipped",
+    handler: `crm_deal:${resposta.acao ?? "ignorado"}`,
+    motivo: aceito ? null : (resposta.error ?? "evento_recusado"),
+  };
+}
+
 Deno.serve(async (req) => {
   const headers = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers });
@@ -115,6 +146,11 @@ Deno.serve(async (req) => {
     if (decisao.action === "skip") {
       outcome = "skipped";
       motivo = decisao.reason;
+    } else if (ehFonteDeCrm(evento.source_system)) {
+      const crm = await aplicarEventoDeCrm(supabase, evento);
+      outcome = crm.outcome;
+      handler = crm.handler;
+      motivo = crm.motivo;
     } else {
       try {
         await entregar(evento, decisao.targetEvent, urlBase, segredo);

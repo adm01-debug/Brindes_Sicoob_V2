@@ -57,17 +57,96 @@ function docker(args, options = {}) {
 }
 
 // Credenciais do banco via env do container temporário: nunca em argv.
-function pgEnv(url) {
+//
+// `PGHOSTADDR` + `hostaddr` do libpq forçam IPv4 quando o host tem registro
+// duplo. O pooler do Supabase publica AAAA além de A, e o container do GitHub
+// Actions não tem rota IPv6: sem isto o `psql` resolve para `2600:...` e morre
+// com "Network unreachable" antes de tentar o IPv4 (prova-de-restore de
+// 25/12/2026). O nome fica em `PGHOST` para manter o SNI/TLS.
+// O host direto do Supabase (`db.<ref>.supabase.co`) publica SOMENTE AAAA em
+// varios projetos — nao existe registro A. Isso foi a causa da prova-de-restore
+// vermelha em 25/12/2026: o container do Actions resolvia o AAAA no bridge
+// padrao, que nao tem rota IPv6, e morria em "Network unreachable" antes de
+// qualquer conexao. Nao ha IPv4 "mais rapido" para escolher: ou o container tem
+// rota IPv6, ou a verificacao e impossivel. Verificamos o endereco de dentro do
+// proprio container (quem precisa da rota) e criamos uma rede IPv6 quando o
+// daemon suporta; quando nao suporta, falhamos com causa explicita em vez de
+// fingir sucesso.
+const addrCache = new Map();
+
+function enderecosDoContainer(image, host) {
+  const chave = `${image}::${host}`;
+  if (addrCache.has(chave)) return addrCache.get(chave);
+  let v4 = null;
+  let v6 = null;
+  for (const [familia, banco] of [['v4', 'ahostsv4'], ['v6', 'ahostsv6']]) {
+    const r = spawnSync('docker', ['run', '--rm', '--entrypoint', 'getent', image, banco, host], {
+      encoding: 'utf8',
+    });
+    if (r.status !== 0 || !r.stdout) continue;
+    for (const linha of r.stdout.split(/\r?\n/)) {
+      const ip = linha.trim().split(/\s+/)[0];
+      if (!ip) continue;
+      if (familia === 'v4' && /^\d+(\.\d+){3}$/.test(ip)) { v4 = ip; break; }
+      if (familia === 'v6' && ip.includes(':')) { v6 = ip; break; }
+    }
+  }
+  const achado = { v4, v6 };
+  addrCache.set(chave, achado);
+  return achado;
+}
+
+let redeIpv6 = null;
+
+// Rede bridge com IPv6 habilitado. Se o daemon nao tiver `ipv6` no daemon.json,
+// o `docker network create --ipv6` falha e devolvemos null (verificacao
+// indisponivel, nao "aprovado").
+function garantirRedeIpv6() {
+  if (redeIpv6 !== null) return redeIpv6 || null;
+  const nome = 'prova-restore-ipv6';
+  const existente = spawnSync('docker', ['network', 'inspect', nome], { encoding: 'utf8' });
+  if (existente.status !== 0) {
+    const criada = spawnSync(
+      'docker',
+      ['network', 'create', '--ipv6', '--subnet', 'fd00:dead:beef::/64', nome],
+      { encoding: 'utf8' },
+    );
+    redeIpv6 = criada.status === 0 ? nome : '';
+    return redeIpv6 || null;
+  }
+  redeIpv6 = nome;
+  return nome;
+}
+
+function pgEnv(url, image) {
   const parsed = new URL(url);
   const env = ['-e', `PGHOST=${parsed.hostname}`, '-e', `PGPORT=${parsed.port || '5432'}`];
+  if (image && parsed.hostname.includes('.')) {
+    const { v4 } = enderecosDoContainer(image, parsed.hostname);
+    if (v4) env.push('-e', `PGHOSTADDR=${v4}`);
+  }
   env.push('-e', `PGUSER=${decodeURIComponent(parsed.username)}`);
   env.push('-e', `PGPASSWORD=${decodeURIComponent(parsed.password)}`);
   env.push('-e', `PGDATABASE=${parsed.pathname.replace(/^\//, '') || 'postgres'}`);
   return env;
 }
 
+// Requer rota IPv6 quando o host so tem AAAA; devolve os args extras de rede.
+function argsRede(url) {
+  const parsed = new URL(url);
+  const { v4, v6 } = enderecosDoContainer('postgres:17-alpine', parsed.hostname);
+  if (v4 || !v6) return [];
+  const rede = garantirRedeIpv6();
+  if (!rede) {
+    throw new Error(
+      'host so tem AAAA e o daemon do Docker nao tem IPv6 habilitado: verificacao de restore indisponivel',
+    );
+  }
+  return ['--network', rede];
+}
+
 function psqlOnSource(image, url, sql) {
-  return docker(['run', '--rm', ...pgEnv(url), image, 'psql', '-tA', '-c', sql]);
+  return docker(['run', '--rm', ...argsRede(url), ...pgEnv(url, image), image, 'psql', '-tA', '-c', sql]);
 }
 
 function serverMajor(url) {
@@ -78,7 +157,7 @@ function serverMajor(url) {
 }
 
 function dumpDatabase(url, image, dir) {
-  docker(['run', '--rm', ...pgEnv(url), '-v', `${dir}:/out`, image, 'pg_dump', '-Fc', '-f', '/out/prod.dump']);
+  docker(['run', '--rm', ...argsRede(url), ...pgEnv(url, image), '-v', `${dir}:/out`, image, 'pg_dump', '-Fc', '-f', '/out/prod.dump']);
   return join(dir, 'prod.dump');
 }
 

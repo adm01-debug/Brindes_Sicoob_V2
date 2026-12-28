@@ -61,10 +61,17 @@ Fechado em `copilot/fix-plb09-frete-estimador-para-orcamento`:
 
 1. **Cotação por CEP** — hoje o cálculo é por UF e faixa de peso (`freight-estimate.ts`), não por CEP
    de destino. Depende de contratar/ligar uma API de cotação (decisão do dono: custo).
-2. **A edge `sicoob-kit-quote` não recebe o frete no payload** — o valor chega pela URL e é aplicado
-   no cliente; não há coluna de frete na criação atômica do kit.
-3. **O editor da tabela está dentro de "Usuários"** (`AdminUsuariosPage`), rota pouco óbvia para quem
-   administra frete.
+2. ~~A edge `sicoob-kit-quote` não recebe o frete no payload~~ — **resolvido**: o frete agora nasce dentro
+   do orçamento. `create_sicoob_kit_quote` grava `shipping_type = 'fob'` e `shipping_cost` na própria
+   criação atômica (migration `20261228140000_plb09_frete_na_criacao_atomica_do_kit.sql`), recusa valor
+   absurdo e UF malformada **antes** de escrever qualquer linha, e soma o frete ao `total`. A edge valida e
+   repassa `frete`/`freteUf`; `kitQuoteRequest.ts` monta o payload. A repetição idempotente devolve o frete
+   **gravado**, não o do segundo pedido. Ensaio `scripts/qa/simular-frete-na-criacao-do-kit.py`: 12/12.
+   O `?frete=` da URL continua aceito de propósito — é o caminho antigo, não código morto.
+3. ~~O editor da tabela está dentro de "Usuários"~~ — **resolvido**: rota própria `/admin/frete`
+   (`src/pages/admin/AdminFretePage.tsx`, registrada em `src/routes/config/admin.ts`), com link de volta e
+   preservando o gate `isAdmin` que existia na aba. O editor continua montado na aba antiga para não quebrar
+   link salvo.
 
 ## Camadas afetadas
 
@@ -83,9 +90,18 @@ Fechado em `copilot/fix-plb09-frete-estimador-para-orcamento`:
 - [x] O frete somado ao total aparece no resumo do vendedor, com o mesmo valor.
 - [x] CIF não exibe linha de frete.
 - [x] A estimativa do montador de kit preenche o campo de frete do orçamento.
+- [x] Editor da tabela de frete em rota própria, fora de "Usuários".
 - [ ] Cotação por CEP.
 
 ## Estado final
 
-- PARCIAL — exibição, soma e elo estimador→orçamento fechados; cotação por CEP (API paga) e o
-  editor de tabela fora de "Usuários" seguem abertos.
+- PARCIAL — exibição, soma, elo estimador→orçamento e rota própria do editor fechados.
+  **Cotação por CEP segue aberta** porque depende de API paga (decisão de custo do dono), e a edge
+  `sicoob-kit-quote` ainda não recebe o frete no payload.
+
+### Verificação desta rodada
+
+- `tsc --noEmit -p tsconfig.app.json` sem saída; `eslint` em `AdminFretePage.tsx` e `routes/config/admin.ts`
+  → 0 erros.
+- `npx vitest run tests/admin/admin-route-contract.test.ts tests/routes/app-router-parity.test.tsx` → **15/15**.
+- **NÃO VERIFICADO**: a tela em navegador. Sem sessão `isAdmin` nesta sessão, o render real não foi exercitado.
