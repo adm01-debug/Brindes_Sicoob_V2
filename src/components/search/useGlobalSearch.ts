@@ -17,7 +17,7 @@ import { useSearch } from '@/hooks/useSearch';
 import { useContextualSuggestions } from '@/hooks/useContextualSuggestions';
 import { supabase } from '@/integrations/supabase/client';
 import { searchCache } from './searchCache';
-import { usePopularSearchItems } from '@/hooks/search/usePopularSearchItems';
+import { usePopularSearchItems, type PopularProduct } from '@/hooks/search/usePopularSearchItems';
 import { useVoiceSearchAction } from '@/hooks/search/useVoiceSearchAction';
 import Fuse from 'fuse.js';
 import { createProductFuseOptions, rankProductSearchResults } from '@/utils/product-search';
@@ -233,27 +233,56 @@ function useVoiceSearchShortcut(setVoiceOverlayOpen: Dispatch<SetStateAction<boo
   }, [setVoiceOverlayOpen]);
 }
 
+/** Sugestao de completar a busca; `name` e o proprio termo, `hint` o dado real de apoio. */
+export interface TypingSuggestion {
+  term: string;
+  label: string;
+  hint?: string;
+}
+
+/** Junta historico, atalhos e produtos vistos em sugestoes unicas, na ordem em que aparecem. */
+export function completarTermo(
+  lowerQuery: string,
+  history: readonly string[],
+  quickSuggestions: ReadonlyArray<QuickSuggestion>,
+  popularProducts: ReadonlyArray<PopularProduct>,
+): TypingSuggestion[] {
+  const matches = new Map<string, TypingSuggestion>();
+  const adicionar = (term: string, label: string, hint?: string) => {
+    if (!term.trim() || matches.has(term.toLowerCase())) return;
+    matches.set(term.toLowerCase(), { term, label, hint });
+  };
+  history.forEach((term) => {
+    if (term.toLowerCase().startsWith(lowerQuery)) adicionar(term, term);
+  });
+  quickSuggestions.forEach((suggestion) => {
+    if (suggestion.label.toLowerCase().includes(lowerQuery)) adicionar(suggestion.label, suggestion.label);
+  });
+  // Produtos realmente vistos pelos clientes: completa o termo com o nome real.
+  popularProducts.forEach((product) => {
+    if (product.name?.toLowerCase().includes(lowerQuery)) {
+      adicionar(product.name, product.name, product.sku ? `SKU ${product.sku}` : undefined);
+    }
+  });
+  return Array.from(matches.values()).slice(0, 5);
+}
+
 function useTypingSuggestions(
   query: string,
   history: string[],
   quickSuggestions: QuickSuggestion[],
-): string[] {
-  const [suggestions, setSuggestions] = useState<string[]>([]);
+  popularProducts: ReadonlyArray<PopularProduct>,
+): TypingSuggestion[] {
+  const [suggestions, setSuggestions] = useState<TypingSuggestion[]>([]);
   useEffect(() => {
-    if (query.length < 2 || query.length >= 5) {
+    const lowerQuery = query.trim().toLowerCase();
+    // Uma letra casa com tudo; e a partir de 5 a busca ja roda sozinha.
+    if (lowerQuery.length < 2 || lowerQuery.length >= 5) {
       setSuggestions([]);
       return;
     }
-    const lowerQuery = query.toLowerCase();
-    const matches = new Set<string>();
-    history.forEach((term) => {
-      if (term.toLowerCase().startsWith(lowerQuery)) matches.add(term);
-    });
-    quickSuggestions.forEach((suggestion) => {
-      if (suggestion.label.toLowerCase().includes(lowerQuery)) matches.add(suggestion.label);
-    });
-    setSuggestions(Array.from(matches).slice(0, 5));
-  }, [query, history, quickSuggestions]);
+    setSuggestions(completarTermo(lowerQuery, history, quickSuggestions, popularProducts));
+  }, [query, history, quickSuggestions, popularProducts]);
   return suggestions;
 }
 
@@ -400,8 +429,9 @@ export function useGlobalSearch() {
   const { suggestions: contextualSuggestions, routeContext } = useContextualSuggestions({
     searchQuery: query,
   });
-  const typingSuggestions = useTypingSuggestions(query, history, quickSuggestions);
+  // Carrega ao abrir a paleta: as sugestoes de digitacao usam a mesma lista.
   const popularProducts = usePopularSearchItems(open).data || [];
+  const typingSuggestions = useTypingSuggestions(query, history, quickSuggestions, popularProducts);
   const { handleVoiceAction } = useVoiceSearchAction(
     setOpen,
     setVoiceOverlayOpen,
