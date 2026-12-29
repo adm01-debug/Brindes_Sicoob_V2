@@ -2386,7 +2386,7 @@
       "id": "legacy-4bf9cf3a74dae5a8",
       "kind": "legacy",
       "files": [
-        "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx"
+        "tests/historico/pendencias-2026-09-12.cenarios.test.tsx"
       ],
       "manual": [
         "node",
