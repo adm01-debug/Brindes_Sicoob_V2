@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f237498417` · branch `main` · 2026-12-29 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b09e653619` · branch `main` · 2026-12-29 11:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1434,7 +1434,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +12 |
-| `status` | `approved` | compara, escreve, filtra | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/OrderPilotWorkflow.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>… +27 |
+| `status` | `approved` | compara, escreve, filtra | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/OrderPilotWorkflow.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>… +29 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuoteViewPage.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
@@ -4663,6 +4663,10 @@ _nenhum item encontrado_
   ```
   if (resources.auth.isSupervisorOrAbove) return true; return Boolean(resources.auth.isGerentePa && order?.pa_id === resources.auth.profile?.pa_id);
   ```
+- **applySaved(f: OrderSavedFilters)** — `src/pages/sicoob/orders/OrdersPage.tsx`
+  ```
+  setSearchTerm(f.searchTerm || ""); setStatusFilter(f.statusFilter || ALL_FILTER); setPaFilter(f.paFilter || ALL_FILTER); setSingularFilter(f.singularFilter || ALL_FILTER); setSlaFilter(f.slaFilter || ALL_FILTER); setDateRange(f.from ? { from: new Date(f.from), to: f.to ? new Date(f.to) : undefined } : undefined);
+  ```
 - **calculateStats(orders: SicoobOrder[])** — `src/pages/sicoob/orders/OrdersPage.tsx`
   ```
   const committedOrders = orders.filter(isCommittedSicoobOrder); const totalRevenue = sumCommittedSicoobOrders(committedOrders); const statusCounts = orders.reduce<Record<string, number>>((counts, order) => ({ ...counts, [order.status]: (counts[order.status] || 0) + 1 }), {}); return { totalRevenue, avgTicket: committedOrders.length ? totalRevenue / committedOrders.length : 0, totalCount: orders.length, criticalSla: orders.filter(order => order.sla_status === "critical" && isSlaApprovalStage(order …
@@ -5565,7 +5569,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +411 linhas — lista completa em `context.json` | | |
+| … +412 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6328,7 +6332,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1235 linhas — lista completa em `context.json` | |
+| … +1236 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6449,7 +6453,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9777 testes em 1139 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9792 testes em 1142 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6607,6 +6611,7 @@ _nenhum item encontrado_
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
 | `tests/hooks/useSearchTelemetry.test.ts` | 14 | termoRegistravel · normaliza como a tabela guarda · trata ausencia e espaco em branco como  · deveRegistrar … |
 | `tests/lib/freight-estimate.test.ts` | 14 | regionFactor · usa fator 1 para SP · trata UF vazia como referencia (fator 1) · cobra mais caro quanto mais distante o destino … |
+| `tests/lib/local-products.test.ts` | 14 | toLocalProductRow · limpa sku e nome e usa os nomes de coluna do catálogo · grava os nomes de fornecedor e categoria quando informados · aplica os padrões de estoque e quantidade mínima … |
 | `tests/lib/theme-radius-smoke.test.ts` | 14 | Smoke E2E — boot fresh com defaults pós-bump · boot fresh sem localStorage usa defaults novos (corporate, radius=14) · botões (rounded-md = --radius - 2px) ficam com 12px no estado padrão · cards (rounded-lg = --radius) ficam com 14px no estado padrão … |
 | `tests/migrations/db25-realtime-quote-items.test.ts` | 14 | DB-25 — publicação de quote_items no Realtime · adiciona quote_items à publicação seletiva · exige publicação seletiva existente · recusa tabela sem RLS … |
 | `tests/pages/trends-queries.test.ts` | 14 | consultas de tendências · alinha as janelas aos dias civis, incluindo o dia atual · alinha o papel %s às capacidades comprovadas pela RLS · filtra cada evento pela coluna de autoria observada no banco … |
@@ -6685,7 +6690,6 @@ _nenhum item encontrado_
 | `tests/hooks/useUndoRedo.test.ts` | 11 | useUndoableReducer · starts with initial state · dispatches tracked actions and enables undo · undo restores previous state … |
 | `tests/hooks/bi/useClientBI.test.tsx` | 11 | calculateTopCategories · soma quantidade e receita por categoria real do catálogo BI · usa o mesmo rótulo de resolveBICategory, sem lista paralela · item sem nome não vira categoria … |
 | `tests/lib/image-converter-extended.test.ts` | 11 | needsConversion — extended · false for PNG · false for JPEG · false for JPG type … |
-| `tests/lib/local-products.test.ts` | 11 | toLocalProductRow · limpa sku e nome e usa os nomes de coluna do catálogo · grava os nomes de fornecedor e categoria quando informados · aplica os padrões de estoque e quantidade mínima … |
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
 | `tests/lib/auth/sensitive-browser-data.test.ts` | 11 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/lib/sicoob/orderCostCenterAllocation.test.ts` | 11 | buildAllocationPayload · fecha 100,00 em rateio de tres centros iguais · fecha 100,00 em rateio de seis centros iguais · fecha 100,00 em rateio de sete centros iguais … |
@@ -6753,7 +6757,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +839 linhas — lista completa em `context.json` | | |
+| … +842 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7269,4 +7273,4 @@ _nenhum item encontrado_
 | * CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis | `src/hooks/useNotificationTemplates.ts` |
 | * Converte NoveltyWithDetails para Product (mínimo necessário para o BulkVariantWizard) | `src/hooks/useNoveltiesSelectionMode.ts` |
 | abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
-| … +698 linhas — lista completa em `context.json` | |
+| … +701 linhas — lista completa em `context.json` | |

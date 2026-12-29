@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
+  "commit": "b09e65361908ad500fdea890cbddfec360ab0818",
   "branch": "main",
-  "data_commit": "2026-12-29T09:57:36Z",
+  "data_commit": "2026-12-29T11:17:24Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b09e653",
+    "data": "2026-12-29",
+    "assunto": "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)"
+   },
    {
     "sha": "f237498",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "399ea0a",
     "data": "2026-12-25",
     "assunto": "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)"
-   },
-   {
-    "sha": "ac2c298",
-    "data": "2026-12-25",
-    "assunto": "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -176,16 +176,16 @@
     "mudancas": 48
    },
    {
-    "pasta": "src/components/kit-builder",
-    "mudancas": 46
-   },
-   {
     "pasta": "src/components/mockup",
     "mudancas": 46
    },
    {
+    "pasta": "src/components/kit-builder",
+    "mudancas": 45
+   },
+   {
     "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "pasta": "src/components/search",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6325,
-  "arquivos_codigo": 3935,
-  "linhas_codigo": 608621,
+  "arquivos_total": 6328,
+  "arquivos_codigo": 3938,
+  "linhas_codigo": 609299,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1381,
+  "testes": 1384,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1216,
-   "linhas": 185511
+   "linhas": 185555
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 358,
-   "linhas": 54628
+   "linhas": 54649
   },
   "src/integrations": {
    "arquivos": 2,
@@ -860,7 +860,7 @@
   },
   "src/lib": {
    "arquivos": 212,
-   "linhas": 27679
+   "linhas": 27698
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 60017
+   "linhas": 60209
   },
   "src/routes": {
    "arquivos": 9,
@@ -876,7 +876,7 @@
   },
   "src/services": {
    "arquivos": 43,
-   "linhas": 6723
+   "linhas": 6784
   },
   "src/stores": {
    "arquivos": 6,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 274,
-   "linhas": 40605
+   "arquivos": 275,
+   "linhas": 40684
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1000,7 +1000,7 @@
   },
   "tests/lib": {
    "arquivos": 137,
-   "linhas": 13833
+   "linhas": 13869
   },
   "tests/load": {
    "arquivos": 1,
@@ -1019,8 +1019,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 68,
-   "linhas": 6741
+   "arquivos": 70,
+   "linhas": 6967
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,
-  "arquivos_acima_500_linhas": 90
+  "arquivos_acima_500_linhas": 91
  },
  "todos": [
   {
@@ -1539,7 +1539,6 @@
    "src/components/dashboard/DraggableDashboard.tsx",
    "src/components/effects/SkeletonTransition.tsx",
    "src/components/effects/SuccessCelebration.tsx",
-   "src/components/filters/SavedFilters.tsx",
    "src/components/inventory/StockBadge.tsx",
    "src/components/inventory/StockCategoryTreeSelect.tsx",
    "src/components/layout/PanelComponents.tsx",

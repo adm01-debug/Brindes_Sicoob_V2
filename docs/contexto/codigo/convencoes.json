@@ -21,7 +21,7 @@
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1076)",
+   "tests/ (1079)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)",
    "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)",
    "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
    "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)",
-   "feat: resgata 55 módulos órfãos de branches sem PR (#1296)",
-   "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)"
+   "feat: resgata 55 módulos órfãos de branches sem PR (#1296)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

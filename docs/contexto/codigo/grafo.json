@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2555,
- "arestas": 10580,
+ "arestas": 10583,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 566
+   "importado_por": 567
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -340,7 +340,6 @@
   "src/components/effects/SkeletonTransition.tsx",
   "src/components/effects/SuccessCelebration.tsx",
   "src/components/effects/index.ts",
-  "src/components/filters/SavedFilters.tsx",
   "src/components/inventory/StockBadge.tsx",
   "src/components/inventory/StockCategoryTreeSelect.tsx",
   "src/components/layout/PanelComponents.tsx",
@@ -515,7 +514,7 @@
   },
   {
    "modulo": "pages/sicoob",
-   "depende_de": 21,
+   "depende_de": 22,
    "importado_por": 2
   },
   {

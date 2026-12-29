@@ -3123,17 +3123,19 @@
    "exports": [
     "LOCAL_PRODUCTS_CHUNK",
     "LOCAL_PRODUCTS_LIST_LIMIT",
+    "LOCAL_PRODUCTS_LOOKUP_CHUNK",
     "LocalProduct",
     "LocalProductNames",
     "LocalUpsertResult",
     "deleteLocalProduct",
+    "listExistingLocalSkus",
     "listLocalProducts",
     "toLocalProductRow",
     "traduzirErroLocal",
     "upsertLocalProducts"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 154,
    "tabelas": [
     "local_products"
    ],
@@ -3144,12 +3146,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/admin",
+    "components/product-registration",
     "hooks"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -7468,7 +7471,7 @@
     "sicoobApprovalService"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 372,
    "tabelas": [
     "limit_increase_requests",
     "profiles",

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1270,
- "orfaos": 53,
+ "orfaos": 52,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -7723,8 +7723,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/filters/StickyFilterBar.tsx",
@@ -11696,7 +11696,7 @@
     "BulkImportPanel"
    ],
    "export_default": null,
-   "linhas": 155,
+   "linhas": 199,
    "dominio": "components/product-registration",
    "hooks_locais": [
     "useBulkImportFile",
@@ -16167,7 +16167,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 562,
+   "usado_por": 563,
    "orfao": false
   },
   {
@@ -19826,7 +19826,7 @@
     "GestorApprovalsPage"
    ],
    "export_default": "GestorApprovalsPage",
-   "linhas": 397,
+   "linhas": 531,
    "dominio": "pages/sicoob",
    "hooks_locais": [],
    "tabelas": [],
@@ -20014,7 +20014,7 @@
     "OrdersPage"
    ],
    "export_default": "OrdersPage",
-   "linhas": 336,
+   "linhas": 394,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

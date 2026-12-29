@@ -6149,11 +6149,13 @@
   "src/components/product-registration/BulkImportPanel.tsx": [
    "src/components/product-registration/BulkImportSteps.tsx",
    "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useBulkImportFile.ts",
    "src/hooks/useProductRegistration.ts",
+   "src/lib/local-products.ts",
    "src/lib/utils.ts"
   ],
   "src/components/product-registration/BulkImportSteps.tsx": [
@@ -13212,6 +13214,7 @@
    "src/types/sicoob/orders.ts"
   ],
   "src/pages/sicoob/orders/OrdersPage.tsx": [
+   "src/components/filters/SavedFilters.tsx",
    "src/components/orders/OrderEmptyState.tsx",
    "src/components/orders/OrderSkeletonCard.tsx",
    "src/components/seo/PageSEO.tsx",

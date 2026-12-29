@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
+  "sha": "b09e65361908ad500fdea890cbddfec360ab0818",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 10:15 UTC",
-  "files_total": 6329,
-  "code_files": 4759,
-  "code_lines": 693922
+  "generated_at": "2026-12-29 11:23 UTC",
+  "files_total": 6332,
+  "code_files": 4762,
+  "code_lines": 694600
  },
  "version": "1.3.2",
- "facts_hash": "0a3c31972dd49f1b",
+ "facts_hash": "d93e685f9f2ab163",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -423,7 +423,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1907,
-   ".tsx": 1732,
+   ".tsx": 1735,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -67268,6 +67268,35 @@
    },
    {
     "path": "",
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "component": "GestorApprovalsPage.history.test",
+    "tables_transitive": [
+     "cms_config",
+     "limit_increase_requests",
+     "profiles",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_approval_requests",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "approve_sicoob_order",
+     "can_decide_limit_increase",
+     "decide_limit_increase_request",
+     "get_sicoob_access_state",
+     "reject_sicoob_order",
+     "reject_sicoob_order_without_approval",
+     "request_sicoob_order_approval",
+     "sicoob_current_actor_approval_authority"
+    ],
+    "deps_count": 72
+   },
+   {
+    "path": "",
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
     "component": "GestorCompras.metrics.test",
     "tables_transitive": [
@@ -68311,6 +68340,40 @@
      "sicoob_pa_slack_webhook"
     ],
     "deps_count": 50
+   },
+   {
+    "path": "",
+    "file": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+    "component": "sicoob-orders-filtro-padrao.test",
+    "tables_transitive": [
+     "cms_config",
+     "cooperativas",
+     "postos_atendimento",
+     "profiles",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_comments",
+     "sicoob_order_item_logs",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "confirm_sicoob_order",
+     "escalate_sicoob_order_above_board_ceiling",
+     "get_sicoob_access_state",
+     "prepare_sicoob_order_confirmation",
+     "request_sicoob_order_approval",
+     "transition_sicoob_order_status"
+    ],
+    "deps_count": 86
    },
    {
     "path": "/clientes/:id",
@@ -73462,7 +73525,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1491,
+  "components_count": 1492,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76675,7 +76738,7 @@
   {
    "module": "src/components",
    "files": 1216,
-   "lines": 185511,
+   "lines": 185555,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77029,7 +77092,7 @@
   {
    "module": "src/hooks",
    "files": 358,
-   "lines": 54628,
+   "lines": 54649,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77331,7 +77394,7 @@
   {
    "module": "src/lib",
    "files": 212,
-   "lines": 27679,
+   "lines": 27698,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -77376,7 +77439,7 @@
     "image-converter.ts: needsConversion, convertToPng, ensureSupportedFormat",
     "kit-og-image.ts: generateKitOgImage",
     "lazyWithRetry.ts: lazyWithRetry",
-    "local-products.ts: LocalProduct, LOCAL_PRODUCTS_CHUNK, LocalUpsertResult, LocalProductNames, toLocalProductRow, traduzirErroLocal",
+    "local-products.ts: LocalProduct, LOCAL_PRODUCTS_CHUNK, LocalUpsertResult, LOCAL_PRODUCTS_LOOKUP_CHUNK, listExistingLocalSkus, LocalProductNames",
     "locale-config.ts: setupLocale",
     "logger.ts: logger",
     "loginLockout.ts: ServerLoginLockout, checkServerLoginLockout",
@@ -77507,7 +77570,7 @@
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 60017,
+   "lines": 60209,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77778,7 +77841,7 @@
   {
    "module": "src/services",
    "files": 43,
-   "lines": 6723,
+   "lines": 6784,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -78606,8 +78669,8 @@
   },
   {
    "module": "tests",
-   "files": 1102,
-   "lines": 132141,
+   "files": 1105,
+   "lines": 132482,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78741,6 +78804,7 @@
     "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx",
     "tests/components/BridgeStatusBanner.test.tsx",
     "tests/components/BudgetFormDialog.immutable-period.test.tsx",
+    "tests/components/BulkImportPanel.sku-existente.test.tsx",
     "tests/components/BulkSelectionBar.test.tsx",
     "tests/components/CloudStatusBanner.test.tsx",
     "tests/components/CredentialsChangedBanner.test.tsx",
@@ -78775,8 +78839,7 @@
     "tests/components/PriceFreshnessAdminEntry.test.tsx",
     "tests/components/PriceFreshnessBadge.a11y.test.tsx",
     "tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx",
-    "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx",
-    "tests/components/PriceFreshnessBadge.colorMatrix.test.tsx"
+    "tests/components/PriceFreshnessBadge.colorAndIcon.test.tsx"
    ]
   }
  ],
@@ -91206,7 +91269,7 @@
    },
    {
     "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "msg": ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
+    "msg": ";\nimport { Badge } from "
    },
    {
     "file": "src/components/product-registration/sections/MediaAttributesSection.tsx",
@@ -93603,6 +93666,10 @@
    {
     "file": "src/pages/seller-carts/useSellerCartsPage.ts",
     "msg": "Não foi possível confirmar o acesso ao carrinho"
+   },
+   {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
@@ -97781,6 +97848,14 @@
     "text": "* useSellerCartsPage — Business logic hook for SellerCartsPage"
    },
    {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "text": "* Histórico de alçadas: decisões já tomadas, com o valor e o limite vigente NA"
+   },
+   {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "text": "ÉPOCA (`amount_at_request`/`threshold_at_request`). O limite de hoje não"
+   },
+   {
     "file": "src/pages/sicoob/PAWalletPage.tsx",
     "text": "posto anterior nao pode ser servido para a conta nova."
    },
@@ -97855,6 +97930,10 @@
    {
     "file": "src/services/sicoob/approvalPolicyService.ts",
     "text": "- `createdUntil`: substitui apenas versões criadas até este instante, evitando"
+   },
+   {
+    "file": "src/services/sicoob/approvalService.ts",
+    "text": "limite vigente NA ÉPOCA (`amount_at_request`/`threshold_at_request`, gravados"
    },
    {
     "file": "src/services/sicoob/approvalService.ts",
@@ -113304,6 +113383,11 @@
    },
    {
     "file": "src/lib/local-products.ts",
+    "name": "LOCAL_PRODUCTS_LOOKUP_CHUNK",
+    "value": "200"
+   },
+   {
+    "file": "src/lib/local-products.ts",
     "name": "LOCAL_PRODUCTS_LIST_LIMIT",
     "value": "500"
    },
@@ -117943,6 +118027,12 @@
     "file": "src/components/product-registration/BulkImportPanel.tsx",
     "field": "step",
     "value": "results",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "preview",
     "kind": "compara"
    },
    {
@@ -124276,6 +124366,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
     "field": "status",
     "value": "pending_seller",
@@ -124741,6 +124837,12 @@
     "file": "src/services/sicoob/approvalService.ts",
     "field": "status",
     "value": "pending",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/sicoob/approvalService.ts",
+    "field": "status",
+    "value": "approved",
     "kind": "filtra"
    },
    {
@@ -132004,6 +132106,12 @@
     "name": "canApproveOrder",
     "params": "resources: DetailResources, order: SicoobOrder | undefined",
     "body": "if (resources.auth.isSupervisorOrAbove) return true; return Boolean(resources.auth.isGerentePa && order?.pa_id === resources.auth.profile?.pa_id);"
+   },
+   {
+    "file": "src/pages/sicoob/orders/OrdersPage.tsx",
+    "name": "applySaved",
+    "params": "f: OrderSavedFilters",
+    "body": "setSearchTerm(f.searchTerm || \"\"); setStatusFilter(f.statusFilter || ALL_FILTER); setPaFilter(f.paFilter || ALL_FILTER); setSingularFilter(f.singularFilter || ALL_FILTER); setSlaFilter(f.slaFilter || ALL_FILTER); setDateRange(f.from ? { from: new Date(f.from), to: f.to ? new Date(f.to) : undefined } : undefined);"
    },
    {
     "file": "src/pages/sicoob/orders/OrdersPage.tsx",
@@ -140530,6 +140638,18 @@
    {
     "file": "tests/components/BudgetFormDialog.immutable-period.test.tsx",
     "name": "desabilita PA, ano e mês ao editar uma verba existente"
+   },
+   {
+    "file": "tests/components/BulkImportPanel.sku-existente.test.tsx",
+    "name": "BulkImportPanel: SKU ja existente"
+   },
+   {
+    "file": "tests/components/BulkImportPanel.sku-existente.test.tsx",
+    "name": "avisa na pre-visualizacao quais SKUs serao atualizados"
+   },
+   {
+    "file": "tests/components/BulkImportPanel.sku-existente.test.tsx",
+    "name": "nao avisa nada quando nenhum SKU da planilha esta na base"
    },
    {
     "file": "tests/components/BulkSelectionBar.test.tsx",
@@ -161172,6 +161292,18 @@
     "name": "traduz as recusas do Postgres para o relatório"
    },
    {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "listExistingLocalSkus"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "devolve só os SKUs que o banco confirmou, sem repetir e sem vazio"
+   },
+   {
+    "file": "tests/lib/local-products.test.ts",
+    "name": "consulta em lotes e traduz o erro do banco"
+   },
+   {
     "file": "tests/lib/locale-config.test.ts",
     "name": "locale global pt-BR (DOC-58)"
    },
@@ -165984,6 +166116,26 @@
     "name": "no projeto oficial avisa que é o banco de produção, no card e na confirmação"
    },
    {
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "name": "GestorApprovalsPage — histórico de alçadas"
+   },
+   {
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "name": "mostra valor e limite da época de cada decisão"
+   },
+   {
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "name": "filtra por decisão sem refazer a consulta"
+   },
+   {
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "name": "estado vazio explica que não há decisão registrada"
+   },
+   {
+    "file": "tests/pages/GestorApprovalsPage.history.test.tsx",
+    "name": "erro no histórico não derruba a fila de pendentes e permite tentar de novo"
+   },
+   {
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
     "name": "Indicadores na tela de Gestão de Compras"
    },
@@ -166934,6 +167086,22 @@
    {
     "file": "tests/pages/sicoob-management-aba-na-url.test.tsx",
     "name": "clicar numa aba grava ?aba= na URL e preserva o resto da query"
+   },
+   {
+    "file": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+    "name": "pedidos — filtro salvo como padrão"
+   },
+   {
+    "file": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+    "name": "reaplica sozinho o filtro padrão ao abrir a tela"
+   },
+   {
+    "file": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+    "name": "link com filtro explícito não é atropelado pelo padrão"
+   },
+   {
+    "file": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+    "name": "sem padrão salvo a tela abre sem filtro de SLA"
    },
    {
     "file": "tests/pages/sicoob-reports-orders.test.ts",
@@ -198098,6 +198266,7 @@
       "compara:src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
       "compara:src/pages/quotes-dashboard/useQuotesDashboard.ts",
       "compara:src/pages/quotes/QuoteApprovalHistoryPage.tsx",
+      "compara:src/pages/sicoob/GestorApprovalsPage.tsx",
       "compara:src/pages/sicoob/PAWalletPage.tsx",
       "compara:supabase/functions/expert-chat/index.ts",
       "escreve:src/components/orders/OrderPilotWorkflow.tsx",
@@ -198109,6 +198278,7 @@
       "escreve:src/pages/sicoob/marketing/BrandArtworkQueuePage.tsx",
       "escreve:tests/helpers/supabase-mock.ts",
       "escreve:tests/scenarios/edge-aprovacao-publica.mjs",
+      "filtra:src/services/sicoob/approvalService.ts",
       "filtra:supabase/functions/sicoob-reorder/index.ts"
      ],
      "rejected": [
@@ -242656,12 +242826,12 @@
   },
   "src/components/product-registration/BulkImportPanel.tsx": {
    "path": "src/components/product-registration/BulkImportPanel.tsx",
-   "lines": 155,
+   "lines": 199,
    "exports": [
     "function BulkImportPanel"
    ],
    "errors": [
-    ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
+    ";\nimport { Badge } from "
    ],
    "status_values": [
     {
@@ -242692,6 +242862,11 @@
     {
      "field": "step",
      "value": "results",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "preview",
      "kind": "compara"
     }
    ],
@@ -255367,7 +255542,7 @@
   },
   "src/hooks/useProductRegistrationImport.ts": {
    "path": "src/hooks/useProductRegistrationImport.ts",
-   "lines": 267,
+   "lines": 288,
    "exports": [
     "function useProductImport"
    ],
@@ -263156,11 +263331,13 @@
   },
   "src/lib/local-products.ts": {
    "path": "src/lib/local-products.ts",
-   "lines": 135,
+   "lines": 154,
    "exports": [
     "type LocalProduct",
     "const LOCAL_PRODUCTS_CHUNK",
     "interface LocalUpsertResult",
+    "const LOCAL_PRODUCTS_LOOKUP_CHUNK",
+    "function listExistingLocalSkus",
     "interface LocalProductNames",
     "function toLocalProductRow",
     "function traduzirErroLocal",
@@ -263170,6 +263347,10 @@
     "function deleteLocalProduct"
    ],
    "tables": [
+    {
+     "table": "local_products",
+     "op": "select"
+    },
     {
      "table": "local_products",
      "op": "select,upsert"
@@ -263193,6 +263374,10 @@
     {
      "name": "LOCAL_PRODUCTS_CHUNK",
      "value": "100"
+    },
+    {
+     "name": "LOCAL_PRODUCTS_LOOKUP_CHUNK",
+     "value": "200"
     },
     {
      "name": "LOCAL_PRODUCTS_LIST_LIMIT",
@@ -274391,15 +274576,27 @@
   },
   "src/pages/sicoob/GestorApprovalsPage.tsx": {
    "path": "src/pages/sicoob/GestorApprovalsPage.tsx",
-   "lines": 397,
+   "lines": 531,
    "exports": [
     "function GestorApprovalsPage"
    ],
    "errors": [
+    " className=",
     "${resultado.failures.length} pedido(s) não foram aprovados.",
     "Erro ao aprovar o lote de pedidos.",
     "Erro ao aprovar pedido.",
     "Erro ao rejeitar pedido."
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Histórico de alçadas: decisões já tomadas, com o valor e o limite vigente NA",
+    "ÉPOCA (`amount_at_request`/`threshold_at_request`). O limite de hoje não"
    ],
    "doc": "import { MainLayout } from \"@/components/layout/MainLayout\";",
    "calc_fns": [
@@ -275186,7 +275383,7 @@
   },
   "src/pages/sicoob/orders/OrdersPage.tsx": {
    "path": "src/pages/sicoob/orders/OrdersPage.tsx",
-   "lines": 336,
+   "lines": 394,
    "exports": [
     "function OrdersPage"
    ],
@@ -275250,6 +275447,11 @@
     "Cobranca manual fora desse evento seria regra nova (quem recebe, se repete) e"
    ],
    "calc_fns": [
+    {
+     "name": "applySaved",
+     "params": "f: OrderSavedFilters",
+     "body": "setSearchTerm(f.searchTerm || \"\"); setStatusFilter(f.statusFilter || ALL_FILTER); setPaFilter(f.paFilter || ALL_FILTER); setSingularFilter(f.singularFilter || ALL_FILTER); setSlaFilter(f.slaFilter || ALL_FILTER); setDateRange(f.from ? { from: new Date(f.from), to: f.to ? new Date(f.to) : undefined } : undefined);"
+    },
     {
      "name": "calculateStats",
      "params": "orders: SicoobOrder[]",
@@ -277474,7 +277676,7 @@
   },
   "src/services/sicoob/approvalService.ts": {
    "path": "src/services/sicoob/approvalService.ts",
-   "lines": 311,
+   "lines": 372,
    "exports": [
     "type ApprovalAuthority",
     "type OrderBatchFailure",
@@ -277482,6 +277684,14 @@
     "const sicoobApprovalService"
    ],
    "tables": [
+    {
+     "table": "sicoob_approval_requests",
+     "op": "ref"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
     {
      "table": "sicoob_approval_requests",
      "op": "ref"
@@ -277549,6 +277759,11 @@
     },
     {
      "field": "status",
+     "value": "approved",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
      "value": "pending",
      "kind": "filtra"
     }
@@ -277557,6 +277772,7 @@
     "true"
    ],
    "rule_comments": [
+    "limite vigente NA ÉPOCA (`amount_at_request`/`threshold_at_request`, gravados",
     "mesma validação de competência, valor e delegação do fluxo unitário. Uma",
     "Fila de aprovação dos pedidos de aumento de verba. A RLS devolve apenas os"
    ]
@@ -298161,6 +298377,17 @@
     "desabilita PA, ano e mês ao editar uma verba existente"
    ]
   },
+  "tests/components/BulkImportPanel.sku-existente.test.tsx": {
+   "path": "tests/components/BulkImportPanel.sku-existente.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "doc": "Tarefa 223 (item 3): importacao em massa avisa quais SKUs da planilha ja estao na base local, porque o upsert atualiza o registro existente em vez de criar outro. O `BulkImportDialog` (components/admin/products) tambem chamava `checkExistingSkus`, mas nunca foi renderizado por nenhuma tela; a import …",
+   "tests": [
+    "BulkImportPanel: SKU ja existente",
+    "avisa na pre-visualizacao quais SKUs serao atualizados",
+    "nao avisa nada quando nenhum SKU da planilha esta na base"
+   ]
+  },
   "tests/components/BulkSelectionBar.test.tsx": {
    "path": "tests/components/BulkSelectionBar.test.tsx",
    "lines": 114,
@@ -309490,7 +309717,7 @@
   },
   "tests/lib/local-products.test.ts": {
    "path": "tests/lib/local-products.test.ts",
-   "lines": 115,
+   "lines": 151,
    "is_test": true,
    "doc": "Base local de produtos: mapeamento da linha importada, upsert em lotes por SKU e contagem do que o banco confirmou (decisão do dono, 24/12/2026).",
    "tests": [
@@ -309504,7 +309731,10 @@
     "lote recusado tenta linha a linha e aponta só a linha com problema",
     "divide em lotes de LOCAL_PRODUCTS_CHUNK e informa o progresso",
     "traduzirErroLocal",
-    "traduz as recusas do Postgres para o relatório"
+    "traduz as recusas do Postgres para o relatório",
+    "listExistingLocalSkus",
+    "devolve só os SKUs que o banco confirmou, sem repetir e sem vazio",
+    "consulta em lotes e traduz o erro do banco"
    ]
   },
   "tests/lib/locale-config.test.ts": {
@@ -311819,6 +312049,26 @@
     "no projeto oficial avisa que é o banco de produção, no card e na confirmação"
    ]
   },
+  "tests/pages/GestorApprovalsPage.history.test.tsx": {
+   "path": "tests/pages/GestorApprovalsPage.history.test.tsx",
+   "lines": 121,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(within(alerta).getByText("
+   ],
+   "rule_comments": [
+    "viva do gestor precisa mostrar as decisões já tomadas com o valor e o LIMITE",
+    "NA ÉPOCA — o limite de hoje não explica uma aprovação de ontem."
+   ],
+   "doc": "Tarefa 223 (#207): o histórico de alçadas existia só numa página órfã. A tela viva do gestor precisa mostrar as decisões já tomadas com o valor e o LIMITE NA ÉPOCA — o limite de hoje não explica uma aprovação de ontem.",
+   "tests": [
+    "GestorApprovalsPage — histórico de alçadas",
+    "mostra valor e limite da época de cada decisão",
+    "filtra por decisão sem refazer a consulta",
+    "estado vazio explica que não há decisão registrada",
+    "erro no histórico não derruba a fila de pendentes e permite tentar de novo"
+   ]
+  },
   "tests/pages/GestorCompras.metrics.test.tsx": {
    "path": "tests/pages/GestorCompras.metrics.test.tsx",
    "lines": 189,
@@ -312521,6 +312771,18 @@
     "link direto ?aba=pas abre a aba de Postos de Atendimento",
     "valor inválido cai na aba padrão em vez de tela vazia",
     "clicar numa aba grava ?aba= na URL e preserva o resto da query"
+   ]
+  },
+  "tests/pages/sicoob-orders-filtro-padrao.test.tsx": {
+   "path": "tests/pages/sicoob-orders-filtro-padrao.test.tsx",
+   "lines": 105,
+   "is_test": true,
+   "doc": "Tarefa 223 (#207), item 2: o filtro salvo marcado como padrão precisa voltar sozinho ao abrir a tela de pedidos — senão o gestor reaplica a mesma seleção todo dia — e um link com filtro explícito manda mais que o padrão.",
+   "tests": [
+    "pedidos — filtro salvo como padrão",
+    "reaplica sozinho o filtro padrão ao abrir a tela",
+    "link com filtro explícito não é atropelado pelo padrão",
+    "sem padrão salvo a tela abre sem filtro de SLA"
    ]
   },
   "tests/pages/sicoob-reports-orders.test.ts": {
@@ -317494,10 +317756,28 @@
   }
  },
  "git": {
-  "sha": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
+  "sha": "b09e65361908ad500fdea890cbddfec360ab0818",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b09e653",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)",
+    "files": [
+     "src/components/product-registration/BulkImportPanel.tsx",
+     "src/hooks/useProductRegistrationImport.ts",
+     "src/lib/local-products.ts",
+     "src/pages/sicoob/GestorApprovalsPage.tsx",
+     "src/pages/sicoob/orders/OrdersPage.tsx",
+     "src/services/sicoob/approvalService.ts",
+     "tests/components/BulkImportPanel.sku-existente.test.tsx",
+     "tests/lib/local-products.test.ts",
+     "tests/pages/GestorApprovalsPage.history.test.tsx",
+     "tests/pages/sicoob-orders-filtro-padrao.test.tsx"
+    ]
+   },
    {
     "sha": "f237498",
     "date": "2026-12-29",
@@ -318129,29 +318409,6 @@
      "src/types/product.ts",
      "src/utils/resilience.ts"
     ]
-   },
-   {
-    "sha": "8ab7e11",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)",
-    "files": [
-     "PENDENCIAS.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/admin/LocalProductsManager.tsx",
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useProductRegistrationImport.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/local-products.ts",
-     "src/pages/ProductRegistrationPage.tsx",
-     "src/pages/admin/AdminCadastrosPage.tsx",
-     "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
-     "tests/components/LocalProductsManager.test.tsx",
-     "tests/hooks/product-import-local-base.test.ts",
-     "tests/lib/local-products.test.ts",
-     "tests/rls/local-products.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -318161,7 +318418,15 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    3
+   ],
+   [
+    "src/hooks/useProductRegistrationImport.ts",
+    2
+   ],
+   [
+    "src/pages/sicoob/orders/OrdersPage.tsx",
+    2
    ],
    [
     "src/components/admin/personalization/GroupInheritance.tsx",
@@ -318225,14 +318490,6 @@
    ],
    [
     "src/components/products/zoomable-gallery/useGalleryZoom.ts",
-    2
-   ],
-   [
-    "src/components/ui/LoadingState.tsx",
-    2
-   ],
-   [
-    "src/components/ui/StatusBadge.tsx",
     2
    ]
   ]

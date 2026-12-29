@@ -7497,6 +7497,7 @@
     "admin",
     "alert",
     "dialog",
+    "group",
     "manager"
    ],
    "arquivos_puxados": 51
@@ -13605,7 +13606,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,

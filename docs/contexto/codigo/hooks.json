@@ -1324,8 +1324,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/sicoob/orders/OrdersPage.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -8279,14 +8281,14 @@
     "src/lib/local-products.ts",
     "src/pages/ProductRegistrationPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useProductRegistrationImport.ts",
    "hooks_exportados": [
     "useProductImport"
    ],
-   "linhas": 267,
+   "linhas": 288,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
