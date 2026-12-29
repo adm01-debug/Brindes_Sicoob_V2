@@ -7,6 +7,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 const db = vi.hoisted(() => ({
   upsert: vi.fn(),
   select: vi.fn(),
+  in: vi.fn(),
   responses: [] as Array<{ data: Array<{ sku: string }> | null; error: { message: string } | null }>,
 }));
 
@@ -17,11 +18,15 @@ vi.mock('@/integrations/supabase/client', () => ({
         db.upsert(rows, opts);
         return { select: () => Promise.resolve(db.responses.shift() ?? { data: [], error: null }) };
       },
+      select: () => ({ in: (coluna: string, skus: string[]) => db.in(coluna, skus) }),
     })),
   },
 }));
 
-import { LOCAL_PRODUCTS_CHUNK, toLocalProductRow, traduzirErroLocal, upsertLocalProducts } from '@/lib/local-products';
+import {
+  LOCAL_PRODUCTS_CHUNK, LOCAL_PRODUCTS_LOOKUP_CHUNK, listExistingLocalSkus,
+  toLocalProductRow, traduzirErroLocal, upsertLocalProducts,
+} from '@/lib/local-products';
 import type { ProductFormData } from '@/hooks/useProductRegistration';
 
 const base: ProductFormData = {
@@ -40,6 +45,7 @@ const base: ProductFormData = {
 
 beforeEach(() => {
   db.upsert.mockReset();
+  db.in.mockReset();
   db.responses = [];
 });
 
@@ -110,5 +116,35 @@ describe('traduzirErroLocal', () => {
     expect(traduzirErroLocal('new row violates row-level security policy for table "local_products"')).toContain('Sem permissão');
     expect(traduzirErroLocal('null value in column "stock_quantity"')).toContain('Campo obrigatório');
     expect(traduzirErroLocal("Could not find the table 'public.local_products'")).toContain('ainda não foi criada');
+  });
+});
+
+const consultas: string[][] = [];
+function responder(resposta: Array<{ data: Array<{ sku: string }> | null; error: { message: string } | null }>) {
+  consultas.length = 0;
+  db.in.mockImplementation((_coluna: string, skus: string[]) => {
+    consultas.push(skus);
+    return Promise.resolve(resposta.shift() ?? { data: [], error: null });
+  });
+}
+
+describe('listExistingLocalSkus', () => {
+
+  it('devolve só os SKUs que o banco confirmou, sem repetir e sem vazio', async () => {
+    responder([{ data: [{ sku: 'CAN-1' }], error: null }]);
+    const existentes = await listExistingLocalSkus([' CAN-1 ', 'CAN-2', 'CAN-1', '']);
+    expect([...existentes]).toEqual(['CAN-1']);
+    expect(consultas[0]).toEqual(['CAN-1', 'CAN-2']);
+  });
+
+  it('consulta em lotes e traduz o erro do banco', async () => {
+    consultas.length = 0;
+    const muitos = Array.from({ length: LOCAL_PRODUCTS_LOOKUP_CHUNK + 5 }, (_, i) => `SKU-${i}`);
+    responder([
+      { data: muitos.slice(0, LOCAL_PRODUCTS_LOOKUP_CHUNK).map((sku) => ({ sku })), error: null },
+      { data: [], error: { message: 'row-level security' } },
+    ]);
+    await expect(listExistingLocalSkus(muitos)).rejects.toThrow(/Sem permissão/);
+    expect(consultas).toHaveLength(2);
   });
 });

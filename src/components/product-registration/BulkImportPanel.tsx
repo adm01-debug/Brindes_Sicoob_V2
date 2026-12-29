@@ -7,16 +7,19 @@ import { Download, FileSpreadsheet, FileUp, Table as TableIcon } from 'lucide-re
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useProductRegistration } from '@/hooks/useProductRegistration';
 import { useBulkImportFile } from '@/hooks/useBulkImportFile';
 import { MappingStep, PreviewStep, ImportingStep, ResultsStep } from './BulkImportSteps';
 import { cn } from '@/lib/utils';
+import { listExistingLocalSkus } from '@/lib/local-products';
 
 type BulkImportState = ReturnType<typeof useBulkImportFile>;
 type ImportResults = {
   succeeded: number;
   failed: number;
+  updated: number;
   errors: Array<{ row: number; errors: string[] }>;
 };
 
@@ -89,14 +92,42 @@ function MappingPanel({ form, onReset }: { form: BulkImportState; onReset: () =>
   );
 }
 
-function PreviewPanel({ form, onStart }: { form: BulkImportState; onStart: () => void }) {
+/** SKU que ja esta na base local: o upsert atualiza o registro em vez de criar outro. */
+function ExistingSkusNotice({ skus }: { skus: Set<string> }) {
+  if (skus.size === 0) return null;
+  return (
+    <Alert data-testid="skus-ja-existentes" className="mb-4">
+      <AlertTitle>
+        {skus.size} SKU(s) da planilha já estão na base local e serão atualizados
+        <Badge variant="secondary" className="ml-2">{skus.size}</Badge>
+      </AlertTitle>
+      <AlertDescription>
+        Nada é duplicado: o registro existente do mesmo SKU recebe os dados da planilha.
+        Lista: {[...skus].slice(0, 10).join(', ')}{skus.size > 10 ? ` e mais ${skus.size - 10}` : ''}.
+      </AlertDescription>
+    </Alert>
+  );
+}
+
+function PreviewPanel({
+  form,
+  onStart,
+  existingSkus,
+}: {
+  form: BulkImportState;
+  onStart: () => void;
+  existingSkus: Set<string>;
+}) {
   if (form.step !== 'preview' || !form.parsedData) return null;
   return (
-    <PreviewStep
-      parsedData={form.parsedData}
-      onBack={() => form.setStep(form.importMode === 'custom' ? 'mapping' : 'upload')}
-      onStart={onStart}
-    />
+    <>
+      <ExistingSkusNotice skus={existingSkus} />
+      <PreviewStep
+        parsedData={form.parsedData}
+        onBack={() => form.setStep(form.importMode === 'custom' ? 'mapping' : 'upload')}
+        onStart={onStart}
+      />
+    </>
   );
 }
 
@@ -126,13 +157,25 @@ export function BulkImportPanel() {
 
   const form = useBulkImportFile();
   const [importResults, setImportResults] = useState<ImportResults | null>(null);
+  const [existingSkus, setExistingSkus] = useState<Set<string>>(() => new Set<string>());
 
   useEffect(() => { loadReferenceData(); }, [loadReferenceData]);
+
+  const { step, transformData } = form;
+  useEffect(() => {
+    if (step !== 'preview') return;
+    const skus = transformData().map((row) => String(row.sku ?? '')).filter(Boolean);
+    let cancelled = false;
+    listExistingLocalSkus(skus)
+      .then((found) => { if (!cancelled) setExistingSkus(found); })
+      .catch(() => { if (!cancelled) setExistingSkus(new Set<string>()); });
+    return () => { cancelled = true; };
+  }, [step, transformData]);
 
   const startImport = async () => {
     form.setStep('importing');
     const data = form.transformData();
-    const results = await importProducts(data);
+    const results = await importProducts(data, undefined, existingSkus);
     setImportResults(results);
     form.setStep('results');
   };
@@ -140,6 +183,7 @@ export function BulkImportPanel() {
   const handleReset = () => {
     form.resetImport();
     setImportResults(null);
+    setExistingSkus(new Set<string>());
   };
 
   return (
@@ -147,7 +191,7 @@ export function BulkImportPanel() {
       <UploadModePanel form={form} generateTemplate={generateTemplate} />
       <UploadArea form={form} />
       <MappingPanel form={form} onReset={handleReset} />
-      <PreviewPanel form={form} onStart={startImport} />
+      <PreviewPanel form={form} onStart={startImport} existingSkus={existingSkus} />
       <ImportStatusPanels form={form} progress={importProgress} results={importResults} onReset={handleReset} />
     </div>
   );
