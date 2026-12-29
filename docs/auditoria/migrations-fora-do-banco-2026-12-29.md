@@ -8,11 +8,15 @@ nada foi gravado no registro** e nenhuma migration foi executada. É só diagnó
 
 | Grupo | Versões | Significado |
 |---|---|---|
-| **JÁ EXISTE** | **285** | Todo objeto que a migration cria já está no banco. Aplicar é desnecessário; só falta o registro. |
+| **JÁ EXISTE** | **284** | Todo objeto que a migration cria já está no banco. Aplicar é desnecessário; só falta o registro. |
 | **PARCIAL** | **51** | Parte dos objetos existe, parte não. Precisa de leitura item a item antes de qualquer ação. |
 | **NÃO EXISTE** | **74** | Nenhum objeto da migration está no banco. É onde pode faltar funcionalidade de verdade. |
-| **SEM OBJETO** | **41** | Só altera dado, valor de enum ou policy de storage. Não dá para julgar por objeto; exige outro tipo de conferência. |
+| **SEM OBJETO** | **42** | Só altera dado, valor de enum ou policy de storage. Não dá para julgar por objeto; exige outro tipo de conferência. |
 | **Total** | **451** | |
+
+> **Correção de 29/12, 19h20:** a primeira versão contava 285 em JÁ EXISTE. Uma delas estava
+> nesse grupo com **zero objetos comparados** — nada foi verificado nela. Passou para SEM OBJETO
+> e a contagem foi refeita: 284 JÁ EXISTE e 42 SEM OBJETO. O total segue 451.
 
 Base do inventário lido: 281 relações, 480 funções, 576 tipos, 246 gatilhos e 999 índices em `public`,
 mais as extensões (`pg_cron`, `pg_net`, `pgcrypto`, `pg_trgm`, `uuid-ossp`, `supabase_vault` já instaladas).
@@ -31,9 +35,9 @@ mais as extensões (`pg_cron`, `pg_net`, `pgcrypto`, `pg_trgm`, `uuid-ossp`, `su
 
 ## Ordem proposta (depois de aprovado o relatório)
 
-1. **JÁ EXISTE (285)** — só registro, nenhum DDL. Risco nulo, mas **não fazer agora**:
+1. **JÁ EXISTE (284)** — só registro, nenhum DDL. Risco nulo, mas **não fazer agora**:
    o coordenador proibiu igualar o registro em lote. Serve para limpar o ruído.
-2. **SEM OBJETO (41)** — conferir o efeito real (valor de enum, policy de storage, dado) e decidir uma por uma.
+2. **SEM OBJETO (42)** — conferir o efeito real (valor de enum, policy de storage, dado) e decidir uma por uma.
 3. **PARCIAL (51)** — ler objeto a objeto; aplicar somente o que falta, nunca o arquivo inteiro.
 4. **NÃO EXISTE (74)** — candidatas a funcionalidade ausente. Ordenar por data e conferir dependência.
    Aqui mora o risco: uma migration antiga pode criar tabela que uma posterior já substituiu.
