@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a40c7516fcb37025d2723de51db55d1714d3b323",
+  "sha": "326e2b0f2ea23c9096d760c582e40c0980f30392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 05:28 UTC",
+  "generated_at": "2026-12-29 10:01 UTC",
   "files_total": 6298,
   "code_files": 4728,
   "code_lines": 689992
@@ -316751,10 +316751,22 @@
   }
  },
  "git": {
-  "sha": "a40c7516fcb37025d2723de51db55d1714d3b323",
+  "sha": "326e2b0f2ea23c9096d760c582e40c0980f30392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "326e2b0",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
+    "files": [
+     "docs/pendencias/DOC-02-copiar-link-e-whatsapp-na-lista-enviam-url-inter.md",
+     "docs/pendencias/DOC-08-estimativa-de-frete-sedex-pac-do-montador-de-kit.md",
+     "docs/pendencias/EDG-02-respostas-determin-sticas-fixas-quando-a-ia-falh.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "a40c751",
     "date": "2026-12-29",
@@ -317368,60 +317380,16 @@
      "scripts/auditoria-orfaos/README.md",
      "scripts/auditoria-orfaos/scan.cjs"
     ]
-   },
-   {
-    "sha": "8f6ec92",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)",
-    "files": [
-     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-     "src/components/quotes/QuoteSummary.tsx",
-     "src/hooks/quotes/quoteHelpers.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "src/utils/quote-calculations.ts",
-     "tests/hooks/quoteHelpers-atomic.test.ts",
-     "tests/hooks/quoteHelpers.totais.test.ts",
-     "tests/utils/quote-calculations.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    4
+    5
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     4
-   ],
-   [
-    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/QuoteSummary.tsx",
-    2
-   ],
-   [
-    "src/hooks/quotes/quoteHelpers.ts",
-    2
-   ],
-   [
-    "src/utils/quote-calculations.ts",
-    2
-   ],
-   [
-    "tests/hooks/quoteHelpers-atomic.test.ts",
-    2
-   ],
-   [
-    "tests/hooks/quoteHelpers.totais.test.ts",
-    2
-   ],
-   [
-    "tests/utils/quote-calculations.test.ts",
-    2
    ],
    [
     "src/components/categories/CategoryTreeNavigation.tsx",
@@ -317465,6 +317433,34 @@
    ],
    [
     "src/components/navigation/Breadcrumbs.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/DynamicBreadcrumbs.tsx",
+    2
+   ],
+   [
+    "src/components/navigation/FlowProgressBar.tsx",
+    2
+   ],
+   [
+    "src/components/novelties/NoveltiesSection.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/ClientPicker.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/ItemsListEditor.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/OneClickReorderQuote.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/QuoteCard.tsx",
     2
    ]
   ]

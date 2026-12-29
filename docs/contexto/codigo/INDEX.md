@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a40c7516fcb37025d2723de51db55d1714d3b323` (2026-12-29T05:26:49Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `326e2b0f2ea23c9096d760c582e40c0980f30392` (2026-12-29T08:53:39Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -542,8 +542,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45551 nós · 77760 arestas · 3123 comunidades · grafo do commit `a40c7516`
-- comunidades maiores: ref_lib (908), ref_components (609), ref_integrations (554), schema-baseline.sql (496), lucide-react (365), ref_node_fs (306), react (301), structured-logger.ts (267), framer-motion (253), ref_pages (247), react-router-dom (220), ref_npm_supabase (195)
+- 45551 nós · 77770 arestas · 3089 comunidades · grafo do commit `326e2b0f`
+- comunidades maiores: ref_lib (785), ref_components (546), schema-baseline.sql (496), ref_integrations (451), @tanstack/react-query (357), lucide-react (316), structured-logger.ts (312), ref_node_fs (310), react (271), ref_pages (236), react-router-dom (224), Verificação esperada de cada item do backlog (206)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -551,7 +551,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (46)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (17)
+- docs/pendencias/_ordem.md (18)
 - package.json (13)
 - .github/workflows/sicoob-ci.yml (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
@@ -795,6 +795,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `326e2b0` docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)
 - 2026-12-29 `a40c751` fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)
 - 2026-12-29 `412c4ab` feat: resgata 55 módulos órfãos de branches sem PR (#1296)
 - 2026-12-29 `0e6d737` feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)
@@ -809,7 +810,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `89d7c34` chore: lote de 2 entregas (#1264, #1266) (#1269)
 - 2026-12-26 `6c4130b` ci: verificações de tela só quando a PR muda a interface (#1268)
 - 2026-12-26 `690e3b3` fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)
-- 2026-12-26 `5b64e21` ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

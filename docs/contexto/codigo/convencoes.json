@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
    "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)",
    "feat: resgata 55 módulos órfãos de branches sem PR (#1296)",
    "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)",
-   "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)",
-   "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)"
+   "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

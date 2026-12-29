@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a40c7516fcb37025d2723de51db55d1714d3b323",
+  "commit": "326e2b0f2ea23c9096d760c582e40c0980f30392",
   "branch": "main",
-  "data_commit": "2026-12-29T05:26:49Z",
+  "data_commit": "2026-12-29T08:53:39Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "326e2b0",
+    "data": "2026-12-29",
+    "assunto": "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)"
+   },
    {
     "sha": "a40c751",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "0a73154",
     "data": "2026-12-25",
     "assunto": "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)"
-   },
-   {
-    "sha": "a2432e8",
-    "data": "2026-12-25",
-    "assunto": "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)"
    }
   ],
-  "arquivos_mudados_7d": 548,
+  "arquivos_mudados_7d": 469,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "package.json",
