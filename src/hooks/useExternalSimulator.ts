@@ -52,6 +52,8 @@ export interface ExternalPrintArea {
   is_active: boolean;
   display_order: number;
   serv_code: string | null;
+  setup_cost?: number | null;
+  production_days?: number | null;
   /** Custo de setup da tecnica (`custo_setup`/`setup_price` em tabela_preco_gravacao_oficial). */
   setupCost: number | null;
   productionDays: number | null;
