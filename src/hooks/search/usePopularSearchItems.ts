@@ -13,6 +13,7 @@ export interface PopularProduct {
 export function usePopularSearchItems(enabled: boolean) {
   return useQuery({
     queryKey: ["popular-search-products"],
+    enabled,
     queryFn: async (): Promise<PopularProduct[]> => {
       const { data: viewsData, error } = await supabase
         .from("product_views")
@@ -43,7 +44,6 @@ export function usePopularSearchItems(enabled: boolean) {
           view_count: d.count 
         }));
     },
-    enabled,
     staleTime: 15 * 60 * 1000, // 15 minutes
   });
 }
