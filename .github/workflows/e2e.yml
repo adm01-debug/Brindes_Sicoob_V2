@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   schedule:
     # Rodada noturna completa (QA-39): a PR roda por shards para caber no
-    # orçamento; a madrugada roda a suíte inteira numa passagem só.
+    # orcamento; a madrugada roda a suite inteira numa passagem so.
     - cron: '17 6 * * *' # 06:17 UTC (03:17 BRT), fora do minuto 0 e dos outros crons do repo
 
 permissions:
@@ -72,13 +72,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Install deps
-        run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/setup-node-deps
 
       - name: Install Playwright (chromium)
         run: npx playwright install --with-deps chromium
@@ -149,13 +143,7 @@ jobs:
       - name: Validar destino exclusivo de homologação
         run: node scripts/validate-e2e-target.mjs
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Install deps
-        run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/setup-node-deps
 
       - name: Verificar credenciais da jornada autenticada
         shell: bash
@@ -344,13 +332,7 @@ jobs:
       - name: Validar destino exclusivo de homologação
         run: node scripts/validate-e2e-target.mjs
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Install deps
-        run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/setup-node-deps
 
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -465,13 +447,7 @@ jobs:
       - name: Validar destino exclusivo de homologação
         run: node scripts/validate-e2e-target.mjs
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: '24'
-          cache: 'npm'
-
-      - name: Install deps
-        run: npm ci --no-audit --no-fund
+      - uses: ./.github/actions/setup-node-deps
 
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
