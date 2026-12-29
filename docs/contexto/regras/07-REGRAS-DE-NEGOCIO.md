@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `412c4abb60` · branch `main` · 2026-12-29 04:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a40c7516fc` · branch `main` · 2026-12-29 05:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3739,17 +3739,13 @@ _nenhum item encontrado_
   ```
   return arrayOrEmpty(item.personalizations).reduce( (sum, personalization) => sum + numberOr(personalization.total_cost, 0), 0, );
   ```
-- **discountAmountFor(subtotal: number, discountType: 'percent' | 'amount', discountValue: number,)** — `src/hooks/quotes/quoteHelpers.ts`
-  ```
-  return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;
-  ```
 - **quoteShippingCost(quote: Partial<Quote>)** — `src/hooks/quotes/quoteHelpers.ts`
   ```
-  return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre' ? numberOr(quote.shipping_cost, 0) : 0;
+  return clampShippingCost(quote.shipping_type, quote.shipping_cost);
   ```
 - **calculateQuoteTotals(quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount')** — `src/hooks/quotes/quoteHelpers.ts`
   ```
-  const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …
+  const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = roundCents( items.reduce((sum, item) => { const baseTotal = clampQuantity(item.quantity) * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0), ); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = roundCents( items.reduce((sum, item) => { const productCo …
   ```
 - **invalidate()** — `src/hooks/quotes/useQuoteItemArtVersions.ts`
   ```
@@ -4601,7 +4597,7 @@ _nenhum item encontrado_
   ```
 - **calculateDashboardMetrics(quotes: Quote[], period: Period, clientId: string)** — `src/pages/quotes-dashboard/useQuotesDashboard.ts`
   ```
-  if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const totalProfit = approved …
+  if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const responseCount = respon …
   ```
 - **decisionIsDisabled(canDecide: boolean, mutationPending: boolean)** — `src/pages/sicoob/GestorApprovalsPage.tsx`
   ```
@@ -4819,25 +4815,41 @@ _nenhum item encontrado_
   ```
   const [jsPDF, html2canvas] = await Promise.all([getJsPDF(), getHtml2Canvas()]); // ① Pre-process logo BEFORE React renders — guarantees cache is warm const container = document.createElement("div"); container.style.position = "fixed"; container.style.top = "-10000px"; container.style.left = "-10000px"; container.style.zIndex = "-9999"; container.style.pointerEvents = "none"; document.body.appendChild(container); try { const root = ReactDOM.createRoot(container); const templateRef = React.createR …
   ```
+- **roundCents(value: number)** — `src/utils/quote-calculations.ts`
+  ```
+  Math.round(value * 100) / 100;
+  ```
 - **calculateItemPersonalizationTotal(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
   return (item.personalizations || []).reduce((sum, p) => sum + (p.total_cost || 0), 0);
   ```
 - **calculateItemPersonalizationCost(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  // Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; const qty = p.personalized_quantity || item.quantity; return sum + (unitCost * qty) + setupCost; }, 0);
+  // Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do // item não podem partir de quantidades diferentes. const qty = clampQuantity(p.personalized_quantity || item.quantity); return su …
   ```
 - **calculateItemTotal(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);
+  return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);
   ```
 - **calculateItemCost(item: QuoteItem)** — `src/utils/quote-calculations.ts`
   ```
-  const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo return productCost + calculateItemPersonalizationCost(item);
+  const productCost = (item.unit_cost || 0) * itemQuantity(item); return productCost + calculateItemPersonalizationCost(item);
+  ```
+- **clampDiscountPercent(percent: number | null | undefined)** — `src/utils/quote-calculations.ts`
+  ```
+  
+  ```
+- **clampDiscountAmount(subtotal: number, discountType: "percent" | "amount" | string, discountValue: number | null | undefined,)** — `src/utils/quote-calculations.ts`
+  ```
+  
+  ```
+- **clampShippingCost(shippingType: string | null | undefined, shippingCost: number | null | undefined,)** — `src/utils/quote-calculations.ts`
+  ```
+  (shippingType === "fob" || shippingType === "fob_pre" ? Math.max(0, shippingCost || 0) : 0);
   ```
 - **calculateQuoteTotals({ items, negotiationMarkup, discountType, discountValue, shippingCost = 0, shippingType = "cif", }: QuoteTotalsInput)** — `src/utils/quote-calculations.ts`
   ```
-  const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0); const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0); const markup = Math.min(50, Math.max(0, negotiationMarkup || 0)); const subtotal = markup > 0 ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 : realSubtotal; const discountAmount = discountType === "percent" ? subtotal * (discountValue / 100) : discountValue; const shippingValue = (shippingType === "fob" || shippingType …
+  const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0)); const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0)); const hasCost = quoteHasKnownCost(items); const markup = clampMarkup(negotiationMarkup); const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal; const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue); const total = roundCents( Math.max(0, subtotal …
   ```
 - **formatCurrency(value: number)** — `src/utils/quote-calculations.ts`
   ```
@@ -5175,6 +5187,7 @@ _nenhum item encontrado_
 | `* - Ticket vs setor 20%` | `src/hooks/bi/useClientHealthScore.ts` |
 | `const THRESHOLD = 15; // ±15% = "na média"` | `src/hooks/bi/useClientVsIndustry.ts` |
 | `* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades.` | `src/hooks/bi/useIndustryTrends.ts` |
+| `* Nunca 70% do preço — esse custo inventado produzia margem de exatos 30% e ia` | `src/hooks/quotes/quoteHelpers.ts` |
 | `/** Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */` | `src/hooks/quotes/quoteTypes.ts` |
 | `* Projeta `forecastDays` à frente. Usa intervalo de confiança ~95% (1.96 * residualStd).` | `src/lib/forecast.ts` |
 | `avg_daily_depletion_90d: Math.round(depletion30d * 0.9 * 10) / 10,` | `src/lib/stock-chart-utils.ts` |
@@ -5216,7 +5229,6 @@ _nenhum item encontrado_
 | `const REGRESSION_RATIO = 1.5; // 50% mais lento que o baseline = regressão` | `src/pages/admin/telemetry/useProductsListingLatencyAlert.ts` |
 | `* - 'regression' → piora crítica (P95 >50%, error +5pp ou very_slow 2x)` | `src/pages/admin/telemetry/useRegressionGuardrail.ts` |
 | `* - 'warning' → piora moderada (P95 >25% ou error +2pp)` | `src/pages/admin/telemetry/useRegressionGuardrail.ts` |
-| `return quote.total_cost \|\| (quote.real_subtotal ? quote.real_subtotal * 0.7 : 0);` | `src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | `Você atingiu mais de 90% da verba mensal. Novos pedidos podem exigir aprovação manual` | `src/pages/sicoob/PAWalletPage.tsx` |
 | `Cada pedido pode ser rateado entre centros de custo. O rateio precisa fechar 100% do` | `src/pages/sicoob/admin/CostCentersPage.tsx` |
 | `if (hour >= 14 && hour <= 18) return 0.7 + Math.random() * 0.3;` | `src/pages/trends/trends-mock.ts` |
@@ -5224,7 +5236,7 @@ _nenhum item encontrado_
 | `if (current <= min * 0.25) return 'critical';` | `src/types/stock.ts` |
 | `\| 'critical' // Crítico (< 25% do mínimo)` | `src/types/stock.ts` |
 | `* CDN: Cloudflare Images (100% funcional, HTTP 200 confirmado)` | `src/utils/image-utils.ts` |
-| `const productCost = (item.unit_cost \|\| item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo` | `src/utils/quote-calculations.ts` |
+| `* null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.` | `src/utils/quote-calculations.ts` |
 | `// "Consultar prazo" cravado no código para 100% dos produtos. Em listagem o` | `supabase/functions/_shared/external-product-contract.ts` |
 | `* Aceita qualquer Database / SchemaName, com default "public" — cobre 100%` | `supabase/functions/_shared/supabase-client-adapter.ts` |
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
@@ -6425,7 +6437,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9739 testes em 1133 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9762 testes em 1136 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6718,6 +6730,7 @@ _nenhum item encontrado_
 | `tests/security/portal-access-policy.test.ts` | 10 | política de acesso privilegiado do portal · falha fechado quando o usuário não possui papel · avalia todos os papéis sem permitir que vendedor amplie o acesso · nega CRM e clientId para vendedor … |
 | `tests/utils/price-freshness-timezone.test.ts` | 10 | getPriceFreshness — robustez de timezone · instante 23h atrás escrito em qualquer fuso ainda é  · instante de %i dias atrás produz o mesmo label em todos os fusos · singular  … |
 | `tests/utils/price-freshness.test.ts` | 10 | getPriceFreshness · returns  · returns  · returns  … |
+| `tests/utils/quote-calculations.test.ts` | 10 | calculateQuoteTotals · ignora desconto negativo · limita o desconto em reais ao subtotal · limita o desconto percentual a 100% … |
 | `e2e/routes/public/login.spec.ts` | 9 | /login · render: form de login renderiza com campos essenciais · happy: validação de email triggera mensagem inline · auth fail: credenciais erradas → permanece em /login … |
 | `e2e/routes/public/reset-password.spec.ts` | 9 | /reset-password · sem token: informa que o link de recuperação é inválido · happy: senha forte válida habilita botão de submeter · token inválido: sem access_token mostra mensagem ou redireciona … |
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
@@ -6728,8 +6741,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| `tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx` | 9 | QaBlockMonitorCard · mostra skeleton enquanto carrega · falha de leitura aparece como alerta e permite tentar de novo · sem histórico mostra o estado vazio … |
-| … +833 linhas — lista completa em `context.json` | | |
+| … +836 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7245,4 +7257,4 @@ _nenhum item encontrado_
 | abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
 | Keep within max limit | `src/hooks/usePositionHistory.ts` |
-| … +692 linhas — lista completa em `context.json` | |
+| … +695 linhas — lista completa em `context.json` | |

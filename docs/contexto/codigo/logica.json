@@ -9143,10 +9143,18 @@
     "calculateItemPersonalizationTotal",
     "calculateItemTotal",
     "calculateQuoteTotals",
-    "formatCurrency"
+    "clampDiscountAmount",
+    "clampDiscountPercent",
+    "clampMarkup",
+    "clampQuantity",
+    "clampShippingCost",
+    "formatCurrency",
+    "quoteHasKnownCost",
+    "roundCents",
+    "savedQuoteCost"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 149,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9155,13 +9163,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/orders",
     "components/quotes",
-    "hooks"
+    "hooks",
+    "hooks/quotes",
+    "pages/quotes-dashboard"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

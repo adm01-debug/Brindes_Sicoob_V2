@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "412c4abb60ce525bbfecbcac310568caa2ec5fe7",
+  "commit": "a40c7516fcb37025d2723de51db55d1714d3b323",
   "branch": "main",
-  "data_commit": "2026-12-29T04:40:32Z",
+  "data_commit": "2026-12-29T05:26:49Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a40c751",
+    "data": "2026-12-29",
+    "assunto": "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)"
+   },
    {
     "sha": "412c4ab",
     "data": "2026-12-29",
@@ -126,26 +131,21 @@
     "sha": "a2432e8",
     "data": "2026-12-25",
     "assunto": "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)"
-   },
-   {
-    "sha": "e0f26bc",
-    "data": "2026-12-25",
-    "assunto": "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)"
    }
   ],
-  "arquivos_mudados_7d": 556,
+  "arquivos_mudados_7d": 548,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
     "mudancas": 382
    },
    {
-    "pasta": "src/components/products",
-    "mudancas": 119
+    "pasta": "src/components/quotes",
+    "mudancas": 121
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 117
+    "pasta": "src/components/products",
+    "mudancas": 119
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -266,6 +266,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/hooks/quotes/quoteHelpers.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 5
-   },
-   {
-    "arquivo": "docs/secrets.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6291,
-  "arquivos_codigo": 3901,
-  "linhas_codigo": 604352,
+  "arquivos_total": 6294,
+  "arquivos_codigo": 3904,
+  "linhas_codigo": 604691,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1375,
+  "testes": 1378,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1194,
-   "linhas": 182931
+   "linhas": 182957
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 356,
-   "linhas": 54205
+   "linhas": 54215
   },
   "src/integrations": {
    "arquivos": 2,
@@ -868,7 +868,7 @@
   },
   "src/pages": {
    "arquivos": 222,
-   "linhas": 59994
+   "linhas": 60017
   },
   "src/routes": {
    "arquivos": 9,
@@ -896,7 +896,7 @@
   },
   "src/utils": {
    "arquivos": 36,
-   "linhas": 5091
+   "linhas": 5154
   },
   "supabase/functions": {
    "arquivos": 287,
@@ -987,8 +987,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 219,
-   "linhas": 23743
+   "arquivos": 220,
+   "linhas": 23838
   },
   "tests/integration": {
    "arquivos": 3,
@@ -1019,8 +1019,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 67,
-   "linhas": 6713
+   "arquivos": 68,
+   "linhas": 6741
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1123,8 +1123,8 @@
    "linhas": 1780
   },
   "tests/utils": {
-   "arquivos": 20,
-   "linhas": 2619
+   "arquivos": 21,
+   "linhas": 2713
   },
   "tests/workflows": {
    "arquivos": 1,
@@ -1246,7 +1246,7 @@
   "console_log": 540,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 22,
+  "todos": 23,
   "arquivos_acima_500_linhas": 90
  },
  "todos": [
@@ -1285,6 +1285,12 @@
    "linha": 36,
    "tipo": "TODO",
    "texto": "ou PARTE do bloqueio. */"
+  },
+  {
+   "arquivo": "src/utils/quote-calculations.ts",
+   "linha": 40,
+   "tipo": "TODO",
+   "texto": "item tem custo real cadastrado. Com um item"
   },
   {
    "arquivo": "supabase/functions/_shared/contract-envelope.ts",

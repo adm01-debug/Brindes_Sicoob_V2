@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `412c4abb60ce525bbfecbcac310568caa2ec5fe7` (2026-12-29T04:40:32Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a40c7516fcb37025d2723de51db55d1714d3b323` (2026-12-29T05:26:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3610), Markdown (1043), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (31), CSS (7)
+- linguagens: TypeScript (3613), Markdown (1043), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (31), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6291 |
-| arquivos_codigo | 3901 |
-| linhas_codigo | 604352 |
+| arquivos_total | 6294 |
+| arquivos_codigo | 3904 |
+| linhas_codigo | 604691 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 323 |
 | migrations | 760 |
 | cron_jobs | 59 |
-| testes | 1375 |
+| testes | 1378 |
 | workflows | 23 |
 | scripts | 136 |
 | docs_md | 1043 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1057), src/pages (180), src/contexts (10)
 - hooks: src/hooks (330), src/components (69), src/pages (26)
 - servicos_logica: src/lib (209), src/services (43), src/utils (36)
-- testes: tests/ (1070), e2e/ (160), outro (76)
+- testes: tests/ (1073), e2e/ (160), outro (76)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -139,7 +139,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | services/sicoob | 0 | 0 | 25 | 4 | 5 | 33 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
 | types | 0 | 0 | 17 | 13 | 6 | 9 |
-| utils | 0 | 0 | 34 | 18 | 9 | 12 |
+| utils | 0 | 0 | 34 | 14 | 8 | 9 |
 
 ## Rotas (url → arquivo)
 - `/` [tela] → src/pages/Index.tsx (protegida)
@@ -542,13 +542,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45531 nós · 77711 arestas · 3123 comunidades · grafo do commit `412c4abb`
-- comunidades maiores: schema-baseline.sql (496), ref_lib (451), @testing-library/react (406), react (365), ref_hooks (358), ref_components (347), ref_node_fs (320), structured-logger.ts (303), lucide-react (298), ref_pages (228), ui/index.ts (213), withStructuredLogging (204)
+- 45551 nós · 77760 arestas · 3123 comunidades · grafo do commit `a40c7516`
+- comunidades maiores: ref_lib (908), ref_components (609), ref_integrations (554), schema-baseline.sql (496), lucide-react (365), ref_node_fs (306), react (301), structured-logger.ts (267), framer-motion (253), ref_pages (247), react-router-dom (220), ref_npm_supabase (195)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (47)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (46)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (17)
@@ -795,6 +795,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `a40c751` fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)
 - 2026-12-29 `412c4ab` feat: resgata 55 módulos órfãos de branches sem PR (#1296)
 - 2026-12-29 `0e6d737` feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)
 - 2026-12-29 `b8d9b83` feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)
@@ -809,7 +810,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `6c4130b` ci: verificações de tela só quando a PR muda a interface (#1268)
 - 2026-12-26 `690e3b3` fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)
 - 2026-12-26 `5b64e21` ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)
-- 2026-12-26 `244a09c` feat: mostra ao gestor o que está esperando a ação dele (#1255)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

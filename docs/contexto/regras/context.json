@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "412c4abb60ce525bbfecbcac310568caa2ec5fe7",
+  "sha": "a40c7516fcb37025d2723de51db55d1714d3b323",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 04:44 UTC",
-  "files_total": 6295,
-  "code_files": 4725,
-  "code_lines": 689653
+  "generated_at": "2026-12-29 05:28 UTC",
+  "files_total": 6298,
+  "code_files": 4728,
+  "code_lines": 689992
  },
  "version": "1.3.2",
- "facts_hash": "806f6df2383eee73",
+ "facts_hash": "b86b78b4f8675128",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,7 +422,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1894,
+   ".ts": 1897,
    ".tsx": 1711,
    ".sql": 876,
    ".mjs": 191,
@@ -66680,7 +66680,6 @@
      "cms_config",
      "profiles",
      "quote_templates",
-     "quotes",
      "seller_cart_items",
      "seller_carts",
      "system_settings",
@@ -66694,7 +66693,6 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [
-     "bulk_update_quote_status_atomic",
      "get_sicoob_access_state"
     ],
     "deps_count": 109
@@ -66735,7 +66733,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -66814,7 +66812,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 97
+    "deps_count": 98
    },
    {
     "path": "",
@@ -68238,7 +68236,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 175
+    "deps_count": 176
    },
    {
     "path": "",
@@ -68493,7 +68491,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 192
+    "deps_count": 193
    },
    {
     "path": "/orcamentos/:id/editar",
@@ -76669,7 +76667,7 @@
   {
    "module": "src/components",
    "files": 1194,
-   "lines": 182931,
+   "lines": 182957,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77023,7 +77021,7 @@
   {
    "module": "src/hooks",
    "files": 356,
-   "lines": 54205,
+   "lines": 54215,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77501,7 +77499,7 @@
   {
    "module": "src/pages",
    "files": 222,
-   "lines": 59994,
+   "lines": 60017,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -78076,7 +78074,7 @@
   {
    "module": "src/utils",
    "files": 36,
-   "lines": 5091,
+   "lines": 5154,
    "tables": [
     "orders",
     "quote_items",
@@ -78110,7 +78108,7 @@
     "product-sorting.ts: sortProducts",
     "productPdfExport.ts: exportProductPdf",
     "proposalPdfReactGenerator.ts: generateProposalPDFv2, downloadPDF",
-    "quote-calculations.ts: calculateItemPersonalizationTotal, calculateItemPersonalizationCost, calculateItemTotal, calculateItemCost, calculateQuoteTotals, formatCurrency",
+    "quote-calculations.ts: roundCents, clampQuantity, calculateItemPersonalizationTotal, calculateItemPersonalizationCost, calculateItemTotal, calculateItemCost",
     "quote-data-mapper.ts: mapQuoteToProposalData",
     "quoteExportUtils.ts: exportQuotesAsZip",
     "quotePdfUtils.ts: generateQuotePDF",
@@ -78594,8 +78592,8 @@
   },
   {
    "module": "tests",
-   "files": 1096,
-   "lines": 131328,
+   "files": 1099,
+   "lines": 131545,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -96750,7 +96748,11 @@
    },
    {
     "file": "src/hooks/quotes/quoteHelpers.ts",
-    "text": "Desconto APARENTE aplicado sobre subtotal apresentado"
+    "text": "somou — mostrar outro número é o defeito de PLB-09. A regra mora em"
+   },
+   {
+    "file": "src/hooks/quotes/quoteHelpers.ts",
+    "text": "Desconto APARENTE aplicado sobre subtotal apresentado, nos mesmos limites"
    },
    {
     "file": "src/hooks/quotes/quoteHelpers.ts",
@@ -97911,6 +97913,14 @@
    {
     "file": "src/utils/proposalPdfReactGenerator.ts",
     "text": "apenas durante a captura do canvas, removendo a regra no bloco `finally`"
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
+    "text": "* Percentual de desconto em 0..100, como `save_quote_atomic` exige. */"
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
+    "text": "* Desconto em reais efetivamente aplicado: nunca negativo e nunca maior que o"
    },
    {
     "file": "src/utils/quote-calculations.ts",
@@ -130453,21 +130463,15 @@
    },
    {
     "file": "src/hooks/quotes/quoteHelpers.ts",
-    "name": "discountAmountFor",
-    "params": "subtotal: number, discountType: 'percent' | 'amount', discountValue: number,",
-    "body": "return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;"
-   },
-   {
-    "file": "src/hooks/quotes/quoteHelpers.ts",
     "name": "quoteShippingCost",
     "params": "quote: Partial<Quote>",
-    "body": "return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre' ? numberOr(quote.shipping_cost, 0) : 0;"
+    "body": "return clampShippingCost(quote.shipping_type, quote.shipping_cost);"
    },
    {
     "file": "src/hooks/quotes/quoteHelpers.ts",
     "name": "calculateQuoteTotals",
     "params": "quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount'",
-    "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …"
+    "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = roundCents( items.reduce((sum, item) => { const baseTotal = clampQuantity(item.quantity) * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0), ); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = roundCents( items.reduce((sum, item) => { const productCo …"
    },
    {
     "file": "src/hooks/quotes/useQuoteItemArtVersions.ts",
@@ -131745,7 +131749,7 @@
     "file": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
     "name": "calculateDashboardMetrics",
     "params": "quotes: Quote[], period: Period, clientId: string",
-    "body": "if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const totalProfit = approved …"
+    "body": "if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const responseCount = respon …"
    },
    {
     "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
@@ -132073,6 +132077,12 @@
    },
    {
     "file": "src/utils/quote-calculations.ts",
+    "name": "roundCents",
+    "params": "value: number",
+    "body": "Math.round(value * 100) / 100;"
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
     "name": "calculateItemPersonalizationTotal",
     "params": "item: QuoteItem",
     "body": "return (item.personalizations || []).reduce((sum, p) => sum + (p.total_cost || 0), 0);"
@@ -132081,25 +132091,43 @@
     "file": "src/utils/quote-calculations.ts",
     "name": "calculateItemPersonalizationCost",
     "params": "item: QuoteItem",
-    "body": "// Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; const qty = p.personalized_quantity || item.quantity; return sum + (unitCost * qty) + setupCost; }, 0);"
+    "body": "// Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do // item não podem partir de quantidades diferentes. const qty = clampQuantity(p.personalized_quantity || item.quantity); return su …"
    },
    {
     "file": "src/utils/quote-calculations.ts",
     "name": "calculateItemTotal",
     "params": "item: QuoteItem",
-    "body": "return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);"
+    "body": "return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);"
    },
    {
     "file": "src/utils/quote-calculations.ts",
     "name": "calculateItemCost",
     "params": "item: QuoteItem",
-    "body": "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo return productCost + calculateItemPersonalizationCost(item);"
+    "body": "const productCost = (item.unit_cost || 0) * itemQuantity(item); return productCost + calculateItemPersonalizationCost(item);"
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
+    "name": "clampDiscountPercent",
+    "params": "percent: number | null | undefined",
+    "body": ""
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
+    "name": "clampDiscountAmount",
+    "params": "subtotal: number, discountType: \"percent\" | \"amount\" | string, discountValue: number | null | undefined,",
+    "body": ""
+   },
+   {
+    "file": "src/utils/quote-calculations.ts",
+    "name": "clampShippingCost",
+    "params": "shippingType: string | null | undefined, shippingCost: number | null | undefined,",
+    "body": "(shippingType === \"fob\" || shippingType === \"fob_pre\" ? Math.max(0, shippingCost || 0) : 0);"
    },
    {
     "file": "src/utils/quote-calculations.ts",
     "name": "calculateQuoteTotals",
     "params": "{ items, negotiationMarkup, discountType, discountValue, shippingCost = 0, shippingType = \"cif\", }: QuoteTotalsInput",
-    "body": "const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0); const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0); const markup = Math.min(50, Math.max(0, negotiationMarkup || 0)); const subtotal = markup > 0 ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 : realSubtotal; const discountAmount = discountType === \"percent\" ? subtotal * (discountValue / 100) : discountValue; const shippingValue = (shippingType === \"fob\" || shippingType …"
+    "body": "const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0)); const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0)); const hasCost = quoteHasKnownCost(items); const markup = clampMarkup(negotiationMarkup); const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal; const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue); const total = roundCents( Math.max(0, subtotal …"
    },
    {
     "file": "src/utils/quote-calculations.ts",
@@ -134690,6 +134718,10 @@
     "line": "* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades."
    },
    {
+    "file": "src/hooks/quotes/quoteHelpers.ts",
+    "line": "* Nunca 70% do preço — esse custo inventado produzia margem de exatos 30% e ia"
+   },
+   {
     "file": "src/hooks/quotes/quoteTypes.ts",
     "line": "/** Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */"
    },
@@ -134854,10 +134886,6 @@
     "line": "* - 'warning' → piora moderada (P95 >25% ou error +2pp)"
    },
    {
-    "file": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
-    "line": "return quote.total_cost || (quote.real_subtotal ? quote.real_subtotal * 0.7 : 0);"
-   },
-   {
     "file": "src/pages/sicoob/PAWalletPage.tsx",
     "line": "Você atingiu mais de 90% da verba mensal. Novos pedidos podem exigir aprovação manual"
    },
@@ -134887,7 +134915,7 @@
    },
    {
     "file": "src/utils/quote-calculations.ts",
-    "line": "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo"
+    "line": "* null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava."
    },
    {
     "file": "supabase/functions/_shared/external-product-contract.ts",
@@ -151997,11 +152025,15 @@
    },
    {
     "file": "tests/hooks/quoteHelpers-atomic.test.ts",
-    "name": "arredonda o custo estimado a centavos como a atestação do catálogo"
+    "name": "não inventa custo: item sem custo cadastrado vai com unit_cost null"
    },
    {
     "file": "tests/hooks/quoteHelpers-atomic.test.ts",
-    "name": "usa a mesma regra de arredondamento da atestação para preço %s"
+    "name": "preço %s não vira custo: o custo gravado nunca é derivado do preço"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers-atomic.test.ts",
+    "name": "grava o custo real quando o item tem custo cadastrado"
    },
    {
     "file": "tests/hooks/quoteHelpers-atomic.test.ts",
@@ -152074,6 +152106,42 @@
    {
     "file": "tests/hooks/quoteHelpers.priceConfirmed.test.ts",
     "name": "round-trip: save → load preserva o timestamp exato"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "totais do payload gravado"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "não estima custo: item sem unit_cost tem custo zero, não 70% do preço"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "soma o custo real quando o item tem custo cadastrado"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "ignora desconto negativo"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "limita o desconto em reais ao subtotal, como a RPC save_quote_atomic"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "limita o desconto percentual a 100%"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "não produz subtotal negativo com quantidade negativa"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "grava o percentual de desconto dentro de 0..100"
+   },
+   {
+    "file": "tests/hooks/quoteHelpers.totais.test.ts",
+    "name": "o número gravado é o mesmo que a tela mostra"
    },
    {
     "file": "tests/hooks/quoteStatusMutationGuards.test.ts",
@@ -166568,6 +166636,18 @@
     "name": "não quebra com registro legado sem totais"
    },
    {
+    "file": "tests/pages/quotes-dashboard-margem.test.ts",
+    "name": "approvedProfit — rentabilidade do painel de orçamentos"
+   },
+   {
+    "file": "tests/pages/quotes-dashboard-margem.test.ts",
+    "name": "soma só os aprovados com custo completo e conta os demais"
+   },
+   {
+    "file": "tests/pages/quotes-dashboard-margem.test.ts",
+    "name": "não estima lucro quando nenhum aprovado tem custo"
+   },
+   {
     "file": "tests/pages/quotes-list-filtros-na-url.test.tsx",
     "name": "filtros da lista de orçamentos na URL"
    },
@@ -173822,6 +173902,46 @@
    {
     "file": "tests/utils/product-sorting.test.ts",
     "name": "produces identical results for all sort modes"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "calculateQuoteTotals"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "ignora desconto negativo"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "limita o desconto em reais ao subtotal"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "limita o desconto percentual a 100%"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "não produz subtotal negativo com quantidade negativa"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "devolve margem nula quando o item não tem custo — nunca 30% estimados"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "calcula a margem quando todo item tem custo real"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "arredonda o total a centavos"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "savedQuoteCost — margem de orçamento já gravado"
+   },
+   {
+    "file": "tests/utils/quote-calculations.test.ts",
+    "name": "devolve o custo quando todo item tem custo"
    },
    {
     "file": "tests/utils/viacep.test.ts",
@@ -244530,7 +244650,7 @@
   },
   "src/components/quotes/QuoteSummary.tsx": {
    "path": "src/components/quotes/QuoteSummary.tsx",
-   "lines": 114,
+   "lines": 134,
    "exports": [
     "function QuoteSummary"
    ],
@@ -244659,7 +244779,7 @@
   },
   "src/components/quotes/QuoteTotalsSummary.tsx": {
    "path": "src/components/quotes/QuoteTotalsSummary.tsx",
-   "lines": 125,
+   "lines": 131,
    "exports": [
     "function QuoteTotalsSummary"
    ],
@@ -259960,7 +260080,7 @@
   },
   "src/hooks/quotes/quoteHelpers.ts": {
    "path": "src/hooks/quotes/quoteHelpers.ts",
-   "lines": 299,
+   "lines": 307,
    "exports": [
     "type QuotesInsertComCampanha",
     "type QuotesUpdateComCampanha",
@@ -259974,7 +260094,8 @@
     "const STATUS_LABELS"
    ],
    "rule_comments": [
-    "Desconto APARENTE aplicado sobre subtotal apresentado",
+    "somou — mostrar outro número é o defeito de PLB-09. A regra mora em",
+    "Desconto APARENTE aplicado sobre subtotal apresentado, nos mesmos limites",
     "Desconto REAL: comparado ao subtotal real (usado para alçada)"
    ],
    "doc": "quoteHelpers — Cálculos e payloads reutilizáveis de orçamentos",
@@ -259985,20 +260106,18 @@
      "body": "return arrayOrEmpty(item.personalizations).reduce( (sum, personalization) => sum + numberOr(personalization.total_cost, 0), 0, );"
     },
     {
-     "name": "discountAmountFor",
-     "params": "subtotal: number, discountType: 'percent' | 'amount', discountValue: number,",
-     "body": "return discountType === 'percent' ? subtotal * (discountValue / 100) : discountValue;"
-    },
-    {
      "name": "quoteShippingCost",
      "params": "quote: Partial<Quote>",
-     "body": "return quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre' ? numberOr(quote.shipping_cost, 0) : 0;"
+     "body": "return clampShippingCost(quote.shipping_type, quote.shipping_cost);"
     },
     {
      "name": "calculateQuoteTotals",
      "params": "quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount'",
-     "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …"
+     "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = roundCents( items.reduce((sum, item) => { const baseTotal = clampQuantity(item.quantity) * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0), ); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = roundCents( items.reduce((sum, item) => { const productCo …"
     }
+   ],
+   "percents": [
+    "* Nunca 70% do preço — esse custo inventado produzia margem de exatos 30% e ia"
    ]
   },
   "src/hooks/quotes/quoteStatusMutationGuards.ts": {
@@ -260014,7 +260133,7 @@
   },
   "src/hooks/quotes/quoteTypes.ts": {
    "path": "src/hooks/quotes/quoteTypes.ts",
-   "lines": 133,
+   "lines": 135,
    "exports": [
     "interface QuoteItemPersonalization",
     "interface QuoteItem",
@@ -269498,7 +269617,7 @@
   },
   "src/pages/QuotesDashboardPage.tsx": {
    "path": "src/pages/QuotesDashboardPage.tsx",
-   "lines": 503,
+   "lines": 505,
    "exports": [
     "function QuotesDashboardPage"
    ],
@@ -273447,10 +273566,13 @@
   },
   "src/pages/quotes-dashboard/useQuotesDashboard.ts": {
    "path": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
-   "lines": 468,
+   "lines": 489,
    "exports": [
     "function formatCurrency",
+    "function formatProfit",
+    "function formatMargin",
     "function formatResponseTime",
+    "function approvedProfit",
     "function useQuotesDashboard"
    ],
    "tables": [
@@ -273540,15 +273662,12 @@
     {
      "name": "calculateDashboardMetrics",
      "params": "quotes: Quote[], period: Period, clientId: string",
-     "body": "if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const totalProfit = approved …"
+     "body": "if (quotes.length === 0) return EMPTY_METRICS; const filtered = filterDashboardQuotes(quotes, period, clientId); const approved = filtered.filter((quote) => quote.status === 'approved'); const rejected = filtered.filter((quote) => quote.status === 'rejected'); const responded = [...approved, ...rejected]; const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0); const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0); const responseCount = respon …"
     }
    ],
    "temporal": [
     "if (period === 'quarter') return subMonths(startOfMonth(now), 2);",
     "if (period === 'year') return subMonths(startOfMonth(now), 11);"
-   ],
-   "percents": [
-    "return quote.total_cost || (quote.real_subtotal ? quote.real_subtotal * 0.7 : 0);"
    ]
   },
   "src/pages/seller-carts/CartSidebar.tsx": {
@@ -279594,19 +279713,35 @@
   },
   "src/utils/quote-calculations.ts": {
    "path": "src/utils/quote-calculations.ts",
-   "lines": 86,
+   "lines": 149,
    "exports": [
+    "const roundCents",
+    "const clampQuantity",
     "const calculateItemPersonalizationTotal",
     "const calculateItemPersonalizationCost",
     "const calculateItemTotal",
     "const calculateItemCost",
+    "const quoteHasKnownCost",
+    "const savedQuoteCost",
+    "const clampMarkup",
+    "const clampDiscountPercent",
+    "const clampDiscountAmount",
+    "const clampShippingCost",
     "const calculateQuoteTotals",
     "const formatCurrency"
    ],
    "rule_comments": [
+    "* Percentual de desconto em 0..100, como `save_quote_atomic` exige. */",
+    "* Desconto em reais efetivamente aplicado: nunca negativo e nunca maior que o",
     "Desconto REAL (sobre subtotal real) — usado para alçada"
    ],
+   "doc": "Tipo vindo do módulo de tipos puro: `quoteHelpers` passou a importar estes clamps e `useQuotes` fecharia um ciclo de módulos.",
    "calc_fns": [
+    {
+     "name": "roundCents",
+     "params": "value: number",
+     "body": "Math.round(value * 100) / 100;"
+    },
     {
      "name": "calculateItemPersonalizationTotal",
      "params": "item: QuoteItem",
@@ -279615,22 +279750,37 @@
     {
      "name": "calculateItemPersonalizationCost",
      "params": "item: QuoteItem",
-     "body": "// Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; const qty = p.personalized_quantity || item.quantity; return sum + (unitCost * qty) + setupCost; }, 0);"
+     "body": "// Assume personalização tem um custo base. Se não houver cost explícito, usamos o total_cost como custo // mas idealmente personalizações têm unit_cost + setup_cost. return (item.personalizations || []).reduce((sum, p) => { const unitCost = p.unit_cost || 0; const setupCost = p.setup_cost || 0; // Mesma quantidade clampada de `calculateItemTotal`: receita e custo do // item não podem partir de quantidades diferentes. const qty = clampQuantity(p.personalized_quantity || item.quantity); return su …"
     },
     {
      "name": "calculateItemTotal",
      "params": "item: QuoteItem",
-     "body": "return item.quantity * item.unit_price + calculateItemPersonalizationTotal(item);"
+     "body": "return itemQuantity(item) * item.unit_price + calculateItemPersonalizationTotal(item);"
     },
     {
      "name": "calculateItemCost",
      "params": "item: QuoteItem",
-     "body": "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo return productCost + calculateItemPersonalizationCost(item);"
+     "body": "const productCost = (item.unit_cost || 0) * itemQuantity(item); return productCost + calculateItemPersonalizationCost(item);"
+    },
+    {
+     "name": "clampDiscountPercent",
+     "params": "percent: number | null | undefined",
+     "body": ""
+    },
+    {
+     "name": "clampDiscountAmount",
+     "params": "subtotal: number, discountType: \"percent\" | \"amount\" | string, discountValue: number | null | undefined,",
+     "body": ""
+    },
+    {
+     "name": "clampShippingCost",
+     "params": "shippingType: string | null | undefined, shippingCost: number | null | undefined,",
+     "body": "(shippingType === \"fob\" || shippingType === \"fob_pre\" ? Math.max(0, shippingCost || 0) : 0);"
     },
     {
      "name": "calculateQuoteTotals",
      "params": "{ items, negotiationMarkup, discountType, discountValue, shippingCost = 0, shippingType = \"cif\", }: QuoteTotalsInput",
-     "body": "const realSubtotal = items.reduce((sum, item) => sum + calculateItemTotal(item), 0); const totalCost = items.reduce((sum, item) => sum + calculateItemCost(item), 0); const markup = Math.min(50, Math.max(0, negotiationMarkup || 0)); const subtotal = markup > 0 ? Math.round(realSubtotal * (1 + markup / 100) * 100) / 100 : realSubtotal; const discountAmount = discountType === \"percent\" ? subtotal * (discountValue / 100) : discountValue; const shippingValue = (shippingType === \"fob\" || shippingType …"
+     "body": "const realSubtotal = roundCents(items.reduce((sum, item) => sum + calculateItemTotal(item), 0)); const totalCost = roundCents(items.reduce((sum, item) => sum + calculateItemCost(item), 0)); const hasCost = quoteHasKnownCost(items); const markup = clampMarkup(negotiationMarkup); const subtotal = markup > 0 ? roundCents(realSubtotal * (1 + markup / 100)) : realSubtotal; const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue); const total = roundCents( Math.max(0, subtotal …"
     },
     {
      "name": "formatCurrency",
@@ -279639,7 +279789,7 @@
     }
    ],
    "percents": [
-    "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo"
+    "* null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava."
    ]
   },
   "src/utils/quote-data-mapper.ts": {
@@ -303850,14 +304000,15 @@
   },
   "tests/hooks/quoteHelpers-atomic.test.ts": {
    "path": "tests/hooks/quoteHelpers-atomic.test.ts",
-   "lines": 95,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "documento transacional do orçamento",
     "preserva identidade da variante e dimensões da personalização",
     "não envia IDs e totais derivados controlados pelo navegador",
-    "arredonda o custo estimado a centavos como a atestação do catálogo",
-    "usa a mesma regra de arredondamento da atestação para preço %s",
+    "não inventa custo: item sem custo cadastrado vai com unit_cost null",
+    "preço %s não vira custo: o custo gravado nunca é derivado do preço",
+    "grava o custo real quando o item tem custo cadastrado",
     "envia o id quando é um uuid de linha já persistida"
    ]
   },
@@ -303895,6 +304046,22 @@
     "preserva price_confirmed_at vindo do banco",
     "preserva price_confirmed_at = null quando o item nunca foi confirmado",
     "round-trip: save → load preserva o timestamp exato"
+   ]
+  },
+  "tests/hooks/quoteHelpers.totais.test.ts": {
+   "path": "tests/hooks/quoteHelpers.totais.test.ts",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "totais do payload gravado",
+    "não estima custo: item sem unit_cost tem custo zero, não 70% do preço",
+    "soma o custo real quando o item tem custo cadastrado",
+    "ignora desconto negativo",
+    "limita o desconto em reais ao subtotal, como a RPC save_quote_atomic",
+    "limita o desconto percentual a 100%",
+    "não produz subtotal negativo com quantidade negativa",
+    "grava o percentual de desconto dentro de 0..100",
+    "o número gravado é o mesmo que a tela mostra"
    ]
   },
   "tests/hooks/quoteStatusMutationGuards.test.ts": {
@@ -311566,6 +311733,16 @@
     "não quebra com registro legado sem totais"
    ]
   },
+  "tests/pages/quotes-dashboard-margem.test.ts": {
+   "path": "tests/pages/quotes-dashboard-margem.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "approvedProfit — rentabilidade do painel de orçamentos",
+    "soma só os aprovados com custo completo e conta os demais",
+    "não estima lucro quando nenhum aprovado tem custo"
+   ]
+  },
   "tests/pages/quotes-list-filtros-na-url.test.tsx": {
    "path": "tests/pages/quotes-list-filtros-na-url.test.tsx",
    "lines": 131,
@@ -316526,6 +316703,23 @@
     "produces identical results for all sort modes"
    ]
   },
+  "tests/utils/quote-calculations.test.ts": {
+   "path": "tests/utils/quote-calculations.test.ts",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "calculateQuoteTotals",
+    "ignora desconto negativo",
+    "limita o desconto em reais ao subtotal",
+    "limita o desconto percentual a 100%",
+    "não produz subtotal negativo com quantidade negativa",
+    "devolve margem nula quando o item não tem custo — nunca 30% estimados",
+    "calcula a margem quando todo item tem custo real",
+    "arredonda o total a centavos",
+    "savedQuoteCost — margem de orçamento já gravado",
+    "devolve o custo quando todo item tem custo"
+   ]
+  },
   "tests/utils/viacep.test.ts": {
    "path": "tests/utils/viacep.test.ts",
    "lines": 66,
@@ -316557,10 +316751,32 @@
   }
  },
  "git": {
-  "sha": "412c4abb60ce525bbfecbcac310568caa2ec5fe7",
+  "sha": "a40c7516fcb37025d2723de51db55d1714d3b323",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a40c751",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)",
+    "files": [
+     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+     "src/components/quotes/QuoteKanbanBoard.tsx",
+     "src/components/quotes/QuoteSummary.tsx",
+     "src/components/quotes/QuoteTotalsSummary.tsx",
+     "src/hooks/quotes/quoteHelpers.ts",
+     "src/hooks/quotes/quoteTypes.ts",
+     "src/pages/QuotesDashboardPage.tsx",
+     "src/pages/quotes-dashboard/useQuotesDashboard.ts",
+     "src/services/QuoteService.ts",
+     "src/utils/quote-calculations.ts",
+     "tests/hooks/quoteHelpers-atomic.test.ts",
+     "tests/hooks/quoteHelpers.totais.test.ts",
+     "tests/pages/quotes-dashboard-margem.test.ts",
+     "tests/utils/quote-calculations.test.ts"
+    ]
+   },
    {
     "sha": "412c4ab",
     "date": "2026-12-29",
@@ -317168,22 +317384,6 @@
      "tests/hooks/quoteHelpers.totais.test.ts",
      "tests/utils/quote-calculations.test.ts"
     ]
-   },
-   {
-    "sha": "bffd543",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)",
-    "files": [
-     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-     "src/components/quotes/QuoteSummary.tsx",
-     "src/hooks/quotes/quoteHelpers.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "src/utils/quote-calculations.ts",
-     "tests/hooks/quoteHelpers-atomic.test.ts",
-     "tests/hooks/quoteHelpers.totais.test.ts",
-     "tests/utils/quote-calculations.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -317196,8 +317396,32 @@
     4
    ],
    [
-    "src/pages/QuoteBuilderPage.tsx",
-    3
+    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/QuoteSummary.tsx",
+    2
+   ],
+   [
+    "src/hooks/quotes/quoteHelpers.ts",
+    2
+   ],
+   [
+    "src/utils/quote-calculations.ts",
+    2
+   ],
+   [
+    "tests/hooks/quoteHelpers-atomic.test.ts",
+    2
+   ],
+   [
+    "tests/hooks/quoteHelpers.totais.test.ts",
+    2
+   ],
+   [
+    "tests/utils/quote-calculations.test.ts",
+    2
    ],
    [
     "src/components/categories/CategoryTreeNavigation.tsx",
@@ -317241,30 +317465,6 @@
    ],
    [
     "src/components/navigation/Breadcrumbs.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/DynamicBreadcrumbs.tsx",
-    2
-   ],
-   [
-    "src/components/navigation/FlowProgressBar.tsx",
-    2
-   ],
-   [
-    "src/components/novelties/NoveltiesSection.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/ClientPicker.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/ItemsListEditor.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/OneClickReorderQuote.tsx",
     2
    ]
   ]

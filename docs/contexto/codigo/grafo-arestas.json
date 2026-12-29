@@ -7182,6 +7182,9 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useQuoteTemplates.ts"
   ],
+  "src/components/quotes/QuoteTotalsSummary.tsx": [
+   "src/utils/quote-calculations.ts"
+  ],
   "src/components/quotes/QuoteValidityBanner.tsx": [
    "src/components/ui/button.tsx"
   ],
@@ -8893,7 +8896,8 @@
   ],
   "src/hooks/quotes/quoteHelpers.ts": [
    "src/hooks/quotes/quoteTypes.ts",
-   "src/integrations/supabase/types.ts"
+   "src/integrations/supabase/types.ts",
+   "src/utils/quote-calculations.ts"
   ],
   "src/hooks/quotes/quoteVariantIdentity.ts": [
    "src/hooks/quotes/quoteTypes.ts",
@@ -12757,7 +12761,8 @@
    "src/integrations/supabase/client.ts",
    "src/lib/crm-db.ts",
    "src/lib/pdf/auto-table.ts",
-   "src/lib/quote-status-config.ts"
+   "src/lib/quote-status-config.ts",
+   "src/utils/quote-calculations.ts"
   ],
   "src/pages/quotes/QuoteApprovalHistoryPage.tsx": [
    "src/components/seo/PageSEO.tsx",
@@ -13610,7 +13615,7 @@
    "src/components/pdf/PropostaComercialTailwind.tsx"
   ],
   "src/utils/quote-calculations.ts": [
-   "src/hooks/quotes/useQuotes.ts"
+   "src/hooks/quotes/quoteTypes.ts"
   ],
   "src/utils/quote-data-mapper.ts": [
    "src/components/pdf/ProposalHtmlTemplate.tsx",

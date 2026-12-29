@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2527,
- "arestas": 10497,
+ "arestas": 10500,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -149,11 +149,11 @@
    "importado_por": 36
   },
   {
-   "arquivo": "src/components/admin/utils/nullish.ts",
-   "importado_por": 32
+   "arquivo": "src/hooks/quotes/useQuotes.ts",
+   "importado_por": 33
   },
   {
-   "arquivo": "src/hooks/quotes/useQuotes.ts",
+   "arquivo": "src/components/admin/utils/nullish.ts",
    "importado_por": 32
   },
   {
@@ -445,14 +445,14 @@
    "importado_por": 3
   },
   {
+   "modulo": "utils",
+   "depende_de": 12,
+   "importado_por": 23
+  },
+  {
    "modulo": "components/layout",
    "depende_de": 31,
    "importado_por": 2
-  },
-  {
-   "modulo": "utils",
-   "depende_de": 12,
-   "importado_por": 21
   },
   {
    "modulo": "components/admin",
@@ -501,7 +501,7 @@
   },
   {
    "modulo": "hooks/quotes",
-   "depende_de": 9,
+   "depende_de": 10,
    "importado_por": 12
   }
  ],
