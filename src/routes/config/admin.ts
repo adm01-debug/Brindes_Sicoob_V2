@@ -158,4 +158,26 @@ export const adminRoutes = [
     path: '/dev/challenge-examples',
     component: lazyWithRetry(() => import('@/pages/admin/DevChallengeExamplesPage')),
   }),
+  // Telas administrativas que existiam sem rota (lixeira, divida tecnica,
+  // catalogo por cooperativa, remanejamento de verba e carteira do vendedor).
+  defineRoute({
+    path: '/admin/lixeira',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminLixeiraPage')),
+  }),
+  defineRoute({
+    path: '/admin/divida-tecnica',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminDividaTecnicaPage')),
+  }),
+  defineRoute({
+    path: '/admin/catalogo-cooperativa',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminCatalogoCooperativaPage')),
+  }),
+  defineRoute({
+    path: '/admin/remanejamento-verba',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminRemanejamentoVerbaPage')),
+  }),
+  defineRoute({
+    path: '/admin/carteira-vendedor',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminCarteiraVendedorPage')),
+  }),
 ] as const;

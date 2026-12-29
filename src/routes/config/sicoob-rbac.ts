@@ -37,4 +37,9 @@ export const sicoobRbacRoutes = [
   defineRoute({ path: "/relatorios/sicoob", component: lazyWithRetry(() => import("@/pages/sicoob/reports/SicoobReportsPage")) }),
   defineRoute({ path: "/kpis/sicoob", component: lazyWithRetry(() => import("@/pages/sicoob/reports/SicoobKpiPage")) }),
   
+  // Filas de revisao e de fornecedor do modulo Gestor
+  defineRoute({ path: "/gestor/compras/revisoes", component: lazyWithRetry(() => import("@/pages/sicoob/admin/OrderRevisionQueuePage")) }),
+  defineRoute({ path: "/gestor/compras/fornecedores", component: lazyWithRetry(() => import("@/pages/sicoob/admin/SupplierHandoffQueuePage")) }),
+  defineRoute({ path: "/gestor/ocorrencias", component: lazyWithRetry(() => import("@/pages/sicoob/GestorIncidentsPage")) }),
+  defineRoute({ path: "/central/painel", component: lazyWithRetry(() => import("@/pages/sicoob/CentralPanelPage")) }),
 ] as const;
