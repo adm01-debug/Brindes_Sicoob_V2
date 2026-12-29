@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
@@ -5,6 +6,7 @@ import { SmartSearchInput } from '@/components/search/SmartSearchInput';
 import { TooltipProvider } from '@/components/ui/tooltip';
 
 const setQuery = vi.fn();
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 vi.mock('@/hooks/useSearch', () => ({
   useSearch: () => ({
@@ -34,9 +36,11 @@ vi.mock('@/hooks/search/usePopularSearchItems', () => ({
 function renderInput() {
   return render(
     <MemoryRouter>
-      <TooltipProvider>
-        <SmartSearchInput autoFocus />
-      </TooltipProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <SmartSearchInput autoFocus />
+        </TooltipProvider>
+      </QueryClientProvider>
     </MemoryRouter>,
   );
 }
