@@ -218,7 +218,7 @@ export default function ProductDetail() {
       name: it.name,
       category: recommendationCategory(it.category_name, product?.category?.name),
       priceRange: `R$ ${it.price.toFixed(2)}`,
-      tags: [it.supplier_name].filter(Boolean) as string[],
+      tags: it.tags?.length ? it.tags : [it.supplier_name].filter(Boolean) as string[],
     })),
     [similarItems, product?.category?.name]
   );

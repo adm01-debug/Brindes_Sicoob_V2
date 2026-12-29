@@ -340,7 +340,7 @@ export class QuoteService {
     let q = supabase
       // rls-allow: scope self aplicado no builder seguinte; demais papéis dependem de RLS
       .from('quotes')
-      .select('*', { count: 'estimated' })
+      .select('*, quote_items(unit_cost)', { count: 'estimated' })
       .order('created_at', { ascending: false })
       .limit(QUOTE_LIST_LIMIT);
     q = applySellerScope(q, { scope: params.scope, userId: params.userId });
