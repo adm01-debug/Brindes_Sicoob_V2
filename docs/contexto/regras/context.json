@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c037ba592fa245d69263d8783033eb44545d8c9a",
+  "sha": "b0e0dd2119569ef75f2885d1ecb05d19249dd63f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 21:18 UTC",
+  "generated_at": "2026-12-29 21:29 UTC",
   "files_total": 6337,
   "code_files": 4763,
   "code_lines": 694815
@@ -317856,10 +317856,20 @@
   }
  },
  "git": {
-  "sha": "c037ba592fa245d69263d8783033eb44545d8c9a",
+  "sha": "b0e0dd2119569ef75f2885d1ecb05d19249dd63f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b0e0dd2",
+    "date": "2026-12-29",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): bump marked (#1285)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "c037ba5",
     "date": "2026-12-29",
@@ -318404,18 +318414,6 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "f126830",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)",
-    "files": [
-     "docs/RUNBOOK.md",
-     "public/_headers",
-     "src/hooks/useFavoriteReactions.ts",
-     "tests/scenarios/csp-providers.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -318426,6 +318424,14 @@
    [
     ".github/workflows/e2e.yml",
     4
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -318489,14 +318495,6 @@
    ],
    [
     "src/components/pricing/simulator/types.ts",
-    1
-   ],
-   [
-    "src/hooks/useExternalSimulator.ts",
-    1
-   ],
-   [
-    "src/lib/fetch-print-areas.ts",
     1
    ]
   ]

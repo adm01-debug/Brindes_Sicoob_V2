@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c037ba592fa245d69263d8783033eb44545d8c9a",
+  "commit": "b0e0dd2119569ef75f2885d1ecb05d19249dd63f",
   "branch": "main",
-  "data_commit": "2026-12-29T17:51:34-03:00",
+  "data_commit": "2026-12-29T18:28:56-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b0e0dd2",
+    "data": "2026-12-29",
+    "assunto": "chore(deps)(deps-dev): bump marked (#1285)"
+   },
    {
     "sha": "c037ba5",
     "data": "2026-12-29",
@@ -126,11 +131,6 @@
     "sha": "89d7c34",
     "data": "2026-12-27",
     "assunto": "chore: lote de 2 entregas (#1264, #1266) (#1269)"
-   },
-   {
-    "sha": "6c4130b",
-    "data": "2026-12-26",
-    "assunto": "ci: verificações de tela só quando a PR muda a interface (#1268)"
    }
   ],
   "arquivos_mudados_7d": 453,
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -223,6 +223,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -239,10 +243,6 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 13
    },
    {
     "autor": "github-actions[bot]",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c037ba592fa245d69263d8783033eb44545d8c9a` (2026-12-29T17:51:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0e0dd2119569ef75f2885d1ecb05d19249dd63f` (2026-12-29T18:28:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -542,24 +542,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45819 nós · 78275 arestas · 3090 comunidades · grafo do commit `c037ba59`
+- 45819 nós · 78275 arestas · 3090 comunidades · grafo do commit `b0e0dd21`
 - comunidades maiores: ref_components (555), ref_lib (526), schema-baseline.sql (496), react (376), ref_hooks (343), lucide-react (342), structured-logger.ts (307), ref_node_fs (294), ref_integrations (261), react-router-dom (261), ref_pages (253), ref_npm_supabase (242)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (41)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (40)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (21)
-- package.json (12)
+- package.json (13)
 - .github/workflows/sicoob-ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
+- package-lock.json (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/QuoteViewPage.tsx (11)
 - .github/workflows/ci.yml (10)
 - docs/RECUPERACAO/README.md (10)
-- package-lock.json (10)
 - src/pages/QuoteBuilderPage.tsx (8)
 - src/components/layout/SidebarReorganized.tsx (7)
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
@@ -796,6 +796,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `b0e0dd2` chore(deps)(deps-dev): bump marked (#1285)
 - 2026-12-29 `c037ba5` docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)
 - 2026-12-29 `3867b55` feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)
 - 2026-12-29 `63e5678` feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)
@@ -810,7 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `326e2b0` docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)
 - 2026-12-29 `a40c751` fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)
 - 2026-12-29 `412c4ab` feat: resgata 55 módulos órfãos de branches sem PR (#1296)
-- 2026-12-29 `0e6d737` feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
