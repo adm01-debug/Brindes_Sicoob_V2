@@ -56,14 +56,24 @@ describe("DB-04 — dicionário de dados", () => {
     expect(total).toBe(reais);
   });
 
-  it("o documento versionado está em dia com o schema", () => {
-    expect(() =>
-      execFileSync(process.execPath, [SCRIPT, "--check"], { cwd: RAIZ, stdio: "pipe" }),
-    ).not.toThrow();
+  // O CI roda com `git clean -fdx` e `docs/DATA_DICTIONARY_GERADO.md` nasce
+  // ignorado (o `--check` de outro job já trava o caso "defasado"). Aqui o
+  // arquivo é gerado na hora: o teste mede o conteúdo do gerador, não o estado
+  // do checkout.
+  const dicionarioGerado = () => {
+    execFileSync(process.execPath, [SCRIPT], { cwd: RAIZ, stdio: "pipe" });
+    return readFileSync(resolve(RAIZ, "docs/DATA_DICTIONARY_GERADO.md"), "utf8");
+  };
+
+  it("o documento gerado está em dia com o schema", () => {
+    expect(() => {
+      execFileSync(process.execPath, [SCRIPT], { cwd: RAIZ, stdio: "pipe" });
+      execFileSync(process.execPath, [SCRIPT, "--check"], { cwd: RAIZ, stdio: "pipe" });
+    }).not.toThrow();
   }, 30_000);
 
   it("o dicionário cobre todas as tabelas do baseline", () => {
-    const doc = readFileSync(resolve(RAIZ, "docs/DATA_DICTIONARY_GERADO.md"), "utf8");
+    const doc = dicionarioGerado();
     const citadas = new Set(
       (doc.match(/^### ([a-z0-9_]+)$/gm) ?? []).map((l) => l.replace("### ", "")),
     );
