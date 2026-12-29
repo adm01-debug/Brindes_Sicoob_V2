@@ -53,8 +53,8 @@ export interface ExternalPrintArea {
   display_order: number;
   serv_code: string | null;
   /** Custo de setup da tecnica (`custo_setup`/`setup_price` em tabela_preco_gravacao_oficial). */
-  setupCost: number | null;
-  productionDays: number | null;
+  setup_cost: number | null;
+  production_days: number | null;
 }
 
 export interface GroupedPrintArea {
