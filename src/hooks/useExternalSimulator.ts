@@ -52,6 +52,11 @@ export interface ExternalPrintArea {
   is_active: boolean;
   display_order: number;
   serv_code: string | null;
+  setup_cost?: number | null;
+  production_days?: number | null;
+  /** Custo de setup da tecnica (`custo_setup`/`setup_price` em tabela_preco_gravacao_oficial). */
+  setupCost: number | null;
+  productionDays: number | null;
 }
 
 export interface GroupedPrintArea {
@@ -71,6 +76,8 @@ export interface GroupedPrintArea {
       isCurved: boolean;
       isPrimary: boolean;
       servCode: string | null;
+      setupCost: number | null;
+      productionDays: number | null;
     }[];
   }[];
 }
@@ -307,6 +314,8 @@ export function useExternalPrintAreas(productId: string | null) {
           isCurved: area.is_curved,
           isPrimary: area.is_primary,
           servCode: area.serv_code,
+          setupCost: area.setup_cost ?? null,
+          productionDays: area.production_days ?? null,
         });
       }
 
