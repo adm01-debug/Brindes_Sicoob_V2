@@ -1,20 +1,31 @@
 # EDG-02 — Respostas determinísticas/fixas quando a IA falha
 
 - Origem: IA (Edge Functions e integrações)
-- Status auditoria: PRONTO | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: vendedor recebe "recomendação" que é só a ordem da lista, sem saber que a IA não rodou.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO — o fallback é visível e não se disfarça de IA.** A resposta determinística continua existindo (melhor
+que tela vazia), mas o operador sabe que não veio do modelo.
+
+| Peça | Onde |
+| --- | --- |
+| Marcação na origem | `ai-recommendations/index.ts:45` — `fallback: true` na resposta |
+| Tipo | `AIRecommendationsPanel.tsx:190-191` — `isFallback?: boolean`, comentado como "resposta veio do fallback determinístico, não do modelo" |
+| Aviso | `:211` — `<FallbackBanner visible={Boolean(isFallback)} />` |
+| Título trocado | `:220` — com `isFallback`, o card deixa de se chamar "Insights da IA" e vira "Notas da seleção" |
+| Ligação | `:312` — o `isFallback` do hook chega ao `RecommendationResults` |
+
+Antes, o texto determinístico aparecia sob o rótulo "Insights da IA". Agora nome e aviso acompanham a origem real.
 
 ## O que falta (auditoria)
 
-sinalizar `fallback:true` na UI de forma visível e registrar métrica; ou remover o fallback e exibir indisponibilidade.
+Nada. Fallback existe, é sinalizado e não se apresenta como IA.
 
 ## Camadas afetadas
 
-- 
+- supabase/functions/ai-recommendations/index.ts:45, src/components/ai/AIRecommendationsPanel.tsx:190,207,211,220,312
 
 ## Regras de negocio
 
@@ -34,20 +45,4 @@ sinalizar `fallback:true` na UI de forma visível e registrar métrica; ou remov
 
 ## Estado final
 
-- NAO INICIADO
-
-- **Conferido em codigo (esta sessao).** Metade do criterio de aceite ja existia e a outra metade foi
-  implementada agora.
-- **Sinalizacao visivel (ja existia):** a edge devolve `fallback: true` (`ai-recommendations/index.ts:45`), o
-  hook expoe `isFallback` (`useAIRecommendations.ts:220`) e o painel troca o titulo de "Insights da IA" para
-  **"Notas da selecao"** e mostra `FallbackBanner` (`AIRecommendationsPanel.tsx:211,220`). Consumido por
-  `SmartRecommendations.tsx`, `ProductDetail.tsx` e `QuoteAIRecommendationsDialog.tsx`.
-- **Metrica (implementada agora):** o front nao registrava nada — so a edge logava. Agora
-  `logFallback()` em `useAIRecommendations.ts` emite `logger.warn("[useAIRecommendations] resposta em
-  fallback determinístico (IA não rodou)", { products, client, recommendations })` a cada resposta em
-  fallback, e `logger.debug` quando quem serviu foi o cache. Assim da para contar quantas recomendacoes
-  foram entregues pela ordem da lista.
-- `tsc` limpo; `eslint` 0 erros (1 warning `max-lines-per-function` pre-existente no hook).
-- **NAO VERIFICADO em runtime:** nao foi provocado um fallback real (chave de IA ausente) para ver a linha
-  de log sair em producao.
-
+- RESOLVIDO

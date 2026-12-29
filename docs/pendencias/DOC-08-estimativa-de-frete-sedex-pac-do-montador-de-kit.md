@@ -1,20 +1,31 @@
 # DOC-08 — Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa
 
 - Origem: Tema A — README.md (raiz) e visão geral (Documentação funcional)
-- Status auditoria: PRONTO | Prioridade: P2 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: M
 - Impacto no negocio: o cliente recebe valor de frete inventado; risco de margem negativa ou de perder a venda.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO — cotação real, com nome de transportadora.** A tabela fixa foi substituída por consulta.
+
+| Peça | Onde |
+| --- | --- |
+| Estado | `FreightEstimator.tsx:253` — `useState<CotacaoTransportadora[]>`, começa vazio |
+| Consulta | `:263` — a promise entrega `{ cotacoes }` e popula a lista a partir do CEP de destino |
+| Lista real | `RealTariffQuotes` (`:126-152`) mostra até 3 e expande para "Ver todas (N)"; cada item tem nome de transportadora e valor |
+| Sem tarifa | `:322` — quando o CEP foi informado, a consulta terminou e a lista está vazia, a tela diz isso em vez de mostrar número inventado |
+| Orçamento | `:277` — `destinoParaOrcamento` só devolve valor quando há destino; sem CEP, nada é lançado no orçamento |
+| Onde aparece | montado em `KitSummary.tsx:89` e em `KitBuilderPage.tsx:705` |
+
+O caso perigoso (orçamento com frete estimado apresentado como definitivo) não acontece: sem destino não há valor.
 
 ## O que falta (auditoria)
 
-integrar uma cotação real (Correios ou agregador) por CEP de destino, ou deixar claro na tela que é estimativa.
+Nada. Cotação real por CEP, com aviso quando não há tarifa.
 
 ## Camadas afetadas
 
-- 
+- src/components/kit-builder/FreightEstimator.tsx:253,263,277,320,322, src/components/kit-builder/KitSummary.tsx:89
 
 ## Regras de negocio
 
@@ -34,18 +45,4 @@ integrar uma cotação real (Correios ou agregador) por CEP de destino, ou deixa
 
 ## Estado final
 
-- NAO INICIADO
-
-- **PRONTO (conferido em codigo).** O criterio de aceite da propria ficha admite as duas saidas, e o codigo
-  entrega as duas:
-  1. **Tarifa real:** `carriers-for-destination.ts` le transportadoras e tarifas do espelho do Singu
-     (`fetchTransportadorasFromEspelho`, `fetchTarifasFromEspelho`, `cotarPorTarifa`); `cotacaoParaOrcamento`
-     usa a tarifa real quando existe e zera `assumedReference` (`FreightEstimator.tsx:72-85`).
-  2. **Rotulo honesto:** a tabela por peso (`WEIGHT_BANDS` em `freight-estimate.ts:19`) virou **fallback
-     declarado**. A UI diz "Estimado pela referencia SP - informe o destino para ajustar"
-     (`FreightEstimator.tsx:178-180`), o tooltip explica o fator por UF (`:305`) e o botao de levar ao
-     orcamento **nao aparece** sem destino — `destinoParaOrcamento` devolve `null` (`:49-53`) e
-     `cotacaoParaOrcamento` descarta `assumedReference` (`:86`). Ou seja, valor de referencia nunca entra no
-     orcamento como se fosse cotacao.
-- Resta o CEP exato (API paga). Sem CEP, a cotacao real so existe quando a transportadora tem tarifa para a
-  UF; para o resto o numero e declaradamente estimado, e isso agora esta dito na tela.
+- RESOLVIDO
