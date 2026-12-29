@@ -63,6 +63,12 @@ interface LogParams {
   model: string;
   inputTokens?: number;
   outputTokens?: number;
+  /**
+   * Caracteres enviados ao provedor. Provedores cobrados por caractere
+   * (ElevenLabs) n?o t?m tokens: sem este campo o consumo real ficava fora do
+   * funil e a reserva n?o podia ser auditada contra a fatura.
+   */
+  input_chars?: number;
   durationMs?: number;
   status?: "success" | "error";
   errorMessage?: string;
@@ -79,6 +85,7 @@ export async function logAiUsage(params: LogParams): Promise<void> {
     model,
     inputTokens = 0,
     outputTokens = 0,
+    input_chars,
     durationMs,
     status = "success",
     errorMessage,
@@ -101,7 +108,7 @@ export async function logAiUsage(params: LogParams): Promise<void> {
       duration_ms: durationMs,
       status,
       error_message: errorMessage,
-      metadata,
+      metadata: input_chars === undefined ? metadata : { ...metadata, input_chars },
     });
     if (error) console.error("[ai-usage] Failed to log:", error.message);
   } catch (e) {
