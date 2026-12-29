@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1f504b76bf27eae7617bd38c50a84cb9d208d1b6",
+  "commit": "b8d9b8348a98e42470b0afa29f0b599d016b9a52",
   "branch": "main",
-  "data_commit": "2026-12-28T23:44:47Z",
+  "data_commit": "2026-12-29T02:16:01Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b8d9b83",
+    "data": "2026-12-29",
+    "assunto": "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)"
+   },
    {
     "sha": "1f504b7",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "8ab7e11",
     "data": "2026-12-24",
     "assunto": "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)"
-   },
-   {
-    "sha": "04d6cdf",
-    "data": "2026-12-24",
-    "assunto": "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 529,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 80
+    "mudancas": 79
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6234,
   "arquivos_codigo": 3844,
-  "linhas_codigo": 596366,
+  "linhas_codigo": 596489,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 351,
-   "linhas": 53770
+   "linhas": 53847
   },
   "src/integrations": {
    "arquivos": 2,
@@ -988,7 +988,7 @@
   },
   "tests/hooks": {
    "arquivos": 219,
-   "linhas": 23697
+   "linhas": 23743
   },
   "tests/integration": {
    "arquivos": 3,

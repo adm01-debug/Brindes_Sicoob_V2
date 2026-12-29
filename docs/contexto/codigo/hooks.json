@@ -9532,7 +9532,7 @@
    "hooks_exportados": [
     "useSimilarProducts"
    ],
-   "linhas": 191,
+   "linhas": 268,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

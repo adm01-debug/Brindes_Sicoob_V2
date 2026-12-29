@@ -7662,12 +7662,12 @@
   {
    "arquivo": "tests/hooks/useSimilarProducts.private-storage.test.tsx",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 106,
    "testa": [
     "src/hooks/useSimilarProducts.ts",
     "src/lib/external-db/bridge.ts"
    ],
-   "casos": 1
+   "casos": 3
   },
   {
    "arquivo": "tests/hooks/useSimulatorWizard.test.ts",
