@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bbfd18ec6cb137183e4c1f114981d07ecd764fc` (2026-12-29T16:42:38Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc` (2026-12-29T18:09:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -542,8 +542,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45792 nós · 78221 arestas · 3101 comunidades · grafo do commit `1bbfd18e`
-- comunidades maiores: ref_components (569), ref_lib (532), react (497), schema-baseline.sql (496), ref_integrations (454), structured-logger.ts (418), @tanstack/react-query (368), ref_hooks (323), ref_node_fs (295), framer-motion (257), react-router-dom (239), ref_pages (234)
+- 45792 nós · 78227 arestas · 3106 comunidades · grafo do commit `3ce0e0bf`
+- comunidades maiores: ref_lib (967), ref_components (729), ref_integrations (723), schema-baseline.sql (496), structured-logger.ts (345), react (334), ref_node_fs (294), framer-motion (259), react-router-dom (244), Verificação esperada de cada item do backlog (235), ref_pages (234), date-fns (205)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -551,8 +551,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (45)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
-- docs/pendencias/_ordem.md (18)
-- package.json (13)
+- docs/pendencias/_ordem.md (19)
+- package.json (12)
 - .github/workflows/sicoob-ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/integrations/supabase/types.ts (11)
@@ -796,6 +796,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `3ce0e0b` chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)
+- 2026-12-29 `ef2afa5` docs(pendencias): fecha ADM-53 provando contra a main (#1231)
 - 2026-12-29 `1bbfd18` fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)
 - 2026-12-29 `c610315` feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)
 - 2026-12-29 `b09e653` feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)
@@ -809,8 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `73a24ab` chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)
 - 2026-12-27 `1d99009` chore(graph): regenera o grafo de código para a main atual (#1274)
 - 2026-12-27 `7bafb41` docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)
-- 2026-12-27 `42d58af` feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)
-- 2026-12-27 `dfde305` Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

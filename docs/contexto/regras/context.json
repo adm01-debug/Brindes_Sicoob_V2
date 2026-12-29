@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1bbfd18ec6cb137183e4c1f114981d07ecd764fc",
+  "sha": "3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 18:00 UTC",
+  "generated_at": "2026-12-29 18:25 UTC",
   "files_total": 6334,
   "code_files": 4762,
   "code_lines": 694600
@@ -317767,10 +317767,29 @@
   }
  },
  "git": {
-  "sha": "1bbfd18ec6cb137183e4c1f114981d07ecd764fc",
+  "sha": "3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3ce0e0b",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "ef2afa5",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha ADM-53 provando contra a main (#1231)",
+    "files": [
+     "docs/pendencias/ADM-53-colabora-o-no-magic-up-coment-rios-link-p-blico-.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "1bbfd18",
     "date": "2026-12-29",
@@ -318311,37 +318330,12 @@
      "src/lib/telemetry/webVitals.ts",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "0a73154",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)",
-    "files": [
-     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-a-seguranca-e-acesso.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-b-codigo.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-c-entrega-e-operacao.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-d-banco-e-integridade.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-e-negocio-e-monitoramento.md",
-     "docs/audits/auditoria-10-10-2026-12-25/anexo-f-matriz-edge-functions.md"
-    ]
-   },
-   {
-    "sha": "a2432e8",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(design): restaurar contraste do texto secundário no tema escuro (#1251)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    6
    ],
    [
     ".github/workflows/e2e.yml",
@@ -318388,6 +318382,14 @@
     2
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    1
+   ],
+   [
+    "docs/pendencias/ADM-53-colabora-o-no-magic-up-coment-rios-link-p-blico-.md",
+    1
+   ],
+   [
     ".github/actions/setup-node-deps/action.yml",
     1
    ],
@@ -318409,14 +318411,6 @@
    ],
    [
     "src/pages/sicoob/orders/OrdersPage.tsx",
-    1
-   ],
-   [
-    "src/services/sicoob/approvalService.ts",
-    1
-   ],
-   [
-    "tests/components/BulkImportPanel.sku-existente.test.tsx",
     1
    ]
   ]
