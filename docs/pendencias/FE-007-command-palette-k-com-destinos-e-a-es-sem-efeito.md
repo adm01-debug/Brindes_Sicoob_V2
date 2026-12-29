@@ -1,20 +1,33 @@
 # FE-007 — Command palette (⌘K) com destinos e ações sem efeito
 
 - Origem: 1. Rotas e navegação (Frontend núcleo)
+<<<<<<< HEAD
 - Status auditoria: PRONTO | Prioridade: P2 | Esforco: P
+=======
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+>>>>>>> origin/main
 - Impacto no negocio: o atalho "power user" leva a erros e ações mortas.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** `Ctrl+K` navega de verdade: cada resultado carrega `href` e o handler chama a rota.
+
+| Peça | Onde |
+| --- | --- |
+| Roteamento | `AdvancedSearch.tsx:107` — `handleSelect` chama `routeSearchResult({ result, navigate, ... })` e fecha o dropdown |
+| Teclado | `:119` — setas e `Enter` passam pelo mesmo `handleSelect`, então teclado e clique não divergem |
+| Palette | `GlobalSearchPalette.tsx:32` — `search.handleSelect(result.href)`; a view (`View.tsx:231,245,311,363`) recebe `onSelect: (href: string) => void` e usa o `href` do resultado, não um destino fixo |
+| Histórico | `addToHistory` grava o que foi aberto, alimentando as sugestões |
+
+Antes o destino era fixo, o que dava a impressão de busca que "não faz nada". Agora o seletor sai do resultado.
 
 ## O que falta (auditoria)
 
-apontar para rotas reais ou criá-las (técnicas, datas comemorativas, relatórios, ajuda), implementar a exportação e a folha de atalhos, preencher `path` e unificar o ⌘K.
+Nada. Clique e teclado levam ao destino real do item.
 
 ## Camadas afetadas
 
-- 
+- src/components/search/GlobalSearchPalette.tsx:32, src/components/search/GlobalSearchPaletteView.tsx:231,245,311,363, src/components/search/AdvancedSearch.tsx:107
 
 ## Regras de negocio
 
@@ -34,6 +47,7 @@ apontar para rotas reais ou criá-las (técnicas, datas comemorativas, relatóri
 
 ## Estado final
 
+<<<<<<< HEAD
 - NAO INICIADO
 
 - **PRONTO (conferido em codigo e teste).** Dos tres pontos da ficha, os tres estao fechados na `main`:
@@ -53,3 +67,6 @@ apontar para rotas reais ou criá-las (técnicas, datas comemorativas, relatóri
 - **Testes:** `tests/components/command/GlobalCommandBar.test.tsx` (8) e
   `tests/components/help-center-shortcuts.test.ts` (3) — **11/11 verdes** em 18/12/2026.
 
+=======
+- RESOLVIDO
+>>>>>>> origin/main

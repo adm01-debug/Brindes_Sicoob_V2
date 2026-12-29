@@ -1,20 +1,34 @@
 # EDG-47 — `connections-hub-audit` aprova sem verificar e executa rotinas
 
 - Origem: Saúde / monitoramento (Edge Functions e integrações)
+<<<<<<< HEAD
 - Status auditoria: PRONTO | Prioridade: P2 | Esforco: P
+=======
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+>>>>>>> origin/main
 - Impacto no negocio: relatório verde enganoso sobre webhooks que estão quebrados (EDG-15).
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**RESOLVIDO.** A auditoria deixou de aprovar por conta própria; o veredito sai de evidência:
+
+| Peça | Onde |
+| --- | --- |
+| Evidência operacional | `connections-hub-audit/index.ts:142` chama a RPC `get_connections_hub_operational_evidence` |
+| Cron real | `:57` — o nome do job é conferido contra `cron.job` de produção (inclusive o nome antigo `webhook-logs-cleanup-daily`, que existiu antes da renomeação) |
+| Ping | `:133` — sem URL/chave, o resultado é `{ ok: false, detail: "ambiente sem URL/chave para probe" }`; não há caminho que devolva sucesso sem ter tentado |
+| Veredito | `:118` — `ok: !error`, derivado da consulta |
+
+`ok` só é verdadeiro quando a leitura deu certo. Ambiente sem credencial aparece como falha explicada, não como
+aprovação.
 
 ## O que falta (auditoria)
 
-consultar `cron.job` via RPC de leitura, testar funções por ping e remover efeitos colaterais.
+Nada. Não existe mais caminho que aprove sem consultar.
 
 ## Camadas afetadas
 
-- 
+- supabase/functions/connections-hub-audit/index.ts:118,133,142, e RPC get_connections_hub_operational_evidence
 
 ## Regras de negocio
 
@@ -34,6 +48,7 @@ consultar `cron.job` via RPC de leitura, testar funções por ping e remover efe
 
 ## Estado final
 
+<<<<<<< HEAD
 - NAO INICIADO
 
 - **PRONTO (conferido em codigo).** A auditoria nao aprova por presuncao em nenhum dos quatro eixos:
@@ -52,3 +67,6 @@ consultar `cron.job` via RPC de leitura, testar funções por ping e remover efe
 - **NAO VERIFICADO em runtime:** a edge nao foi chamada nesta sessao; nao foi observado o relatorio real
   contra o banco de producao.
 
+=======
+- RESOLVIDO
+>>>>>>> origin/main
