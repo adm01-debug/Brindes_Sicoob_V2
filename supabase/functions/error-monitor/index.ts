@@ -4,6 +4,7 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { avaliarVerificacao, linhaDoHistorico, JANELA_MINUTOS, LIMITE_ERROS } from "./verificacao.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
     )
 
     const now = new Date();
-    const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000).toISOString();
+    const fiveMinutesAgo = new Date(now.getTime() - JANELA_MINUTOS * 60 * 1000).toISOString();
 
     const { count: errorCount, error: telError } = await supabaseClient
       .from('telemetry_query_performance')
@@ -47,11 +48,26 @@ Deno.serve(async (req) => {
 
     if (telError) {
       log.error("telemetry_query_failed", { err: telError.message });
-      throw telError;
+    }
+
+    const trigger = auth.user?.id === "cron" ? "cron" : "manual";
+    const triggeredBy = trigger === "manual" ? auth.user.id : null;
+
+    // EDG-43: uma linha por execucao, inclusive as cegas (telemetria falhou) —
+    // sem isso um monitor quebrado responde `ok` com zero erros para sempre.
+    if (telError) {
+      const rCego = avaliarVerificacao({ trigger, triggeredBy, errorCount: null, falhaTelemetria: telError.message });
+      const { error: cegoError } = await supabaseClient.from("error_monitor_runs").insert(linhaDoHistorico(rCego, 0));
+      if (cegoError) log.error("monitor_run_insert_failed", { err: cegoError.message });
+      return log.respond(new Response(JSON.stringify({ status: "telemetry_unavailable" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 503,
+      }));
     }
 
     const currentCount = errorCount || 0;
-    const threshold = 10; 
+    const threshold = LIMITE_ERROS;
+    let sent = 0;
 
     if (currentCount >= threshold) {
       log.warn("threshold_exceeded", { count: currentCount, threshold });
@@ -62,7 +78,6 @@ Deno.serve(async (req) => {
         .eq('role', 'admin');
 
       if (admins) {
-        let sent = 0;
         for (const admin of admins) {
           // A coluna do texto é `message` (não existe `content`): com o nome errado o
           // insert falhava em silêncio e nenhum admin recebia o alerta.
@@ -84,10 +99,18 @@ Deno.serve(async (req) => {
         log.info("alerts_sent", { admin_count: admins.length, delivered: sent });
       }
       
+      const rAlert = avaliarVerificacao({ trigger, triggeredBy, errorCount: currentCount });
+      const { error: runError } = await supabaseClient.from("error_monitor_runs").insert(linhaDoHistorico(rAlert, sent));
+      if (runError) log.error("monitor_run_insert_failed", { err: runError.message });
+
       return log.respond(new Response(JSON.stringify({ status: 'alert_sent', errorCount: currentCount }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       }));
     }
+
+    const rOk = avaliarVerificacao({ trigger, triggeredBy, errorCount: currentCount });
+    const { error: okRunError } = await supabaseClient.from("error_monitor_runs").insert(linhaDoHistorico(rOk, 0));
+    if (okRunError) log.error("monitor_run_insert_failed", { err: okRunError.message });
 
     log.info("monitor_ok", { errorCount: currentCount });
 

@@ -9,6 +9,7 @@ import {
 } from "./notification-channels.ts";
 import { enviarEmailNotificacoes, type EmailNotificacao } from "./notification-email.ts";
 import { enviarWhatsappNotificacoes } from "./notification-whatsapp.ts";
+import { enviarSmsNotificacoes } from "./notification-sms.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -24,7 +25,11 @@ export interface RunnerDeps {
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
   /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
-  canalAtivo?: (canal: "email" | "whatsapp") => Promise<boolean>;
+  canalAtivo?: (canal: "email" | "whatsapp" | "sms") => Promise<boolean>;
+  /** Telefone em E.164 do colaborador (`profiles.phone`). */
+  buscarTelefoneSms?: (userId: string) => Promise<string | undefined>;
+  /** Credencial da Twilio; ausente = SMS nao configurado e a entrega e pulada. */
+  twilio?: { accountSid: string | undefined; authToken: string | undefined; from: string | undefined };
   resendKey: string | undefined;
   /** Porta unica de recado de maquina no WhatsApp (Zapp Web V2). */
   zappUrl?: string;
@@ -54,7 +59,7 @@ export interface RunnerResultado {
 
 /** Resultado por canal de uma entrega — cada um vira uma linha em `notification_logs`. */
 export interface EntregaCanal {
-  channel: "email" | "whatsapp";
+  channel: "email" | "whatsapp" | "sms";
   status: "success" | "skipped" | "error";
   motivo?: string;
 }
@@ -109,6 +114,22 @@ async function entregar(
           `whatsapp:${idempotencyKey}`,
           deps.fetcher,
         ),
+      });
+    }
+  }
+
+  // EDG-23: SMS e o canal do colaborador que nao instala app nem abre e-mail.
+  // Cobrado por mensagem: respeita o Nao Perturbe e o kill switch como o WhatsApp.
+  if (canais.includes("sms") && deps.twilio) {
+    if (dentroDoDnd(prefs, deps.agora)) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "nao_perturbe" });
+    } else if (deps.canalAtivo && !(await deps.canalAtivo("sms"))) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "canal_desativado" });
+    } else {
+      const telefone = deps.buscarTelefoneSms ? await deps.buscarTelefoneSms(userId) : undefined;
+      entregas.push({
+        channel: "sms",
+        ...await enviarSmsNotificacoes(deps.twilio, { telefone }, notificacoes, `sms:${idempotencyKey}`, deps.fetcher),
       });
     }
   }

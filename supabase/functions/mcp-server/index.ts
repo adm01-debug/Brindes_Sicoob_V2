@@ -12,6 +12,17 @@ import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.t
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { summarizePayload } from "../_shared/audit-log.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import {
+  branchAceitaEscrita,
+  codificarConteudo,
+  decodificarConteudo,
+  leituraPermitida,
+  resumirEntradas,
+  validarCaminho,
+  validarRepositorio,
+  type EntradaRepositorio,
+} from "./codigo.ts";
+import { normalizarLimite, resumirPedido, resumirProdutos } from "./ferramentas.ts";
 
 type ValidateMcpKeyRow = {
   key_id: string;
@@ -348,6 +359,186 @@ defineTool<{ limit?: number }>(
     ).order("created_at", { ascending: false }).limit(lim);
     if (error) throw new Error(error.message);
     return { content: [{ type: "text", text: JSON.stringify(data, null, 2) }] };
+  },
+);
+
+// ────────────────────────────────────────────────────────────────────────────
+// CODE tools (EDG-50) — the ones McpTab and secretImpactMap already advertised
+// ────────────────────────────────────────────────────────────────────────────
+
+const GITHUB_API = "https://api.github.com";
+const REPOSITORIO_PADRAO = Deno.env.get("GITHUB_REPO") ?? "";
+
+function repositorio(): string {
+  const alvo = validarRepositorio(REPOSITORIO_PADRAO);
+  if (!alvo.ok) throw new Error(`[${ERR.INTERNAL}] ${alvo.motivo}`);
+  return alvo.repositorio;
+}
+
+async function github(caminho: string, init: RequestInit = {}): Promise<Record<string, unknown>> {
+  const token = Deno.env.get("GITHUB_TOKEN");
+  if (!token) throw new Error(`[${ERR.INTERNAL}] GITHUB_TOKEN nao configurado nesta edge.`);
+  const resposta = await fetch(`${GITHUB_API}${caminho}`, {
+    ...init,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "promogifts-mcp",
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+    },
+  });
+  const dados = await resposta.json().catch(() => ({})) as Record<string, unknown>;
+  if (!resposta.ok) {
+    const msg = typeof dados.message === "string" ? dados.message : `github ${resposta.status}`;
+    throw new Error(`[${ERR.INTERNAL}] ${msg}`);
+  }
+  return dados;
+}
+
+defineTool<{ caminho?: string; ref?: string }>(
+  "list_repo_files",
+  { scope: "code:read", mode: "read" },
+  "Lista uma pasta do repositório de produção.",
+  {
+    type: "object",
+    properties: {
+      caminho: { type: "string", description: "Pasta relativa à raiz (vazio = raiz)", default: "" },
+      ref: { type: "string", description: "Branch ou commit (padrão: main)" },
+    },
+  },
+  async ({ caminho, ref }) => {
+    const alvo = validarCaminho(caminho ?? "");
+    if (!alvo.ok) throw new Error(`[${ERR.INTERNAL}] ${alvo.motivo}`);
+    const repo = repositorio();
+    const dados = await github(`/repos/${repo}/contents/${alvo.caminho}?ref=${encodeURIComponent(ref ?? "main")}`);
+    const entradas = Array.isArray(dados) ? dados as EntradaRepositorio[] : [dados as EntradaRepositorio];
+    return { content: [{ type: "text", text: JSON.stringify(resumirEntradas(entradas), null, 2) }] };
+  },
+);
+
+defineTool<{ caminho: string; ref?: string }>(
+  "read_repo_file",
+  { scope: "code:read", mode: "read" },
+  "Lê um arquivo do repositório de produção.",
+  {
+    type: "object",
+    required: ["caminho"],
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo à raiz" },
+      ref: { type: "string", description: "Branch ou commit (padrão: main)" },
+    },
+  },
+  async ({ caminho, ref }) => {
+    const alvo = validarCaminho(caminho);
+    if (!alvo.ok) throw new Error(`[${ERR.INTERNAL}] ${alvo.motivo}`);
+    const repo = repositorio();
+    const dados = await github(`/repos/${repo}/contents/${alvo.caminho}?ref=${encodeURIComponent(ref ?? "main")}`);
+    // Recusa antes de decodificar: 200 KB de base64 ainda são 200 KB de contexto.
+    if (!leituraPermitida(dados.size)) {
+      throw new Error(`[${ERR.INTERNAL}] Arquivo acima do teto de leitura. Use a interface do GitHub.`);
+    }
+    return { content: [{ type: "text", text: decodificarConteudo(dados.content) }] };
+  },
+);
+
+defineTool<{ caminho: string; conteudo: string; mensagem: string; branch?: string; sha?: string }>(
+  "write_repo_file",
+  { scope: "code:write", mode: "write" },
+  "Cria ou atualiza um arquivo em branch de trabalho (nunca em main/master).",
+  {
+    type: "object",
+    required: ["caminho", "conteudo", "mensagem"],
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo à raiz" },
+      conteudo: { type: "string", description: "Conteúdo completo do arquivo (texto)" },
+      mensagem: { type: "string", description: "Mensagem do commit, em PT-BR" },
+      branch: { type: "string", description: "Branch de trabalho de destino" },
+      sha: { type: "string", description: "sha atual do arquivo, obrigatório para atualizar" },
+    },
+  },
+  async ({ caminho, conteudo, mensagem, branch, sha }) => {
+    const alvo = validarCaminho(caminho);
+    if (!alvo.ok) throw new Error(`[${ERR.INTERNAL}] ${alvo.motivo}`);
+    const destino = branchAceitaEscrita(branch, Deno.env.get("GITHUB_BRANCH_PADRAO") ?? "");
+    if (!destino.ok) throw new Error(`[${ERR.INTERNAL}] ${destino.motivo}`);
+    if (!mensagem.trim()) throw new Error(`[${ERR.INTERNAL}] Informe a mensagem do commit.`);
+    const repo = repositorio();
+    const dados = await github(`/repos/${repo}/contents/${alvo.caminho}`, {
+      method: "PUT",
+      body: JSON.stringify({
+        message: mensagem,
+        content: codificarConteudo(conteudo),
+        branch: destino.branch,
+        ...(sha ? { sha } : {}),
+      }),
+    });
+    return {
+      content: [{ type: "text", text: JSON.stringify({
+        branch: destino.branch,
+        caminho: alvo.caminho,
+        commit: (dados.commit as { sha?: string } | undefined)?.sha ?? null,
+      }, null, 2) }],
+    };
+  },
+);
+
+// ────────────────────────────────────────────────────────────────────────────
+// CATALOG / ORDER tools that `ferramentas.ts` already knows how to summarize
+// ────────────────────────────────────────────────────────────────────────────
+
+defineTool<{ termo: string; limit?: number }>(
+  "search_products",
+  { scope: "catalog:read", mode: "read" },
+  "Busca produtos e variantes no catálogo, com estoque somado.",
+  {
+    type: "object",
+    required: ["termo"],
+    properties: {
+      termo: { type: "string", description: "Nome ou SKU (mínimo 3 caracteres)" },
+      limit: { type: "number", default: 20 },
+    },
+  },
+  async ({ termo, limit }) => {
+    // Sem o piso, um termo de 1 letra vira varredura do catálogo inteiro.
+    const valido = String(termo ?? "").trim();
+    if (valido.length < 3) throw new Error(`[${ERR.INTERNAL}] Informe ao menos 3 caracteres.`);
+    const lim = normalizarLimite(limit);
+    const filtro = escapeIlikeSearchTerm(valido);
+    const { data: produtos, error } = await supabase.from("products")
+      .select("id, name, sku, category_name, price, sale_price")
+      .or(`name.ilike.%${filtro}%,sku.ilike.%${filtro}%`)
+      .limit(lim);
+    if (error) throw new Error(error.message);
+    const ids = (produtos ?? []).map((p) => p.id);
+    const { data: variantes, error: vError } = ids.length
+      ? await supabase.from("product_variants")
+        .select("product_id, sku, color_name, stock_quantity")
+        .in("product_id", ids)
+      : { data: [], error: null };
+    if (vError) throw new Error(vError.message);
+    return {
+      content: [{ type: "text", text: JSON.stringify(resumirProdutos(produtos ?? [], variantes ?? []), null, 2) }],
+    };
+  },
+);
+
+defineTool<{ id: string }>(
+  "get_order",
+  { scope: "orders:read", mode: "read" },
+  "Detalha um pedido por id, sem dados pessoais do cliente além do nome.",
+  {
+    type: "object",
+    required: ["id"],
+    properties: { id: { type: "string", description: "UUID do pedido" } },
+  },
+  async ({ id }) => {
+    const { data, error } = await supabase.from("orders").select(
+      "id, order_number, status, fulfillment_status, total, created_at, updated_at, tracking_number, shipping_carrier, shipping_delivery_forecast, client_name",
+    ).eq("id", id).maybeSingle();
+    if (error) throw new Error(error.message);
+    if (!data) throw new Error(`[${ERR.INTERNAL}] Pedido não encontrado.`);
+    return { content: [{ type: "text", text: JSON.stringify(resumirPedido(data), null, 2) }] };
   },
 );
 
