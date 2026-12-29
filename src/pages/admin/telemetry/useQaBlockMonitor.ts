@@ -48,9 +48,9 @@ export function useQaBlockMonitor() {
 
   const verificar = useMutation({
     mutationFn: async () => {
-      const { data, error } = await supabase.functions.invoke('qa-block-monitor', { body: {} });
+      const { data, error } = await supabase.rpc('run_error_monitor_now');
       if (error) throw error;
-      return data as { run_id: string; ran_at: string; blocks: QaBlock[] };
+      return data as unknown as { run_id: string; ran_at: string; blocks: QaBlock[] };
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: QA_BLOCK_RUNS_KEY }),
   });

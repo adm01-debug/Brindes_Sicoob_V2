@@ -3,6 +3,7 @@ import type { Json, TablesInsert, TablesUpdate } from "@/integrations/supabase/t
 import type { OrderRow, OrderFilters, OrderItem, OrderStatus, OrderLogistics, OrderInvoice, OrderComment } from "@/types/orders";
 import { ORDER_STATUS_LABELS } from "@/constants/orders";
 import { logger } from "@/lib/logger";
+import { UPLOAD_EXTENSIONS } from "@/lib/upload-extensions";
 import { invokeEdgeFunction } from "@/lib/edge-function-client";
 import { createPrivateStorageReference, resolvePrivateStorageUrlSafe } from "@/lib/private-storage";
 
@@ -411,7 +412,10 @@ export class OrderService {
   }
 
   static async uploadPilotPhoto(orderId: string, file: File) {
-    const fileExt = file.name.split('.').pop();
+    const fileExt = file.name.split('.').pop()?.toLowerCase() ?? '';
+    if (!UPLOAD_EXTENSIONS.includes(fileExt)) {
+      throw new Error(`Formato não aceito: .${fileExt || 'desconhecido'}. Use ${UPLOAD_EXTENSIONS.join(', ')}.`);
+    }
     const fileName = `${orderId}/${Math.random()}.${fileExt}`;
     const filePath = `pilots/${fileName}`;
 

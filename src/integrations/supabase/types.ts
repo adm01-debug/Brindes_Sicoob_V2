@@ -13675,6 +13675,7 @@ export type Database = {
           seller_id: string
         }[]
       }
+      run_error_monitor_now: { Args: never; Returns: Json }
       review_art_attachment: {
         Args: {
           p_attachment_id: string
