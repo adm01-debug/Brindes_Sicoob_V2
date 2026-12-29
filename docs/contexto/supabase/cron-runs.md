@@ -12,18 +12,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.16 | 1 row |
 | 2026-12-29 00:00:00 | succeeded | 0.05 | 1 row |
 | 2026-12-28 23:00:00 | succeeded | 0.07 | 1 row |
-| 2026-12-28 22:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 3 · cleanup-expired-step-up
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.31 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.08 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.08 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 5 · cleanup-expired-collection-trash
@@ -93,9 +93,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:43:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:42:00 | succeeded | 0.06 | 1 row |
-| 2026-12-29 00:41:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 01:05:00 | succeeded | 0.05 | 1 row |
+| 2026-12-29 01:04:00 | succeeded | 0.05 | 1 row |
+| 2026-12-29 01:03:00 | succeeded | 0.01 | 1 row |
 
 
 ## 18 · sicoob-materialize-overdue-payments
@@ -120,36 +120,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:42:00 | succeeded | 0.96 | 1 row |
-| 2026-12-29 00:40:00 | succeeded | 0.86 | 1 row |
-| 2026-12-29 00:38:00 | succeeded | 0.95 | 1 row |
+| 2026-12-29 01:04:00 | succeeded | 0.27 | 1 row |
+| 2026-12-29 01:02:00 | succeeded | 1.14 | 1 row |
+| 2026-12-29 01:00:00 | succeeded | 2.16 | 1 row |
 
 
 ## 23 · process-export-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:43:00 | succeeded | 0.03 | 1 row |
-| 2026-12-29 00:42:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:41:00 | succeeded | 0.02 | 1 row |
+| 2026-12-29 01:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 01:04:00 | succeeded | 0.05 | 1 row |
+| 2026-12-29 01:03:00 | succeeded | 0.01 | 1 row |
 
 
 ## 26 · external-db-bridge-keepalive
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:40:00 | succeeded | 0.07 | 1 row |
-| 2026-12-29 00:36:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:32:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 01:04:00 | succeeded | 0.05 | 1 row |
+| 2026-12-29 01:00:00 | succeeded | 0.14 | 1 row |
+| 2026-12-29 00:56:00 | succeeded | 0.03 | 1 row |
 
 
 ## 27 · connections-auto-test
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.30 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.06 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.10 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.08 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.06 | 1 row |
 
 
 ## 37 · prune-cron-job-run-details
@@ -165,36 +165,36 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.37 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.05 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.10 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.05 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 39 · connections-health-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 00:52:00 | succeeded | 0.13 | 1 row |
 | 2026-12-29 00:37:00 | succeeded | 0.03 | 1 row |
 | 2026-12-29 00:22:00 | succeeded | 0.03 | 1 row |
-| 2026-12-29 00:07:00 | succeeded | 0.03 | 1 row |
 
 
 ## 41 · scheduled-reports-worker
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.40 | 1 row |
+| 2026-12-29 00:50:00 | succeeded | 0.04 | 1 row |
 | 2026-12-29 00:40:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:30:00 | succeeded | 0.08 | 1 row |
-| 2026-12-29 00:20:00 | succeeded | 0.05 | 1 row |
 
 
 ## 42 · notification-queue-dispatch
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:40:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:35:00 | succeeded | 0.02 | 1 row |
-| 2026-12-29 00:30:00 | succeeded | 0.07 | 1 row |
+| 2026-12-29 01:05:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 01:00:00 | succeeded | 0.26 | 1 row |
+| 2026-12-29 00:55:00 | succeeded | 0.02 | 1 row |
 
 
 ## 43 · sicoob-price-watchers
@@ -228,9 +228,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.51 | 1 row |
+| 2026-12-29 00:50:00 | succeeded | 0.10 | 1 row |
 | 2026-12-29 00:40:00 | succeeded | 0.14 | 1 row |
-| 2026-12-29 00:30:00 | succeeded | 0.13 | 1 row |
-| 2026-12-29 00:20:00 | succeeded | 0.13 | 1 row |
 
 
 ## 62 · workspace-notification-alert-retention
@@ -287,27 +287,27 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:40:00 | succeeded | 0.07 | 1 row |
-| 2026-12-29 00:35:00 | succeeded | 0.04 | 1 row |
-| 2026-12-29 00:30:00 | succeeded | 0.10 | 1 row |
+| 2026-12-29 01:05:00 | succeeded | 0.04 | 1 row |
+| 2026-12-29 01:00:00 | succeeded | 0.37 | 1 row |
+| 2026-12-29 00:55:00 | succeeded | 0.02 | 1 row |
 
 
 ## 71 · sicoob-portal-health-collect
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:42:00 | succeeded | 0.12 | 1 row |
-| 2026-12-29 00:37:00 | succeeded | 0.10 | 1 row |
-| 2026-12-29 00:32:00 | succeeded | 0.10 | 1 row |
+| 2026-12-29 01:02:00 | succeeded | 0.22 | 1 row |
+| 2026-12-29 00:57:00 | succeeded | 0.10 | 1 row |
+| 2026-12-29 00:52:00 | succeeded | 0.20 | 1 row |
 
 
 ## 72 · sicoob-webhook-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.31 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.09 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.11 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.10 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.07 | 1 row |
 
 
 ## 79 · expurgo-cache-insights-ia
@@ -350,9 +350,9 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 0.18 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.03 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.10 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.06 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.06 | 1 row |
 
 
 ## 87 · sicoob-cron-job-health
@@ -384,15 +384,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-29 01:00:00 | succeeded | 1.10 | 1 row |
+| 2026-12-29 00:45:00 | succeeded | 0.21 | 1 row |
 | 2026-12-29 00:30:00 | succeeded | 0.27 | 1 row |
-| 2026-12-29 00:15:00 | succeeded | 0.25 | 1 row |
-| 2026-12-29 00:00:00 | succeeded | 0.21 | 1 row |
 
 
 ## 91 · sicoob-cron-dispatch-collect
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-29 00:39:00 | succeeded | 0.02 | 1 row |
-| 2026-12-29 00:33:00 | succeeded | 0.13 | 1 row |
-| 2026-12-29 00:27:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 01:03:00 | succeeded | 0.02 | 1 row |
+| 2026-12-29 00:57:00 | succeeded | 0.03 | 1 row |
+| 2026-12-29 00:51:00 | succeeded | 0.03 | 1 row |

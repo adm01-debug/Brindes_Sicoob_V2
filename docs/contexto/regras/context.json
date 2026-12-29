@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "73a24ab7bbb2785cf414b1b6e90cd5e8a00bec75",
+  "sha": "1f504b76bf27eae7617bd38c50a84cb9d208d1b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-28 23:20 UTC",
+  "generated_at": "2026-12-29 00:59 UTC",
   "files_total": 6238,
   "code_files": 4668,
   "code_lines": 681667
@@ -314934,10 +314934,23 @@
   }
  },
  "git": {
-  "sha": "73a24ab7bbb2785cf414b1b6e90cd5e8a00bec75",
+  "sha": "1f504b76bf27eae7617bd38c50a84cb9d208d1b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1f504b7",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)",
+    "files": [
+     "docs/pendencias/EDG-46-system-healthcheck-com-resultado-fixo.md",
+     "docs/pendencias/EDG-47-connections-hub-audit-aprova-sem-verificar-e-exe.md",
+     "docs/pendencias/FE-007-command-palette-k-com-destinos-e-a-es-sem-efeito.md",
+     "docs/pendencias/FE-081-limite-de-desconto-exibido-fixo-em-10.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "73a24ab",
     "date": "2026-12-28",
@@ -315494,40 +315507,16 @@
      "docs/pendencias/PLB-19-compet-ncia-de-marca-e-fila-de-aprova-o-de-artes.md",
      "docs/pendencias/SIC-031-campanha-institucional-ligada-a-verba-arte-desti.md"
     ]
-   },
-   {
-    "sha": "b9414f8",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(edge): paginas publicas voltam a falar com o servidor (#1242)",
-    "files": [
-     "supabase/functions/collections-public-react/index.ts",
-     "supabase/functions/comparisons-public-react/index.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts",
-     "supabase/functions/error-monitor/index.ts",
-     "supabase/functions/favorites-public-react/index.ts",
-     "supabase/functions/kit-public-view/index.ts",
-     "supabase/functions/magic-up-public-share/index.ts",
-     "supabase/functions/monthly-health-report/index.ts",
-     "supabase/functions/process-batch-export/index.ts",
-     "supabase/functions/process-queue/index.ts",
-     "supabase/functions/quote-followup-reminders/index.ts",
-     "supabase/functions/send-scheduled-reports/index.ts",
-     "supabase/functions/sicoob-approval-notifications/index.ts",
-     "supabase/functions/sicoob-seed-qa/index.ts",
-     "supabase/functions/webhook-inbound/index.ts",
-     "tests/edge-functions/cors-traceparent-guarda.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/pendencias/_ordem.md",
     4
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
     "src/pages/QuoteBuilderPage.tsx",
@@ -315543,18 +315532,6 @@
    ],
    [
     "supabase/functions/sicoob-reorder/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/monthly-health-report/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/sicoob-approval-notifications/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/sicoob-seed-qa/index.ts",
     2
    ],
    [
@@ -315599,6 +315576,18 @@
    ],
    [
     "src/components/search/SmartSuggestions.tsx",
+    2
+   ],
+   [
+    "src/pages/GestorApprovalsPage.tsx",
+    2
+   ],
+   [
+    "src/components/products/PriceFreshnessThresholdEditor.tsx",
+    2
+   ],
+   [
+    "src/hooks/useProductRegistrationImport.ts",
     2
    ]
   ]

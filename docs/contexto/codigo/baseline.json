@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73a24ab7bbb2785cf414b1b6e90cd5e8a00bec75",
+  "commit": "1f504b76bf27eae7617bd38c50a84cb9d208d1b6",
   "branch": "main",
-  "data_commit": "2026-12-28T17:04:13-03:00",
+  "data_commit": "2026-12-28T23:44:47Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1f504b7",
+    "data": "2026-12-28",
+    "assunto": "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)"
+   },
    {
     "sha": "73a24ab",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "04d6cdf",
     "data": "2026-12-24",
     "assunto": "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)"
-   },
-   {
-    "sha": "8f6ec92",
-    "data": "2026-12-24",
-    "assunto": "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)"
    }
   ],
-  "arquivos_mudados_7d": 535,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "tests/components/admin",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
