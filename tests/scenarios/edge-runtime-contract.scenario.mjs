@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { verificarContratoDeCron } from '../../scripts/check-edge-authorization.mjs';
 import { requiredFunctions } from '../../scripts/ci/verify-supabase-functions-published.mjs';
 
 const MANIFEST = 'supabase/functions/_shared/edge-authz-manifest.ts';
@@ -60,9 +61,6 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
   // decisão escrita, não um efeito colateral de edição no manifesto.
   // Ordem alfabética: a lista abaixo é comparada com a saída ordenada.
   assert.deepEqual(somenteFonte, [
-    // EDG-55: provadas sem chamador real (repo, 628 pg_proc, 40 cron.job) e
-    // retiradas do runtime para reciclar vaga. Fonte preservada.
-    'cleanup-notifications',
     // Stubs inertes (respondem 410): fonte preservada, fora do runtime.
     'cleanup-novelties',
     // Preservadas para uso local/dev; retiradas do runtime por capacidade.
@@ -76,4 +74,14 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     'sicoob-seed-debug',
     'verify-email',
   ]);
+});
+
+// 20261218240000_var102 agendou `cleanup-notifications`, que o manifesto declara
+// `source-only`: o `net.http_post` do cron batia em 404 toda semana e ninguém via.
+// A desagendagem está em 20261231090000_edg26_desagenda_cleanup_notifications.sql.
+// Este teste impede que uma migration nova reintroduza o job para edge que não sobe.
+test('nenhuma migration agenda job para edge declarada "source-only"', () => {
+  const entradas = lerManifesto();
+  const infracao = verificarContratoDeCron(entradas, { publicadas: new Set(requiredFunctions) });
+  assert.deepEqual(infracao, []);
 });
