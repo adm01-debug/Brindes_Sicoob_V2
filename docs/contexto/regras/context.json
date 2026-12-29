@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a2f60e301cccdfc3c7070047ab009708aca0c6f6",
+  "sha": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 22:28 UTC",
-  "files_total": 6337,
-  "code_files": 4763,
-  "code_lines": 694815
+  "generated_at": "2026-12-29 23:24 UTC",
+  "files_total": 6338,
+  "code_files": 4764,
+  "code_lines": 695067
  },
  "version": "1.3.2",
- "facts_hash": "84cd7c5f5c2afd50",
+ "facts_hash": "241db63396e68e91",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -429,7 +429,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1907,
-   ".tsx": 1736,
+   ".tsx": 1737,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -73536,7 +73536,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1493,
+  "components_count": 1494,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76364,7 +76364,7 @@
   {
    "module": "e2e",
    "files": 160,
-   "lines": 13100,
+   "lines": 13171,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -76749,7 +76749,7 @@
   {
    "module": "src/components",
    "files": 1216,
-   "lines": 185617,
+   "lines": 185713,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -78680,8 +78680,8 @@
   },
   {
    "module": "tests",
-   "files": 1106,
-   "lines": 132611,
+   "files": 1107,
+   "lines": 132696,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -96213,6 +96213,10 @@
    {
     "file": "src/components/routing/GlobalExitGuard.tsx",
     "text": "quando a tela sai de fato: mudar apenas os parametros da URL (menu"
+   },
+   {
+    "file": "src/components/search/GlobalSearchPaletteView.tsx",
+    "text": "Somente um tipo de resultado: escolher tipo nao muda nada, entao o seletor nao aparece."
    },
    {
     "file": "src/components/search/VisualSearchButton.tsx",
@@ -136331,6 +136335,14 @@
     "name": "convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado"
    },
    {
+    "file": "e2e/flows/p0/04-checkout-blocked.spec.ts",
+    "name": "falha ap?s dedu??o de estoque: rollback completo (nenhum ?rf?o)"
+   },
+   {
+    "file": "e2e/flows/p0/04-checkout-blocked.spec.ts",
+    "name": "dupla submiss?o (double-click): cria apenas 1 order (idempot?ncia)"
+   },
+   {
     "file": "e2e/flows/p0/05-admin-down.spec.ts",
     "name": "P0 — Admin down"
    },
@@ -136345,6 +136357,10 @@
    {
     "file": "e2e/flows/p0/05-admin-down.spec.ts",
     "name": "todas edge functions 503: admin não fica em loop infinito de loading"
+   },
+   {
+    "file": "e2e/flows/p0/05-admin-down.spec.ts",
+    "name": "MCP keys: revoga??o autom?tica refletida na UI sem F5"
    },
    {
     "file": "e2e/flows/p0/06-auth-lifecycle.spec.ts",
@@ -148237,6 +148253,18 @@
    {
     "file": "tests/components/search/GlobalSearchPalette.test.tsx",
     "name": "exports GlobalSearchPalette component"
+   },
+   {
+    "file": "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
+    "name": "escolher o tipo de resultado na busca"
+   },
+   {
+    "file": "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
+    "name": "mostra os tipos disponiveis e filtra ao escolher um"
+   },
+   {
+    "file": "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
+    "name": "nao mostra o seletor quando so existe um tipo de resultado"
    },
    {
     "file": "tests/components/search/HighlightMatch.test.tsx",
@@ -221232,32 +221260,37 @@
   },
   "e2e/flows/p0/04-checkout-blocked.spec.ts": {
    "path": "e2e/flows/p0/04-checkout-blocked.spec.ts",
-   "lines": 42,
+   "lines": 82,
    "is_test": true,
    "rule_comments": [
     "* Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.",
-    "A falha tem de ser visível ao usuário e não pode ter sido mascarada por"
+    "A falha tem de ser visível ao usuário e não pode ter sido mascarada por",
+    "pedido nao pode existir. Prova observavel: a RPC e chamada e a tela"
    ],
    "tests": [
     "P0 — Checkout bloqueado",
-    "convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado"
+    "convert_quote_to_sicoob_order 500: erro acionável, nenhum pedido criado",
+    "falha ap?s dedu??o de estoque: rollback completo (nenhum ?rf?o)",
+    "dupla submiss?o (double-click): cria apenas 1 order (idempot?ncia)"
    ]
   },
   "e2e/flows/p0/05-admin-down.spec.ts": {
    "path": "e2e/flows/p0/05-admin-down.spec.ts",
-   "lines": 39,
+   "lines": 70,
    "is_test": true,
    "rule_comments": [
     "Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid."
    ],
    "temporal": [
+    ".poll(() => listagens, { timeout: 8000 })",
     "timeout: 8000,"
    ],
    "tests": [
     "P0 — Admin down",
     "full-op-diagnostics 500: tela de diagnóstico mostra retry, não tela branca",
     "connections-hub: MCP 401 marca conexão como erro com CTA reconectar",
-    "todas edge functions 503: admin não fica em loop infinito de loading"
+    "todas edge functions 503: admin não fica em loop infinito de loading",
+    "MCP keys: revoga??o autom?tica refletida na UI sem F5"
    ]
   },
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": {
@@ -246310,7 +246343,7 @@
   },
   "src/components/search/GlobalSearchPaletteView.tsx": {
    "path": "src/components/search/GlobalSearchPaletteView.tsx",
-   "lines": 470,
+   "lines": 566,
    "exports": [
     "function GlobalSearchPaletteView"
    ],
@@ -246320,6 +246353,9 @@
      "value": "mixed",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Somente um tipo de resultado: escolher tipo nao muda nada, entao o seletor nao aparece."
    ]
   },
   "src/components/search/HighlightMatch.tsx": {
@@ -302823,6 +302859,16 @@
     "exports GlobalSearchPalette component"
    ]
   },
+  "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx": {
+   "path": "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "escolher o tipo de resultado na busca",
+    "mostra os tipos disponiveis e filtra ao escolher um",
+    "nao mostra o seletor quando so existe um tipo de resultado"
+   ]
+  },
   "tests/components/search/HighlightMatch.test.tsx": {
    "path": "tests/components/search/HighlightMatch.test.tsx",
    "lines": 97,
@@ -317856,10 +317902,30 @@
   }
  },
  "git": {
-  "sha": "a2f60e301cccdfc3c7070047ab009708aca0c6f6",
+  "sha": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a7a5f1c",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(busca): escolher o tipo de resultado na busca global (#1292)",
+    "files": [
+     "src/components/search/GlobalSearchPaletteView.tsx",
+     "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx"
+    ]
+   },
+   {
+    "sha": "e85a976",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)",
+    "files": [
+     "e2e/flows/p0/04-checkout-blocked.spec.ts",
+     "e2e/flows/p0/05-admin-down.spec.ts"
+    ]
+   },
    {
     "sha": "a2f60e3",
     "date": "2026-12-29",
@@ -318380,34 +318446,6 @@
      ".github/workflows/sicoob-ci.yml",
      "scripts/ci/escopo-codigo.mjs"
     ]
-   },
-   {
-    "sha": "690e3b3",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)",
-    "files": [
-     "supabase/functions/quote-price-attestation/contract.ts",
-     "tests/edge-functions/quote-price-attestation.test.ts"
-    ]
-   },
-   {
-    "sha": "5b64e21",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)",
-    "files": [
-     ".github/workflows/bundle-check.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/codeql.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/lighthouse.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/sicoob-ci.yml",
-     "scripts/check-critical-test-skip-budget.mjs",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/check-runtime-refs.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -318417,7 +318455,11 @@
    ],
    [
     ".github/workflows/e2e.yml",
-    4
+    3
+   ],
+   [
+    "src/components/search/GlobalSearchPaletteView.tsx",
+    2
    ],
    [
     "package-lock.json",
@@ -318429,14 +318471,6 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
-   ],
-   [
-    "supabase/functions/quote-price-attestation/contract.ts",
-    2
-   ],
-   [
-    "tests/edge-functions/quote-price-attestation.test.ts",
     2
    ],
    [
@@ -318456,20 +318490,16 @@
     2
    ],
    [
-    ".github/workflows/bundle-check.yml",
-    2
+    "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
+    1
    ],
    [
-    ".github/workflows/ci.yml",
-    2
+    "e2e/flows/p0/04-checkout-blocked.spec.ts",
+    1
    ],
    [
-    ".github/workflows/lighthouse.yml",
-    2
-   ],
-   [
-    ".github/workflows/sicoob-ci.yml",
-    2
+    "e2e/flows/p0/05-admin-down.spec.ts",
+    1
    ],
    [
     "scripts/db/migration-ledger-baseline.json",
@@ -318489,6 +318519,14 @@
    ],
    [
     "src/components/pricing/simulator/TechniqueSelector.tsx",
+    1
+   ],
+   [
+    "src/components/pricing/simulator/types.ts",
+    1
+   ],
+   [
+    "src/hooks/useExternalSimulator.ts",
     1
    ]
   ]

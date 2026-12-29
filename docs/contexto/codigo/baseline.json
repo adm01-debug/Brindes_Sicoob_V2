@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a2f60e301cccdfc3c7070047ab009708aca0c6f6",
+  "commit": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
   "branch": "main",
-  "data_commit": "2026-12-29T22:11:16Z",
+  "data_commit": "2026-12-29T23:04:23Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a7a5f1c",
+    "data": "2026-12-29",
+    "assunto": "feat(busca): escolher o tipo de resultado na busca global (#1292)"
+   },
+   {
+    "sha": "e85a976",
+    "data": "2026-12-29",
+    "assunto": "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)"
+   },
    {
     "sha": "a2f60e3",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "7bafb41",
     "data": "2026-12-27",
     "assunto": "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)"
-   },
-   {
-    "sha": "42d58af",
-    "data": "2026-12-27",
-    "assunto": "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)"
-   },
-   {
-    "sha": "dfde305",
-    "data": "2026-12-27",
-    "assunto": "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/mockup",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/search",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/components/common",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6333,
-  "arquivos_codigo": 3939,
-  "linhas_codigo": 609514,
+  "arquivos_total": 6334,
+  "arquivos_codigo": 3940,
+  "linhas_codigo": 609766,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1385,
+  "testes": 1386,
   "workflows": 24,
   "scripts": 136,
   "docs_md": 1045
@@ -392,7 +392,7 @@
   },
   "e2e/flows": {
    "arquivos": 41,
-   "linhas": 5482
+   "linhas": 5553
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1216,
-   "linhas": 185617
+   "linhas": 185713
   },
   "src/constants": {
    "arquivos": 3,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 276,
-   "linhas": 40784
+   "arquivos": 277,
+   "linhas": 40869
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1247,7 +1247,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,
-  "arquivos_acima_500_linhas": 91
+  "arquivos_acima_500_linhas": 92
  },
  "todos": [
   {

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a2f60e301c` · branch `main` · 2026-12-29 22:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a5f1c54d` · branch `main` · 2026-12-29 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6454,7 +6454,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9801 testes em 1143 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9807 testes em 1144 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6758,7 +6758,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +843 linhas — lista completa em `context.json` | | |
+| … +844 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7183,6 +7183,7 @@ _nenhum item encontrado_
 | * Quando true, mostra apenas se houver pedido (silencia loading). */ | `src/components/quotes/QuoteOrderBadge.tsx` |
 | * Quando a cotação não aceita mais edição (salvando/enviada), o seletor não pode reabrir. */ | `src/components/quotes/QuoteProductSelector.tsx` |
 | quando a tela sai de fato: mudar apenas os parametros da URL (menu | `src/components/routing/GlobalExitGuard.tsx` |
+| Somente um tipo de resultado: escolher tipo nao muda nada, entao o seletor nao aparece. | `src/components/search/GlobalSearchPaletteView.tsx` |
 | 1024 * 1024) return 'A imagem deve ter no máximo 10MB.'; | `src/components/search/VisualSearchButton.tsx` |
 | * Corre a chamada semântica contra o prazo, sem deixar timer solto. */ | `src/components/search/useGlobalSearch.ts` |
 | Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, | `src/components/search/useGlobalSearch.ts` |
@@ -7273,5 +7274,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| * CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis | `src/hooks/useNotificationTemplates.ts` |
-| … +704 linhas — lista completa em `context.json` | |
+| … +705 linhas — lista completa em `context.json` | |

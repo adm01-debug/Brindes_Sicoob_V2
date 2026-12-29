@@ -1658,7 +1658,7 @@
     "src/components/search/SmartSearchInput.tsx",
     "src/components/search/searchCache.ts"
    ],
-   "coberto_por_testes": 4
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/components/search/voice/usePhaseColors.ts",
