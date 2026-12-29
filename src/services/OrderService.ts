@@ -439,6 +439,81 @@ export class OrderService {
     if (error) throw error;
   }
 
+  /**
+   * Salva um pedido existente como modelo reutilizável (DB-13).
+   *
+   * Só os campos que fazem sentido reaproveitar são copiados: preço e produto
+   * sim, quantidade e observação do pedido original não — o modelo vira ponto
+   * de partida, não cópia. O `user_id` é sempre o usuário da sessão, que é o
+   * que a política `templates_insert_self` exige.
+   */
+  /**
+   * Carrega o pedido e devolve so os itens de catalogo. Pedido sem item de
+   * catalogo nao vira modelo: o botao salvaria um modelo vazio.
+   */
+  private static async carregarPedidoParaModelo(orderId: string) {
+    const { data: order, error: orderError } = await supabase
+      // rls-allow: lookup por id; RLS valida ownership e organizacao
+      .from("orders")
+      .select("id, client_id, order_items(product_id, product_sku, product_name, unit_price)")
+      .eq("id", orderId)
+      .maybeSingle();
+    if (orderError) throw orderError;
+    if (!order) throw new Error("Pedido nao encontrado.");
+
+    const itens = ((order as unknown as { order_items?: Array<Record<string, unknown>> }).order_items ?? [])
+      .filter((i) => i.product_id);
+    if (itens.length === 0) throw new Error("Este pedido nao tem itens de catalogo para salvar como modelo.");
+    return { order, itens };
+  }
+
+  /** Converte os itens do pedido nas linhas do modelo, uma por item vendavel. */
+  private static montarItensDoModelo(itens: Array<Record<string, unknown>>, templateId: string) {
+    return itens.map((item, position) => ({
+      template_id: templateId,
+      product_id: String(item.product_id),
+      variant_sku: (item.product_sku as string | null) ?? null,
+      product_name: (item.product_name as string | null) ?? null,
+      quantity: 1,
+      unit_price: (item.unit_price as number | null) ?? null,
+      position,
+    }));
+  }
+
+  static async createTemplateFromOrder(orderId: string, name: string, description?: string) {
+    const nome = name.trim();
+    if (!nome) throw new Error("Informe um nome para o modelo.");
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) throw new Error("Sessão expirada: entre novamente para salvar o modelo.");
+
+    const { order, itens } = await OrderService.carregarPedidoParaModelo(orderId);
+
+    const { data: template, error: templateError } = await supabase
+      .from("order_templates")
+      .insert({
+        user_id: user.id,
+        name: nome,
+        description: description?.trim() || null,
+        source_order_id: orderId,
+        client_id: (order as unknown as { client_id?: string | null }).client_id ?? null,
+      })
+      .select("id")
+      .single();
+    if (templateError) throw templateError;
+
+    const linhas = OrderService.montarItensDoModelo(itens, template.id);
+
+    const { error: itemsError } = await supabase.from("order_template_items").insert(linhas);
+    if (itemsError) {
+      // Modelo sem itens seria um botão que não faz nada: desfaz a criação.
+      await supabase.from("order_templates").delete().eq("id", template.id);
+      throw itemsError;
+    }
+
+    return template.id as string;
+  }
+
   static async getApprovalHistory(orderId: string) {
     const { data, error } = await supabase
       .from("order_approval_history")

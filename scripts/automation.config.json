@@ -3512,6 +3512,231 @@
         "manual"
       ],
       "reason": "Gatilho do hook .husky/commit-msg (PLC-13); roda no commit, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-d7b9457d10413794",
+      "kind": "legacy",
+      "files": [
+        "scripts/docs/gerar-dicionario-de-dados.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/docs/gerar-dicionario-de-dados.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-ee4fd88a7059522b",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/check-mcp-scopes-coverage.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/check-mcp-scopes-coverage.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-80ffda3cc89992ae",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-agenda-health-check.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-agenda-health-check.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-a7638a4ed059f135",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-472eb164b8b3ec40",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-conversao-idempotente-sicoob.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-conversao-idempotente-sicoob.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-9b084198d4a48822",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-delegacao-expirada-sicoob.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-delegacao-expirada-sicoob.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-54a880943dcf6d30",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-frete-na-criacao-do-kit.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-frete-na-criacao-do-kit.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-a88b2a4ede9a57e2",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-7f83725f5c95bb59",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-projecao-aprovacao-publica.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-projecao-aprovacao-publica.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-075f4edc2da76e4d",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-4ff6db91ad5afd8c",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-reprocessar-evento-entrada.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-reprocessar-evento-entrada.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-c379f56dfb58164e",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-849e11ee92564b66",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-5d599141c7a01864",
+      "kind": "legacy",
+      "files": [
+        "scripts/release/verificar-deploy-sha.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/release/verificar-deploy-sha.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
+    },
+    {
+      "id": "legacy-d8041c57ea366e44",
+      "kind": "legacy",
+      "files": [
+        "scripts/sicoob/storage-recovery-drill.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/sicoob/storage-recovery-drill.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Resgatado da branch de resgate (#1286); execucao manual, o dispatcher nao roda esta operacao."
     }
   ],
   "ci": [
