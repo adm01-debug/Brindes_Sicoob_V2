@@ -12,6 +12,7 @@ import {
   type VerifiedKitPersonalization,
 } from './catalog.ts';
 import { hashKitQuoteIntent } from './idempotency.ts';
+import { conferirComposicao, lerDimensoesCaixa, lerItemFisico, MENSAGEM_NAO_CABE, payloadConferencia } from './physical.ts';
 import { handleQuotePriceAttestation } from '../quote-price-attestation/handler.ts';
 import { readBoundedBody } from '../quote-price-attestation/contract.ts';
 import {
@@ -237,6 +238,23 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
       checkedAt,
     );
 
+    // SIC-090: a conferencia fisica roda antes da criacao, com o dado do
+    // catalogo — nao com o que o navegador afirmou. Sem caixa informada fica
+    // `revisao_tecnica`: o orcamento sai marcado, nunca aprovado no escuro.
+    // A caixa ja viaja como a linha de `kind = 'box'` montada pelo kit builder.
+    const caixaLine = verifiedLines.find((line: VerifiedKitLine) => line.kind === 'box');
+    const caixa = caixaLine ? productRecords.find((p) => p.id === caixaLine.product_id) : undefined;
+    const itensFisicos = verifiedLines
+      .filter((line: VerifiedKitLine) => line.kind !== 'box')
+      .map((line: VerifiedKitLine) => {
+        const produto = productRecords.find((p) => p.id === line.product_id);
+        return { quantidade: line.quantity, fisico: lerItemFisico(produto) };
+      });
+    const conferencia = caixa
+      ? conferirComposicao(lerDimensoesCaixa(caixa), itensFisicos)
+      : { cabe: true, calculavel: false, volume_caixa_cm3: null, ocupacao_percent: null, peso_total_g: 0 };
+    if (!conferencia.cabe) return json(req, { error: MENSAGEM_NAO_CABE, conferencia }, 422);
+
     const verifiedPersonalizations: VerifiedKitPersonalization[] = [];
     for (const requestedLine of lines) {
       if (!requestedLine.personalization) continue;
@@ -281,12 +299,25 @@ Deno.serve(withStructuredLogging("sicoob-kit-quote", async (req) => {
     const result = data && typeof data === 'object' ? data as Record<string, unknown> : {};
     if (typeof result.quote_id !== 'string') throw new Error('O banco não confirmou a criação do orçamento.');
 
+    // A conferencia viaja com o orcamento; falha aqui nao desfaz a criacao (a
+    // coluna admite nulo) — o orcamento aparece para revisao mesmo assim.
+    if (caixa) {
+      const { box, items } = payloadConferencia(lerDimensoesCaixa(caixa), itensFisicos);
+      const { error: confError } = await adminClient.rpc('sicoob_registrar_conferencia_fisica_do_kit', {
+        p_quote_id: result.quote_id,
+        p_box: box,
+        p_items: items,
+      });
+      if (confError) console.error('kit_quote_conferencia_falhou', confError.message);
+    }
+
     return json(req, {
       quoteId: result.quote_id,
       quoteNumber: result.quote_number,
       total: result.total,
       catalogCheckedAt: checkedAt,
       stockReserved: false,
+      conferencia,
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : 'Não foi possível criar o orçamento do kit.';

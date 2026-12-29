@@ -56,6 +56,7 @@ import {
   Store,
   Network,
   Cloud,
+  Briefcase,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -308,6 +309,7 @@ export const navGroups: NavGroup[] = [
           },
         ],
       },
+      { icon: Briefcase, label: 'Carteira do vendedor', href: '/admin/carteira-vendedor', adminOnly: true },
       { icon: Landmark, label: 'Gestão SICOOB', href: '/admin/sicoob', adminOnly: true },
       {
         icon: Bell,

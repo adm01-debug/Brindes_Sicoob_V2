@@ -5,6 +5,7 @@ import { PageSEO } from "@/components/seo/PageSEO";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Package, MessageSquare, AlertCircle, CheckCircle, AlertTriangle, Trash2, Truck, FileText, CreditCard, Image as ImageIcon, History, ArrowUpCircle, Stamp, X } from "lucide-react";
 import { exportOrderDossier } from "@/utils/sicoob/orderDossierExport";
+import { OrderRevisionCard } from "@/components/sicoob/orders/OrderRevisionCard";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -287,6 +288,19 @@ function OrderItemsCard({ controller }: { controller: DetailController }) {
   return <Card><CardHeader><CardTitle className="text-lg flex items-center justify-between"><div className="flex items-center gap-2"><Package className="h-5 w-5" />Itens do Pedido</div>{controller.canEditItems && <OrderAddItemDialog onAdd={data => controller.resources.items.addItem.mutate(data)} isPending={controller.resources.items.addItem.isPending} />}</CardTitle></CardHeader><CardContent><div className="space-y-4">{items.map(item => <OrderItemRow key={item.id} item={item} controller={controller} />)}<CommercialBreakdown order={order} /><div className="flex justify-between pt-4 border-t-2 border-dashed"><span className="font-bold">Total do Pedido</span><span className="text-xl font-bold text-primary">{formatOrderCurrency(controller.orderTotal)}</span></div></div></CardContent></Card>;
 }
 
+/** SIC-027: revisão estruturada do pedido (troca/ajuste de itens antes da produção). */
+function OrderRevisionSection({ controller }: { controller: DetailController }) {
+  const { order } = controller;
+  if (!order) return null;
+  const itens = (controller.resources.details.items ?? []).map(item => ({
+    id: item.id,
+    nome: item.product_name ?? "Produto Sicoob",
+    quantidade: Number(item.quantity ?? 0),
+    destinos: [{ id: order.id, nome: order.pa?.nome ?? "PA Sicoob", quantidade: Number(item.quantity ?? 0) }],
+  }));
+  return <OrderRevisionCard orderId={order.id} orderStatus={order.status} canManage={controller.canManageFulfillment} itens={itens} />;
+}
+
 function TabButton({ value, icon, children }: { value: string; icon: ReactNode; children: ReactNode }) { return <TabsTrigger value={value} className="data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none bg-transparent px-0 pb-2 h-auto">{icon}{children}</TabsTrigger>; }
 function TabsNavigation({ allowed }: { allowed: string[] }) { return <TabsList className="w-full justify-start overflow-x-auto bg-transparent border-b rounded-none h-auto p-0 gap-6"><TabButton value="items" icon={<Package className="h-4 w-4 mr-2" />}>Itens</TabButton>{allowed.includes("comments") && <TabButton value="comments" icon={<MessageSquare className="h-4 w-4 mr-2" />}>Comentários</TabButton>}{allowed.includes("incidents") && <TabButton value="incidents" icon={<AlertTriangle className="h-4 w-4 mr-2" />}>Ocorrências</TabButton>}{allowed.includes("logistics") && <TabButton value="logistics" icon={<Truck className="h-4 w-4 mr-2" />}>Logística</TabButton>}{allowed.includes("invoices") && <TabButton value="invoices" icon={<FileText className="h-4 w-4 mr-2" />}>NF</TabButton>}{allowed.includes("payments") && <TabButton value="payments" icon={<CreditCard className="h-4 w-4 mr-2" />}>Pagamento</TabButton>}{allowed.includes("approvals") && <TabButton value="pilots" icon={<ImageIcon className="h-4 w-4 mr-2" />}>Aprovações de Piloto</TabButton>}{allowed.includes("timeline") && <TabButton value="timeline" icon={<History className="h-4 w-4 mr-2" />}>Timeline</TabButton>}</TabsList>; }
 
@@ -381,5 +395,5 @@ export default function OrderDetailPage() {
   const controller = useOrderDetailController();
   if (controller.resources.orderQuery.isLoading) return <div className="flex items-center justify-center h-64"><p>Carregando detalhes do pedido...</p></div>;
   if (!controller.order) return null;
-  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
+  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><OrderRevisionSection controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
 }
