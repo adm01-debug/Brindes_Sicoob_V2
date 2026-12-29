@@ -46,7 +46,7 @@ function getSituacao(log: FileScanLog): 'analisado' | 'reprovado' | 'falhou' {
 /** EDG-34: último envio aceito sem análise de antivírus. */
 function temEnvioSemAnalise(logs: FileScanLog[]): boolean {
   const ultimoAceito = logs.find((log) => log.status_code === 200);
-  return Boolean(ultimoAceito) && getSituacao(ultimoAceito) === 'falhou';
+  return ultimoAceito !== undefined && getSituacao(ultimoAceito) === 'falhou';
 }
 
 /** EDG-34: o log mostra o que de fato aconteceu, não só o código HTTP. */
