@@ -84,6 +84,25 @@ describe("AIRecommendationsPanel", () => {
     );
   });
 
+  it("aceita vírgula e espaço enquanto as preferências são digitadas", () => {
+    renderWithProviders(
+      <AIRecommendationsPanel products={products} initialClient={{ name: "Sicoob" }} />,
+    );
+    const campo = screen.getByLabelText("Preferências");
+
+    // Uma tecla por vez: o campo é controlado e devolve o próprio valor.
+    for (const tecla of "azul, verde claro,") {
+      fireEvent.change(campo, { target: { value: `${(campo as HTMLInputElement).value}${tecla}` } });
+    }
+    expect(campo).toHaveValue("azul, verde claro,");
+
+    fireEvent.click(screen.getByRole("button", { name: "Gerar recomendações" }));
+    expect(mockFetchRecommendations).toHaveBeenCalledWith(
+      expect.objectContaining({ preferences: ["azul", "verde claro"] }),
+      products,
+    );
+  });
+
   it("mantém a ação desabilitada quando o catálogo está vazio", () => {
     renderWithProviders(
       <AIRecommendationsPanel products={[]} initialClient={{ name: "Sicoob" }} />,
@@ -118,7 +137,7 @@ describe("AIRecommendationsPanel", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Falha na conexão com a IA");
   });
 
-  it("renderiza recomendações conhecidas com ranking, score e motivo", () => {
+  it("renderiza recomendações conhecidas com ranking e motivo, sem percentual", () => {
     vi.mocked(useAIRecommendations).mockReturnValue({
       ...baseHookState,
       data: { recommendations: [], insights: "" },
@@ -131,7 +150,7 @@ describe("AIRecommendationsPanel", () => {
     renderWithProviders(<AIRecommendationsPanel products={products} />);
 
     expect(screen.getByText("Caneta Esferográfica")).toBeInTheDocument();
-    expect(screen.getByText("91%")).toBeInTheDocument();
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
     expect(screen.getByText("Boa aderência à marca")).toBeInTheDocument();
     expect(screen.queryByText("Não deve renderizar")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Posição 1")).toBeInTheDocument();
