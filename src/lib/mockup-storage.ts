@@ -12,14 +12,49 @@ function valueOr<T>(value: T | null | undefined | false | "", fallback: T): T {
   return value ? value as T : fallback;
 }
 
-function decodeBase64Image(base64Data: string): { blob: Blob; extension: string; mimeType: string } | null {
+async function decodeBase64Image(
+  base64Data: string
+): Promise<{ blob: Blob; extension: string; mimeType: string } | null> {
   const base64Content = base64Data.split(",")[1];
   if (!base64Content) return null;
 
-  const mimeType = valueOr(base64Data.match(/data:([^;]+);/)?.[1], "image/png");
-  const extension = valueOr(mimeType.split("/")[1], "png");
+  const sourceType = valueOr(base64Data.match(/data:([^;]+);/)?.[1], "image/png");
+  if (sourceType === "image/svg+xml") {
+    return parsePng(await converterSvgParaPng(base64Data));
+  }
+  const extension = valueOr(sourceType.split("/")[1], "png");
   const byteArray = Uint8Array.from(atob(base64Content), (character) => character.charCodeAt(0));
-  return { blob: new Blob([byteArray], { type: mimeType }), extension, mimeType };
+  return { blob: new Blob([byteArray], { type: sourceType }), extension, mimeType: sourceType };
+}
+
+/** SVG nao e aceito pelo bucket `mockup-art-files`: o upload direto recebe PNG rasterizado. */
+async function converterSvgParaPng(svgData: string): Promise<string | null> {
+  if (typeof document === "undefined" || typeof Image === "undefined") return null;
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth || 1;
+      canvas.height = image.naturalHeight || 1;
+      const context = canvas.getContext("2d");
+      if (!context) {
+        resolve(null);
+        return;
+      }
+      context.drawImage(image, 0, 0);
+      resolve(canvas.toDataURL("image/png"));
+    };
+    image.onerror = () => resolve(null);
+    image.src = svgData;
+  });
+}
+
+function parsePng(pngData: string | null) {
+  if (!pngData) return null;
+  const base64Content = pngData.split(",")[1];
+  if (!base64Content) return null;
+  const byteArray = Uint8Array.from(atob(base64Content), (character) => character.charCodeAt(0));
+  return { blob: new Blob([byteArray], { type: "image/png" }), extension: "png", mimeType: "image/png" };
 }
 
 /**
@@ -32,7 +67,7 @@ export async function uploadLogoToStorage(
   fileName?: string
 ): Promise<string | null> {
   try {
-    const decoded = decodeBase64Image(base64Data);
+    const decoded = await decodeBase64Image(base64Data);
     if (!decoded) return null;
     const { blob, extension, mimeType } = decoded;
 

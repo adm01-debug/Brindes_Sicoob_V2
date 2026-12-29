@@ -9,6 +9,7 @@ import { useState, useRef, useCallback, useMemo, type ChangeEvent, type DragEven
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { UPLOAD_EXTENSIONS } from '@/lib/upload-extensions';
 import { logger } from '@/lib/logger';
 import {
   canonicalPrivateStorageValue,
@@ -350,7 +351,14 @@ export function useProductImageGallery({ images, onChange, folder, productId }: 
   }, [images, onChange, productId, uploadVariant, uploadImageType, variantMap, createExternalImageRecord, externalImages, queryClient, removeStorageFileByUrl, uploadFile]);
 
   const handleFilesChange = async (e: ChangeEvent<HTMLInputElement>) => {
-    await processUploadBatch(Array.from(e.target.files || []));
+    const files = Array.from(e.target.files || []);
+    const aceitos = files.filter((file) => {
+      const extensao = file.name.split('.').pop()?.toLowerCase() ?? '';
+      if (UPLOAD_EXTENSIONS.includes(extensao)) return true;
+      toast.error(`"${file.name}" tem formato não aceito. Use: ${UPLOAD_EXTENSIONS.join(', ')}.`);
+      return false;
+    });
+    await processUploadBatch(aceitos);
   };
 
   // P0 FIX: handleRemove now soft-deletes in external DB + cleans storage

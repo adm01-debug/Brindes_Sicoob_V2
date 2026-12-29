@@ -4,6 +4,9 @@
 
 import { Star, ImageIcon, ZoomIn, Eye, Layers, Package, Film, Type } from 'lucide-react';
 
+/** Formatos que o bucket aceita no upload direto (mesma lista da policy, EDG-34). */
+export { UPLOAD_EXTENSIONS } from '@/lib/upload-extensions';
+
 const PRIMARY_TEXT = 'text-primary';
 
 export interface ExternalImage {

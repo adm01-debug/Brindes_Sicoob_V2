@@ -17,6 +17,10 @@ const PROJECT_REF = "cfmzkthhgliqelozlmwu";
 const LEDGER_HASH_MARKER = /^sha256:([a-f0-9]{64}); executor:allowlisted-management-api$/;
 const TARGETS = [
   {
+    file: "supabase/migrations/20261226160000_validade_preco_escrita_supervisor.sql",
+    sha256: "cf3698afc5cfae5d9fb847f4a9808e5a28db0bb2a8e6694829db8c1cb1088e14",
+  },
+  {
     file: "supabase/migrations/20260827102000_guardrails_integration_secrets_mv_benchmark.sql",
     sha256: "ab113721356c5a643e72fd222410a1586b612406ac0b206a07984dcaaa6b000f",
   },
