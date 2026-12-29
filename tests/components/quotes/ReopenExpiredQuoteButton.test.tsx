@@ -6,9 +6,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ updateStatus: vi.fn() }));
 
-vi.mock('@/services/quoteStatusTransition', () => ({
-  updateQuoteStatusAtomically: mocks.updateStatus,
-}));
+vi.mock('@/services/quoteStatusTransition', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/services/quoteStatusTransition')>();
+  return { ...actual, updateQuoteStatusAtomically: mocks.updateStatus };
+});
 
 import { ReopenExpiredQuoteButton } from '@/components/quotes/ReopenExpiredQuoteButton';
 

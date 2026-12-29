@@ -81,7 +81,7 @@ const DISPATCHER_FIELDS: readonly ContractFieldSpec[] = [
 // (supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql:202).
 // O cron manda `{"action":"process","origem":"cron-edg17"}`; hoje o handler lê
 // `limit`/`max_attempts` com `Number.isInteger` e cai no default quando o tipo
-// está errado — sem teto para `limit`.
+// est? errado, sem teto para `limit`.
 const INBOUND_PROCESSOR_FIELDS: readonly ContractFieldSpec[] = [
   { name: "limit", kind: "int", required: false, min: 1, max: 500 },
   { name: "max_attempts", kind: "int", required: false, min: 1, max: 50 },
@@ -98,6 +98,15 @@ import type { LegacyMessages } from "./contracts/_base.ts";
 export type { LegacyMessages };
 
 /** Endpoints cujo contrato já é aplicado pela própria função. */
+// ========== outbound-event-worker ==========
+// Chamado pela cron `outbound-event-worker` (EDG-18) sem corpo. O handler l?
+// `limit` com `Number.isInteger` e cai no default quando o tipo está errado;
+// sem teto. Mesma forma do inbound-webhook-processor, que também só recebe
+// `{ action, origem }` da cron.
+const OUTBOUND_EVENT_WORKER_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "int", required: false, min: 1, max: 500 },
+];
+
 export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec>> = {
   ...CONTRATOS_PEDIDOS,
   ...CONTRATOS_SEGURANCA,
@@ -112,6 +121,12 @@ export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec
     AUDIT_HOOK_FIELDS_V1,
     AUDIT_HOOK_FIELDS_V2,
     "Chamado pelo front autenticado em src/utils/adminAudit.ts:39-51.",
+  ),
+  "outbound-event-worker": versionar(
+    "outbound-event-worker",
+    OUTBOUND_EVENT_WORKER_FIELDS,
+    OUTBOUND_EVENT_WORKER_FIELDS,
+    "Chamado pela cron outbound-event-worker sem corpo; so aceita `limit`.",
   ),
   "webhook-dispatcher": versionar(
     "webhook-dispatcher",
