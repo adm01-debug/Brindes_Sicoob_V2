@@ -46,9 +46,9 @@ export const SCOPE_DESCRIPTIONS: Record<McpScope, { label: string; tools: string
     severity: "medium",
   },
   "products:read": {
-    // O mcp-server ainda n?o exp?e tool de produto; o escopo existe para quando expuser.
-    label: "Leitura de cat?logo (nenhuma tool conectada ainda)",
-    tools: [],
+    // Leitura passa pelo external-db-bridge: o catalogo mora no banco externo.
+    label: "Leitura de cat?logo (produtos e varia??es)",
+    tools: ["search_products", "get_product", "get_variants"],
     severity: "low",
   },
   "code:read": {
