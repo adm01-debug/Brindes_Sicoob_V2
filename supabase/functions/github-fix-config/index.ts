@@ -4,6 +4,9 @@ import { getCredential } from '../_shared/credentials.ts';
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { abrirPr, conferir, ErroGitHub, resumirConferencia, type ContextoGitHub } from './fluxo.ts';
 import { podeAbrirNovaPr, repoValido } from './verificacoes.ts';
+import { contractResponseHeaders, parseContractBody } from '../_shared/contract-envelope.ts';
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from '../_shared/edge-contracts.ts';
+import { z } from '../_shared/zod-validate.ts';
 
 // Ferramenta dev: confere (somente leitura) tsconfig.node.json e o script
 // build:dev do repositório e, se houver divergência, abre uma PR de correção.
@@ -13,12 +16,16 @@ import { podeAbrirNovaPr, repoValido } from './verificacoes.ts';
 const REPO_PADRAO = 'adm01-debug/Brindes_Sicoob_V2';
 const ACAO_AUDITORIA = 'github_config_pr_opened';
 
+interface CorpoFixConfig {
+  action?: 'check' | 'open_pr' | null;
+}
+
 Deno.serve(withStructuredLogging('github-fix-config', async (req) => {
   const cors = getCorsHeaders(req);
-  const json = (corpo: unknown, status = 200) =>
+  const json = (corpo: unknown, status = 200, extras: Record<string, string> = {}) =>
     new Response(JSON.stringify(corpo), {
       status,
-      headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...extras },
     });
 
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
@@ -28,8 +35,21 @@ Deno.serve(withStructuredLogging('github-fix-config', async (req) => {
   const auth = await authorize(req, { requireRole: 'dev', enforceServerSide: true, requireAal2: true });
   if (!auth.ok) return auth.response;
 
-  const corpo = (await req.json().catch(() => ({}))) as { action?: unknown };
-  const acao = corpo.action ?? 'check';
+  // Contrato depois da autorizacao: quem nao e dev recebe 401/403 e nao aprende
+  // a forma do corpo. `allowEmptyBody` porque a chamada sem corpo ja e valida
+  // hoje (o `?? 'check'` abaixo) e e como o botao de conferencia chama.
+  const contrato = await parseContractBody<CorpoFixConfig>(
+    req,
+    z,
+    EDGE_CONTRACTS['github-fix-config'],
+    {
+      corsHeaders: cors,
+      allowEmptyBody: true,
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES['github-fix-config'],
+    },
+  );
+  if (!contrato.ok) return contrato.response;
+  const acao = contrato.data.action ?? 'check';
   if (acao !== 'check' && acao !== 'open_pr') return json({ ok: false, error: 'acao_invalida' }, 400);
 
   // EDG-14: banco (tela de conexões) -> env legada GITHUB_PAT -> env GITHUB_TOKEN.
@@ -46,7 +66,11 @@ Deno.serve(withStructuredLogging('github-fix-config', async (req) => {
   const ctx: ContextoGitHub = { fetchFn: fetch, token, repo };
   try {
     if (acao === 'check') {
-      return json({ ok: true, action: 'check', ...resumirConferencia(await conferir(ctx)) });
+      return json(
+        { ok: true, action: 'check', ...resumirConferencia(await conferir(ctx)) },
+        200,
+        contractResponseHeaders(contrato.version),
+      );
     }
 
     // Teto: 1 PR a cada 5 min por usuário (a trilha de auditoria é o contador).
@@ -95,7 +119,11 @@ Deno.serve(withStructuredLogging('github-fix-config', async (req) => {
         pr_url: resultado.pr_url,
         arquivos: resultado.arquivos,
       });
-      return json({ ok: true, action: 'open_pr', ...resultado, auditoria_registrada: completa });
+      return json(
+        { ok: true, action: 'open_pr', ...resultado, auditoria_registrada: completa },
+        200,
+        contractResponseHeaders(contrato.version),
+      );
     } catch (erro) {
       if (erro instanceof ErroGitHub) await completarAuditoria({ status: 'falhou', erro: erro.codigo });
       throw erro;

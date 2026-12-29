@@ -18,6 +18,16 @@ import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-en
 import { fetchExternal } from "../_shared/external-fetch.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { decidirAssinatura, validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
+// Forma do corpo e formato do erro ficam em _shared: a v1 segue em 400 com
+// `{error}` (o que o trigger de banco já recebe) e a v2 devolve o envelope
+// `{code,message,fields}` em 422, dizendo qual campo reprovou — antes o erro do
+// Zod era descartado e todo corpo inválido virava "Invalid body".
+import {
+  CONTRACT_ERROR_CODES,
+  contractErrorResponse,
+  parseContractBody,
+} from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
 import { classificarErro, registrarMetricaDeEntrega } from "./delivery-metrics.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
@@ -52,21 +62,31 @@ async function resolverSegredoDeAssinatura(secretRef: string | null | undefined)
   return decidirAssinatura(secretRef, resolvido);
 }
 
-const BodySchema = z.object({
-  event: z.string().min(1),
-  payload: z.unknown().optional(),
-  // Replay mode: re-deliver a single failed delivery by id
-  replay_delivery_id: z.string().uuid().optional(),
-  // Internal SQL retry: restrict redelivery to the webhook that failed and
-  // continue its attempt counter instead of fanning out to every subscriber.
-  target_webhook_id: z.string().uuid().optional(),
-  retry_after_attempt: z.number().int().min(0).max(4).optional(),
-  // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log
-  test_mode: z.boolean().optional(),
-  test_webhook_id: z.string().uuid().optional(),
-  // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker.
-  test_config_id: z.string().uuid().optional(),
-});
+/**
+ * Corpo do despacho. Os campos estão em `_shared/edge-contracts.ts`
+ * ("webhook-dispatcher"), de onde a suíte de contrato também tira os casos de
+ * payload ausente, tipo errado e valor vazio:
+ *   event                -> obrigatório, >= 1 caractere
+ *   payload              -> qualquer JSON, opcional
+ *   replay_delivery_id   -> uuid, opcional (replay de uma entrega)
+ *   target_webhook_id    -> uuid, opcional (retry do SQL, com retry_after_attempt)
+ *   retry_after_attempt  -> inteiro 0..4, opcional
+ *   test_mode            -> booleano, opcional
+ *   test_webhook_id      -> uuid, opcional (teste de outbound_webhooks)
+ *   test_config_id       -> uuid, opcional (teste de webhook_configs)
+ * As combinações exclusivas entre retry, teste e replay seguem em
+ * `validateWebhookDispatchModes`: é regra entre campos, não de forma.
+ */
+interface CorpoDeDespacho {
+  event: string;
+  payload?: unknown;
+  replay_delivery_id?: string;
+  target_webhook_id?: string;
+  retry_after_attempt?: number;
+  test_mode?: boolean;
+  test_webhook_id?: string;
+  test_config_id?: string;
+}
 
 // Circuit breaker: ver dispatch-policy.ts (CIRCUIT_BREAKER_THRESHOLD).
 const MAX_RESPONSE_BODY_BYTES = 16_384;
@@ -142,6 +162,11 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
     });
   }
 
+  // Um id por requisicao: `getOrCreateRequestId` deriva do traceparent/
+  // X-Request-Id quando vem, mas gera UUID novo a cada chamada quando nao vem —
+  // chamar duas vezes poria no corpo do erro um id que nao existe em log nenhum.
+  const requestId = getOrCreateRequestId(req);
+
   // PLC-38: entrada publica com teto por IP (check_rate_limit).
   const limitado = await guardPublicEndpoint(req, "webhook-dispatcher", publicEndpointBudgets.webhook);
   if (limitado) return limitado;
@@ -150,13 +175,19 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
   // para a tarefa não ficar órfã quando o runtime encerra a requisição.
   let destinosEmCurso: Promise<unknown[]> = Promise.resolve([]);
   try {
-    const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
-    if (!parsed.success) {
-      return new Response(JSON.stringify({ error: "Invalid body" }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-    let { event, payload } = parsed.data;
+    const contrato = await parseContractBody<CorpoDeDespacho>(
+      req,
+      z,
+      EDGE_CONTRACTS["webhook-dispatcher"],
+      {
+        corsHeaders,
+        requestId,
+        // A v1 segue respondendo "Invalid body", como antes do contrato.
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["webhook-dispatcher"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    let { event, payload } = contrato.data;
     const {
       replay_delivery_id,
       target_webhook_id,
@@ -164,13 +195,23 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
       test_mode,
       test_webhook_id,
       test_config_id,
-    } = parsed.data;
+    } = contrato.data;
 
-    const modeError = validateWebhookDispatchModes(parsed.data);
+    const modeError = validateWebhookDispatchModes(contrato.data);
     if (modeError) {
-      return new Response(JSON.stringify({ error: modeError }), {
-        status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      // Regra entre campos usa o mesmo envelope da falha de forma: o chamador
+      // não precisa tratar dois formatos de erro de validação.
+      return contractErrorResponse(
+        CONTRACT_ERROR_CODES.validationFailed,
+        modeError,
+        [{ field: "_body", code: "invalid", message: modeError }],
+        {
+          version: contrato.version,
+          corsHeaders,
+          requestId,
+          legacyMessage: modeError,
+        },
+      );
     }
 
     // Disparos operacionais são exclusivos de cron/Edge por segredo dedicado.
@@ -340,7 +381,7 @@ Deno.serve(withStructuredLogging("webhook-dispatcher", async (req) => {
     const phash = await payloadHash(bodyJson);
     // VAR-114: correlaciona as tentativas deste evento no painel de observabilidade.
     // Reaproveita o trace do cliente quando veio no header.
-    const dispatchRequestId = getOrCreateRequestId(req);
+    const dispatchRequestId = requestId;
     const payloadBytes = new TextEncoder().encode(bodyJson).byteLength;
     const results: Array<Record<string, unknown>> = [];
 
