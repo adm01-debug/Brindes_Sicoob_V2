@@ -86,6 +86,8 @@
     "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
     "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
     "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
+    "security:credenciais": "node scripts/security/inventario-credenciais.mjs",
+    "security:credenciais:conferir": "node scripts/security/inventario-credenciais.mjs --conferir",
     "check:agents-md": "node scripts/ci/check-agents-md-integrity.mjs",
     "graph:setup": "bash scripts/graphify/setup.sh",
     "graph:update": "graphify update .",
