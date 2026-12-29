@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -355,6 +355,15 @@ function TypeChip({
   );
 }
 
+/**
+ * O cmdk calcula a visibilidade dos itens quando o grupo monta; trocar o tipo
+ * com o mesmo grupo montado deixaria os itens antigos escondidos. A chave
+ * remonta a lista a cada tipo escolhido.
+ */
+function ResultsKeyedByType({ activeType, children }: { activeType: string | null; children: ReactNode }) {
+  return <div key={activeType ?? 'todos'}>{children}</div>;
+}
+
 function SearchResults({ search, activeType }: { search: GlobalSearchState; activeType: string | null }) {
   if (search.isSearching) return null;
   const allGroups = Object.entries(search.groupedResults);
@@ -372,8 +381,11 @@ function SearchResults({ search, activeType }: { search: GlobalSearchState; acti
         const config = typeConfig[type];
         if (!config) return null;
         return (
+          // O cmdk esconde o grupo quando um item da lista anterior nao casa com o
+          // termo atual; `forceMount` mantem visivel a lista ja filtrada por tipo.
           <CommandGroup
             key={type}
+            forceMount
             heading={`${config.label}s`}
             className="duration-300 animate-in fade-in-0 slide-in-from-bottom-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:pt-4"
           >
@@ -520,7 +532,9 @@ function SearchDialog({
         <SearchResultTypes search={search} activeType={activeType} onSelectType={setActiveType} />
         <SearchLoading search={search} />
         <EmptyAndShortQuery search={search} />
-        <SearchResults search={search} activeType={activeType} />
+        <ResultsKeyedByType activeType={activeType}>
+          <SearchResults search={search} activeType={activeType} />
+        </ResultsKeyedByType>
         <TypingSuggestions search={search} />
         <IdleState search={search} />
       </CommandList>
