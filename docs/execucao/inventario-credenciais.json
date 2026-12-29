@@ -411,6 +411,7 @@
         "supabase_edge"
       ],
       "consumidores": [
+        ".github/workflows/alerta-falha-main.yml",
         ".github/workflows/security.yml",
         "supabase/functions/github-fix-config"
       ],
