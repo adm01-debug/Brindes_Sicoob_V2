@@ -11,6 +11,7 @@ import { ptBR } from 'date-fns/locale';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { getAutoTableFinalY } from '@/lib/pdf/auto-table';
+import { savedQuoteCost } from '@/utils/quote-calculations';
 import { QUOTE_STATUS_CONFIG } from '@/lib/quote-status-config';
 
 interface Client {
@@ -26,6 +27,15 @@ export { statusConfig };
 
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
+}
+
+export function formatProfit(value: number | null) {
+  return value === null ? '—' : formatCurrency(value);
+}
+
+export function formatMargin(margin: number | null, quotesWithoutCost: number) {
+  const text = margin === null ? '—' : `${margin.toFixed(1)}%`;
+  return quotesWithoutCost > 0 ? `${text} (${quotesWithoutCost} sem custo fora)` : text;
 }
 
 export function formatResponseTime(hours: number) {
@@ -46,8 +56,9 @@ const EMPTY_METRICS = {
   averageResponseTime: 0,
   averageValue: 0,
   pendingQuotes: 0,
-  totalProfit: 0,
-  averageMargin: 0,
+  totalProfit: null as number | null,
+  averageMargin: null as number | null,
+  quotesWithoutCost: 0,
   statusDistribution: [] as { name: string; value: number; color: string }[],
   monthlyData: [] as {
     month: string;
@@ -79,8 +90,23 @@ function filterDashboardQuotes(quotes: Quote[], period: Period, clientId: string
   });
 }
 
-function getQuoteCost(quote: Quote) {
-  return quote.total_cost || (quote.real_subtotal ? quote.real_subtotal * 0.7 : 0);
+/** Lucro e margem só dos aprovados com custo conhecido; os demais não são estimados. */
+export function approvedProfit(approved: Quote[]) {
+  let known = 0;
+  let value = 0;
+  let profit = 0;
+  for (const quote of approved) {
+    const cost = savedQuoteCost(quote);
+    if (cost === null) continue;
+    known += 1;
+    value += quote.total || 0;
+    profit += (quote.total || 0) - cost;
+  }
+  return {
+    totalProfit: known > 0 ? profit : null,
+    averageMargin: value > 0 ? (profit / value) * 100 : null,
+    quotesWithoutCost: approved.length - known,
+  };
 }
 
 function calculateAverageResponseTime(quotes: Quote[]) {
@@ -127,7 +153,7 @@ function buildMonthlyData(quotes: Quote[]) {
     if (quote.status === 'approved') {
       accumulator[month].approved += 1;
       accumulator[month].value += quote.total || 0;
-      accumulator[month].profit += (quote.total || 0) - getQuoteCost(quote);
+      accumulator[month].profit += approvedProfit([quote]).totalProfit ?? 0;
     }
     if (quote.status === 'rejected') accumulator[month].rejected += 1;
     return accumulator;
@@ -143,10 +169,6 @@ function calculateDashboardMetrics(quotes: Quote[], period: Period, clientId: st
   const responded = [...approved, ...rejected];
   const totalValue = filtered.reduce((sum, quote) => sum + (quote.total || 0), 0);
   const approvedValue = approved.reduce((sum, quote) => sum + (quote.total || 0), 0);
-  const totalProfit = approved.reduce(
-    (sum, quote) => sum + (quote.total || 0) - getQuoteCost(quote),
-    0,
-  );
   const responseCount = responded.length;
   return {
     totalQuotes: filtered.length,
@@ -156,8 +178,7 @@ function calculateDashboardMetrics(quotes: Quote[], period: Period, clientId: st
     rejectionRate: responseCount > 0 ? (rejected.length / responseCount) * 100 : 0,
     averageResponseTime: calculateAverageResponseTime(responded),
     averageValue: filtered.length > 0 ? totalValue / filtered.length : 0,
-    totalProfit,
-    averageMargin: approvedValue > 0 ? (totalProfit / approvedValue) * 100 : 0,
+    ...approvedProfit(approved),
     pendingQuotes: filtered.filter((quote) => ['pending', 'sent'].includes(quote.status)).length,
     statusDistribution: buildStatusDistribution(filtered),
     monthlyData: buildMonthlyData(filtered),
@@ -211,8 +232,8 @@ function writeMetricsTable(doc: jsPDF, metrics: DashboardMetrics, clientName: st
       ['Valor Total Orçado', formatCurrency(metrics.totalValue)],
       ['Valor Total Aprovado', formatCurrency(metrics.approvedValue)],
       ['Ticket Médio', formatCurrency(metrics.averageValue)],
-      ['Lucro Bruto Total', formatCurrency(metrics.totalProfit)],
-      ['Margem Média', `${metrics.averageMargin.toFixed(1)}%`],
+      ['Lucro Bruto Total', formatProfit(metrics.totalProfit)],
+      ['Margem Média', formatMargin(metrics.averageMargin, metrics.quotesWithoutCost)],
     ],
     theme: 'grid',
     headStyles: { fillColor: [245, 158, 11] },
