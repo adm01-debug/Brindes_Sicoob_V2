@@ -7,13 +7,14 @@ const rows = vi.hoisted(() => ({ data: [] as Record<string, unknown>[] }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     functions: { invoke: vi.fn() },
-    from: () => ({
-      select: () => ({
-        order: () => ({
-          limit: async () => ({ data: rows.data, error: null }),
-        }),
-      }),
-    }),
+    from: () => {
+      // construtor encadeável: select().order().limit() em qualquer ordem
+      const consulta: Record<string, unknown> = {};
+      consulta.select = () => consulta;
+      consulta.order = () => consulta;
+      consulta.limit = async () => ({ data: rows.data, error: null });
+      return consulta;
+    },
   },
 }));
 
@@ -42,7 +43,9 @@ describe('SecureUploadManager', () => {
 
   it('arquivo reprovado não aparece com zero detecções', async () => {
     rows.data = [row(403, { scanned: true, source: 'scanner', malicious: 0 })];
-    render(<SecureUploadManager />);
+    const { container } = render(<SecureUploadManager />);
+    await new Promise((r) => setTimeout(r, 400));
+    console.log('HTML', container.innerHTML.slice(-1200));
     expect(await screen.findByText('Reprovado')).toBeInTheDocument();
     expect(screen.getByText('Bloqueado')).toBeInTheDocument();
     expect(screen.queryByText('0')).not.toBeInTheDocument();

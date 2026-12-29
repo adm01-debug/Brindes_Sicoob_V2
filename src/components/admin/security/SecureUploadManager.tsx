@@ -23,9 +23,30 @@ import type { Database, Json } from '@/integrations/supabase/types';
 
 type FileScanLog = Database['public']['Tables']['file_scan_logs']['Row'];
 
+type ScanResult = Record<string, unknown>;
+
+function lerScanResult(scanResult: Json): ScanResult {
+  if (!scanResult || typeof scanResult !== 'object' || Array.isArray(scanResult)) return {};
+  return scanResult as ScanResult;
+}
+
 function getMaliciousCount(scanResult: Json): number {
-  if (!scanResult || typeof scanResult !== 'object' || Array.isArray(scanResult)) return 0;
-  return typeof scanResult.malicious === 'number' ? scanResult.malicious : 0;
+  const valor = lerScanResult(scanResult).malicious;
+  return typeof valor === 'number' ? valor : 0;
+}
+
+/** EDG-34: sem parecer do antivírus o envio não é "OK", é "não analisado". */
+function getSituacao(log: FileScanLog): 'analisado' | 'reprovado' | 'falhou' {
+  const resultado = lerScanResult(log.scan_result);
+  if (!resultado.scanned) return 'falhou';
+  if (resultado.clean === false || getMaliciousCount(log.scan_result) > 0) return 'reprovado';
+  return 'analisado';
+}
+
+/** EDG-34: último envio aceito sem análise de antivírus. */
+function temEnvioSemAnalise(logs: FileScanLog[]): boolean {
+  const ultimoAceito = logs.find((log) => log.status_code === 200);
+  return Boolean(ultimoAceito) && getSituacao(ultimoAceito) === 'falhou';
 }
 
 export function SecureUploadManager() {
@@ -206,6 +227,12 @@ export function SecureUploadManager() {
           </Button>
         </CardHeader>
         <CardContent className="space-y-4">
+          {temEnvioSemAnalise(logs) && (
+            <div className="flex items-center gap-2 rounded-md border border-warning/30 bg-warning/10 p-3 text-sm text-warning">
+              <ShieldAlert className="h-4 w-4 shrink-0" />
+              Último envio sem análise
+            </div>
+          )}
           <div className="relative">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
@@ -263,24 +290,47 @@ export function SecureUploadManager() {
                         </Badge>
                       </td>
                       <td className="p-3">
-                        {log.status_code === 200 ? (
+                        {log.status_code === 200 && getSituacao(log) === 'falhou' ? (
+                          <Badge
+                            variant="outline"
+                            className="gap-1 border-warning/30 bg-warning/10 text-warning"
+                          >
+                            <FileSearch className="h-3 w-3" /> Não analisado
+                          </Badge>
+                        ) : log.status_code === 200 && getSituacao(log) === 'reprovado' ? (
+                          <Badge variant="destructive" className="gap-1">
+                            <FileSearch className="mr-1 h-3 w-3" />
+                            <span>Reprovado</span>
+                          </Badge>
+                        ) : log.status_code === 200 ? (
                           <Badge className="gap-1 border-success/20 bg-success/10 text-success hover:bg-success/20">
                             <CheckCircle2 className="h-3 w-3" /> OK
                           </Badge>
-                        ) : (
+                        ) : log.status_code === 403 ? (
                           <Badge variant="destructive" className="gap-1">
                             <XCircle className="h-3 w-3" />{' '}
-                            {log.status_code === 403 ? 'Bloqueado' : 'Erro'}
+                            {getSituacao(log) === 'reprovado' ? 'Reprovado' : 'Bloqueado'}
+                          </Badge>
+                        ) : (
+                          <Badge variant="destructive" className="gap-1">
+                            <XCircle className="h-3 w-3" /> Erro
                           </Badge>
                         )}
                       </td>
                       <td className="p-3">
-                        {getMaliciousCount(log.scan_result) > 0 ? (
+                        {getSituacao(log) === 'falhou' ? (
+                          <span className="text-muted-foreground">—</span>
+                        ) : getSituacao(log) === 'reprovado' ? (
+                          <span className="font-bold text-destructive">Reprovado</span>
+                        ) : getSituacao(log) === 'analisado' &&
+                          getMaliciousCount(log.scan_result) === 0 ? (
+                          <span className="text-success">0</span>
+                        ) : getMaliciousCount(log.scan_result) > 0 ? (
                           <span className="font-bold text-destructive">
                             {getMaliciousCount(log.scan_result)}!
                           </span>
                         ) : (
-                          <span className="text-success">0</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </td>
                     </tr>
