@@ -1,9 +1,13 @@
 import { createRef } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SmartSearchInput } from "@/components/search/SmartSearchInput";
 import { TooltipProvider } from "@/components/ui/tooltip";
+
+// O input consulta os produtos mais vistos; sem provedor o hook de dados quebra.
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 const setQuery = vi.fn();
 const addToHistory = vi.fn();
@@ -61,9 +65,11 @@ describe("SmartSearchInput", () => {
     const ref = createRef<HTMLDivElement>();
     render(
       <MemoryRouter>
-        <TooltipProvider>
-          <SmartSearchInput ref={ref} />
-        </TooltipProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <SmartSearchInput ref={ref} />
+          </TooltipProvider>
+        </QueryClientProvider>
       </MemoryRouter>,
     );
 
