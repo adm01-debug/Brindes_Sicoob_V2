@@ -65,12 +65,36 @@ describe('atestação de preço do orçamento', () => {
     expect(unwrapSuccessfulRpcEnvelope({ data: payload })).toEqual({ data: payload });
   });
 
-  it('aceita somente o preço vigente do produto e deriva custo conforme a regra do editor', () => {
+  it('aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo', () => {
     expect(verifyQuoteCatalogItem(item(), product, undefined, undefined)).toEqual({
       unitPrice: 10,
       unitCost: 7,
       snapshotPreserved: false,
     });
+  });
+
+  it.each([
+    ['sem custo', undefined],
+    ['custo zero', 0],
+    ['custo real que o navegador não recebe', 5.25],
+  ])('aceita o front novo (nulo ou 0) com catálogo %s, sem estimar custo', (_caso, cost_price) => {
+    for (const unit_cost of [null, undefined, 0]) {
+      expect(verifyQuoteCatalogItem(
+        item({ unit_cost }), { ...product, cost_price }, undefined, undefined,
+      )).toMatchObject({ unitCost: null });
+    }
+  });
+
+  it('aceita os 70% do front publicado mesmo quando o catálogo tem custo real', () => {
+    expect(verifyQuoteCatalogItem(item(), { ...product, cost_price: 5.25 }, undefined, undefined))
+      .toMatchObject({ unitPrice: 10, unitCost: 7 });
+  });
+
+  it('preserva o snapshot gravado sem custo quando o front novo devolve nulo', () => {
+    const saved = { product_id: 'produto-1', source_variant_id: null, unit_price: 9, unit_cost: 0, quantity: 2 };
+    expect(verifyQuoteCatalogItem(
+      item({ unit_price: 9, unit_cost: null }), { ...product, sale_price: 20 }, undefined, saved,
+    )).toEqual({ unitPrice: 9, unitCost: 0, snapshotPreserved: true });
   });
 
   it('usa o custo vigente do produto quando ele difere do percentual estimado', () => {
@@ -169,6 +193,35 @@ describe('atestação de preço do orçamento', () => {
       ).unitCost).toBe(expectedCost);
     },
   );
+
+  it('recusa custo inventado, com ou sem custo no catálogo', () => {
+    for (const costPrice of [null, 5.25]) {
+      expect(() => verifyQuoteCatalogItem(
+        item({ unit_cost: 5 }), { ...product, cost_price: costPrice }, undefined, undefined,
+      )).toThrow('Preço ou custo do item diverge');
+    }
+  });
+
+  it('aceita o sku público da variante, já que o supplier_sku não chega à tela', () => {
+    for (const supplierSku of ['FORN-VD', '']) {
+      expect(verifyQuoteCatalogItem(item({
+        source_variant_id: 'variante-1',
+        source_variant_sku: 'CAN-VD',
+        color_name: 'Verde',
+        color_hex: '#00A091',
+        unit_price: 12.5,
+        unit_cost: null,
+      }), product, { ...variant, sku: 'CAN-VD', supplier_sku: supplierSku }, undefined))
+        .toMatchObject({ unitPrice: 12.5, unitCost: null });
+    }
+  });
+
+  it('preserva o preço de item salvo sem custo quando o front publicado devolve os 70%', () => {
+    expect(verifyQuoteCatalogItem(
+      item({ unit_price: 9, unit_cost: 6.3 }), product, undefined,
+      { product_id: 'produto-1', source_variant_id: null, unit_price: 9, unit_cost: 0 },
+    )).toEqual({ unitPrice: 9, unitCost: 0, snapshotPreserved: true });
+  });
 
   it('usa SKU da variante quando não há SKU de fornecedor e preserva variante sem SKU', () => {
     const semSkuFornecedor = { ...variant, supplier_sku: null };

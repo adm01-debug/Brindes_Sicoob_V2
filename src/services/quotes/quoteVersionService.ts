@@ -12,7 +12,9 @@ type QuoteVersionRpc = (
   args: Record<string, unknown>,
 ) => Promise<QuoteVersionRpcResponse>;
 
-const quoteVersionRpc = supabase.rpc as unknown as QuoteVersionRpc;
+// Chamar a partir do client: `rpc` usa `this.rest` e quebra se for destacado.
+const quoteVersionRpc: QuoteVersionRpc = (name, args) =>
+  (supabase as unknown as { rpc: QuoteVersionRpc }).rpc(name, args);
 
 function parseQuoteId(data: unknown): string | null {
   return typeof data === 'string' && data.length > 0 ? data : null;

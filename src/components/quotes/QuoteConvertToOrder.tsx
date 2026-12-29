@@ -20,6 +20,10 @@ interface QuoteConvertToOrderProps {
   quoteId: string;
   status: string;
   onConverted?: () => void;
+  /** Abre a confirmação por fora, para quem já tem o próprio botão. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  hideTrigger?: boolean;
 }
 
 function useOrderConversion(quoteId: string, onConverted?: () => void) {
@@ -37,19 +41,19 @@ function useOrderConversion(quoteId: string, onConverted?: () => void) {
   return { convertQuote, isPending };
 }
 
-export function QuoteConvertToOrder({ quoteId, status, onConverted }: QuoteConvertToOrderProps) {
+export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpenChange, hideTrigger = false }: QuoteConvertToOrderProps) {
   const { convertQuote: handleConvert, isPending: isConverting } = useOrderConversion(quoteId, onConverted);
 
   if (status !== "approved" && status !== "approved_singular") return null;
 
   return (
-    <AlertDialog>
-      <AlertDialogTrigger asChild>
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      {!hideTrigger && <AlertDialogTrigger asChild>
         <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isConverting}>
           <Package className="h-4 w-4" />
           {isConverting ? "Convertendo..." : "Converter em Pedido"}
         </Button>
-      </AlertDialogTrigger>
+      </AlertDialogTrigger>}
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle className="flex items-center gap-2">

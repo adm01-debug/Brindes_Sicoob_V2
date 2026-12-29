@@ -189,7 +189,7 @@ export function isQuoteCatalogSnapshotUnchanged(
     && previous.source_variant_id === (item.source_variant_id || null)
     && (previous.quantity === undefined || previous.quantity === item.quantity)
     && exactMoney(item.unit_price, previous.unit_price)
-    && exactMoney(item.unit_cost, previous.unit_cost)
+    && sameSnapshotCost(item.unit_cost, previous)
     && (previous.product_name === undefined || item.product_name === previous.product_name)
     && (previous.product_sku === undefined || textOrNull(item.product_sku) === previous.product_sku)
     && (previous.product_image_url === undefined || textOrNull(item.product_image_url) === previous.product_image_url)
@@ -217,17 +217,34 @@ function matchesPreviousIdentity(item: AttestableQuoteItem, previous: VerifiedSn
   ].every(([saved, requested]) => saved === undefined || saved === requested);
 }
 
-function fallbackCost(price: number): number {
+/** Custo que o front publicado antes da correção inventa quando não conhece o real. */
+function legacyFrontCost(price: number): number {
   return Math.round(price * 70) / 100;
 }
 
-function catalogCost(value: unknown, price: number): number {
-  if (value === null || value === undefined || (typeof value === 'string' && !value.trim())) {
-    return fallbackCost(price);
-  }
+/** `null` = catálogo sem custo (vazio ou zero): desconhecido, nunca estimado. */
+function catalogCost(value: unknown): number | null {
+  if (value === null || value === undefined || (typeof value === 'string' && !value.trim())) return null;
   const cost = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(cost) || cost < 0) throw new Error('Custo unitário indisponível no catálogo.');
-  return cost === 0 ? fallbackCost(price) : cost;
+  return cost || null;
+}
+
+// O front publicado troca o custo 0 salvo pelos 70% do preço.
+function sameSnapshotCost(requested: unknown, previous: VerifiedSnapshot): boolean {
+  return exactMoney(requested ?? 0, previous.unit_cost)
+    || (previous.unit_cost === 0 && exactMoney(requested, legacyFrontCost(previous.unit_price)));
+}
+
+/**
+ * Custo nulo ou 0 = não informado: o navegador não recebe `cost_price`
+ * (`_shared/catalog-redaction.ts`) e a margem fica desconhecida. O front publicado
+ * manda os 70% mesmo quando o catálogo tem custo. Fora isso, só o custo vigente.
+ */
+function acceptsCost(requested: unknown, sourceCost: number | null, price: number): boolean {
+  if (requested === null || requested === undefined || exactMoney(requested, 0)) return true;
+  return exactMoney(requested, legacyFrontCost(price))
+    || (sourceCost !== null && exactMoney(requested, sourceCost));
 }
 
 export function verifyQuoteCatalogItem(
@@ -235,7 +252,7 @@ export function verifyQuoteCatalogItem(
   product: QuoteCatalogProduct | undefined,
   variant: QuoteCatalogVariant | undefined,
   previous: VerifiedSnapshot | undefined,
-): { unitPrice: number; unitCost: number; snapshotPreserved: boolean } {
+): { unitPrice: number; unitCost: number | null; snapshotPreserved: boolean } {
   const variantId = item.source_variant_id || null;
   const unchangedSnapshot = isQuoteCatalogSnapshotUnchanged(item, previous);
   const persistedIdentity = matchesPreviousIdentity(item, previous);
@@ -252,12 +269,10 @@ export function verifyQuoteCatalogItem(
     throw new Error('A variante do orçamento não pertence a um produto ativo do catálogo.');
   }
 
-  const sourcePrice = money(variant?.sale_price ?? product.sale_price, 'Preço unitário');
-  const sourceCost = catalogCost(product.cost_price, sourcePrice);
-  const unitPrice = sourcePrice;
-  const unitCost = sourceCost;
+  const unitPrice = money(variant?.sale_price ?? product.sale_price, 'Preço unitário');
+  const sourceCost = catalogCost(product.cost_price);
 
-  if (!exactMoney(item.unit_price, unitPrice) || !exactMoney(item.unit_cost, unitCost)) {
+  if (!exactMoney(item.unit_price, unitPrice) || !acceptsCost(item.unit_cost, sourceCost, unitPrice)) {
     throw new Error('Preço ou custo do item diverge do catálogo. Atualize o preço ou use o desconto comercial aprovado.');
   }
   if (item.product_name.trim() !== product.name.trim() && !persistedIdentity) {
@@ -266,9 +281,10 @@ export function verifyQuoteCatalogItem(
   if (textOrNull(item.product_sku) !== textOrNull(product.sku) && !persistedIdentity) {
     throw new Error('O SKU do produto diverge do catálogo vigente. Atualize o item antes de salvar.');
   }
+  // A ponte também remove `supplier_sku`: a tela envia o `sku` da variante.
+  const variantSkus = [variant?.supplier_sku ?? variant?.sku, variant?.sku].map(textOrNull);
   if (variantId && (
-    (textOrNull(item.source_variant_sku) !== textOrNull(variant?.supplier_sku ?? variant?.sku)
-      && !persistedIdentity)
+    (!variantSkus.includes(textOrNull(item.source_variant_sku)) && !persistedIdentity)
     || ((textOrNull(item.color_name) !== textOrNull(variant?.color_name)
       || textOrNull(item.color_hex) !== textOrNull(variant?.color_hex)
       || textOrNull(item.size_code) !== textOrNull(variant?.size_code)) && !persistedIdentity)
@@ -292,5 +308,6 @@ export function verifyQuoteCatalogItem(
     }
   }
 
-  return { unitPrice, unitCost, snapshotPreserved: false };
+  // Devolve o custo que de fato será gravado: o do pedido, nunca um estimado aqui.
+  return { unitPrice, unitCost: item.unit_cost || null, snapshotPreserved: false };
 }

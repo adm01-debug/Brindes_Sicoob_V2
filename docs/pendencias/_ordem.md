@@ -39,7 +39,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
-| 36 | DOC-02 | P1 | STUB/MOCK | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
+| 36 | DOC-02 | P1 | RESOLVIDA | `useQuoteApproval` gera token em `quote_approval_tokens`; rotas `/approve/:token` e `/proposta/:token` em routes/config/public.ts:45,49 e leitura em QuoteViewedBadge |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
@@ -67,7 +67,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 61 | FE-012 | P1 | PRONTO | Admin/supervisor cai em "acesso negado" logo após o login |
 | 62 | FE-015 | P1 | PRONTO | Link compartilhado de carrinho e `/carrinhos/novo` dão 404 |
 | 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
-| 64 | FE-030 | P1 | STUB/MOCK | Selos de inteligência de mercado com dados fictícios na página do produto |
+| 64 | FE-030 | P1 | PARCIAL | selo "Mais vendido" lê is_bestseller (corrigido, com validade e catraca de 10 testes); faltam a MV de venda real e decidir o órfão SmartSuggestions.tsx (MOCK_SUGGESTIONS) |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
@@ -79,14 +79,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
 | 75 | PLA-D14 | P1 | BLOQUEADA_EXTERNA | Decisões transversais exigidas pela T004, ainda sem registro |
-| 76 | PLA-T001 | P1 | PARCIAL | Manifesto de referência e ambientes |
+| 76 | PLA-T001 | P1 | RESOLVIDO | Manifesto de referência e ambientes |
 | 77 | PLA-T004 | P1 | NAO_INICIADA | Atribuir responsáveis e resolver decisões |
 | 78 | PLA-T005 | P1 | PARCIAL | Homologação segregada e personas de duas cooperativas |
 | 79 | PLA-T006 | P1 | BLOQUEADA_EXTERNA | Acesso administrativo verificável ao banco canônico |
-| 80 | PLA-T007 | P1 | PARCIAL | Inventário de credenciais e configuração pública |
+| 80 | PLA-T007 | P1 | RESOLVIDO | Inventário de credenciais e configuração pública |
 | 81 | PLA-T008 | P1 | NAO_INICIADA | Ensaiar backup e recuperação |
 | 82 | PLA-T009 | P1 | RESOLVIDO | Proveniência das evidências: evidencia.py (PR #598) já implementa as 3 regras |
-| 83 | PLA-T012 | P1 | PARCIAL | Gates honestos e obrigatórios |
+| 83 | PLA-T012 | P1 | RESOLVIDO | Gates honestos e obrigatórios |
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
 | 85 | PLA-T019 | P1 | IMPLEMENTADO | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
@@ -100,7 +100,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
 | 96 | PLA-T080 | P1 | NAO_INICIADA | Homologar arte e documentos no canônico |
-| 97 | PLA-T087 | P1 | PARCIAL | Ciclo financeiro da verba |
+| 97 | PLA-T087 | P1 | RESOLVIDO | Ciclo financeiro da verba |
 | 98 | PLA-T088 | P1 | NAO_INICIADA | Fechamento de competência e conciliação financeira |
 | 99 | PLA-T095 | P1 | PARCIAL | Segurança e privacidade integradas |
 | 100 | PLA-T096 | P1 | NAO_INICIADA | Regressão e compra sintética integral |
@@ -171,7 +171,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
 | 166 | SIC-061 | P1 | PARCIAL | Política de aprovação por cooperativa sem regras de alçada e sem tela |
 | 167 | SIC-071 | P1 | RESOLVIDA | Papel de marca separado da despesa — `BrandCompetencesPage` sob `/gestor/marketing/*` + migration `plb19_competencia_marca` |
-| 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
+| 168 | SIC-072 | P1 | RESOLVIDO | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
 | 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
@@ -185,10 +185,10 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |
 | 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
 | 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
-| 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
+| 182 | ADM-13 | P2 | RESOLVIDA | As 5 rotas que faltavam entraram na matriz e `tests/sicoob/rbac-routes-integrity.test.ts` reprova rota sem linha |
 | 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
-| 185 | ADM-21 | P2 | ORFA | Central de segurança da própria conta inacessível para usuários comuns |
+| 185 | ADM-21 | P2 | RESOLVIDA | `MinhaSegurancaPage` roteada em `/seguranca` sob `ProtectedRoute` (App.tsx:126); 2FA, sessões, IPs e passkeys para usuário comum |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
 | 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
@@ -200,7 +200,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
 | 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
-| 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
+| 197 | ADM-51 | P2 | RESOLVIDA | `src/lib/ai-error-copy.ts` traduz 402/429 (incluindo o `context` escondido pelo SDK) e lista as áreas que falharam no lote |
 | 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | NAO_INICIADA | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
@@ -222,7 +222,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 216 | DOC-03 | P2 | RESOLVIDO | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | ORFA | Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
-| 219 | DOC-08 | P2 | STUB/MOCK | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
+| 219 | DOC-08 | P2 | RESOLVIDA | `FreightEstimator.tsx:263` popula `CotacaoTransportadora[]` por CEP, `RealTariffQuotes` lista as reais e sem tarifa a tela avisa |
 | 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
 | 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
 | 222 | DOC-15 | P2 | RESOLVIDA | `MeuPerfilPage.tsx` em `/perfil` e `/seguranca` (`MinhaSegurancaPage.tsx`), no menu do usuario |
@@ -273,13 +273,13 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | NAO_INICIADA | Alertas Sentry e gates de observabilidade das Edge Functions |
 | 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
-| 270 | EDG-47 | P2 | STUB/MOCK | `connections-hub-audit` aprova sem verificar e executa rotinas |
+| 270 | EDG-47 | P2 | RESOLVIDA | `connections-hub-audit/index.ts:142` le a RPC de evidencia operacional e confere o job em `cron.job`; sem credencial o probe falha explicado |
 | 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |
 | 272 | EDG-54 | P2 | PARCIAL | Inventário de segredos incompleto e verificador não criado |
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
 | 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
-| 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
+| 276 | FE-007 | P2 | RESOLVIDA | `AdvancedSearch.tsx:107` roteia pelo `href` do resultado; palette usa `handleSelect(result.href)` em GlobalSearchPalette.tsx:32 |
 | 277 | FE-008 | P2 | RESOLVIDA | `HelpCenterPage` roteada em `/ajuda` (src/routes/config/tools.ts:10) |
 | 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
@@ -294,7 +294,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
 | 289 | FE-070 | P2 | ORFA | "Onda C6" do comparador praticamente toda órfã |
 | 290 | FE-080 | P2 | PARCIAL | Kanban de orçamentos cobre 5 de 13 status |
-| 291 | FE-081 | P2 | STUB/MOCK | Limite de desconto exibido fixo em 10% |
+| 291 | FE-081 | P2 | RESOLVIDA | `seller_discount_limits` por vendedor; `NegotiationMarkupCard.tsx:33,44-48` compara desconto real x aparente e avisa quando excede a alcada |
 | 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
 | 293 | FE-084 | P2 | BLOQUEADA_EXTERNA | Sincronização com Bitrix24 no orçamento |
 | 294 | FE-090 | P3 | RESOLVIDO | Painel financeiro do pedido deixou de exibir margem inventada de 32% |
@@ -498,18 +498,18 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
 | 494 | ADM-24 | P3 | BLOQUEADA_EXTERNA | Aba Bitrix24 depende de decisão de escopo |
-| 495 | ADM-25 | P3 | PARCIAL | n8n: credenciais de API configuráveis, sem consumidor |
+| 495 | ADM-25 | P3 | RESOLVIDA | `connection-test-runner.ts:414,416` le N8N_BASE_URL/N8N_API_KEY do banco e `pingN8n()` chama /healthz com X-N8N-API-KEY; disparo por evento fica para quando houver demanda |
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
-| 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
-| 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
+| 497 | ADM-29 | P3 | RESOLVIDA | Sem executor de otimização no projeto, `runOne` marca `skipped` com `reason: no_executor` em vez de fechar item como `done` |
+| 499 | ADM-31 | P3 | RESOLVIDA | `ai_workflows` com RLS (migration 20261207010000), `useWorkflowPersistence`, `AiWorkflowRunner` e edge `ai-workflow-step` |
 | 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | RESOLVIDA | Recomendações por ramo: `AdminRecomendacoesRamoPage` roteada em `/admin/recomendacoes-ramo` (App.tsx:145), `EmpiricalRecommendations.tsx` no consumo, hooks de leitura e mutacao e 2 migrations |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
-| 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
+| 509 | ADM-41 | P3 | RESOLVIDA | `useSmartAlerts` consulta `sicoob_orders`+`admin_settings` e `SmartAlertsWidget` está montado no dashboard (CustomizableDashboard.tsx:26,69) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
-| 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
+| 506 | ADM-53 | P3 | RESOLVIDA | `magic_up_comments`/`magic_up_reactions`/`magic_up_public_shares` com RLS, `MagicUpFeedbackPanel`+`MagicUpShareButton` montados em MagicUpResultPanel.tsx:234,237, 434 testes passando |
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | STUB/MOCK | Migrations-esqueleto de dez/2025 (10 tabelas placeholder) |
@@ -557,7 +557,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 551 | DOC-62 | P3 | DOC_DIVERGENTE | Documentos e memórias referenciados que não existem no repositório |
 | 552 | DOC-63 | P3 | DOC_DIVERGENTE | Edge functions documentadas como ativas, mas desativadas (410/501) |
 | 553 | DOC-64 | P3 | DOC_DIVERGENTE | SECURITY_RUNBOOK: Security Center "somente admins", mas a rota exige `dev` |
-| 554 | EDG-02 | P3 | STUB/MOCK | Respostas determinísticas/fixas quando a IA falha |
+| 554 | EDG-02 | P3 | RESOLVIDA | `ai-recommendations:45` devolve `fallback:true`, `AIRecommendationsPanel.tsx:211` mostra FallbackBanner e :220 troca o titulo para "Notas da selecao" |
 | 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
 | 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
 | 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
@@ -565,7 +565,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 559 | EDG-26 | P3 | STUB/MOCK | `cleanup-notifications` e `process-queue` redundantes/vazias |
 | 560 | EDG-31 | P3 | ORFA | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | ORFA | Utilitários órfãos publicados |
-| 562 | EDG-46 | P3 | STUB/MOCK | `system-healthcheck` com resultado fixo |
+| 562 | EDG-46 | P3 | RESOLVIDA | `system-healthcheck/index.ts:72,94,114` deriva cada status de `res.ok` real, sem `healthy` literal |
 | 563 | EDG-48 | P3 | RESOLVIDO | Teste de conexão MCP faz ping real ao mcp-server, não mais fingido |
 | 564 | EDG-49 | P3 | RESOLVIDO | migration-health-check agora tem painel chamador (SystemStatusPage) |
 | 565 | EDG-51 | P3 | BLOQUEADA_EXTERNA | Voz depende de ElevenLabs e do gateway de IA |

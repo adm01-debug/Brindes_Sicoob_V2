@@ -1,7 +1,7 @@
 # PLB-10 — Tributos incluídos ou pendentes na proposta
 
 - Origem: Personalização, custo e prazo (Plano original, benchmark e backlog)
-- Status auditoria: NAO_INICIADA | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: M
 - Impacto no negocio: a cooperativa aprova um valor sem saber se ele inclui impostos.
 
 ## Estado real conferido

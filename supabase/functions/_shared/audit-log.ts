@@ -8,6 +8,8 @@
  * - `writeAuditEntry` insere a linha usando o cliente service-role.
  */
 
+import { findClientIp } from "./client-ip.ts";
+
 // deno-lint-ignore no-explicit-any
 type SupabaseAdmin = any;
 
@@ -144,10 +146,7 @@ export async function writeAuditEntry(
 
 /** Extrai IP/UA do request de forma consistente. */
 export function extractRequestMeta(req: Request): { ip: string | null; ua: string | null } {
-  const ip =
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    req.headers.get("cf-connecting-ip") ??
-    null;
+  const ip = findClientIp(req);
   const ua = req.headers.get("user-agent") ?? null;
   return { ip, ua };
 }

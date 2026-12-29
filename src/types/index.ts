@@ -10,16 +10,4 @@ export * from './infrastructure';
 // Unified technique types
 export * from './tecnica-unificada';
 export * from './gravacao-database';
-
-// Feature modules
-export type {
-  Product,
-  ProductColor as CatalogProductColor,
-  ProductVariation,
-  KitItem,
-  ProductMetadata,
-  ProductFilters,
-  ProductListItem,
-} from './product';
 export * from './quote';
-export * from './mockup';

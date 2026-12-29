@@ -1,6 +1,16 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4';
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
+// Contrato de entrada do FormData: os campos (orderId, purpose, itemId,
+// filePath) e a descrição do arquivo (`{ filename, size, type }`) passam por
+// schema; os bytes seguem vindo do FormData já lido, devolvido em `form`.
+import {
+  type ContractFileInfo,
+  contractResponseHeaders,
+  parseContractFormData,
+} from '../_shared/contract-envelope.ts';
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from '../_shared/edge-contracts.ts';
+import { z } from '../_shared/zod-validate.ts';
 import { DocumentInspectionError, inspectDocumentBytes, sha256Hex, type DocumentPurpose } from './inspection.ts';
 import { requireCleanScannerVerdict, ScannerGateError } from './scanner.ts';
 import {
@@ -20,11 +30,25 @@ const MAX_BYTES: Record<DocumentPurpose, number> = {
   artwork_pdf: 20 * 1024 * 1024,
 };
 
-function json(req: Request, body: Record<string, unknown>, status = 200): Response {
+function json(
+  req: Request,
+  body: Record<string, unknown>,
+  status = 200,
+  headers?: Record<string, string>,
+): Response {
   return new Response(JSON.stringify(body), {
     status,
-    headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
+    headers: headers ?? { ...getCorsHeaders(req), 'Content-Type': 'application/json' },
   });
+}
+
+interface CorpoDeIngestao {
+  orderId: string;
+  purpose: DocumentPurpose;
+  file: ContractFileInfo;
+  /** Na v1 seguem sem forma: cada um tem recusa própria, com outro texto. */
+  itemId?: unknown;
+  filePath?: unknown;
 }
 
 function isPurpose(value: unknown): value is DocumentPurpose {
@@ -87,7 +111,20 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
   let registrationDocumentId: string | null = null;
   let registrationState: RegistrationState = 'not_attempted';
   try {
-    const form = await req.formData();
+    // Validação depois da autenticação de propósito: sessão inválida recebe 401
+    // (acima) e não aprende a forma do formulário.
+    const contrato = await parseContractFormData<CorpoDeIngestao>(
+      req,
+      z,
+      EDGE_CONTRACTS['sicoob-document-ingest'],
+      {
+        corsHeaders: getCorsHeaders(req),
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES['sicoob-document-ingest'],
+      },
+    );
+    if (!contrato.ok) return contrato.response!;
+    const contratoHeaders = contractResponseHeaders(contrato.version, getCorsHeaders(req));
+    const form = contrato.form!;
     const orderId = form.get('orderId');
     const purpose = form.get('purpose');
     const file = form.get('file');
@@ -196,7 +233,7 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
       });
       if (artworkError || !artworkId) throw artworkError ?? new Error('O banco não confirmou o registro da arte.');
       await removeUploadedObject(adminClient, QUARANTINE_BUCKET, quarantinePath);
-      return json(req, { documentId: artworkId, path: finalPath, sha256, detectedMime: detected.mime });
+      return json(req, { documentId: artworkId, path: finalPath, sha256, detectedMime: detected.mime }, 200, contratoHeaders);
     }
     const { data: registeredId, error: registerError } = await adminClient.rpc('register_sicoob_clean_document', {
       p_document_id: documentId,
@@ -244,7 +281,7 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
     }
 
     await removeUploadedObject(adminClient, QUARANTINE_BUCKET, quarantinePath);
-    return json(req, { documentId, path: finalPath, sha256, detectedMime: detected.mime });
+    return json(req, { documentId, path: finalPath, sha256, detectedMime: detected.mime }, 200, contratoHeaders);
   } catch (error) {
     const cleanupPlan = getDocumentCleanupPlan(registrationState);
     if (registrationState === 'unknown') {
