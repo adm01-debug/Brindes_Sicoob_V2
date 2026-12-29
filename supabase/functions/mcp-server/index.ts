@@ -360,6 +360,113 @@ defineTool<{ limit?: number }>(
   },
 );
 
+// ----------------------------------------------------------------------------
+// Catalogo (banco externo via external-db-bridge)
+// ----------------------------------------------------------------------------
+// O catalogo nao vive neste banco: a leitura tem de passar pelo bridge, que
+// guarda a credencial do banco externo e aplica a politica de tabela publica.
+// `supabase.from("products")` aqui devolveria vazio para sempre.
+
+type RespostaBridge = {
+  success?: boolean;
+  error?: string;
+  data?: unknown;
+  records?: unknown[];
+  total?: number;
+};
+
+async function consultarCatalogo(body: Record<string, unknown>): Promise<RespostaBridge> {
+  const { data, error } = await supabase.functions.invoke("external-db-bridge", { body });
+  if (error) throw new Error(error.message);
+  const resposta = castRpcResult<RespostaBridge>(data) ?? {};
+  if (resposta.success === false) throw new Error(resposta.error || "Falha ao consultar o catalogo");
+  return resposta;
+}
+
+function linhasDoCatalogo(envelope: RespostaBridge): unknown[] {
+  return envelope.records ?? (Array.isArray(envelope.data) ? envelope.data : []);
+}
+
+defineTool<{ search: string; limit?: number }>(
+  "search_products",
+  { scope: "products:read", mode: "read" },
+  "Busca produtos do catalogo pelo nome.",
+  {
+    type: "object",
+    properties: {
+      search: { type: "string" },
+      limit: { type: "number", default: 20 },
+    },
+    required: ["search"],
+  },
+  async ({ search, limit }) => {
+    const termo = String(search ?? "").trim();
+    if (!termo) throw new Error("Informe o termo de busca");
+    const lim = Math.min(Math.max(Number(limit ?? 20), 1), 50);
+    const envelope = await consultarCatalogo({
+      table: "products",
+      operation: "select",
+      filters: { name: `ilike.%${escapeIlikeSearchTerm(termo)}%` },
+      limit: lim,
+      orderBy: { column: "name", ascending: true },
+      countMode: "none",
+    });
+    return { content: [{ type: "text", text: JSON.stringify(linhasDoCatalogo(envelope), null, 2) }] };
+  },
+);
+
+defineTool<{ product_id: string }>(
+  "get_product",
+  { scope: "products:read", mode: "read" },
+  "Detalha um produto do catalogo pelo id.",
+  {
+    type: "object",
+    properties: { product_id: { type: "string" } },
+    required: ["product_id"],
+  },
+  async ({ product_id }) => {
+    const id = String(product_id ?? "").trim();
+    if (!id) throw new Error("Informe product_id");
+    const envelope = await consultarCatalogo({
+      table: "products",
+      operation: "select",
+      filters: { id },
+      limit: 1,
+      countMode: "none",
+    });
+    const [produto] = linhasDoCatalogo(envelope);
+    if (!produto) throw new Error(`Produto ${id} nao encontrado`);
+    return { content: [{ type: "text", text: JSON.stringify(produto, null, 2) }] };
+  },
+);
+
+defineTool<{ product_id: string; limit?: number }>(
+  "get_variants",
+  { scope: "products:read", mode: "read" },
+  "Lista as variacoes de um produto (cores, tamanhos, SKUs).",
+  {
+    type: "object",
+    properties: {
+      product_id: { type: "string" },
+      limit: { type: "number", default: 100 },
+    },
+    required: ["product_id"],
+  },
+  async ({ product_id, limit }) => {
+    const id = String(product_id ?? "").trim();
+    if (!id) throw new Error("Informe product_id");
+    const lim = Math.min(Math.max(Number(limit ?? 100), 1), 200);
+    const envelope = await consultarCatalogo({
+      table: "product_variants",
+      operation: "select",
+      filters: { product_id: id },
+      limit: lim,
+      countMode: "none",
+    });
+    return { content: [{ type: "text", text: JSON.stringify(linhasDoCatalogo(envelope), null, 2) }] };
+  },
+);
+
 // ────────────────────────────────────────────────────────────────────────────
 // PING (no scope)
 // ────────────────────────────────────────────────────────────────────────────
