@@ -19,3 +19,9 @@ description = "Token de fixture da aprovacao publica de orcamento: prefixo tok-e
 paths = ['''^e2e/flows/27-aprovacao-orcamento\.spec\.ts$''']
 regexTarget = "match"
 regexes = ['''tok-e2e-[a-z0-9-]+''']
+
+[[allowlists]]
+description = "Chave de cache do react-query dos hooks Sicoob (PLB-39, PLB-41, PLB-42, PLA-T076): nome de chave, nao credencial"
+paths = ['''^src/hooks/sicoob/(useAttachmentRetention|useOrderRevision|useProductionBatch|useSupplierHandoff)\.ts$''']
+regexTarget = "line"
+regexes = ['''^\s*const [A-Z_]*KEY = ['"][a-z0-9-]+['"];\s*$''']
