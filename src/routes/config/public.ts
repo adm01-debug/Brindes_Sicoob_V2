@@ -93,4 +93,12 @@ export const publicRoutes = [
     path: "/public/favoritos/:token",
     component: lazyWithRetry(() => import("@/pages/PublicFavoriteListPage")) 
   }),
+  defineRoute({
+    path: "/blog",
+    component: lazyWithRetry(() => import("@/pages/BlogPage"))
+  }),
+  defineRoute({
+    path: "/blog/:slug",
+    component: lazyWithRetry(() => import("@/pages/BlogPostPage"))
+  }),
 ] as const;
