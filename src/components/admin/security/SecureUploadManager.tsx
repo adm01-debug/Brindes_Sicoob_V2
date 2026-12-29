@@ -306,6 +306,11 @@ export function SecureUploadManager() {
                           <Badge className="gap-1 border-success/20 bg-success/10 text-success hover:bg-success/20">
                             <CheckCircle2 className="h-3 w-3" /> OK
                           </Badge>
+                        ) : log.status_code === 403 && getSituacao(log) === 'analisado' ? (
+                          <Badge variant="destructive" className="gap-1">
+                            <XCircle className="h-3 w-3" />{' '}
+                            Bloqueado
+                          </Badge>
                         ) : log.status_code === 403 ? (
                           <Badge variant="destructive" className="gap-1">
                             <XCircle className="h-3 w-3" />{' '}
@@ -321,7 +326,9 @@ export function SecureUploadManager() {
                         {getSituacao(log) === 'falhou' ? (
                           <span className="text-muted-foreground">—</span>
                         ) : getSituacao(log) === 'reprovado' ? (
-                          <span className="font-bold text-destructive">Reprovado</span>
+                          <span className="font-bold text-destructive">
+                            {`${getMaliciousCount(log.scan_result) || '—'}!`}
+                          </span>
                         ) : getSituacao(log) === 'analisado' &&
                           getMaliciousCount(log.scan_result) === 0 ? (
                           <span className="text-success">0</span>

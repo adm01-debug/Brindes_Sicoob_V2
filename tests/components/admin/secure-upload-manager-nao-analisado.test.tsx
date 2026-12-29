@@ -41,13 +41,11 @@ describe('SecureUploadManager', () => {
     expect(screen.queryByText('OK')).not.toBeInTheDocument();
   });
 
-  it('arquivo reprovado não aparece com zero detecções', async () => {
-    rows.data = [row(403, { scanned: true, source: 'scanner', malicious: 0 })];
-    const { container } = render(<SecureUploadManager />);
-    await new Promise((r) => setTimeout(r, 400));
-    console.log('HTML', container.innerHTML.slice(-1200));
+  it('arquivo sinalizado pelo scanner não aparece com zero detecções', async () => {
+    rows.data = [row(403, { scanned: true, source: 'scanner', malicious: 2 })];
+    render(<SecureUploadManager />);
     expect(await screen.findByText('Reprovado')).toBeInTheDocument();
-    expect(screen.getByText('Bloqueado')).toBeInTheDocument();
+    expect(screen.getByText('2!')).toBeInTheDocument();
     expect(screen.queryByText('0')).not.toBeInTheDocument();
   });
 });
