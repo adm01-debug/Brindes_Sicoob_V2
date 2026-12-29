@@ -10,6 +10,7 @@
 // Depois de 24 h a análise expira no VirusTotal e a marca é retirada para não
 // varrer para sempre (o arquivo foi enviado; o veredito ficou fora do alcance).
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
+import { castSupabaseClient } from "../_shared/supabase-client-adapter.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
@@ -50,7 +51,7 @@ async function lerVeredito(apiKey: string, analysisId: string): Promise<Record<s
 }
 
 export async function processarLote(
-  supabaseAdmin: ReturnType<typeof createClient>,
+  supabaseAdmin: ReturnType<typeof castSupabaseClient>,
   apiKey: string,
 ): Promise<{ limpos: number; detectados: number; pendentes: number; erros: number }> {
   const resultado = { limpos: 0, detectados: 0, pendentes: 0, erros: 0 };
@@ -132,7 +133,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
 
   const requestId = getOrCreateRequestId(req);
-  const log = createStructuredLogger({ requestId, functionName: "recheck-file-scans" });
+  const log = createStructuredLogger({ fn: "recheck-file-scans", requestId, req });
 
   const authError = await requireInternalService(req);
   if (authError) return log.respond(authError);
@@ -150,7 +151,7 @@ Deno.serve(async (req) => {
   );
 
   try {
-    const resultado = await processarLote(supabaseAdmin, apiKey);
+    const resultado = await processarLote(castSupabaseClient(supabaseAdmin), apiKey);
     log.info("recheck_file_scans", resultado);
     return json({ ok: true, ...resultado, request_id: requestId }, 200, cors);
   } catch (err) {
