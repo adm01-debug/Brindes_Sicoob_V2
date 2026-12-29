@@ -121,7 +121,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   // EDG-26: "sem cron" tambem ficou obsoleto\-\- a migration 20261218240000_var102
   // agenda `process-queue` a cada 5 min (`*/5 * * * *`) via run_process_queue().
-  "process-queue": { category: "service", rationale: "Despachante da fila `scheduled_notifications`; cron `process-queue` a cada 5 min (migration 20261218240000_var102) via run_process_queue() -> dispatch_internal_edge. Nao e fila de jobs: conta pendentes e dispara o expurgo" },
+  "process-queue": { category: "service", rationale: "Utilitario manual, sem cron: conta `scheduled_notifications` pendentes e dispara o expurgo `cleanup_old_notifications`. Quem entrega a fila agendada e `dispatch-notification-queue`; agendar esta edge como segundo consumidor duplicaria entregas" },
   "process-scheduled-reports": {
     category: "authenticated",
     rationale: "\"Enviar agora\" por id: JWT do dono do agendamento (posse provada via RLS antes do service_role; sem cron, o job pg_cron aponta para send-scheduled-reports). Com x-sicoob-internal-secret roda o lote dos vencidos",
