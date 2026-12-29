@@ -15,6 +15,7 @@ import {
   AlertCircle,
   Sparkles,
 } from 'lucide-react';
+import { formatCurrency } from './utils';
 import type { ProductTechnique, ComponentData, LocationData, TechniqueData } from './types';
 
 interface TechniqueSelectorProps {
@@ -76,15 +77,73 @@ function LocationStep({ component, onBack, onSelect }: { readonly component: Com
   );
 }
 
+/** Opcoes de ordenacao do seletor: o vendedor escolhe pelo prazo ou pelo menor custo de setup. */
+const TECHNIQUE_SORTS = [
+  { value: 'recomendado', label: 'Recomendado' },
+  { value: 'preco', label: 'Menor preço' },
+  { value: 'prazo', label: 'Menor prazo' },
+] as const;
+
+type TechniqueSort = typeof TECHNIQUE_SORTS[number]['value'];
+
+/** Compara numeros ausentes por ultimo: tecnica sem preco/prazo nao vai para o topo. */
+function compareCost(a: TechniqueData, b: TechniqueData): number {
+  const va = a.setupCost ?? Number.POSITIVE_INFINITY;
+  const vb = b.setupCost ?? Number.POSITIVE_INFINITY;
+  return va === vb ? Number(a.isPrimary ? 0 : 1) - Number(b.isPrimary ? 0 : 1) : va - vb;
+}
+
+function compareDays(a: TechniqueData, b: TechniqueData): number {
+  const va = a.productionDays ?? Number.POSITIVE_INFINITY;
+  const vb = b.productionDays ?? Number.POSITIVE_INFINITY;
+  return va === vb ? Number(a.isPrimary ? 0 : 1) - Number(b.isPrimary ? 0 : 1) : va - vb;
+}
+
+export function sortTechniques(techniques: readonly TechniqueData[], sort: TechniqueSort): TechniqueData[] {
+  if (sort === 'preco') return [...techniques].sort(compareCost);
+  if (sort === 'prazo') return [...techniques].sort(compareDays);
+  return [...techniques].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+}
+
+/** "Setup R$ 50,00 - 12 dias uteis", omitindo o que a tabela nao informa. */
+export function techniqueCostLine(technique: TechniqueData): string {
+  const partes: string[] = [];
+  if (typeof technique.setupCost === 'number') partes.push(`Setup ${formatCurrency(technique.setupCost)}`);
+  if (technique.productionDays) partes.push(`${technique.productionDays} dias úteis`);
+  return partes.join(' • ');
+}
+
+function TechniqueSortPicker({ sort, onChange }: { readonly sort: TechniqueSort; readonly onChange: (sort: TechniqueSort) => void }) {
+  return (
+    <div className="flex items-center gap-2" role="group" aria-label="Ordenar técnicas">
+      <span className="text-xs text-muted-foreground">Ordenar por</span>
+      {TECHNIQUE_SORTS.map((option) => (
+        <Button
+          key={option.value}
+          variant={sort === option.value ? 'secondary' : 'ghost'}
+          size="sm"
+          aria-pressed={sort === option.value}
+          onClick={() => onChange(option.value)}
+        >
+          {option.label}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
 function TechniqueStep({ location, onBack, onSelect }: { readonly location: LocationData; readonly onBack: () => void; readonly onSelect: (technique: TechniqueData) => void }) {
+  const [sort, setSort] = useState<TechniqueSort>('recomendado');
+  const techniques = useMemo(() => sortTechniques(location.techniques, sort), [location.techniques, sort]);
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between"><p className="text-sm font-medium">Qual técnica de gravação?</p><Button variant="ghost" size="sm" onClick={onBack}><X className="w-3 h-3 mr-1" /> Voltar</Button></div>
+      {location.techniques.length > 1 && <TechniqueSortPicker sort={sort} onChange={setSort} />}
       <div className="grid gap-2">
-        {location.techniques.map(technique => (
+        {techniques.map(technique => (
           <button key={technique.id} onClick={() => onSelect(technique)} className="p-4 rounded-lg border bg-card hover:bg-accent hover:border-primary/50 transition-all text-left group">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center group-hover:bg-success/20 transition-colors"><Paintbrush className="w-5 h-5 text-success" /></div><div><p className="font-medium">{technique.areaName || technique.techniqueCode}</p><p className="text-xs text-muted-foreground">{technique.techniqueCode && `Código: ${technique.techniqueCode}`}{technique.maxColors && ` • Até ${technique.maxColors} cores`}{technique.areaCm2 && ` • ${technique.areaCm2}cm²`}</p></div></div>
+              <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center group-hover:bg-success/20 transition-colors"><Paintbrush className="w-5 h-5 text-success" /></div><div><p className="font-medium">{technique.areaName || technique.techniqueCode}</p><p className="text-xs text-muted-foreground">{technique.techniqueCode && `Código: ${technique.techniqueCode}`}{technique.maxColors && ` • Até ${technique.maxColors} cores`}{technique.areaCm2 && ` • ${technique.areaCm2}cm²`}</p><p className="text-xs text-muted-foreground">{techniqueCostLine(technique)}</p></div></div>
               {technique.isPrimary && <Badge className="bg-success/20 text-success border-success/30"><Sparkles className="w-3 h-3 mr-1" />Recomendado</Badge>}
             </div>
           </button>
