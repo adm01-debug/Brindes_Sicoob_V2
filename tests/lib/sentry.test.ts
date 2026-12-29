@@ -22,7 +22,7 @@ describe('Sentry: o que sai do navegador', () => {
     botao.setAttribute('aria-label', 'Excluir segredorotulo');
     document.body.appendChild(botao);
 
-    const { captureException, setSentryUser } = await import('./sentry');
+    const { captureException, setSentryUser } = await import('@/lib/sentry');
     setSentryUser({ id: 'u-1', email: 'segredo@exemplo.com' });
     const Sentry = await import('@sentry/react');
     await vi.waitFor(() => expect(Sentry.getClient()).toBeDefined());
