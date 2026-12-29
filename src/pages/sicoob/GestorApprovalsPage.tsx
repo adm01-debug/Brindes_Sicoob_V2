@@ -30,6 +30,11 @@ const usesDelegatedAuthority = (approval: {
   reject: { source: string };
 }) => [approval.approve.source, approval.reject.source].includes('delegated');
 
+const historyBadgeClass = (aprovada: boolean) =>
+  aprovada
+    ? 'gap-1 border-sicoob-green/30 bg-sicoob-green/5 text-sicoob-green-dark'
+    : 'gap-1 border-destructive/20 bg-destructive/5 text-destructive';
+
 const decisionIsDisabled = (canDecide: boolean, mutationPending: boolean) =>
   !canDecide || mutationPending;
 
@@ -140,6 +145,133 @@ function ApprovalBatchBar({
           : `Aprovar em lote${batch.selecionados.length > 0 ? ` (${batch.selecionados.length})` : ''}`}
       </Button>
     </div>
+  );
+}
+
+type ApprovalHistoryRow = Awaited<
+  ReturnType<typeof sicoobApprovalService.listApprovalHistory>
+>[number];
+
+type HistoryFilter = 'all' | 'approved' | 'rejected';
+
+const HISTORY_FILTERS: { key: HistoryFilter; label: string }[] = [
+  { key: 'all', label: 'Todas' },
+  { key: 'approved', label: 'Aprovadas' },
+  { key: 'rejected', label: 'Rejeitadas' },
+];
+
+/**
+ * Histórico de alçadas: decisões já tomadas, com o valor e o limite vigente NA
+ * ÉPOCA (`amount_at_request`/`threshold_at_request`). O limite de hoje não
+ * explica uma aprovação de ontem. Tarefa 223 (#207).
+ */
+function ApprovalHistoryRowView({ row: r }: { row: ApprovalHistoryRow }) {
+  const aprovada = r.status === 'approved';
+  // o motivo só faz sentido para rejeitada; aprovada nunca mostra
+  // o histórico já vem filtrado entre aprovadas e rejeitadas
+  const motivo = r.rejection_reason;
+  return (
+    <TableRow>
+      <TableCell className="font-medium">
+        {r.sicoob_orders?.postos_atendimento?.nome ?? '—'}
+      </TableCell>
+      <TableCell>
+        <Badge
+          variant="outline"
+          className={historyBadgeClass(aprovada)}
+          title={r.rejection_reason ?? undefined}
+        >
+          {aprovada ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
+          {aprovada ? 'Aprovada' : 'Rejeitada'}
+        </Badge>
+      </TableCell>
+      <TableCell className="font-semibold text-sicoob-green-dark">
+        {formatCurrency(r.amount_at_request)}
+      </TableCell>
+      <TableCell className="text-sm text-muted-foreground">
+        Limite na época: {formatCurrency(r.threshold_at_request)}
+      </TableCell>
+      <TableCell>
+        {r.requester_name ?? '—'}
+        {motivo && <div className="text-xs text-muted-foreground">Motivo: {motivo}</div>}
+      </TableCell>
+      <TableCell>{r.approver_name ?? '—'}</TableCell>
+      <TableCell className="text-sm">{format(new Date(r.updated_at), 'dd/MM/yyyy HH:mm')}</TableCell>
+    </TableRow>
+  );
+}
+
+function ApprovalHistoryCard() {
+  const [filter, setFilter] = useState<HistoryFilter>('all');
+  const { data: history, isError, refetch } = useQuery({
+    queryKey: ['sicoob-approval-history'],
+    queryFn: () => sicoobApprovalService.listApprovalHistory(50),
+  });
+
+  const rows = (history ?? []).filter((r) => filter === 'all' || r.status === filter);
+
+  return (
+    <Card className="border-[1.5px]">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Clock className="h-5 w-5 text-sicoob-green" />
+          Histórico de Aprovações
+          <span className="text-sm font-normal text-muted-foreground">
+            {filter === 'all' ? 'Todas as suas decisões' : 'Suas decisões deste tipo'}
+          </span>
+        </CardTitle>
+        <CardDescription>
+          O que já foi decidido, com o limite que valia no momento da decisão.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex gap-2" role="group" aria-label="Filtrar histórico de aprovações">
+          {HISTORY_FILTERS.map(({ key, label }) => (
+            <Button
+              key={key}
+              size="sm"
+              variant={filter === key ? 'default' : 'outline'}
+              aria-pressed={filter === key}
+              onClick={() => setFilter(key)}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
+
+        {isError ? (
+          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-md border p-3">
+            <span className="text-muted-foreground">Não foi possível carregar o histórico.</span>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>
+              Tentar novamente
+            </Button>
+          </div>
+        ) : rows.length === 0 ? (
+          <p className="text-muted-foreground">Nenhuma decisão registrada ainda.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Posto</TableHead>
+                  <TableHead>Decisão</TableHead>
+                  <TableHead>Valor do pedido</TableHead>
+                  <TableHead>Limite na época</TableHead>
+                  <TableHead>Solicitante</TableHead>
+                  <TableHead>Quem decidiu</TableHead>
+                  <TableHead>Quando</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.map((r: ApprovalHistoryRow) => (
+                  <ApprovalHistoryRowView key={r.id} row={r} />
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -386,6 +518,8 @@ export default function GestorApprovalsPage() {
             )}
           </CardContent>
         </Card>
+
+        <ApprovalHistoryCard />
 
         <LimitIncreaseApprovalsCard />
 
