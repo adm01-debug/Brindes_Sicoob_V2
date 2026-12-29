@@ -51,12 +51,17 @@ CREATE TRIGGER trigger_generate_quote_number
 DROP INDEX IF EXISTS public.quotes_quote_number_key;
 
 -- Guarda: nao apagar o contador se ele tiver linha (numero ja emitido pelo contador).
+-- A tabela so nasce no primeiro INSERT (a funcao a cria), entao a ausencia e
+-- estado normal. Se existir, so apaga vazia.
 DO $$
 BEGIN
+  IF to_regclass('public.quote_number_counters') IS NULL THEN
+    RETURN;
+  END IF;
   IF EXISTS (SELECT 1 FROM public.quote_number_counters) THEN
     RAISE EXCEPTION 'DB-10 desfazer: quote_number_counters tem linhas; numero ja emitido pelo contador atomico. Nao apagar.';
   END IF;
-  DROP TABLE IF EXISTS public.quote_number_counters;
+  DROP TABLE public.quote_number_counters;
 END $$;
 
 COMMIT;
