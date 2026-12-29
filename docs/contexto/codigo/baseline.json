@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b09e65361908ad500fdea890cbddfec360ab0818",
+  "commit": "c6103152c3dfbb7e31c7a277808a1cfa516b8add",
   "branch": "main",
-  "data_commit": "2026-12-29T11:17:24Z",
+  "data_commit": "2026-12-29T11:32:58-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c610315",
+    "data": "2026-12-29",
+    "assunto": "feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)"
+   },
    {
     "sha": "b09e653",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "3af7c48",
     "data": "2026-12-25",
     "assunto": "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)"
-   },
-   {
-    "sha": "399ea0a",
-    "data": "2026-12-25",
-    "assunto": "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 454,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/components/search",
@@ -282,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/ROUTES.md",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/secrets.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6328,
+  "arquivos_total": 6330,
   "arquivos_codigo": 3938,
   "linhas_codigo": 609299,
   "rotas": 171,
@@ -329,7 +329,7 @@
   "migrations": 760,
   "cron_jobs": 59,
   "testes": 1384,
-  "workflows": 23,
+  "workflows": 24,
   "scripts": 136,
   "docs_md": 1043
  },

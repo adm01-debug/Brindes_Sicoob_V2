@@ -9,7 +9,7 @@
    "JSON (301)",
    "JavaScript (206)",
    "Python (88)",
-   "YAML (31)",
+   "YAML (33)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -224,6 +224,31 @@
   "vitest.config.ts"
  ],
  "workflows": [
+  {
+   "arquivo": ".github/workflows/alerta-falha-main.yml",
+   "nome": "Alerta de falha na main",
+   "gatilhos": [
+    "workflow_run"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "alertar"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write",
+    "actions: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "GITHUB_TOKEN"
+   ],
+   "actions": []
+  },
   {
    "arquivo": ".github/workflows/apply-sicoob-migrations.yml",
    "nome": "Aplicar migrations Sicoob",
@@ -602,9 +627,12 @@
    "nome": "E2E (Playwright)",
    "gatilhos": [
     "pull_request",
+    "schedule",
     "workflow_dispatch"
    ],
-   "crons": [],
+   "crons": [
+    "17 6 * * *"
+   ],
    "branches": [
     "main"
    ],
@@ -613,7 +641,8 @@
     "validate-source",
     "e2e",
     "e2e-authenticated",
-    "e2e-regression"
+    "e2e-regression",
+    "e2e-noturno"
    ],
    "permissoes": [
     "contents: read"
@@ -651,7 +680,6 @@
    "actions": [
     "actions/cache",
     "actions/checkout",
-    "actions/setup-node",
     "actions/upload-artifact"
    ]
   },

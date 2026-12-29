@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b09e65361908ad500fdea890cbddfec360ab0818` (2026-12-29T11:17:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6103152c3dfbb7e31c7a277808a1cfa516b8add` (2026-12-29T11:32:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3647), Markdown (1043), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (31), CSS (7)
+- linguagens: TypeScript (3647), Markdown (1043), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (33), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6328 |
+| arquivos_total | 6330 |
 | arquivos_codigo | 3938 |
 | linhas_codigo | 609299 |
 | rotas | 171 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 760 |
 | cron_jobs | 59 |
 | testes | 1384 |
-| workflows | 23 |
+| workflows | 24 |
 | scripts | 136 |
 | docs_md | 1043 |
 
@@ -542,7 +542,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45792 nós · 78221 arestas · 3101 comunidades · grafo do commit `b09e6536`
+- 45792 nós · 78221 arestas · 3101 comunidades · grafo do commit `c6103152`
 - comunidades maiores: ref_components (569), ref_lib (532), react (497), schema-baseline.sql (496), ref_integrations (454), structured-logger.ts (418), @tanstack/react-query (368), ref_hooks (323), ref_node_fs (295), framer-motion (257), react-router-dom (239), ref_pages (234)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -565,6 +565,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
 
 ## Workflows
+- `alerta-falha-main.yml` — Alerta de falha na main (workflow_run)
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
 - `branch-protection-sentinel.yml` — Branch Protection Sentinel (push, workflow_dispatch)
@@ -576,7 +577,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `dependency-review.yml` — Dependency Review (pull_request)
 - `deploy-sicoob-functions.yml` — Publicar funções Sicoob (workflow_dispatch)
 - `despublicar-funcoes-inertes.yml` — Despublicar funções inertes (workflow_dispatch)
-- `e2e.yml` — E2E (Playwright) (pull_request, workflow_dispatch)
+- `e2e.yml` — E2E (Playwright) (pull_request, schedule, workflow_dispatch; cron 17 6 * * *)
 - `edge-published-drift.yml` — Edge published drift (schedule, workflow_dispatch; cron 0 5 * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 41 10 * * 1)
 - `inventario-runtime-semanal.yml` — Inventário de runtime (semanal) (schedule, workflow_dispatch; cron 23 9 * * 3)
@@ -795,6 +796,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `c610315` feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)
 - 2026-12-29 `b09e653` feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)
 - 2026-12-29 `f237498` feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)
 - 2026-12-29 `326e2b0` docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)
@@ -809,7 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `42d58af` feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)
 - 2026-12-27 `dfde305` Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)
 - 2026-12-27 `e3e2561` fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)
-- 2026-12-27 `89d7c34` chore: lote de 2 entregas (#1264, #1266) (#1269)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
