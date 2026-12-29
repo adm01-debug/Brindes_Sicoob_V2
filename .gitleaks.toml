@@ -19,3 +19,7 @@ description = "Token de fixture da aprovacao publica de orcamento: prefixo tok-e
 paths = ['''^e2e/flows/27-aprovacao-orcamento\.spec\.ts$''']
 regexTarget = "match"
 regexes = ['''tok-e2e-[a-z0-9-]+''']
+
+[[allowlists]]
+description = "Senha de teste do QuickTestLogin: o arquivo inteiro e REMOVIDO nesta branch (vem do commit que o criou, nao do codigo atual). A allowlist existe so para o scan do historico nao travar a remocao; depois do merge a entrada fica inofensiva porque o caminho nao existe mais"
+paths = ['''^src/components/auth/QuickTestLogin\.tsx$''']

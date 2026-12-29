@@ -2386,7 +2386,7 @@
       "id": "legacy-4bf9cf3a74dae5a8",
       "kind": "legacy",
       "files": [
-        "tests/historico/pendencias-2026-09-12.cenarios.test.tsx"
+        "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx"
       ],
       "manual": [
         "node",
@@ -3334,244 +3334,19 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
-      "id": "legacy-check-migration-safety",
+      "id": "legacy-inventario-credenciais",
       "kind": "legacy",
       "files": [
-        "scripts/check-migration-safety.mjs"
+        "scripts/security/inventario-credenciais.mjs"
       ],
       "manual": [
         "node",
-        "scripts/check-migration-safety.mjs"
+        "scripts/security/inventario-credenciais.mjs"
       ],
       "triggers": [
         "manual"
       ],
-      "reason": "Portao de seguranca de DDL (PLC-02): barra migration nova com alteracao destrutiva. Resgatado do resgate/20261223; chamado a mao e no pre-voo."
-    },
-    {
-      "id": "legacy-check-readonly-mode",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-readonly-mode.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-readonly-mode.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Confere que toda flag do catalogo de modo leitura tem leitor e que nenhum arquivo de manutencao ficou commitado. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-single-write-path",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-single-write-path.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-single-write-path.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Garante caminho unico de escrita no banco: DDL so por migration e migration so pelo workflow aprovado. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-sql-dialect",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-sql-dialect.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-sql-dialect.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Barra SQL que so existe em Postgres ou so no PostgREST e quebraria o outro lado. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-test-layout",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-test-layout.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-test-layout.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "PLC-16: exige teste de front em tests/ e teste de ponta a ponta em e2e/. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-test-quarantine",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-test-quarantine.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-test-quarantine.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Vigia o tests/QUARANTENA.md: quarentena sem prazo ou vencida vira falha. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-vercel-deployment-gate",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-vercel-deployment-gate.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-vercel-deployment-gate.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Confere que os prefixos de agente estao desligados no Vercel para nao subirem preview. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-workflow-alertas",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-workflow-alertas.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-workflow-alertas.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "PLC-10: rotina agendada que nao chama notificar-falha.yml fica muda na aba Actions. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-workflow-supply-chain",
-      "kind": "legacy",
-      "files": [
-        "scripts/check-workflow-supply-chain.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/check-workflow-supply-chain.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Trava actions por SHA e barra checkout de PR com segredo. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-falha-rotina",
-      "kind": "legacy",
-      "files": [
-        "scripts/ci/falha-rotina.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/ci/falha-rotina.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Abre ou reaproveita a issue de falha de CI usada pelo notificar-falha.yml (QA-43). Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-gerar-dicionario-de-dados",
-      "kind": "legacy",
-      "files": [
-        "scripts/docs/gerar-dicionario-de-dados.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/docs/gerar-dicionario-de-dados.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Gera o dicionario de dados a partir do schema; a saida e commitada e conferida por teste. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-check-mcp-scopes-coverage",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/check-mcp-scopes-coverage.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/qa/check-mcp-scopes-coverage.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Cobre o manifest de escopos do mcp-server: ferramenta sem escopo declarado vira falha. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-verificar-deploy-sha",
-      "kind": "legacy",
-      "files": [
-        "scripts/release/verificar-deploy-sha.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/release/verificar-deploy-sha.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Confere que o deploy publicado responde com o SHA que foi mergeado (PLA-T039). Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-storage-gc",
-      "kind": "legacy",
-      "files": [
-        "scripts/sicoob/storage-gc.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/sicoob/storage-gc.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Coleta de lixo do bucket de storage com prazo de retencao (SIC-101). Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-storage-recovery-drill",
-      "kind": "legacy",
-      "files": [
-        "scripts/sicoob/storage-recovery-drill.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/sicoob/storage-recovery-drill.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulado de recuperacao do storage; precisa de credencial real, roda a mao. Resgatado do resgate/20261223."
-    },
-    {
-      "id": "legacy-validate-commit-msg",
-      "kind": "legacy",
-      "files": [
-        "scripts/validate-commit-msg.mjs"
-      ],
-      "manual": [
-        "node",
-        "scripts/validate-commit-msg.mjs"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "PLC-13: convencao de assunto de commit, usado pelo hook .husky/commit-msg. Resgatado do resgate/20261223."
+      "reason": "Chamado pelo job gitleaks de .github/workflows/security.yml via 'npm run security:credenciais:conferir'; o dispatcher nao executa esta operacao. Le somente fonte versionada (workflows, edges, src, *.example) e nunca abre arquivo de valor."
     }
   ],
   "ci": [
