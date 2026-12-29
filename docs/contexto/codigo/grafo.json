@@ -1,32 +1,32 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2527,
- "arestas": 10500,
+ "nos": 2555,
+ "arestas": 10580,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 710
-  },
-  {
-   "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 561
+   "importado_por": 717
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 555
+   "importado_por": 571
+  },
+  {
+   "arquivo": "src/components/ui/badge.tsx",
+   "importado_por": 566
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 507
+   "importado_por": 509
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 439
+   "importado_por": 444
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 300
+   "importado_por": 301
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
@@ -34,19 +34,19 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 193
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 188
+   "importado_por": 190
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 176
+   "importado_por": 177
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 159
+   "importado_por": 161
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -73,24 +73,24 @@
    "importado_por": 91
   },
   {
+   "arquivo": "src/hooks/useProducts.ts",
+   "importado_por": 87
+  },
+  {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 86
   },
   {
-   "arquivo": "src/hooks/useProducts.ts",
-   "importado_por": 85
-  },
-  {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 79
+   "importado_por": 80
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
-   "importado_por": 67
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -325,6 +325,7 @@
   "src/components/BridgeStatusBanner.tsx",
   "src/components/LoadingScreen.tsx",
   "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+  "src/components/admin/personalization/GroupInheritance.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
   "src/components/admin/products/kit-components/index.ts",
   "src/components/audit/index.ts",
@@ -333,6 +334,7 @@
   "src/components/cart/MiniCart.tsx",
   "src/components/categories/CategoryTreeNavigator.tsx",
   "src/components/common/GlassElements.tsx",
+  "src/components/common/ImageWithFallback.tsx",
   "src/components/common/StatusTimeline.tsx",
   "src/components/dashboard/DraggableDashboard.tsx",
   "src/components/effects/SkeletonTransition.tsx",
@@ -345,16 +347,25 @@
   "src/components/layout/index.ts",
   "src/components/loading/index.ts",
   "src/components/mobile/index.ts",
+  "src/components/mockup/GenerateButton.tsx",
   "src/components/navigation/Breadcrumbs.tsx",
   "src/components/navigation/DynamicBreadcrumbs.tsx",
   "src/components/navigation/FlowProgressBar.tsx",
   "src/components/novelties/NoveltiesSection.tsx",
   "src/components/onboarding/index.ts",
+  "src/components/orders/OrderPilotWorkflow.tsx",
   "src/components/personalization/TechniqueSelector.tsx",
   "src/components/personalization/index.ts",
   "src/components/pricing/index.ts",
   "src/components/product-registration/index.ts",
+  "src/components/products/EnhancedProductCard.tsx",
+  "src/components/products/KitVisualComposition.tsx",
+  "src/components/products/ProductIntelligence.tsx",
+  "src/components/products/ProductVariations.tsx",
+  "src/components/products/RecentlyViewedBar.tsx",
   "src/components/products/RelatedProducts.tsx",
+  "src/components/products/ZoomableGallery.tsx",
+  "src/components/products/customization/LocationCard.tsx",
   "src/components/products/customization/index.ts",
   "src/components/products/index.ts",
   "src/components/quotes/ClientPicker.tsx",
@@ -370,14 +381,20 @@
   "src/components/search/SmartSuggestions.tsx",
   "src/components/search/voice/VoiceOverlaySections.tsx",
   "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+  "src/components/simulation/SimulationPriceSourceBadge.tsx",
+  "src/components/simulator/MockupPreview.tsx",
   "src/components/simulator/NicheRecommendationBadge.tsx",
   "src/components/ui/DataCard.tsx",
   "src/components/ui/FocusTrap.tsx",
   "src/components/ui/LoadingButton.tsx",
   "src/components/ui/LoadingOverlay.tsx",
+  "src/components/ui/LoadingState.tsx",
   "src/components/ui/Sparkline.tsx",
+  "src/components/ui/StatusBadge.tsx",
   "src/hooks/gravacao/index.ts",
   "src/hooks/gravacao/useTecnicasGravacao.ts",
+  "src/hooks/simulation/simulationClipboard.ts",
+  "src/hooks/simulation/simulationPriceFetcher.ts",
   "src/hooks/simulator/index.ts",
   "src/hooks/useAccessSecurity.ts",
   "src/hooks/useAuthIntegrityCheck.ts",
@@ -392,6 +409,7 @@
   "src/hooks/useTechniquePricingOptions.ts",
   "src/lib/admin-export-utils.ts",
   "src/lib/audit-logger.ts",
+  "src/lib/export-collection-pdf.ts",
   "src/lib/feature-flags.ts",
   "src/lib/kit-builder/mock-data.ts",
   "src/lib/navigation/filter-dev-only-items.ts",
@@ -401,18 +419,19 @@
   "src/utils/formatters.ts",
   "src/utils/quote-data-mapper.ts",
   "src/utils/quotePdfUtils.ts",
+  "src/utils/resilience.ts",
   "supabase/functions/process-scheduled-reports/report-scope.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
    "depende_de": 52,
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 94
+   "importado_por": 96
   },
   {
    "modulo": "pages",
@@ -422,7 +441,7 @@
   {
    "modulo": "components/ui",
    "depende_de": 5,
-   "importado_por": 67
+   "importado_por": 68
   },
   {
    "modulo": "integrations/supabase",
@@ -437,7 +456,7 @@
   {
    "modulo": "types",
    "depende_de": 6,
-   "importado_por": 47
+   "importado_por": 49
   },
   {
    "modulo": "pages/admin",
@@ -455,14 +474,14 @@
    "importado_por": 2
   },
   {
+   "modulo": "components/products",
+   "depende_de": 18,
+   "importado_por": 15
+  },
+  {
    "modulo": "components/admin",
    "depende_de": 26,
    "importado_por": 6
-  },
-  {
-   "modulo": "components/products",
-   "depende_de": 17,
-   "importado_por": 15
   },
   {
    "modulo": "components/quotes",

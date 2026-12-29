@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `326e2b0f2e` · branch `main` · 2026-12-29 10:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f237498417` · branch `main` · 2026-12-29 10:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1434,7 +1434,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `all` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/dashboard/MyDiscountRequestsWidget.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/MyRecentQuotesWidget.tsx`<br>… +12 |
-| `status` | `approved` | compara, escreve, filtra | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +26 |
+| `status` | `approved` | compara, escreve, filtra | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/OrderPilotWorkflow.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>… +27 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuoteViewPage.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
@@ -1468,7 +1468,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `divergente` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `done` | compara | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/newsletter/NewsletterSignupSection.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
-| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +16 |
+| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
 | `status` | `duplicate` | compara | `src/components/newsletter/NewsletterSignupSection.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
@@ -1493,7 +1493,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `incoming` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/hooks/useVariantStock.ts`<br>`src/types/stock.ts` |
 | `status` | `insufficient_data` | escreve | `src/pages/admin/telemetry/useRegressionGuardrail.ts` |
 | `status` | `invalid` | compara, escreve | `src/pages/PublicDossierPage.tsx`<br>`supabase/functions/e2e-cleanup/index.ts` |
-| `status` | `loading` | compara, escreve | `src/pages/PublicDossierPage.tsx`<br>`src/pages/SystemStatusPage.tsx` |
+| `status` | `loading` | compara, escreve | `src/components/ui/StatusBadge.tsx`<br>`src/pages/PublicDossierPage.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `local_sem_ledger` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `logistic` | compara | `src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/services/sicoob/logisticsReportService.ts` |
 | `status` | `low-stock` | compara | `src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/inventory/StockBadge.tsx`<br>`src/components/products/ProductListItem.tsx`<br>`src/components/products/ProductQuickView.tsx`<br>… +2 |
@@ -1519,7 +1519,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `passed` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx` |
 | `status` | `paused` | compara | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `status` | `pendente` | compara | `src/pages/admin/AuditEvidenceDashboard.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +42 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +43 |
 | `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
 | … +173 linhas — lista completa em `context.json` | | | |
 
@@ -2807,6 +2807,10 @@ _nenhum item encontrado_
   ```
   const extension = `.${file.name.split(".").pop()?.toLowerCase() ?? ""}`; if (!ACCEPTED_EXTENSIONS.includes(extension)) { toast.error(`${file.name}: formato não suportado (${ACCEPTED_EXTENSIONS.join(", ")})`); return null; } if (file.size > MAX_SIZE_MB * 1024 * 1024) { toast.error(`${file.name}: excede ${MAX_SIZE_MB}MB`); return null; } return extension;
   ```
+- **GenerateButton({ onClick, isGenerating, disabled = false, hasAllRequirements = true, label = "Gerar Mockup com IA", className, }: Gener)** — `src/components/mockup/GenerateButton.tsx`
+  ```
+  const isReady = hasAllRequirements && !disabled && !isGenerating; return ( <motion.div whileHover={readyMotion(isReady, 1.02)} whileTap={readyMotion(isReady, 0.98)} className={cn("relative", className)} > {isReady && <ReadyPulse />} <Button type="button" size="lg" onClick={onClick} disabled={disabled || isGenerating} className={cn( "relative w-full font-semibold", isReady && "bg-gradient-to-r from-primary to-primary/80 shadow-lg" )} > <ButtonContent isGenerating={isGenerating} label={label} /> < …
+  ```
 - **runGenerateShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps)** — `src/components/mockup/KeyboardShortcuts.tsx`
   ```
   if (!hasCommandModifier(event) || !keyIs(event, "enter")) return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info("⌨️ Gerando mockup...", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning("Complete todos os campos antes de gerar"); } return true;
@@ -3034,6 +3038,10 @@ _nenhum item encontrado_
 - **sizeTotal(size: string, colors: VariantColor[], matrix: VariantMatrix)** — `src/components/products/VariantGridMatrix.tsx`
   ```
   return colors.reduce((total, color) => total + Math.max(0, matrix.get(color.name)?.get(size)?.stock ?? 0), 0);
+  ```
+- **canCalculatePrice(area: PrintAreaV2, quantity: number, dimensions: ReturnType<typeof useDimensionConfiguration>)** — `src/components/products/customization/ConfigurationPanel.tsx`
+  ```
+  if (quantity <= 0 || dimensions.usesDimensions === null) return false; if (!dimensions.usesDimensions) return true; return dimensions.widthNumber > 0 && dimensions.heightNumber > 0 && dimensions.widthNumber <= area.max_width && dimensions.heightNumber <= area.max_height;
   ```
 - **PriceMetadata({ price, technique, width, height }: { price: CustomizationPriceResponseV6; technique: TechniqueOption; width: number; h)** — `src/components/products/customization/ConfigurationPanelV6.tsx`
   ```
@@ -3754,6 +3762,10 @@ _nenhum item encontrado_
 - **invalidateIncidentViews(queryClient: ReturnType<typeof useQueryClient>, orderId?: string)** — `src/hooks/sicoob/useOrderIncidents.ts`
   ```
   queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: orderItemOutcomesKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: ['sicoob_order_history', orderId] });
+  ```
+- **formatCurrency(value: number)** — `src/hooks/simulation/simulationClipboard.ts`
+  ```
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
   ```
 - **recalculatePersonalization(personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
@@ -5449,6 +5461,8 @@ _nenhum item encontrado_
 | `ROW_GAP` | `12` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `COLUMNS` | `3` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `PRIMARY_TEXT` | `"text-primary"` | `src/components/ui/EmptyState.tsx` |
+| `INFO_STATUS` | `"bg-info/10 text-info border border-info/20"` | `src/components/ui/StatusBadge.tsx` |
+| `SUCCESS_STATUS` | `"bg-success/10 text-success border border-success/20"` | `src/components/ui/StatusBadge.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -5551,9 +5565,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
-| `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
-| … +409 linhas — lista completa em `context.json` | | |
+| … +411 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5589,6 +5601,7 @@ _nenhum item encontrado_
 | `const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/components/admin/connections/usePulseBarStatus.ts` |
 | `const since24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/components/admin/connections/useRecentIncidents.ts` |
 | `const SNOOZE_MS = 60 * 60 * 1000; // 1h` | `src/components/admin/connections/useSeverityChangeNotifier.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/components/admin/personalization/usePersonalizationData.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
 | `const productsQuery = useQuery({ queryKey: ["all-products-promobrind-full"], queryFn: async () => { const { fetchPromobrindProducts } = await import('@/lib/exte …` | `src/components/admin/product-groups/useProductGroups.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/admin/products/ProductMaterialsSection.tsx` |
@@ -5800,6 +5813,7 @@ _nenhum item encontrado_
 | `const windowStart = subMonths(new Date(), 12);` | `src/hooks/sicoob/useAIOrderPredictor.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/sicoob/useCooperativeIdentity.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/sicoob/useCooperativeIdentity.ts` |
+| `setTimeout(() => setCopiedId(null), 2000);` | `src/hooks/simulation/simulationClipboard.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/simulator/useSimulatorWizard.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/simulator/useWizardDrafts.ts` |
 | `const SESSION_TTL = 2 * 60 * 60 * 1000; // 2 hours` | `src/hooks/simulator/useWizardPersistence.ts` |
@@ -5857,9 +5871,7 @@ _nenhum item encontrado_
 | `? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1000))])` | `src/utils/proposalPdfReactGenerator.ts` |
 | `setTimeout(resolve, 5000);` | `src/utils/proposalPdfReactGenerator.ts` |
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
-| `export const FULL_SCOPE_MAX_TTL_MS = 180 * 24 * 60 * 60 * 1000;` | `supabase/functions/_shared/mcp-scopes.ts` |
-| `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
-| … +160 linhas — lista completa em `context.json` | |
+| … +162 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6316,7 +6328,7 @@ _nenhum item encontrado_
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
 | >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1223 linhas — lista completa em `context.json` | |
+| … +1235 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6437,7 +6449,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9762 testes em 1136 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9777 testes em 1139 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6741,7 +6753,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +836 linhas — lista completa em `context.json` | | |
+| … +839 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7145,6 +7157,8 @@ _nenhum item encontrado_
 | Exibe somente dados reais do SparklineSalesProvider. | `src/components/products/ProductSparkline.tsx` |
 | - Limite configurável (`maxResults`) | `src/components/products/SmartRecommendations.tsx` |
 | * Business logic hook for StockHistoryChart. | `src/components/products/useStockChartData.ts` |
+| Calcula preço somente quando todos os campos obrigatórios estão preenchidos. | `src/components/products/customization/ConfigurationPanel.tsx` |
+| * Mostra APENAS o nome do grupo (Laser, UV Digital, Serigrafia). | `src/components/products/customization/TechniqueOption.tsx` |
 | * Margem (ou desconto) aparente do orçamento atual em %. */ | `src/components/quote/MarginInsightBadge.tsx` |
 | margem psicológica de desconto, mantendo o desconto REAL dentro da alçada. | `src/components/quote/NegotiationMarkupCard.tsx` |
 | - desconto_real = desconto efetivo vs subtotal_real (validado pela alçada) | `src/components/quote/NegotiationMarkupCard.tsx` |
@@ -7255,6 +7269,4 @@ _nenhum item encontrado_
 | * CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis | `src/hooks/useNotificationTemplates.ts` |
 | * Converte NoveltyWithDetails para Product (mínimo necessário para o BulkVariantWizard) | `src/hooks/useNoveltiesSelectionMode.ts` |
 | abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
-| na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
-| Keep within max limit | `src/hooks/usePositionHistory.ts` |
-| … +695 linhas — lista completa em `context.json` | |
+| … +698 linhas — lista completa em `context.json` | |

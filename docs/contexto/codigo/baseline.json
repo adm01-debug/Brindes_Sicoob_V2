@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "326e2b0f2ea23c9096d760c582e40c0980f30392",
+  "commit": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
   "branch": "main",
-  "data_commit": "2026-12-29T08:53:39Z",
+  "data_commit": "2026-12-29T09:57:36Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f237498",
+    "data": "2026-12-29",
+    "assunto": "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)"
+   },
    {
     "sha": "326e2b0",
     "data": "2026-12-29",
@@ -126,26 +131,21 @@
     "sha": "ac2c298",
     "data": "2026-12-25",
     "assunto": "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)"
-   },
-   {
-    "sha": "0a73154",
-    "data": "2026-12-25",
-    "assunto": "docs(audits): atualiza a auditoria 10/10 com a medição de 25/12 (5,2 -> 5,4) (#1252)"
    }
   ],
-  "arquivos_mudados_7d": 469,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 382
+    "mudancas": 384
+   },
+   {
+    "pasta": "src/components/products",
+    "mudancas": 132
    },
    {
     "pasta": "src/components/quotes",
     "mudancas": 121
-   },
-   {
-    "pasta": "src/components/products",
-    "mudancas": 119
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 72
+    "mudancas": 74
    },
    {
     "pasta": "src/components/sicoob",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/sicoob",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/common",
-    "mudancas": 37
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
@@ -282,26 +282,26 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/lighthouse.yml",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/ROUTES.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "docs/secrets.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 6294,
-  "arquivos_codigo": 3904,
-  "linhas_codigo": 604691,
+  "arquivos_total": 6325,
+  "arquivos_codigo": 3935,
+  "linhas_codigo": 608621,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
-  "modulos": 149,
-  "componentes": 1250,
-  "hooks": 445,
+  "modulos": 151,
+  "componentes": 1270,
+  "hooks": 447,
   "edge_functions": 113,
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1378,
+  "testes": 1381,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -835,8 +835,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1194,
-   "linhas": 182957
+   "arquivos": 1216,
+   "linhas": 185511
   },
   "src/constants": {
    "arquivos": 3,
@@ -851,16 +851,16 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 356,
-   "linhas": 54215
+   "arquivos": 358,
+   "linhas": 54628
   },
   "src/integrations": {
    "arquivos": 2,
    "linhas": 14433
   },
   "src/lib": {
-   "arquivos": 211,
-   "linhas": 27573
+   "arquivos": 212,
+   "linhas": 27679
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -891,12 +891,12 @@
    "linhas": 394
   },
   "src/types": {
-   "arquivos": 24,
-   "linhas": 3797
+   "arquivos": 26,
+   "linhas": 3961
   },
   "src/utils": {
-   "arquivos": 36,
-   "linhas": 5154
+   "arquivos": 37,
+   "linhas": 5251
   },
   "supabase/functions": {
    "arquivos": 287,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 273,
-   "linhas": 40549
+   "arquivos": 274,
+   "linhas": 40605
   },
   "tests/constants": {
    "arquivos": 1,
@@ -987,12 +987,12 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 220,
-   "linhas": 23838
+   "arquivos": 221,
+   "linhas": 24071
   },
   "tests/integration": {
-   "arquivos": 3,
-   "linhas": 601
+   "arquivos": 4,
+   "linhas": 908
   },
   "tests/layout": {
    "arquivos": 1,
@@ -1528,11 +1528,13 @@
   ],
   "componentes_orfaos": [
    "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+   "src/components/admin/personalization/GroupInheritance.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/auth/PasskeyLogin.tsx",
    "src/components/auth/QuickTestLogin.tsx",
    "src/components/cart/MiniCart.tsx",
    "src/components/common/GlassElements.tsx",
+   "src/components/common/ImageWithFallback.tsx",
    "src/components/common/StatusTimeline.tsx",
    "src/components/dashboard/DraggableDashboard.tsx",
    "src/components/effects/SkeletonTransition.tsx",
@@ -1541,12 +1543,21 @@
    "src/components/inventory/StockBadge.tsx",
    "src/components/inventory/StockCategoryTreeSelect.tsx",
    "src/components/layout/PanelComponents.tsx",
+   "src/components/mockup/GenerateButton.tsx",
    "src/components/navigation/Breadcrumbs.tsx",
    "src/components/navigation/DynamicBreadcrumbs.tsx",
    "src/components/navigation/FlowProgressBar.tsx",
    "src/components/novelties/NoveltiesSection.tsx",
+   "src/components/orders/OrderPilotWorkflow.tsx",
    "src/components/personalization/TechniqueSelector.tsx",
+   "src/components/products/customization/LocationCard.tsx",
+   "src/components/products/EnhancedProductCard.tsx",
+   "src/components/products/KitVisualComposition.tsx",
+   "src/components/products/ProductIntelligence.tsx",
+   "src/components/products/ProductVariations.tsx",
+   "src/components/products/RecentlyViewedBar.tsx",
    "src/components/products/RelatedProducts.tsx",
+   "src/components/products/ZoomableGallery.tsx",
    "src/components/quotes/ClientPicker.tsx",
    "src/components/quotes/ItemsListEditor.tsx",
    "src/components/quotes/QuoteCard.tsx",
@@ -1559,12 +1570,16 @@
    "src/components/search/SmartSuggestions.tsx",
    "src/components/search/voice/VoiceOverlaySections.tsx",
    "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+   "src/components/simulation/SimulationPriceSourceBadge.tsx",
+   "src/components/simulator/MockupPreview.tsx",
    "src/components/simulator/NicheRecommendationBadge.tsx",
    "src/components/ui/DataCard.tsx",
    "src/components/ui/FocusTrap.tsx",
    "src/components/ui/LoadingButton.tsx",
    "src/components/ui/LoadingOverlay.tsx",
-   "src/components/ui/Sparkline.tsx"
+   "src/components/ui/LoadingState.tsx",
+   "src/components/ui/Sparkline.tsx",
+   "src/components/ui/StatusBadge.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "BreadcrumbItem",
@@ -1579,6 +1594,7 @@
    "HighlightMatch",
    "HoverCard",
    "LoadTemplateDialog",
+   "LoadingButton",
    "LoadingOverlay",
    "MiniStatCard",
    "MobileSummarySheet",

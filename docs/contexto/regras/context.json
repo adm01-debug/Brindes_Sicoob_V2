@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "326e2b0f2ea23c9096d760c582e40c0980f30392",
+  "sha": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 10:01 UTC",
-  "files_total": 6298,
-  "code_files": 4728,
-  "code_lines": 689992
+  "generated_at": "2026-12-29 10:15 UTC",
+  "files_total": 6329,
+  "code_files": 4759,
+  "code_lines": 693922
  },
  "version": "1.3.2",
- "facts_hash": "b86b78b4f8675128",
+ "facts_hash": "0a3c31972dd49f1b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1897,
-   ".tsx": 1711,
+   ".ts": 1907,
+   ".tsx": 1732,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -73462,7 +73462,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1468,
+  "components_count": 1491,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73547,6 +73547,10 @@
    {
     "name": "usePersonalizationManager",
     "file": "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+   },
+   {
+    "name": "usePersonalizationData",
+    "file": "src/components/admin/personalization/usePersonalizationData.ts"
    },
    {
     "name": "useProductGroups",
@@ -73711,6 +73715,10 @@
    {
     "name": "useStockChartData",
     "file": "src/components/products/useStockChartData.ts"
+   },
+   {
+    "name": "useGalleryZoom",
+    "file": "src/components/products/zoomable-gallery/useGalleryZoom.ts"
    },
    {
     "name": "useCanRespondDiscountApproval",
@@ -76666,8 +76674,8 @@
   },
   {
    "module": "src/components",
-   "files": 1194,
-   "lines": 182957,
+   "files": 1216,
+   "lines": 185511,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77020,8 +77028,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 356,
-   "lines": 54215,
+   "files": 358,
+   "lines": 54628,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77322,8 +77330,8 @@
   },
   {
    "module": "src/lib",
-   "files": 211,
-   "lines": 27573,
+   "files": 212,
+   "lines": 27679,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -77357,6 +77365,7 @@
     "edge-function-error.ts: ErroDeFuncaoInterpretado, interpretarErroDeFuncao",
     "error-kind-inference.ts: inferErrorKind",
     "error-reporter.ts: isTransientEdgeRuntimeError, reportError, installGlobalErrorHandlers",
+    "export-collection-pdf.ts: exportCollectionPDF",
     "external-db-prewarm.ts: prewarmExternalDb, resetPrewarmSession",
     "external-rpc.ts: invokeExternalRpc",
     "feature-flags.ts: FeatureFlag, isFeatureEnabled, setFeatureFlag, getAllFlags, getFlagRegistry, isUserInCanary",
@@ -77373,8 +77382,7 @@
     "loginLockout.ts: ServerLoginLockout, checkServerLoginLockout",
     "masked-suffix.ts: normalizeMaskedSuffix, formatMaskedSuffix, MaskedSuffixStatus, MaskedSuffixDiagnosis, diagnoseMaskedSuffix, resolveDisplaySuffix",
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
-    "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
-    "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM"
+    "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -77436,6 +77444,7 @@
     "src/lib/edge-function-error.ts",
     "src/lib/error-kind-inference.ts",
     "src/lib/error-reporter.ts",
+    "src/lib/export-collection-pdf.ts",
     "src/lib/external-db-prewarm.ts",
     "src/lib/external-rpc.ts",
     "src/lib/feature-flags.ts",
@@ -77492,8 +77501,7 @@
     "src/lib/theme-presets.ts",
     "src/lib/trending-score.ts",
     "src/lib/trends-export.ts",
-    "src/lib/usage-telemetry.ts",
-    "src/lib/utils.ts"
+    "src/lib/usage-telemetry.ts"
    ]
   },
   {
@@ -78001,8 +78009,8 @@
   },
   {
    "module": "src/types",
-   "files": 26,
-   "lines": 3880,
+   "files": 28,
+   "lines": 4044,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -78012,8 +78020,10 @@
     "gravacao-database.ts: TecnicaGravacao, TecnicaGravacaoVariante, FornecedorGravacao, TecnicaFaixaArea, TecnicaFaixaPontos, HotStampingFitaOpcao",
     "gravacao.ts: TecnicaGravacao, TecnicaSimples, AreaShape, ProductPrintArea, PrintAreaWithTechniques, GroupedPrintArea",
     "mockup-approval.ts: MockupApprovalData, PantoneColorEntry",
+    "mockup.ts: MockupDraft, PersonalizationArea, LogoData, GeneratedMockup",
     "orders.ts: OrderStatus, OrderRow, OrderItem, OrderLogistics, OrderInvoice, OrderComment",
     "product-catalog.ts: ProductColor, ProductVariation, Product, ProductVideo, KitComponent, ProductFilters",
+    "product.ts: Product, ProductColor, ProductVariation, KitItem, ProductMetadata, ProductFilters",
     "quote-builder.ts: Product, RawProductColor, DiscountType, DeliveryMode, QuoteBuilderState",
     "quote.ts: QuoteStatus, ClientResponse, Quote, QuoteItem, QuoteWithItems, QuoteInput",
     "ramo-atividade.ts: RamoAtividade, RamoAtividadeFilho, ProdutoRamoAtividade, RamoAtividadeInput, RamoAtividadeFilhoInput, RamoAtividadeFilters",
@@ -78052,8 +78062,10 @@
     "src/types/gravacao.ts",
     "src/types/index.ts",
     "src/types/mockup-approval.ts",
+    "src/types/mockup.ts",
     "src/types/orders.ts",
     "src/types/product-catalog.ts",
+    "src/types/product.ts",
     "src/types/quote-builder.ts",
     "src/types/quote.ts",
     "src/types/ramo-atividade.ts",
@@ -78073,8 +78085,8 @@
   },
   {
    "module": "src/utils",
-   "files": 36,
-   "lines": 5154,
+   "files": 37,
+   "lines": 5251,
    "tables": [
     "orders",
     "quote_items",
@@ -78112,6 +78124,7 @@
     "quote-data-mapper.ts: mapQuoteToProposalData",
     "quoteExportUtils.ts: exportQuotesAsZip",
     "quotePdfUtils.ts: generateQuotePDF",
+    "resilience.ts: CircuitBreaker, bitrixCircuitBreaker, erpCircuitBreaker, aiCircuitBreaker, databaseCircuitBreaker",
     "templateExport.ts: ExportedTemplate, exportTemplatesToJson, exportSingleTemplate, validateImportedTemplates, readTemplateFile",
     "undoToast.tsx: showUndoToast, showSuccessToast, showErrorToast, showWarningToast, showInfoToast, createUndoableAction",
     "viacep.ts: ViaCepResult, fetchAddressByCep",
@@ -78178,6 +78191,7 @@
     "src/utils/quote-data-mapper.ts",
     "src/utils/quoteExportUtils.ts",
     "src/utils/quotePdfUtils.ts",
+    "src/utils/resilience.ts",
     "src/utils/templateExport.ts",
     "src/utils/undoToast.tsx",
     "src/utils/viacep.ts",
@@ -78592,8 +78606,8 @@
   },
   {
    "module": "tests",
-   "files": 1099,
-   "lines": 131545,
+   "files": 1102,
+   "lines": 132141,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80435,28 +80449,34 @@
    "product_components": {
     "select": [
      "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts",
      "src/components/products/ProductPersonalizationRules.tsx",
      "src/components/search/useGlobalSearch.ts",
      "src/hooks/useProdutoPersonalizacao.ts"
     ],
     "insert": [
-     "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+     "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts"
     ],
     "update": [
-     "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+     "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts"
     ],
     "delete": [
-     "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+     "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts"
     ]
    },
    "product_group_members": {
     "select": [
      "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts",
      "src/components/admin/product-groups/useProductGroups.ts",
      "src/components/products/ProductPersonalizationRules.tsx"
     ],
     "update": [
-     "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+     "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts"
     ],
     "insert": [
      "src/components/admin/product-groups/useProductGroups.ts"
@@ -80469,6 +80489,7 @@
     "select": [
      "src/components/admin/hooks/useGroupPersonalization.ts",
      "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+     "src/components/admin/personalization/usePersonalizationData.ts",
      "src/components/admin/product-groups/useProductGroups.ts"
     ],
     "insert": [
@@ -84633,7 +84654,8 @@
     "src/services/sicoob/cooperativaBudgetService.ts"
    ],
    "copy_group_personalization_to_product": [
-    "src/components/admin/personalization-manager/usePersonalizationManager.ts"
+    "src/components/admin/personalization-manager/usePersonalizationManager.ts",
+    "src/components/admin/personalization/GroupInheritance.tsx"
    ],
    "create_organization_with_owner": [
     "src/contexts/OrganizationContext.tsx"
@@ -90031,6 +90053,50 @@
     "msg": "Técnica externa indisponível"
    },
    {
+    "file": "src/components/admin/personalization/GroupInheritance.tsx",
+    "msg": "Erro ao copiar regras do grupo"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao adicionar componente"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao adicionar localização"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao associar técnica"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao atualizar componente"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao atualizar localização"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao atualizar modo"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao atualizar técnica"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao remover componente"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao remover localização"
+   },
+   {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "msg": "Erro ao remover técnica"
+   },
+   {
     "file": "src/components/admin/personalization-manager/ProductPersonalizationManager.tsx",
     "msg": " className="
    },
@@ -93955,6 +94021,10 @@
     "msg": "Erro ao buscar dados do orçamento"
    },
    {
+    "file": "src/utils/resilience.ts",
+    "msg": "[Sicoob Resilience] O circuito para ${this.options.serviceName} está aberto. Tente novamente em instantes."
+   },
+   {
     "file": "src/utils/sicoob/orderDossierExport.ts",
     "msg": "Dossiê gerado incompleto"
    },
@@ -95979,6 +96049,14 @@
     "text": "* Business logic hook for StockHistoryChart."
    },
    {
+    "file": "src/components/products/customization/ConfigurationPanel.tsx",
+    "text": "Calcula preço somente quando todos os campos obrigatórios estão preenchidos."
+   },
+   {
+    "file": "src/components/products/customization/TechniqueOption.tsx",
+    "text": "* Mostra APENAS o nome do grupo (Laser, UV Digital, Serigrafia)."
+   },
+   {
     "file": "src/components/quote/MarginInsightBadge.tsx",
     "text": "* Margem (ou desconto) aparente do orçamento atual em %. */"
    },
@@ -96789,6 +96867,10 @@
    {
     "file": "src/hooks/sicoob/useBoardCeiling.ts",
     "text": "`null` quando a cooperativa não configura teto: a regra fica desligada."
+   },
+   {
+    "file": "src/hooks/simulation/simulationPriceFetcher.ts",
+    "text": "* Fallback heurístico (legado): usado APENAS quando o RPC oficial falha"
    },
    {
     "file": "src/hooks/tecnicas/useTecnicasList.ts",
@@ -112326,6 +112408,16 @@
     "value": "\"text-primary\""
    },
    {
+    "file": "src/components/ui/StatusBadge.tsx",
+    "name": "INFO_STATUS",
+    "value": "\"bg-info/10 text-info border border-info/20\""
+   },
+   {
+    "file": "src/components/ui/StatusBadge.tsx",
+    "name": "SUCCESS_STATUS",
+    "value": "\"bg-success/10 text-success border border-success/20\""
+   },
+   {
     "file": "src/components/ui/sidebar.tsx",
     "name": "SIDEBAR_COOKIE_MAX_AGE",
     "value": "60"
@@ -117620,6 +117712,36 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/orders/OrderPilotWorkflow.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/orders/OrderPilotWorkflow.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/orders/OrderPilotWorkflow.tsx",
+    "field": "status",
+    "value": "revision",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/orders/OrderPilotWorkflow.tsx",
+    "field": "status",
+    "value": "rejected",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/orders/OrderPilotWorkflow.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/orders/OrderStatsBar.tsx",
     "field": "status",
     "value": "rascunho",
@@ -119412,6 +119534,24 @@
     "field": "type",
     "value": "spring",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/ui/StatusBadge.tsx",
+    "field": "status",
+    "value": "draft",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/ui/StatusBadge.tsx",
+    "field": "status",
+    "value": "loading",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ui/StatusBadge.tsx",
+    "field": "status",
+    "value": "processing",
+    "kind": "compara"
    },
    {
     "file": "src/components/ui/sidebar.tsx",
@@ -125096,6 +125236,24 @@
     "kind": "escreve"
    },
    {
+    "file": "src/utils/resilience.ts",
+    "field": "state",
+    "value": "OPEN",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/resilience.ts",
+    "field": "state",
+    "value": "OPEN",
+    "kind": "compara"
+   },
+   {
+    "file": "src/utils/resilience.ts",
+    "field": "state",
+    "value": "HALF_OPEN",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/ai-usage.ts",
     "field": "status",
     "value": "error",
@@ -129064,6 +129222,12 @@
     "body": "const extension = `.${file.name.split(\".\").pop()?.toLowerCase() ?? \"\"}`; if (!ACCEPTED_EXTENSIONS.includes(extension)) { toast.error(`${file.name}: formato não suportado (${ACCEPTED_EXTENSIONS.join(\", \")})`); return null; } if (file.size > MAX_SIZE_MB * 1024 * 1024) { toast.error(`${file.name}: excede ${MAX_SIZE_MB}MB`); return null; } return extension;"
    },
    {
+    "file": "src/components/mockup/GenerateButton.tsx",
+    "name": "GenerateButton",
+    "params": "{ onClick, isGenerating, disabled = false, hasAllRequirements = true, label = \"Gerar Mockup com IA\", className, }: Gener",
+    "body": "const isReady = hasAllRequirements && !disabled && !isGenerating; return ( <motion.div whileHover={readyMotion(isReady, 1.02)} whileTap={readyMotion(isReady, 0.98)} className={cn(\"relative\", className)} > {isReady && <ReadyPulse />} <Button type=\"button\" size=\"lg\" onClick={onClick} disabled={disabled || isGenerating} className={cn( \"relative w-full font-semibold\", isReady && \"bg-gradient-to-r from-primary to-primary/80 shadow-lg\" )} > <ButtonContent isGenerating={isGenerating} label={label} /> < …"
+   },
+   {
     "file": "src/components/mockup/KeyboardShortcuts.tsx",
     "name": "runGenerateShortcut",
     "params": "event: KeyboardEvent, props: KeyboardShortcutsProps",
@@ -129404,6 +129568,12 @@
     "name": "sizeTotal",
     "params": "size: string, colors: VariantColor[], matrix: VariantMatrix",
     "body": "return colors.reduce((total, color) => total + Math.max(0, matrix.get(color.name)?.get(size)?.stock ?? 0), 0);"
+   },
+   {
+    "file": "src/components/products/customization/ConfigurationPanel.tsx",
+    "name": "canCalculatePrice",
+    "params": "area: PrintAreaV2, quantity: number, dimensions: ReturnType<typeof useDimensionConfiguration>",
+    "body": "if (quantity <= 0 || dimensions.usesDimensions === null) return false; if (!dimensions.usesDimensions) return true; return dimensions.widthNumber > 0 && dimensions.heightNumber > 0 && dimensions.widthNumber <= area.max_width && dimensions.heightNumber <= area.max_height;"
    },
    {
     "file": "src/components/products/customization/ConfigurationPanelV6.tsx",
@@ -130484,6 +130654,12 @@
     "name": "invalidateIncidentViews",
     "params": "queryClient: ReturnType<typeof useQueryClient>, orderId?: string",
     "body": "queryClient.invalidateQueries({ queryKey: orderIncidentsKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: orderItemOutcomesKeys.byOrder(orderId) }); queryClient.invalidateQueries({ queryKey: ['sicoob_order_history', orderId] });"
+   },
+   {
+    "file": "src/hooks/simulation/simulationClipboard.ts",
+    "name": "formatCurrency",
+    "params": "value: number",
+    "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
    },
    {
     "file": "src/hooks/simulator/useWizardPricing.ts",
@@ -132600,6 +132776,10 @@
     "line": "const SNOOZE_MS = 60 * 60 * 1000; // 1h"
    },
    {
+    "file": "src/components/admin/personalization/usePersonalizationData.ts",
+    "line": "staleTime: 10 * 60 * 1000,"
+   },
+   {
     "file": "src/components/admin/personalization-manager/usePersonalizationManager.ts",
     "line": "staleTime: 10 * 60 * 1000,"
    },
@@ -133442,6 +133622,10 @@
    {
     "file": "src/hooks/sicoob/useCooperativeIdentity.ts",
     "line": "staleTime: 30 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/simulation/simulationClipboard.ts",
+    "line": "setTimeout(() => setCopiedId(null), 2000);"
    },
    {
     "file": "src/hooks/simulator/useSimulatorWizard.ts",
@@ -142358,6 +142542,26 @@
    {
     "file": "tests/components/SimilarKitsWidget.test.tsx",
     "name": "fica oculto quando o kit ainda nao tem SKU"
+   },
+   {
+    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
+    "name": "SimulationPriceSourceBadge"
+   },
+   {
+    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
+    "name": "renders official pill (rpc) with time"
+   },
+   {
+    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
+    "name": "renders amber fallback block with reason and CTA"
+   },
+   {
+    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
+    "name": "renders nothing for unavailable"
+   },
+   {
+    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
+    "name": "renders nothing for rpc without calculatedAt unless alwaysShowOfficial"
    },
    {
     "file": "tests/components/SingleVariantPicker.test.tsx",
@@ -158024,6 +158228,34 @@
     "name": "envia o comentário com o autor autenticado e invalida o cache"
    },
    {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "fetchAllOptions"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "returns empty when no productId"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "happy path → SimulationOption with priceSource=rpc"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "marks technique as unavailable when no print area matches"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "falls back to legacy heuristic when RPC throws (graceful degradation)"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "runs multiple techniques in parallel"
+   },
+   {
+    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+    "name": "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
+   },
+   {
     "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
     "name": "recálculo ao mudar a tiragem"
    },
@@ -158246,6 +158478,18 @@
    {
     "file": "tests/integration/sicoob-security.test.ts",
     "name": "prevents cross-role invoice uploads"
+   },
+   {
+    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
+    "name": "Paridade simulador ↔ wizard (fn_get_customization_price)"
+   },
+   {
+    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
+    "name": "bate preço: ${scenario.label}"
+   },
+   {
+    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
+    "name": "paridade preserva-se também com payload em formato EN (forward-compat)"
    },
    {
     "file": "tests/integration/tecnicas-pricing-flow.test.tsx",
@@ -197778,6 +198022,7 @@
       "compara:src/components/dashboard/QuickActionsPanel.tsx",
       "compara:src/components/orders/BatchExportDialog.tsx",
       "compara:src/components/orders/MultiLevelTracker.tsx",
+      "compara:src/components/orders/OrderPilotWorkflow.tsx",
       "compara:src/components/orders/PilotApprovalPanel.tsx",
       "compara:src/components/quotes/QuoteListCellRenderer.tsx",
       "compara:src/components/quotes/QuoteMetricsDashboard.tsx",
@@ -197796,6 +198041,7 @@
       "compara:src/services/sicoob/orderDossierService.ts",
       "compara:supabase/functions/send-transactional-email/resolve.ts",
       "escreve:src/components/orders/MultiLevelTracker.tsx",
+      "escreve:src/components/orders/OrderPilotWorkflow.tsx",
       "escreve:src/components/orders/OrderTrackingTimeline.tsx",
       "escreve:src/components/orders/PilotApprovalPanel.tsx",
       "escreve:src/hooks/infrastructure/useExportJobs.ts",
@@ -197854,6 +198100,7 @@
       "compara:src/pages/quotes/QuoteApprovalHistoryPage.tsx",
       "compara:src/pages/sicoob/PAWalletPage.tsx",
       "compara:supabase/functions/expert-chat/index.ts",
+      "escreve:src/components/orders/OrderPilotWorkflow.tsx",
       "escreve:src/components/orders/PilotApprovalPanel.tsx",
       "escreve:src/components/quotes/QuoteItemArtVersionsPanel.tsx",
       "escreve:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
@@ -197887,6 +198134,7 @@
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
       "compara:src/services/sicoob/orderDossierService.ts",
       "compara:src/services/sicoob/orderService.ts",
+      "escreve:src/components/orders/OrderPilotWorkflow.tsx",
       "escreve:src/hooks/usePasswordResetRequests.ts"
      ],
      "number": [
@@ -198298,6 +198546,7 @@
       "compara:src/types/sicoob/orders.ts",
       "escreve:src/components/magic-up/MagicUpCampaignPanel.tsx",
       "escreve:src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+      "escreve:src/components/ui/StatusBadge.tsx",
       "escreve:src/components/workflows/WorkflowCanvas.tsx",
       "escreve:src/hooks/quotes/quoteTypes.ts",
       "escreve:src/hooks/useKitTemplates.ts",
@@ -198399,6 +198648,7 @@
      ],
      "processing": [
       "compara:src/components/orders/BatchExportDialog.tsx",
+      "compara:src/components/ui/StatusBadge.tsx",
       "filtra:supabase/functions/process-batch-export/index.ts"
      ],
      "consolidated": [
@@ -198419,13 +198669,14 @@
       "escreve:src/pages/GestorApprovalsPage.tsx",
       "filtra:src/hooks/useClientsPortfolioKpis.ts"
      ],
+     "revision": [
+      "compara:src/components/orders/PilotApprovalPanel.tsx",
+      "compara:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx",
+      "escreve:src/components/orders/OrderPilotWorkflow.tsx"
+     ],
      "rascunho": [
       "compara:src/components/orders/OrderStatsBar.tsx",
       "escreve:src/pages/sicoob/admin/CampaignsPage.tsx"
-     ],
-     "revision": [
-      "compara:src/components/orders/PilotApprovalPanel.tsx",
-      "compara:src/components/sicoob/orders/OrderPilotApprovalsTab.tsx"
      ],
      "fresh": [
       "compara:src/components/products/PriceFreshnessBadge.tsx"
@@ -198534,6 +198785,12 @@
       "compara:src/hooks/useCloudStatus.ts",
       "compara:src/lib/external-db/invoke.ts"
      ],
+     "loading": [
+      "compara:src/components/ui/StatusBadge.tsx",
+      "compara:src/pages/PublicDossierPage.tsx",
+      "escreve:src/pages/PublicDossierPage.tsx",
+      "escreve:src/pages/SystemStatusPage.tsx"
+     ],
      "partial": [
       "compara:src/components/workflows/WorkflowCanvas.tsx"
      ],
@@ -198581,11 +198838,6 @@
      ],
      "archived": [
       "compara:src/pages/KitLibraryPage.tsx"
-     ],
-     "loading": [
-      "compara:src/pages/PublicDossierPage.tsx",
-      "escreve:src/pages/PublicDossierPage.tsx",
-      "escreve:src/pages/SystemStatusPage.tsx"
      ],
      "invalid": [
       "compara:src/pages/PublicDossierPage.tsx",
@@ -198791,12 +199043,15 @@
       "compara:src/components/admin/telemetry/BreakerStatusCard.tsx",
       "compara:src/lib/circuit-breaker.ts",
       "compara:src/lib/security/circuit-breaker.ts",
-      "compara:supabase/functions/_shared/circuit-breaker.ts"
+      "compara:src/utils/resilience.ts",
+      "compara:supabase/functions/_shared/circuit-breaker.ts",
+      "escreve:src/utils/resilience.ts"
      ],
      "HALF_OPEN": [
       "compara:src/components/admin/telemetry/BreakerStatusCard.tsx",
       "compara:src/lib/circuit-breaker.ts",
       "compara:src/lib/security/circuit-breaker.ts",
+      "compara:src/utils/resilience.ts",
       "compara:supabase/functions/_shared/circuit-breaker.ts"
      ],
      "exact": [
@@ -230390,6 +230645,102 @@
    ],
    "doc": "PromptEditor — Formulário de edição de prompt individual"
   },
+  "src/components/admin/personalization/GroupInheritance.tsx": {
+   "path": "src/components/admin/personalization/GroupInheritance.tsx",
+   "lines": 38,
+   "exports": [
+    "function GroupInheritance"
+   ],
+   "rpc": [
+    "copy_group_personalization_to_product"
+   ],
+   "errors": [
+    "Erro ao copiar regras do grupo"
+   ]
+  },
+  "src/components/admin/personalization/usePersonalizationData.ts": {
+   "path": "src/components/admin/personalization/usePersonalizationData.ts",
+   "lines": 318,
+   "exports": [
+    "interface Product",
+    "interface ProductGroup",
+    "interface ProductGroupMember",
+    "interface Component",
+    "interface Location",
+    "interface Technique",
+    "interface LocationTechnique",
+    "function usePersonalizationData"
+   ],
+   "tables": [
+    {
+     "table": "product_groups",
+     "op": "select"
+    },
+    {
+     "table": "product_group_members",
+     "op": "select"
+    },
+    {
+     "table": "product_group_members",
+     "op": "select"
+    },
+    {
+     "table": "product_components",
+     "op": "select"
+    },
+    {
+     "table": "product_group_members",
+     "op": "update"
+    },
+    {
+     "table": "product_components",
+     "op": "insert"
+    },
+    {
+     "table": "product_components",
+     "op": "update"
+    },
+    {
+     "table": "product_components",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "product_groups": [
+     "group_code",
+     "group_name",
+     "id",
+     "is_active"
+    ],
+    "product_group_members": [
+     "id",
+     "product_group_id",
+     "product_id"
+    ],
+    "product_components": [
+     "id",
+     "product_id"
+    ]
+   },
+   "errors": [
+    "Erro ao adicionar componente",
+    "Erro ao adicionar localização",
+    "Erro ao associar técnica",
+    "Erro ao atualizar componente",
+    "Erro ao atualizar localização",
+    "Erro ao atualizar modo",
+    "Erro ao atualizar técnica",
+    "Erro ao remover componente",
+    "Erro ao remover localização",
+    "Erro ao remover técnica"
+   ],
+   "hooks": [
+    "usePersonalizationData"
+   ],
+   "temporal": [
+    "staleTime: 10 * 60 * 1000,"
+   ]
+  },
   "src/components/admin/personalization-manager/ComponentAccordionItem.tsx": {
    "path": "src/components/admin/personalization-manager/ComponentAccordionItem.tsx",
    "lines": 200,
@@ -235914,6 +236265,14 @@
     "const GlobalMotionOverlay"
    ]
   },
+  "src/components/common/ImageWithFallback.tsx": {
+   "path": "src/components/common/ImageWithFallback.tsx",
+   "lines": 120,
+   "exports": [
+    "const ImageWithFallback"
+   ],
+   "doc": "ImageWithFallback — Componente de imagem reutilizável com: - Variantes CDN (card, thumbnail, large, etc.) - srcSet para responsive images - Fallback para url_original em caso de erro de rede - Lazy loading nativo - Propagação de alt_text e title_text"
+  },
   "src/components/common/IntelligenceBadges.tsx": {
    "path": "src/components/common/IntelligenceBadges.tsx",
    "lines": 191,
@@ -240116,6 +240475,21 @@
     "invoke("
    ]
   },
+  "src/components/mockup/GenerateButton.tsx": {
+   "path": "src/components/mockup/GenerateButton.tsx",
+   "lines": 84,
+   "exports": [
+    "function GenerateButton"
+   ],
+   "doc": "GenerateButton — CTA dedicado para disparar a geração de mockup com IA. Apresenta estados de loading, disabled e pulse de destaque quando pronto.",
+   "calc_fns": [
+    {
+     "name": "GenerateButton",
+     "params": "{ onClick, isGenerating, disabled = false, hasAllRequirements = true, label = \"Gerar Mockup com IA\", className, }: Gener",
+     "body": "const isReady = hasAllRequirements && !disabled && !isGenerating; return ( <motion.div whileHover={readyMotion(isReady, 1.02)} whileTap={readyMotion(isReady, 0.98)} className={cn(\"relative\", className)} > {isReady && <ReadyPulse />} <Button type=\"button\" size=\"lg\" onClick={onClick} disabled={disabled || isGenerating} className={cn( \"relative w-full font-semibold\", isReady && \"bg-gradient-to-r from-primary to-primary/80 shadow-lg\" )} > <ButtonContent isGenerating={isGenerating} label={label} /> < …"
+    }
+   ]
+  },
   "src/components/mockup/GeneratingOverlay.tsx": {
    "path": "src/components/mockup/GeneratingOverlay.tsx",
    "lines": 152,
@@ -241284,6 +241658,40 @@
     "function OrderLogisticsTracking"
    ]
   },
+  "src/components/orders/OrderPilotWorkflow.tsx": {
+   "path": "src/components/orders/OrderPilotWorkflow.tsx",
+   "lines": 127,
+   "exports": [
+    "function OrderPilotWorkflow"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "revision",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/orders/OrderSellerActions.tsx": {
    "path": "src/components/orders/OrderSellerActions.tsx",
    "lines": 70,
@@ -242399,6 +242807,14 @@
     }
    ]
   },
+  "src/components/products/EnhancedProductCard.tsx": {
+   "path": "src/components/products/EnhancedProductCard.tsx",
+   "lines": 164,
+   "exports": [
+    "function EnhancedProductCard"
+   ],
+   "doc": "EnhancedProductCard - Card de produto melhorado com hover preview e ações rápidas Inclui preview expandido, quick-add e badges de urgência"
+  },
   "src/components/products/FrequentlyBoughtTogetherCard.tsx": {
    "path": "src/components/products/FrequentlyBoughtTogetherCard.tsx",
    "lines": 62,
@@ -242464,6 +242880,15 @@
      "body": "return { totalPieces: items.reduce((sum, item) => sum + item.quantity, 0), totalWeight: items.reduce((sum, item) => sum + (item.weightG ?? 0) * item.quantity, 0), packagingCount: items.filter((item) => item.isPackaging).length, productCount: items.filter((item) => !item.isPackaging).length, personalizableCount: items.filter((item) => item.allowsPersonalization).length, };"
     }
    ]
+  },
+  "src/components/products/KitVisualComposition.tsx": {
+   "path": "src/components/products/KitVisualComposition.tsx",
+   "lines": 48,
+   "exports": [
+    "interface KitItem",
+    "function KitVisualComposition"
+   ],
+   "doc": "KitVisualComposition — visualização em grade dos itens de um kit, com imagens e legendas."
   },
   "src/components/products/LayoutPopover.tsx": {
    "path": "src/components/products/LayoutPopover.tsx",
@@ -242781,6 +243206,16 @@
     "/filtros?supplier="
    ]
   },
+  "src/components/products/ProductIntelligence.tsx": {
+   "path": "src/components/products/ProductIntelligence.tsx",
+   "lines": 121,
+   "exports": [
+    "function ProductIntelligence"
+   ],
+   "navigates": [
+    "/produto/"
+   ]
+  },
   "src/components/products/ProductList.tsx": {
    "path": "src/components/products/ProductList.tsx",
    "lines": 209,
@@ -242975,6 +243410,15 @@
     }
    ]
   },
+  "src/components/products/ProductVariations.tsx": {
+   "path": "src/components/products/ProductVariations.tsx",
+   "lines": 49,
+   "exports": [
+    "interface ProductVariation",
+    "function ProductVariations"
+   ],
+   "doc": "ProductVariations — exibe variantes (cores/tamanhos) do produto em formato de chip selecionável."
+  },
   "src/components/products/QuickAddToQuote.tsx": {
    "path": "src/components/products/QuickAddToQuote.tsx",
    "lines": 86,
@@ -242983,6 +243427,17 @@
    ],
    "temporal": [
     "setTimeout(() => { setIsAdded(false); setIsOpen(false); setQuantity(minQuantity); setSelectedVariant(undefined); }, 1200);"
+   ]
+  },
+  "src/components/products/RecentlyViewedBar.tsx": {
+   "path": "src/components/products/RecentlyViewedBar.tsx",
+   "lines": 80,
+   "exports": [
+    "function RecentlyViewedBar"
+   ],
+   "navigates": [
+    "/favoritos",
+    "/produto/"
    ]
   },
   "src/components/products/RecentlyViewedPopover.tsx": {
@@ -243194,6 +243649,14 @@
     "function VirtualizedProductGrid"
    ]
   },
+  "src/components/products/ZoomableGallery.tsx": {
+   "path": "src/components/products/ZoomableGallery.tsx",
+   "lines": 84,
+   "exports": [
+    "function ZoomableGallery"
+   ],
+   "doc": "ZoomableGallery — Refactored orchestrator Hook + sub-components extracted."
+  },
   "src/components/products/index.ts": {
    "path": "src/components/products/index.ts",
    "lines": 35,
@@ -243241,6 +243704,24 @@
     "ProductGrid handles empty search results with grace"
    ]
   },
+  "src/components/products/customization/ConfigurationPanel.tsx": {
+   "path": "src/components/products/customization/ConfigurationPanel.tsx",
+   "lines": 152,
+   "exports": [
+    "function ConfigurationPanel"
+   ],
+   "rule_comments": [
+    "Calcula preço somente quando todos os campos obrigatórios estão preenchidos."
+   ],
+   "doc": "ConfigurationPanel — Etapa 4: Configurar tamanho, cores e calcular preço Verifica se a tabela de preço usa faixas dimensionais (Laser). Se sim, mostra inputs de largura/altura. Se cobra_por_cor, mostra seletor de cores. Calcula preço somente quando todos os campos obrigatórios estão preenchidos.",
+   "calc_fns": [
+    {
+     "name": "canCalculatePrice",
+     "params": "area: PrintAreaV2, quantity: number, dimensions: ReturnType<typeof useDimensionConfiguration>",
+     "body": "if (quantity <= 0 || dimensions.usesDimensions === null) return false; if (!dimensions.usesDimensions) return true; return dimensions.widthNumber > 0 && dimensions.heightNumber > 0 && dimensions.widthNumber <= area.max_width && dimensions.heightNumber <= area.max_height;"
+    }
+   ]
+  },
   "src/components/products/customization/ConfigurationPanelV6.tsx": {
    "path": "src/components/products/customization/ConfigurationPanelV6.tsx",
    "lines": 172,
@@ -243276,6 +243757,15 @@
     }
    ]
   },
+  "src/components/products/customization/LocationCard.tsx": {
+   "path": "src/components/products/customization/LocationCard.tsx",
+   "lines": 164,
+   "exports": [
+    "interface LocationGroupData",
+    "function LocationCard"
+   ],
+   "doc": "LocationCard — Card colapsável por local físico do produto FLUXO DE SELEÇÃO EM 4 ETAPAS: 1. Área (este card = local físico) 2. Técnica (grupo: Laser, UV Digital, Serigrafia…) — só nome 3. Variação (tabela de preço: Plana, Cilíndrica…) — auto-skip se 1 só 4. Configurar (tamanho + cores + quantidade) …"
+  },
   "src/components/products/customization/LocationPanel.tsx": {
    "path": "src/components/products/customization/LocationPanel.tsx",
    "lines": 65,
@@ -243291,6 +243781,26 @@
     "function TechniqueCard"
    ],
    "doc": "TechniqueCard — Card de técnica de gravação Mostra nome, grupo, dimensões efetivas, setup e info de cores. Baseado no briefing v6 (12/02/2026)."
+  },
+  "src/components/products/customization/TechniqueOption.tsx": {
+   "path": "src/components/products/customization/TechniqueOption.tsx",
+   "lines": 48,
+   "exports": [
+    "interface TechniqueOptionProps",
+    "function TechniqueOption"
+   ],
+   "rule_comments": [
+    "* Mostra APENAS o nome do grupo (Laser, UV Digital, Serigrafia)."
+   ],
+   "doc": "TechniqueOption — Etapa 2: Opção de grupo de técnica Mostra APENAS o nome do grupo (Laser, UV Digital, Serigrafia). Sem preço, sem variação, sem dimensão."
+  },
+  "src/components/products/customization/VariationSelector.tsx": {
+   "path": "src/components/products/customization/VariationSelector.tsx",
+   "lines": 74,
+   "exports": [
+    "function VariationSelector"
+   ],
+   "doc": "VariationSelector — Etapa 3: Escolha da variação (tabela de preço específica) Mostra as variações disponíveis para um grupo de técnica. Cada variação = 1 product_print_area com seu customization_price_table_id. Se só houver 1 variação, auto-seleciona E mostra o nome como confirmação."
   },
   "src/components/products/customization/index.ts": {
    "path": "src/components/products/customization/index.ts",
@@ -243546,6 +244056,31 @@
     "function stockColor"
    ],
    "doc": "Helpers for VariantGridMatrix"
+  },
+  "src/components/products/zoomable-gallery/GalleryThumbnails.tsx": {
+   "path": "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
+   "lines": 69,
+   "exports": [
+    "function GalleryThumbnails",
+    "function FullscreenThumbnails"
+   ]
+  },
+  "src/components/products/zoomable-gallery/GalleryToolbar.tsx": {
+   "path": "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
+   "lines": 55,
+   "exports": [
+    "function GalleryToolbar"
+   ]
+  },
+  "src/components/products/zoomable-gallery/useGalleryZoom.ts": {
+   "path": "src/components/products/zoomable-gallery/useGalleryZoom.ts",
+   "lines": 76,
+   "exports": [
+    "function useGalleryZoom"
+   ],
+   "hooks": [
+    "useGalleryZoom"
+   ]
   },
   "src/components/providers/AppProviders.tsx": {
    "path": "src/components/providers/AppProviders.tsx",
@@ -247610,6 +248145,23 @@
    ],
    "doc": "Interpreta o valor digitado no formulário de nota fiscal. Trocar a vírgula por ponto lia \"1.250\" como 1,25 e gravava a nota mil vezes menor. Entrada malformada também era adivinhada: \"1.250.50\" virava 125050 (inflando o faturamento) e \"1250,OO\" caía como campo vazio. Só formas reconhecidas passam; o …"
   },
+  "src/components/simulation/SimulationPriceSourceBadge.tsx": {
+   "path": "src/components/simulation/SimulationPriceSourceBadge.tsx",
+   "lines": 93,
+   "exports": [
+    "interface SimulationPriceSourceBadgeProps",
+    "function SimulationPriceSourceBadge"
+   ],
+   "doc": "SimulationPriceSourceBadge Indicador persistente da origem do cálculo de uma `SimulationOption`. - `rpc`: pílula sutil esmeralda com hora do cálculo oficial. - `legacy-fallback`: bloco âmbar destacado avisando que o valor é uma estimativa porque o cálculo oficial não respondeu. Reusa o vocabulário v …"
+  },
+  "src/components/simulator/MockupPreview.tsx": {
+   "path": "src/components/simulator/MockupPreview.tsx",
+   "lines": 240,
+   "exports": [
+    "function MockupPreview"
+   ],
+   "doc": "src/components/simulator/MockupPreview.tsx Melhoria #4: Preview de mockup na simulação"
+  },
   "src/components/simulator/NicheRecommendationBadge.tsx": {
    "path": "src/components/simulator/NicheRecommendationBadge.tsx",
    "lines": 180,
@@ -248115,6 +248667,17 @@
     "function LoadingScreen"
    ]
   },
+  "src/components/ui/LoadingState.tsx": {
+   "path": "src/components/ui/LoadingState.tsx",
+   "lines": 186,
+   "exports": [
+    "function LoadingState",
+    "function LoadingSkeleton",
+    "function LoadingCard",
+    "function LoadingTable",
+    "function LoadingButton"
+   ]
+  },
   "src/components/ui/RoleBadge.tsx": {
    "path": "src/components/ui/RoleBadge.tsx",
    "lines": 34,
@@ -248145,6 +248708,41 @@
     {
      "name": "StatVariant",
      "values": "default | success | warning | danger | info | orange"
+    }
+   ]
+  },
+  "src/components/ui/StatusBadge.tsx": {
+   "path": "src/components/ui/StatusBadge.tsx",
+   "lines": 164,
+   "exports": [
+    "function StatusBadge",
+    "function mapToStatus"
+   ],
+   "params": [
+    {
+     "name": "INFO_STATUS",
+     "value": "\"bg-info/10 text-info border border-info/20\""
+    },
+    {
+     "name": "SUCCESS_STATUS",
+     "value": "\"bg-success/10 text-success border border-success/20\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "draft",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "loading",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "processing",
+     "kind": "compara"
     }
    ]
   },
@@ -260774,6 +261372,37 @@
     "useSicoobOrdersOptimistic"
    ]
   },
+  "src/hooks/simulation/simulationClipboard.ts": {
+   "path": "src/hooks/simulation/simulationClipboard.ts",
+   "lines": 72,
+   "exports": [
+    "function formatCurrency",
+    "function copyOptionToClipboard",
+    "function copyAllOptionsToClipboard"
+   ],
+   "doc": "simulationClipboard — Clipboard helpers for the simulator.",
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "value: number",
+     "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
+    }
+   ],
+   "temporal": [
+    "setTimeout(() => setCopiedId(null), 2000);"
+   ]
+  },
+  "src/hooks/simulation/simulationPriceFetcher.ts": {
+   "path": "src/hooks/simulation/simulationPriceFetcher.ts",
+   "lines": 341,
+   "exports": [
+    "function fetchOptionForTechnique",
+    "function fetchAllOptions"
+   ],
+   "rule_comments": [
+    "* Fallback heurístico (legado): usado APENAS quando o RPC oficial falha"
+   ]
+  },
   "src/hooks/simulator/index.ts": {
    "path": "src/hooks/simulator/index.ts",
    "lines": 10,
@@ -262248,6 +262877,14 @@
     }
    ],
    "doc": "Centralized error reporting service. Captures unhandled errors and sends them to the database for monitoring."
+  },
+  "src/lib/export-collection-pdf.ts": {
+   "path": "src/lib/export-collection-pdf.ts",
+   "lines": 106,
+   "exports": [
+    "function exportCollectionPDF"
+   ],
+   "doc": "Exporta a lista de produtos de uma coleção como PDF."
   },
   "src/lib/external-db-prewarm.ts": {
    "path": "src/lib/external-db-prewarm.ts",
@@ -278529,6 +279166,17 @@
    ],
    "doc": "Types for the Mockup Approval Page/Document"
   },
+  "src/types/mockup.ts": {
+   "path": "src/types/mockup.ts",
+   "lines": 57,
+   "exports": [
+    "interface MockupDraft",
+    "interface PersonalizationArea",
+    "interface LogoData",
+    "interface GeneratedMockup"
+   ],
+   "doc": "src/types/mockup.ts Rascunhos de mockup"
+  },
   "src/types/orders.ts": {
    "path": "src/types/orders.ts",
    "lines": 104,
@@ -278561,6 +279209,20 @@
     "interface ProductLightweight"
    ],
    "doc": "Product Catalog Types (Runtime/UI) These are the runtime types used throughout the UI. Distinct from src/types/product.ts which holds DB-oriented types."
+  },
+  "src/types/product.ts": {
+   "path": "src/types/product.ts",
+   "lines": 107,
+   "exports": [
+    "interface Product",
+    "interface ProductColor",
+    "interface ProductVariation",
+    "interface KitItem",
+    "interface ProductMetadata",
+    "interface ProductFilters",
+    "type ProductListItem"
+   ],
+   "doc": "src/types/product.ts Produto do catálogo"
   },
   "src/types/quote-builder.ts": {
    "path": "src/types/quote-builder.ts",
@@ -279889,6 +280551,37 @@
      "name": "generateQuotePDF",
      "params": "quoteId: string",
      "body": "try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from(\"quotes\") .select(\"*\") .eq(\"id\", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from(\"quote_items\") .select(\"quantity, unit_price, subtotal, product_name, product_sku\") .eq(\"quote_id\", quoteId) .order(\"sort_order\", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …"
+    }
+   ]
+  },
+  "src/utils/resilience.ts": {
+   "path": "src/utils/resilience.ts",
+   "lines": 97,
+   "exports": [
+    "class CircuitBreaker",
+    "const bitrixCircuitBreaker",
+    "const erpCircuitBreaker",
+    "const aiCircuitBreaker",
+    "const databaseCircuitBreaker"
+   ],
+   "errors": [
+    "[Sicoob Resilience] O circuito para ${this.options.serviceName} está aberto. Tente novamente em instantes."
+   ],
+   "status_values": [
+    {
+     "field": "state",
+     "value": "OPEN",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "OPEN",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "HALF_OPEN",
+     "kind": "compara"
     }
    ]
   },
@@ -298688,6 +299381,25 @@
     "fica oculto quando o kit ainda nao tem SKU"
    ]
   },
+  "tests/components/SimulationPriceSourceBadge.test.tsx": {
+   "path": "tests/components/SimulationPriceSourceBadge.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ISO",
+     "value": "\"2026-04-24T15:30:00.000Z\""
+    }
+   ],
+   "doc": "SimulationPriceSourceBadge — testes",
+   "tests": [
+    "SimulationPriceSourceBadge",
+    "renders official pill (rpc) with time",
+    "renders amber fallback block with reason and CTA",
+    "renders nothing for unavailable",
+    "renders nothing for rpc without calculatedAt unless alwaysShowOfficial"
+   ]
+  },
   "tests/components/SingleVariantPicker.test.tsx": {
    "path": "tests/components/SingleVariantPicker.test.tsx",
    "lines": 87,
@@ -307429,6 +308141,24 @@
     "envia o comentário com o autor autenticado e invalida o cache"
    ]
   },
+  "tests/hooks/simulation/simulationPriceFetcher.test.ts": {
+   "path": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+   "lines": 233,
+   "is_test": true,
+   "rule_comments": [
+    "Regra de negócio: quando o RPC oficial falha (rede/timeout/erro),"
+   ],
+   "doc": "Smoke + funcional para simulationPriceFetcher. Cobre: - happy path: técnica resolvida → RPC → SimulationOption com priceSource='rpc' - sem print area: opção marcada como 'unavailable' - RPC falha: opção marcada como 'unavailable' (não joga) - paralelismo: várias técnicas em uma única chamada de fetc …",
+   "tests": [
+    "fetchAllOptions",
+    "returns empty when no productId",
+    "happy path → SimulationOption with priceSource=rpc",
+    "marks technique as unavailable when no print area matches",
+    "falls back to legacy heuristic when RPC throws (graceful degradation)",
+    "runs multiple techniques in parallel",
+    "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
+   ]
+  },
   "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx": {
    "path": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "lines": 126,
@@ -307596,6 +308326,19 @@
     "Sicoob RPC Security Simulations",
     "throws 403 when vendedor calls update_logistics",
     "prevents cross-role invoice uploads"
+   ]
+  },
+  "tests/integration/simulator-wizard-pricing-parity.test.ts": {
+   "path": "tests/integration/simulator-wizard-pricing-parity.test.ts",
+   "lines": 307,
+   "is_test": true,
+   "rule_comments": [
+    "O `total_cobrado` segue a regra `MAX(valor_gravacao, setup_total)`."
+   ],
+   "tests": [
+    "Paridade simulador ↔ wizard (fn_get_customization_price)",
+    "bate preço: ${scenario.label}",
+    "paridade preserva-se também com payload em formato EN (forward-compat)"
    ]
   },
   "tests/integration/tecnicas-pricing-flow.test.tsx": {
@@ -316751,10 +317494,49 @@
   }
  },
  "git": {
-  "sha": "326e2b0f2ea23c9096d760c582e40c0980f30392",
+  "sha": "f237498417f690653c2066e8a1c36e61d3e9a6fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f237498",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)",
+    "files": [
+     "src/components/admin/personalization/GroupInheritance.tsx",
+     "src/components/admin/personalization/usePersonalizationData.ts",
+     "src/components/common/ImageWithFallback.tsx",
+     "src/components/mockup/GenerateButton.tsx",
+     "src/components/orders/OrderPilotWorkflow.tsx",
+     "src/components/products/EnhancedProductCard.tsx",
+     "src/components/products/KitVisualComposition.tsx",
+     "src/components/products/ProductIntelligence.tsx",
+     "src/components/products/ProductVariations.tsx",
+     "src/components/products/RecentlyViewedBar.tsx",
+     "src/components/products/ZoomableGallery.tsx",
+     "src/components/products/customization/ConfigurationPanel.tsx",
+     "src/components/products/customization/LocationCard.tsx",
+     "src/components/products/customization/TechniqueOption.tsx",
+     "src/components/products/customization/VariationSelector.tsx",
+     "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
+     "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
+     "src/components/products/zoomable-gallery/useGalleryZoom.ts",
+     "src/components/simulation/SimulationPriceSourceBadge.tsx",
+     "src/components/simulator/MockupPreview.tsx",
+     "src/components/ui/LoadingState.tsx",
+     "src/components/ui/StatusBadge.tsx",
+     "src/hooks/simulation/simulationClipboard.ts",
+     "src/hooks/simulation/simulationPriceFetcher.ts",
+     "src/lib/export-collection-pdf.ts",
+     "src/types/mockup.ts",
+     "src/types/product.ts",
+     "src/utils/resilience.ts",
+     "tests/components/SimulationPriceSourceBadge.test.tsx",
+     "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+     "tests/integration/simulator-wizard-pricing-parity.test.ts"
+    ]
+   },
    {
     "sha": "326e2b0",
     "date": "2026-12-29",
@@ -317370,16 +318152,6 @@
      "tests/lib/local-products.test.ts",
      "tests/rls/local-products.test.ts"
     ]
-   },
-   {
-    "sha": "04d6cdf",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(automacao): scanner de orfaos segue os apelidos do vite.config.ts (#1247)",
-    "files": [
-     "scripts/auditoria-orfaos/README.md",
-     "scripts/auditoria-orfaos/scan.cjs"
-    ]
    }
   ],
   "hot_files": [
@@ -317392,75 +318164,75 @@
     4
    ],
    [
-    "src/components/categories/CategoryTreeNavigation.tsx",
+    "src/components/admin/personalization/GroupInheritance.tsx",
     2
    ],
    [
-    "src/components/categories/CategoryTreeNavigator.tsx",
+    "src/components/admin/personalization/usePersonalizationData.ts",
     2
    ],
    [
-    "src/components/common/GlassElements.tsx",
+    "src/components/common/ImageWithFallback.tsx",
     2
    ],
    [
-    "src/components/common/StatusTimeline.tsx",
+    "src/components/products/EnhancedProductCard.tsx",
     2
    ],
    [
-    "src/components/effects/MiniConfetti.tsx",
+    "src/components/products/KitVisualComposition.tsx",
     2
    ],
    [
-    "src/components/effects/SuccessCelebration.tsx",
+    "src/components/products/ProductIntelligence.tsx",
     2
    ],
    [
-    "src/components/layout/PanelComponents.tsx",
+    "src/components/products/ProductVariations.tsx",
     2
    ],
    [
-    "src/components/loading/LoadingOverlay.tsx",
+    "src/components/products/RecentlyViewedBar.tsx",
     2
    ],
    [
-    "src/components/loading/SkeletonShimmer.tsx",
+    "src/components/products/ZoomableGallery.tsx",
     2
    ],
    [
-    "src/components/loading/index.ts",
+    "src/components/products/customization/ConfigurationPanel.tsx",
     2
    ],
    [
-    "src/components/navigation/Breadcrumbs.tsx",
+    "src/components/products/customization/LocationCard.tsx",
     2
    ],
    [
-    "src/components/navigation/DynamicBreadcrumbs.tsx",
+    "src/components/products/customization/TechniqueOption.tsx",
     2
    ],
    [
-    "src/components/navigation/FlowProgressBar.tsx",
+    "src/components/products/customization/VariationSelector.tsx",
     2
    ],
    [
-    "src/components/novelties/NoveltiesSection.tsx",
+    "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
     2
    ],
    [
-    "src/components/quotes/ClientPicker.tsx",
+    "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
     2
    ],
    [
-    "src/components/quotes/ItemsListEditor.tsx",
+    "src/components/products/zoomable-gallery/useGalleryZoom.ts",
     2
    ],
    [
-    "src/components/quotes/OneClickReorderQuote.tsx",
+    "src/components/ui/LoadingState.tsx",
     2
    ],
    [
-    "src/components/quotes/QuoteCard.tsx",
+    "src/components/ui/StatusBadge.tsx",
     2
    ]
   ]

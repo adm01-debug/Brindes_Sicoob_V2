@@ -6,22 +6,22 @@
    "src/pages (148)"
   ],
   "componentes": [
-   "src/components (1057)",
+   "src/components (1077)",
    "src/pages (180)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (330)",
-   "src/components (69)",
+   "src/components (71)",
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (209)",
+   "src/lib (210)",
    "src/services (43)",
-   "src/utils (36)"
+   "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1073)",
+   "tests/ (1076)",
    "e2e/ (160)",
    "outro (76)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1250)"
+  ".tsx (1270)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)",
    "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
    "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)",
    "feat: resgata 55 módulos órfãos de branches sem PR (#1296)",
-   "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)",
-   "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)"
+   "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 303,
+ "total": 305,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 209,
+  "lib": 210,
   "python": 3,
   "services": 43,
   "stores": 6,
-  "utils": 36
+  "utils": 37
  },
  "arquivos": [
   {
@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 481,
+   "usado_por": 483,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -1715,7 +1715,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 11,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/admin",
     "components/debug",
@@ -1724,7 +1724,8 @@
     "hooks",
     "lib",
     "lib/external-db",
-    "pages"
+    "pages",
+    "utils"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -1831,6 +1832,30 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/export-collection-pdf.ts",
+   "camada": "lib",
+   "exports": [
+    "exportCollectionPDF"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/external-db-prewarm.ts",
@@ -2148,7 +2173,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 65,
+   "usado_por": 67,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2486,17 +2511,18 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/pricing",
     "components/products",
     "components/simulator",
     "hooks",
+    "hooks/simulation",
     "hooks/simulator",
     "lib",
     "pages/admin"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -3167,7 +3193,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -3180,6 +3206,7 @@
     "hooks/catalog",
     "hooks/infrastructure",
     "hooks/quote",
+    "hooks/simulation",
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",
@@ -3852,17 +3879,19 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/admin",
+    "components/products",
     "components/simulator",
     "hooks",
+    "hooks/simulation",
     "hooks/simulator",
     "hooks/tecnicas",
     "lib",
     "pages/admin"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -5816,7 +5845,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/admin",
     "hooks",
@@ -6449,7 +6478,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 553,
+   "usado_por": 569,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -6497,6 +6526,7 @@
     "components/search",
     "components/settings",
     "components/sicoob",
+    "components/simulation",
     "components/simulator",
     "components/ui",
     "components/workflows",
@@ -8368,7 +8398,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/products",
     "contexts",
@@ -8726,7 +8756,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -9245,6 +9275,31 @@
     "jspdf",
     "jspdf-autotable"
    ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "src/utils/resilience.ts",
+   "camada": "utils",
+   "exports": [
+    "CircuitBreaker",
+    "aiCircuitBreaker",
+    "bitrixCircuitBreaker",
+    "databaseCircuitBreaker",
+    "erpCircuitBreaker"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
