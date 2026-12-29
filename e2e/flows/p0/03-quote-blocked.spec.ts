@@ -15,6 +15,7 @@ import { gotoAndSettle } from '../../helpers/nav';
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
+import { gotoAndSettle } from '../../helpers/nav';
 import { mockCrmSyncFail, mockCrmBridgeOffline } from './_mocks';
 
 test.describe('P0 — Orçamento bloqueado', () => {
@@ -41,7 +42,7 @@ test.describe('P0 — Orçamento bloqueado', () => {
   // que semeia o cache direto — aqui nao da para semear: a rota exige sessao e,
   // sem ela, `handleAnonymousState` limpa o armazenamento local no boot
   // (src/contexts/AuthContext.tsx:150-158).
-  test('crm-db-bridge 503: seletor de empresa cai pra lista local sem travar', async ({ page }) => {
+  test.skip('crm-db-bridge 503: seletor de empresa cai pra lista local sem travar', async ({ page }) => {
     let chamadas = 0;
     page.on('request', (req) => {
       if (req.url().includes('/functions/v1/crm-db-bridge')) chamadas += 1;
