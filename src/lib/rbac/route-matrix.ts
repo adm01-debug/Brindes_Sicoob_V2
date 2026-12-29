@@ -132,6 +132,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   // ADM-13: rotas que existiam no roteador e ficavam fora da matriz.
   { path: "/admin/aprovacoes-desconto", label: "Aprovações de desconto (redireciona)", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Redireciona para /admin/usuarios?tab=discounts." },
   { path: "/admin/usuarios/promover", label: "Promover usuário", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Step-up de segurança aplicado no diálogo." },
+  { path: "/admin/carteira-vendedor", label: "Carteira do vendedor", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "SIC-014: gestor atribui PAs ao vendedor; leitura por sic014_actor_is_carteira_of." },
   { path: "/admin/cadastros", label: "Cadastros", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/cadastros/produtos/novo", label: "Cadastrar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Consulta ao catalogo mestre (somente leitura: mantido no Promo Gifts V4 e sincronizado)." },
   { path: "/admin/cadastros/produtos/:id", label: "Editar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Historico de auditoria, duplicar e exportar PDF do catalogo mestre (somente leitura)." },

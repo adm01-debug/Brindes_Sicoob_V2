@@ -30,6 +30,8 @@
 
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "./request-id.ts";
 
+import { dsnDoAmbiente, reportarErro } from "./sentry-reporter.ts";
+
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
 export interface StructuredLoggerInit {
@@ -97,6 +99,15 @@ function emit(
       break;
     case "error":
       console.error(out);
+      // EDG-44: a mesma linha de erro vai para o Sentry. Sem SENTRY_DSN fica
+      // desligado e nunca lança — observabilidade não pode derrubar a requisição.
+      void reportarErro(dsnDoAmbiente(), {
+        fn,
+        request_id: requestId,
+        event,
+        ts: line.ts as string,
+        fields: fields as Record<string, unknown> | undefined,
+      });
       break;
     default:
       console.log(out);

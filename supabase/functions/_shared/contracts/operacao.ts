@@ -162,6 +162,29 @@ const GITHUB_FIX_FIELDS_V2: readonly ContractFieldSpec[] = [
   { name: "action", kind: "enum", required: false, values: ["check", "open_pr"] },
 ];
 
+// ========== outbound-event-worker ==========
+// Chamado pela cron `outbound-event-worker` sem corpo e, manualmente, com
+// `{ "limit": n }` (supabase/functions/outbound-event-worker/index.ts:46-49):
+// o valor entra direto no `claim_outbound_events(p_limit)`.
+
+/**
+ * v1: `limit` era qualquer coisa que `Number.isInteger` aceitasse no corpo cru
+ * e caía em `LOTE_PADRAO` (50) quando não era inteiro. `unknown` mantém essa
+ * tolerância: corpo vazio, `null` e string seguem entrando no lote padrão.
+ */
+const OUTBOUND_WORKER_FIELDS_V1: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "unknown", required: false },
+];
+
+/**
+ * v2: `limit` é inteiro entre 1 e o teto de 200 do handler
+ * (index.ts:23-24, :47). Zero ou negativo não tem efeito e hoje só faz a RPC
+ * devolver lote vazio sem dizer que o pedido estava errado.
+ */
+const OUTBOUND_WORKER_FIELDS_V2: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "int", required: false, min: 1, max: 200 },
+];
+
 export const CONTRATOS: Record<string, Record<ContractVersion, ContractSpec>> = {
   "e2e-cleanup": versionar(
     "e2e-cleanup",
@@ -186,6 +209,12 @@ export const CONTRATOS: Record<string, Record<ContractVersion, ContractSpec>> = 
     OWNERSHIP_REPAIR_FIELDS_V1,
     OWNERSHIP_REPAIR_FIELDS_V2,
     "Chamado por src/components/admin/OwnershipRepairDialog.tsx:78.",
+  ),
+  "outbound-event-worker": versionar(
+    "outbound-event-worker",
+    OUTBOUND_WORKER_FIELDS_V1,
+    OUTBOUND_WORKER_FIELDS_V2,
+    "Cron `outbound-event-worker` sem corpo; chamada manual manda `{ limit }`.",
   ),
   "github-fix-config": versionar(
     "github-fix-config",
