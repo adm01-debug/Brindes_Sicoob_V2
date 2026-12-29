@@ -39,7 +39,14 @@ interface ScanLog {
 }
 
 type ParecerDoScanner =
-  | { ok: true; scanned: boolean; source: string; clean?: boolean; reason?: string }
+  | {
+    ok: true;
+    scanned: boolean;
+    source: string;
+    clean?: boolean;
+    reason?: string;
+    reprovado?: true;
+  }
   | { ok: false; response: Response };
 
 /**
@@ -47,7 +54,11 @@ type ParecerDoScanner =
  * Sem scanner configurado o upload segue, mas a auditoria registra `scanned: false`.
  * Scanner configurado pela metade, fora do ar ou sem parecer reconhecível bloqueia: falha fechada.
  */
-async function scannerObrigatorio(hashHex: string): Promise<ParecerDoScanner> {
+async function scannerObrigatorio(
+  hashHex: string,
+  estrito: boolean,
+  engineLegado?: string,
+): Promise<ParecerDoScanner> {
   const url = Deno.env.get("SICOOB_MALWARE_SCANNER_URL");
   const token = Deno.env.get("SICOOB_MALWARE_SCANNER_TOKEN");
   const exigido = Deno.env.get("UPLOAD_SCAN_REQUIRED") === "true";
@@ -75,10 +86,27 @@ async function scannerObrigatorio(hashHex: string): Promise<ParecerDoScanner> {
     const parecer = (await resposta.json().catch(() => null)) as
       | { clean?: unknown; engine?: unknown }
       | null;
+    const engine = typeof parecer?.engine === "string" && parecer.engine
+      ? parecer.engine
+      : (engineLegado ?? "scanner");
     if (!parecer || typeof parecer.clean !== "boolean") {
-      return { ok: true, scanned: false, source: "scanner", clean: false, reason: "Parecer ausente" };
+      // v1 aceitava `clean` sem `engine`: a resposta é reaproveitada, mas o parecer
+      // incompleto nunca conta como "analisado".
+      const aceitoNaV1 = !estrito && parecer?.clean === true;
+      if (!aceitoNaV1) {
+        return { ok: true, scanned: false, source: "scanner", clean: false, reason: "Parecer ausente" };
+      }
+      return {
+        ok: true,
+        scanned: false,
+        source: engine,
+        clean: true,
+        reason: "Parecer sem nome do scanner",
+      };
     }
-    const engine = typeof parecer.engine === "string" && parecer.engine ? parecer.engine : "scanner";
+    if (estrito && !(typeof parecer.engine === "string" && parecer.engine)) {
+      return { ok: true, scanned: false, source: "scanner", clean: false, reason: "Parecer sem scanner" };
+    }
     return parecer.clean
       ? { ok: true, scanned: true, source: engine, clean: true }
       : { ok: true, scanned: true, source: engine, clean: false, reason: "Reprovado pelo scanner" };
@@ -206,24 +234,32 @@ Deno.serve(async (req) => {
       scan_result: { message: "Arquivo recebido para análise" },
     };
 
-    const parecer = await scannerObrigatorio(hashHex);
-    if (!parecer.ok) return log.respond(parecer.response);
+    // v1 aceitava qualquer valor em `engine`; v2 exige o nome de quem analisou.
+    const engineLegado = (formData.get("engine") as string | null) ?? undefined;
+    // v2 exige o nome de quem analisou; v1 chegava sem ele.
+    const clienteRecente = Boolean(req.headers.get("x-contract-version"));
+    const parecer = await scannerObrigatorio(hashHex, clienteRecente, engineLegado);
+    if (!parecer.ok) {
+      await supabaseAdmin.from("file_scan_logs").insert({
+        ...auditData,
+        status_code: 503,
+        scan_result: { scanned: false, error: true },
+      } as ScanLog);
+      return log.respond(parecer.response);
+    }
 
-    const isSuspicious = parecer.clean === false;
+    // `clean: false` e parecer incompleto vão para a quarentena; falta de scanner não.
+    const isSuspicious = parecer.clean === false || "reprovado" in parecer;
     const scanDetails: Record<string, unknown> = {
       scanned: parecer.scanned,
       source: parecer.source,
       checked_at: new Date().toISOString(),
       ...(parecer.reason ? { reason: parecer.reason } : {}),
     };
-    const targetPrefix = "verified";
     const targetBucket = isSuspicious ? "quarantine" : destinationBucket;
+    const prefixoFinal = isSuspicious ? "suspect" : "verified";
 
-
-      targetPrefix = "suspect";
-    }
-
-    const fileName = `${prefixoFinal}/${folder}/${Date.now()}-${
+    const fileName = `${prefixoFinal}/${isSuspicious ? "" : `${auth.userId}/`}${folder}/${Date.now()}-${
       Math.random().toString(36).substring(7)
     }.${file.name.split(".").pop()}`;
     const { data: uploadData, error: uploadError } = await supabaseAdmin.storage

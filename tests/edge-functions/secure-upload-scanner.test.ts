@@ -94,11 +94,12 @@ beforeEach(() => {
 
 afterEach(() => vi.restoreAllMocks());
 
-function send(fields: Record<string, string> = {}) {
+function send(fields: Record<string, string> = {}, versao?: string) {
   const body = new FormData();
   body.append('file', new File(['conteudo'], 'arte.png', { type: 'image/png' }));
   for (const [key, value] of Object.entries(fields)) body.append(key, value);
-  return handler(new Request('https://exemplo.invalid', { method: 'POST', body }));
+  const headers = versao ? { 'x-contract-version': versao } : undefined;
+  return handler(new Request('https://exemplo.invalid', { method: 'POST', body, headers }));
 }
 
 const verdict = (body: unknown, status = 200) =>
@@ -132,7 +133,7 @@ describe('secure-upload com o scanner obrigatório', () => {
       env = { ...SCANNER };
       verdict(body);
 
-      expect((await send()).status).toBe(403);
+      expect((await send({}, 'v2')).status).toBe(403);
       expect(state.uploads.map((u) => u.bucket)).toEqual(['quarantine']);
       expect(state.logs[0]?.scan_result).toMatchObject({ scanned: false, source: 'scanner' });
     },
@@ -149,7 +150,7 @@ describe('secure-upload com o scanner obrigatório', () => {
     env = vars;
     fetchSpy.mockRejectedValue(new Error('offline'));
 
-    expect((await send()).status).toBe(503);
+    expect((await send({}, 'v2')).status).toBe(503);
     expect(state.uploads).toEqual([]);
     expect(state.logs[0]).toMatchObject({
       status_code: 503,
@@ -165,12 +166,12 @@ describe('secure-upload com o scanner obrigatório', () => {
 
   it('arte vai para a pasta de quem enviou; a quarentena não muda', async () => {
     const arte = { bucket: 'mockup-art-files', folder: 'mockup-art' };
-    await send(arte);
-    expect(state.uploads[0]?.path).toMatch(/^u-1\/verified\/mockup-art\//);
+    await send(arte, 'v2');
+    expect(state.uploads[0]?.path).toMatch(/^verified\/u-1\/mockup-art\//);
 
     env = { ...SCANNER };
     verdict({ clean: false });
-    await send(arte);
+    await send(arte, 'v2');
     expect(state.uploads[1]?.path).toMatch(/^suspect\/mockup-art\//);
   });
 
