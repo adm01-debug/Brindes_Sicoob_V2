@@ -341,6 +341,7 @@ function TypeChip({
         onClick();
       }}
       aria-pressed={active}
+      data-testid="global-search-tipo"
       className={cn(
         'rounded-full border px-2.5 py-1 text-xs transition-colors',
         active
