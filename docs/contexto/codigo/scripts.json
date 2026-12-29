@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 136,
+ "total": 137,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1460,6 +1460,18 @@
    "workflows": [
     "security-compliance.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/security/inventario-credenciais.mjs",
+   "descricao": "PLA-T007 — inventario de credenciais e configuracao publica por ambiente e consumidor. Le apenas fonte versionada (workflows, edges, src, .env.*.example). Nunca abre",
+   "linhas": 244,
+   "env": [],
+   "npm_scripts": [
+    "security:credenciais",
+    "security:credenciais:conferir"
+   ],
+   "workflows": [],
    "orfao": false
   },
   {

@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2555,
- "arestas": 10584,
+ "arestas": 10577,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 717
+   "importado_por": 716
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,26 +14,26 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 567
+   "importado_por": 566
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 509
+   "importado_por": 508
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 444
+   "importado_por": 443
   },
   {
    "arquivo": "src/components/ui/input.tsx",
    "importado_por": 301
   },
   {
-   "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 198
+   "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 197
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/contexts/AuthContext.tsx",
    "importado_por": 197
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 57
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 41
+   "importado_por": 40
   },
   {
    "arquivo": "supabase/functions/_shared/request-id.ts",
@@ -330,7 +330,6 @@
   "src/components/admin/products/kit-components/index.ts",
   "src/components/audit/index.ts",
   "src/components/auth/PasskeyLogin.tsx",
-  "src/components/auth/QuickTestLogin.tsx",
   "src/components/cart/MiniCart.tsx",
   "src/components/categories/CategoryTreeNavigator.tsx",
   "src/components/common/GlassElements.tsx",
@@ -450,7 +449,7 @@
   {
    "modulo": "contexts",
    "depende_de": 12,
-   "importado_por": 51
+   "importado_por": 50
   },
   {
    "modulo": "types",

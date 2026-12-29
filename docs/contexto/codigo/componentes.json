@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1270,
- "orfaos": 52,
+ "total": 1269,
+ "orfaos": 51,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -4610,26 +4610,6 @@
    "edges": [],
    "usado_por": 2,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/auth/QuickTestLogin.tsx",
-   "exports": [
-    "QuickTestLogin"
-   ],
-   "export_default": null,
-   "linhas": 239,
-   "dominio": "components/auth",
-   "hooks_locais": [
-    "useAuth",
-    "useToast"
-   ],
-   "tabelas": [],
-   "edges": [
-    "auth-integrity-check",
-    "sicoob-seed"
-   ],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/auth/StepUpAuthDialog.tsx",
@@ -16136,7 +16116,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -16167,7 +16147,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 563,
+   "usado_por": 562,
    "orfao": false
   },
   {
@@ -16202,7 +16182,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 711,
+   "usado_por": 710,
    "orfao": false
   },
   {
@@ -16236,7 +16216,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 439,
+   "usado_por": 438,
    "orfao": false
   },
   {
@@ -17125,7 +17105,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 186,
+   "usado_por": 185,
    "orfao": false
   },
   {

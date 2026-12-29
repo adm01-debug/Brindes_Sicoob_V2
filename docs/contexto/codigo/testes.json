@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1386,
+ "total": 1387,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1129
+  "unit": 1130
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1081
+   "arquivos": 1082
   },
   {
    "padrao": "e2e/",
@@ -10998,6 +10998,13 @@
     "scripts/healthcheck.mjs"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/scripts/inventario-credenciais.test.ts",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [],
+   "casos": 10
   },
   {
    "arquivo": "tests/scripts/inventario-gerar-repo.test.ts",

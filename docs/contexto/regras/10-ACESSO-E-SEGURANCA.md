@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a5f1c54d` · branch `main` · 2026-12-29 23:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `529ac50225` · branch `main` · 2026-12-29 23:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 448 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 450 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -384,6 +384,7 @@
 - `scripts/qa/var020_seed.sql`
 - `scripts/regras_negocio/generate.py`
 - `scripts/scan-rls-security.mjs`
+- `scripts/security/inventario-credenciais.mjs`
 - `scripts/seed-qa.mjs`
 - `scripts/supabase_snapshot/snapshot.py`
 - `scripts/test-rls-compliance.mjs`
@@ -471,8 +472,7 @@
 - `supabase/functions/process-scheduled-reports/manual-send.ts`
 - `supabase/functions/qa-block-monitor/index.ts`
 - `supabase/functions/quote-approval/index.ts`
-- `supabase/functions/quote-followup-reminders/index.ts`
-- … +298 (lista completa em `context.json`)
+- … +300 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

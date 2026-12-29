@@ -6,8 +6,8 @@
    "TypeScript (3649)",
    "Markdown (1045)",
    "SQL (876)",
-   "JSON (301)",
-   "JavaScript (206)",
+   "JSON (302)",
+   "JavaScript (207)",
    "Python (88)",
    "YAML (33)",
    "CSS (7)"
@@ -121,6 +121,8 @@
    "qa:visual:login": "node scripts/qa/login-browser.mjs",
    "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
    "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
+   "security:credenciais": "node scripts/security/inventario-credenciais.mjs",
+   "security:credenciais:conferir": "node scripts/security/inventario-credenciais.mjs --conferir",
    "seed:qa": "node scripts/seed-qa.mjs",
    "smoke": "node scripts/smoke-tests.mjs",
    "test": "vitest run",
@@ -1016,7 +1018,8 @@
    ],
    "scripts_usados": [],
    "npm_scripts": [
-    "check:npm-audit"
+    "check:npm-audit",
+    "security:credenciais:conferir"
    ],
    "secrets": [
     "GITHUB_TOKEN"
@@ -1616,11 +1619,6 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1711,11 +1709,6 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -2660,22 +2653,6 @@
    },
    {
     "papel": "service_role",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_central",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_gestor",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_pa",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_singular",
     "ocorrencias": 1
    },
    {

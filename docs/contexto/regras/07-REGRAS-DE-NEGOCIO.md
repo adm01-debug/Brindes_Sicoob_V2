@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7a5f1c54d` · branch `main` · 2026-12-29 23:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `529ac50225` · branch `main` · 2026-12-29 23:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1414,10 +1414,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `manager` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`supabase/functions/manage-users/index.ts` |
 | `role` | `owner` | escreve | `src/contexts/OrganizationContext.tsx` |
 | `role` | `public` | compara, escreve | `src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx` |
-| `role` | `sicoob_central` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_gestor` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_pa` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_singular` | escreve | `src/components/auth/QuickTestLogin.tsx` |
 | `role` | `string` | compara | `src/components/access/DevAccessDeniedPage.tsx`<br>`supabase/functions/crm-db-bridge/index.ts` |
 | `role` | `supervisor` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>… +5 |
 | `role` | `system` | escreve | `supabase/functions/ai-recommendations/index.ts`<br>`supabase/functions/ai-workflow-step/index.ts`<br>`supabase/functions/bi-copilot/index.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/expert-chat/index.ts`<br>… +9 |
@@ -1521,7 +1517,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pendente` | compara | `src/pages/admin/AuditEvidenceDashboard.tsx` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +43 |
 | `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
-| … +173 linhas — lista completa em `context.json` | | | |
+| `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
+| `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
+| `status` | `pr_aberta` | escreve | `supabase/functions/github-fix-config/index.ts` |
+| `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
+| … +169 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2530,10 +2530,6 @@ _nenhum item encontrado_
 - **canGenerateRecommendations(client: ClientProfile, productCount: number, isLoading: boolean)** — `src/components/ai/AIRecommendationsPanel.tsx`
   ```
   return Boolean(client.name.trim()) && productCount > 0 && !isLoading;
-  ```
-- **validateTestUsers(attempt: number, setValidating: (value: boolean)** — `src/components/auth/QuickTestLogin.tsx`
-  ```
-  void, setStatus: (value: IntegrityStatus) => void): Promise<void> {
   ```
 - **canSendQuestion(question: string, loading: boolean, contextReady = true)** — `src/components/bi/BIAiCopilot.tsx`
   ```
@@ -6333,7 +6329,7 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| … +1237 linhas — lista completa em `context.json` | |
+| … +1236 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6454,7 +6450,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9807 testes em 1144 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9816 testes em 1145 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6758,7 +6754,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +844 linhas — lista completa em `context.json` | | |
+| … +845 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6817,7 +6813,6 @@ _nenhum item encontrado_
 | `notify` | `src/components/admin/telemetry/BridgeAlertsCard.tsx` |
 | `enqueue(` | `src/components/admin/telemetry/OptimizationQueuePanel.tsx` |
 | `invoke(` | `src/components/admin/users/PromotionDialog.tsx` |
-| `invoke(` | `src/components/auth/QuickTestLogin.tsx` |
 | `invoke(` | `src/components/bi/BIAiCopilot.tsx` |
 | `notifyApplied` | `src/components/cart/CouponInput.tsx` |
 | `invoke(` | `src/components/compare/AIComparisonAdvisor.tsx` |

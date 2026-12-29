@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
+  "sha": "529ac50225a1bdb1afbb12d60750d000580e0456",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 23:24 UTC",
-  "files_total": 6338,
-  "code_files": 4764,
-  "code_lines": 695067
+  "generated_at": "2026-12-29 23:38 UTC",
+  "files_total": 6340,
+  "code_files": 4765,
+  "code_lines": 695156
  },
  "version": "1.3.2",
- "facts_hash": "241db63396e68e91",
+ "facts_hash": "b4ee1439cd92a056",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -185,6 +185,8 @@
    "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
    "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
    "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
+   "security:credenciais": "node scripts/security/inventario-credenciais.mjs",
+   "security:credenciais:conferir": "node scripts/security/inventario-credenciais.mjs --conferir",
    "check:agents-md": "node scripts/ci/check-agents-md-integrity.mjs",
    "graph:setup": "bash scripts/graphify/setup.sh",
    "graph:update": "graphify update .",
@@ -428,10 +430,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1907,
-   ".tsx": 1737,
+   ".ts": 1908,
+   ".tsx": 1736,
    ".sql": 876,
-   ".mjs": 191,
+   ".mjs": 192,
    ".py": 88,
    ".cjs": 10,
    ".js": 6
@@ -73536,7 +73538,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1494,
+  "components_count": 1493,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76512,8 +76514,8 @@
   },
   {
    "module": "scripts",
-   "files": 207,
-   "lines": 48220,
+   "files": 208,
+   "lines": 48464,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76748,8 +76750,8 @@
   },
   {
    "module": "src/components",
-   "files": 1216,
-   "lines": 185713,
+   "files": 1215,
+   "lines": 185474,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -78680,8 +78682,8 @@
   },
   {
    "module": "tests",
-   "files": 1107,
-   "lines": 132696,
+   "files": 1108,
+   "lines": 132780,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84496,21 +84498,6 @@
    "VITE_SHOW_DEV_INFRA_MESSAGES": [
     "src/lib/system/dev-gate/providers.ts"
    ],
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_GESTOR": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_PA": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_USER_PASSWORD": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
    "VITE_SSO_PROVIDER": [
     "src/components/auth/GoogleLoginButton.tsx"
    ],
@@ -85266,7 +85253,6 @@
     "src/hooks/useLogoColorAnalysis.ts"
    ],
    "auth-integrity-check": [
-    "src/components/auth/QuickTestLogin.tsx",
     "src/services/authIntegrityService.ts"
    ],
    "bi-copilot": [
@@ -85485,7 +85471,6 @@
     "src/services/sicoob/orderService.ts"
    ],
    "sicoob-seed": [
-    "src/components/auth/QuickTestLogin.tsx",
     "src/lib/qa-seed.ts"
    ],
    "sicoob-seed-qa": [
@@ -90781,10 +90766,6 @@
    {
     "file": "src/components/auth/KnownDevicesManager.tsx",
     "msg": "Não foi possível remover o dispositivo."
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "msg": ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
    },
    {
     "file": "src/components/auth/StepUpAuthDialog.tsx",
@@ -116627,30 +116608,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_pa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_singular",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_central",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_gestor",
-    "kind": "escreve"
-   },
-   {
     "file": "src/components/auth/StepUpAuthDialog.tsx",
     "field": "step",
     "value": "loading",
@@ -128939,12 +128896,6 @@
     "name": "canGenerateRecommendations",
     "params": "client: ClientProfile, productCount: number, isLoading: boolean",
     "body": "return Boolean(client.name.trim()) && productCount > 0 && !isLoading;"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "name": "validateTestUsers",
-    "params": "attempt: number, setValidating: (value: boolean",
-    "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
    },
    {
     "file": "src/components/bi/BIAiCopilot.tsx",
@@ -169747,6 +169698,42 @@
     "name": "falha fechado para credenciais ausentes, JSON inválido e erro de rede"
    },
    {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "inventario de credenciais (PLA-T007)"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "classifica toda variavel em exatamente uma das tres classes"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "nao tem segredo sem prazo de rotacao"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "todo segredo tem prazo e todo publico/configuracao nao tem"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "toda publica consumida pelo bundle esta declarada em .env*.example"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "toda variavel tem ao menos um consumidor identificado"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "o resumo bate com a contagem real das variaveis"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "nenhuma publica tem cara de segredo e vice-versa"
+   },
+   {
+    "file": "tests/scripts/inventario-credenciais.test.ts",
+    "name": "servico-role, PAT e chave privada VAPID estao como segredo"
+   },
+   {
     "file": "tests/scripts/inventario-gerar-repo.test.ts",
     "name": "inventario/gerar-repo — chamadores das edges"
    },
@@ -174704,10 +174691,6 @@
    },
    {
     "file": "src/components/admin/users/PromotionDialog.tsx",
-    "call": "invoke("
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
     "call": "invoke("
    },
    {
@@ -198193,18 +198176,6 @@
       "escreve:src/components/bi/BIAiCopilot.tsx",
       "escreve:src/components/expert/chat/useExpertChat.ts"
      ],
-     "sicoob_pa": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_singular": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_central": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_gestor": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
      "owner": [
       "escreve:src/contexts/OrganizationContext.tsx"
      ],
@@ -204368,6 +204339,7 @@
    "scripts/qa/var020_seed.sql",
    "scripts/regras_negocio/generate.py",
    "scripts/scan-rls-security.mjs",
+   "scripts/security/inventario-credenciais.mjs",
    "scripts/seed-qa.mjs",
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/test-rls-compliance.mjs",
@@ -204750,6 +204722,7 @@
    "tests/scripts/e2e-target.test.ts",
    "tests/scripts/e2e-workflow-preflight.test.ts",
    "tests/scripts/gates-hardening.test.ts",
+   "tests/scripts/inventario-credenciais.test.ts",
    "tests/scripts/test-suite-run-recorder.test.ts",
    "tests/security/catalogo-edges-com-rate-limit.test.ts",
    "tests/security/edge-authz-bypass.test.ts",
@@ -226609,6 +226582,22 @@
     "function analyze"
    ]
   },
+  "scripts/security/inventario-credenciais.mjs": {
+   "path": "scripts/security/inventario-credenciais.mjs",
+   "lines": 244,
+   "params": [
+    {
+     "name": "SAIDA",
+     "value": "\"docs/execucao/inventario-credenciais.json\""
+    }
+   ],
+   "rule_comments": [
+    "// Le apenas fonte versionada (workflows, edges, src, .env.*.example). Nunca abre",
+    "que sai do repositorio pode ficar sem prazo."
+   ],
+   "doc": "!/usr/bin/env node PLA-T007 — inventario de credenciais e configuracao publica por ambiente e consumidor. Le apenas fonte versionada (workflows, edges, src, .env.*.example). Nunca abre .env.local nem qualquer arquivo de valor: o que este inventario garante e \"quem consome o que\", nao \"quanto vale\". …",
+   "uses_service_role": true
+  },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
    "lines": 1879,
@@ -235000,59 +234989,6 @@
    "lines": 98,
    "exports": [
     "function PasswordStrengthIndicator"
-   ]
-  },
-  "src/components/auth/QuickTestLogin.tsx": {
-   "path": "src/components/auth/QuickTestLogin.tsx",
-   "lines": 239,
-   "exports": [
-    "function QuickTestLogin"
-   ],
-   "invokes": [
-    "auth-integrity-check",
-    "sicoob-seed"
-   ],
-   "env": [
-    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-    "VITE_SICOOB_TEST_EMAIL_GESTOR",
-    "VITE_SICOOB_TEST_EMAIL_PA",
-    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-    "VITE_SICOOB_TEST_USER_PASSWORD"
-   ],
-   "errors": [
-    ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "sicoob_pa",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_singular",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_central",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_gestor",
-     "kind": "escreve"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "validateTestUsers",
-     "params": "attempt: number, setValidating: (value: boolean",
-     "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
-    }
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/components/auth/StepUpAuthDialog.tsx": {
@@ -315386,6 +315322,23 @@
     "falha fechado para credenciais ausentes, JSON inválido e erro de rede"
    ]
   },
+  "tests/scripts/inventario-credenciais.test.ts": {
+   "path": "tests/scripts/inventario-credenciais.test.ts",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "inventario de credenciais (PLA-T007)",
+    "classifica toda variavel em exatamente uma das tres classes",
+    "nao tem segredo sem prazo de rotacao",
+    "todo segredo tem prazo e todo publico/configuracao nao tem",
+    "toda publica consumida pelo bundle esta declarada em .env*.example",
+    "toda variavel tem ao menos um consumidor identificado",
+    "o resumo bate com a contagem real das variaveis",
+    "nenhuma publica tem cara de segredo e vice-versa",
+    "servico-role, PAT e chave privada VAPID estao como segredo"
+   ],
+   "uses_service_role": true
+  },
   "tests/scripts/inventario-gerar-repo.test.ts": {
    "path": "tests/scripts/inventario-gerar-repo.test.ts",
    "lines": 90,
@@ -317902,10 +317855,28 @@
   }
  },
  "git": {
-  "sha": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
+  "sha": "529ac50225a1bdb1afbb12d60750d000580e0456",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "529ac50",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)",
+    "files": [
+     ".env.production.example",
+     ".github/workflows/security.yml",
+     ".gitleaks.toml",
+     "docs/execucao/inventario-credenciais.json",
+     "docs/pendencias/PLA-T007-invent-rio-de-credenciais-e-configura-o-p-blica.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/security/inventario-credenciais.mjs",
+     "src/components/auth/QuickTestLogin.tsx",
+     "tests/scripts/inventario-credenciais.test.ts"
+    ]
+   },
    {
     "sha": "a7a5f1c",
     "date": "2026-12-29",
@@ -318428,24 +318399,6 @@
      "tests/hooks/useBulkImportFile.modelo.test.tsx",
      "tests/hooks/useDeleteFreshnessOverride.test.tsx"
     ]
-   },
-   {
-    "sha": "6c4130b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: verificações de tela só quando a PR muda a interface (#1268)",
-    "files": [
-     ".github/actions/escopo/action.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/bundle-check.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/dependency-review.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/lighthouse.yml",
-     ".github/workflows/pipeline-entrega.yml",
-     ".github/workflows/sicoob-ci.yml",
-     "scripts/ci/escopo-codigo.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -318454,8 +318407,12 @@
     6
    ],
    [
-    ".github/workflows/e2e.yml",
+    "package.json",
     3
+   ],
+   [
+    "src/components/auth/QuickTestLogin.tsx",
+    2
    ],
    [
     "src/components/search/GlobalSearchPaletteView.tsx",
@@ -318466,11 +318423,11 @@
     2
    ],
    [
-    "package.json",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    ".github/workflows/e2e.yml",
     2
    ],
    [
@@ -318490,43 +318447,39 @@
     2
    ],
    [
+    ".env.production.example",
+    1
+   ],
+   [
+    ".github/workflows/security.yml",
+    1
+   ],
+   [
+    ".gitleaks.toml",
+    1
+   ],
+   [
+    "docs/execucao/inventario-credenciais.json",
+    1
+   ],
+   [
+    "docs/pendencias/PLA-T007-invent-rio-de-credenciais-e-configura-o-p-blica.md",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/security/inventario-credenciais.mjs",
+    1
+   ],
+   [
+    "tests/scripts/inventario-credenciais.test.ts",
+    1
+   ],
+   [
     "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
-    1
-   ],
-   [
-    "e2e/flows/p0/04-checkout-blocked.spec.ts",
-    1
-   ],
-   [
-    "e2e/flows/p0/05-admin-down.spec.ts",
-    1
-   ],
-   [
-    "scripts/db/migration-ledger-baseline.json",
-    1
-   ],
-   [
-    "docs/auditoria/migrations-fora-do-banco-2026-12-29.md",
-    1
-   ],
-   [
-    "docs/auditoria/objetos-faltantes-cruzamento-codigo-2026-12-29.md",
-    1
-   ],
-   [
-    "scripts/qa/simular-helper-vinculo-ativo.py",
-    1
-   ],
-   [
-    "src/components/pricing/simulator/TechniqueSelector.tsx",
-    1
-   ],
-   [
-    "src/components/pricing/simulator/types.ts",
-    1
-   ],
-   [
-    "src/hooks/useExternalSimulator.ts",
     1
    ]
   ]

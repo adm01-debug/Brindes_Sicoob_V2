@@ -817,13 +817,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 7,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 1026,
+   "linhas": 787,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 6,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -840,12 +840,10 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "auth-integrity-check",
     "crm-db-bridge",
     "detect-new-device",
     "external-db-bridge",
     "log-login-attempt",
-    "sicoob-seed",
     "webauthn"
    ],
    "tabelas": [
@@ -865,11 +863,6 @@
     "PROD",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
-    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-    "VITE_SICOOB_TEST_EMAIL_GESTOR",
-    "VITE_SICOOB_TEST_EMAIL_PA",
-    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-    "VITE_SICOOB_TEST_USER_PASSWORD",
     "VITE_SSO_PROVIDER",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -879,17 +872,10 @@
     "admin",
     "alert",
     "dialog",
-    "manager",
-    "sicoob_central",
-    "sicoob_gestor",
-    "sicoob_pa",
-    "sicoob_singular"
+    "manager"
    ],
    "diretos": {
-    "edges": [
-     "auth-integrity-check",
-     "sicoob-seed"
-    ],
+    "edges": [],
     "tabelas": [
      "system_settings"
     ],
@@ -903,7 +889,6 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "contexts",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -7904,7 +7889,6 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
-    "components/auth",
     "components/bi",
     "components/cart",
     "components/catalog",

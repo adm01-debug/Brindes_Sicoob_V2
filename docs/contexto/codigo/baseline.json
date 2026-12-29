@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a7a5f1c54d7bbf1fb2aac3e906b469143754f8e7",
+  "commit": "529ac50225a1bdb1afbb12d60750d000580e0456",
   "branch": "main",
-  "data_commit": "2026-12-29T23:04:23Z",
+  "data_commit": "2026-12-29T20:37:37-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "529ac50",
+    "data": "2026-12-29",
+    "assunto": "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)"
+   },
    {
     "sha": "a7a5f1c",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "1d99009",
     "data": "2026-12-27",
     "assunto": "chore(graph): regenera o grafo de código para a main atual (#1274)"
-   },
-   {
-    "sha": "7bafb41",
-    "data": "2026-12-27",
-    "assunto": "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 121
+    "mudancas": 120
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -169,11 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 69
-   },
-   {
-    "pasta": "src/components/mockup",
-    "mudancas": 46
+    "mudancas": 68
    },
    {
     "pasta": "src/components/sicoob",
@@ -181,6 +177,10 @@
    },
    {
     "pasta": "src/components/kit-builder",
+    "mudancas": 45
+   },
+   {
+    "pasta": "src/components/mockup",
     "mudancas": 45
    },
    {
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 38
+    "mudancas": 37
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
@@ -314,23 +314,23 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6334,
-  "arquivos_codigo": 3940,
-  "linhas_codigo": 609766,
+  "arquivos_total": 6336,
+  "arquivos_codigo": 3941,
+  "linhas_codigo": 609855,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 138,
   "modulos": 151,
-  "componentes": 1270,
+  "componentes": 1269,
   "hooks": 447,
   "edge_functions": 113,
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1386,
+  "testes": 1387,
   "workflows": 24,
-  "scripts": 136,
+  "scripts": 137,
   "docs_md": 1045
  },
  "por_pasta": {
@@ -762,6 +762,10 @@
    "arquivos": 1,
    "linhas": 69
   },
+  "scripts/security": {
+   "arquivos": 1,
+   "linhas": 244
+  },
   "scripts/seed-qa.mjs": {
    "arquivos": 1,
    "linhas": 71
@@ -835,8 +839,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1216,
-   "linhas": 185713
+   "arquivos": 1215,
+   "linhas": 185474
   },
   "src/constants": {
    "arquivos": 3,
@@ -1047,8 +1051,8 @@
    "linhas": 6156
   },
   "tests/scripts": {
-   "arquivos": 55,
-   "linhas": 5662
+   "arquivos": 56,
+   "linhas": 5746
   },
   "tests/search": {
    "arquivos": 1,
@@ -1243,7 +1247,7 @@
  ],
  "qualidade": {
   "any": 485,
-  "console_log": 540,
+  "console_log": 545,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,
@@ -1531,7 +1535,6 @@
    "src/components/admin/personalization/GroupInheritance.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/auth/PasskeyLogin.tsx",
-   "src/components/auth/QuickTestLogin.tsx",
    "src/components/cart/MiniCart.tsx",
    "src/components/common/GlassElements.tsx",
    "src/components/common/ImageWithFallback.tsx",
@@ -1628,11 +1631,6 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
