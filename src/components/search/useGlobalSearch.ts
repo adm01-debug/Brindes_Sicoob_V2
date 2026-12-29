@@ -276,17 +276,13 @@ function useTypingSuggestions(
   quickSuggestions: QuickSuggestion[],
   popularProducts: ReadonlyArray<PopularProduct>,
 ): TypingSuggestion[] {
-  const [suggestions, setSuggestions] = useState<TypingSuggestion[]>([]);
-  useEffect(() => {
+  // Derivado do termo, sem estado: com `useState` a lista trocava de identidade a
+  // cada render e o consumidor entrava em laco.
+  return useMemo(() => {
     const lowerQuery = query.trim().toLowerCase();
-    // Uma letra casa com tudo; e a partir de 5 a busca ja roda sozinha.
-    if (lowerQuery.length < 2 || lowerQuery.length >= 5) {
-      setSuggestions([]);
-      return;
-    }
-    setSuggestions(completarTermo(lowerQuery, history, quickSuggestions, popularProducts));
+    if (lowerQuery.length < 2) return [];
+    return completarTermo(lowerQuery, history, quickSuggestions, popularProducts);
   }, [query, history, quickSuggestions, popularProducts]);
-  return suggestions;
 }
 
 function useSemanticSearch(query: string) {
