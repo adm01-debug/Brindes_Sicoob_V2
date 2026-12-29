@@ -3,7 +3,8 @@
  * sozinho ao abrir a tela de pedidos — senão o gestor reaplica a mesma seleção
  * todo dia — e um link com filtro explícito manda mais que o padrão.
  */
-import { render, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
