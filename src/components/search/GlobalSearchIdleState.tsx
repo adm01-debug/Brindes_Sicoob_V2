@@ -295,7 +295,7 @@ function PopularProductsSection({
   products,
   onSelect,
 }: {
-  products: PopularProduct[];
+  products: ReadonlyArray<PopularProduct>;
   onSelect: GlobalSearchIdleStateProps['onSelect'];
 }) {
   if (products.length === 0) return null;
