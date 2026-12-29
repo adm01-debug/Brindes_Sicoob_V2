@@ -1517,7 +1517,7 @@
    "hooks_exportados": [
     "useGlobalSearch"
    ],
-   "linhas": 800,
+   "linhas": 829,
    "dominio": "components/search",
    "tabelas": [
     "art_file_attachments",
@@ -1556,13 +1556,14 @@
     "useVoiceSearchShortcut"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/search/GlobalSearchPalette.tsx",
     "src/components/search/GlobalSearchPaletteView.tsx",
+    "src/components/search/SmartSearchInput.tsx",
     "src/components/search/searchCache.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/components/search/voice/usePhaseColors.ts",
@@ -3710,8 +3711,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/search/SmartSearchInput.tsx",
     "src/components/search/useGlobalSearch.ts"
    ],
    "coberto_por_testes": 1

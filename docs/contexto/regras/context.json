@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b8d9b8348a98e42470b0afa29f0b599d016b9a52",
+  "sha": "0e6d737c6eb81cdcdc916676608f1cb6c121f3f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 02:17 UTC",
-  "files_total": 6238,
-  "code_files": 4668,
-  "code_lines": 681790
+  "generated_at": "2026-12-29 04:03 UTC",
+  "files_total": 6240,
+  "code_files": 4670,
+  "code_lines": 681976
  },
  "version": "1.3.2",
- "facts_hash": "4eaee4e6d2b3cb4a",
+ "facts_hash": "721bd7baf19191c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1876,
-   ".tsx": 1672,
+   ".ts": 1877,
+   ".tsx": 1673,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -65895,6 +65895,7 @@
      "portfolio_items",
      "product_categories",
      "product_components",
+     "product_views",
      "profiles",
      "quote_items",
      "quotes",
@@ -65915,7 +65916,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 241
+    "deps_count": 242
    },
    {
     "path": "",
@@ -73463,7 +73464,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1427,
+  "components_count": 1429,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76628,7 +76629,7 @@
   {
    "module": "src/components",
    "files": 1155,
-   "lines": 176888,
+   "lines": 176977,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -78541,8 +78542,8 @@
   },
   {
    "module": "tests",
-   "files": 1092,
-   "lines": 130797,
+   "files": 1094,
+   "lines": 130894,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -147500,6 +147501,18 @@
     "name": "ignora palavras da query menores que 2 caracteres"
    },
    {
+    "file": "tests/components/search/SmartSearchInput-produtos.test.tsx",
+    "name": "SmartSearchInput — produto real enquanto digita"
+   },
+   {
+    "file": "tests/components/search/SmartSearchInput-produtos.test.tsx",
+    "name": "mostra o produto do catalogo que casa com o termo, com o SKU"
+   },
+   {
+    "file": "tests/components/search/SmartSearchInput-produtos.test.tsx",
+    "name": "ao clicar no produto, busca pelo nome real dele"
+   },
+   {
     "file": "tests/components/search/SmartSearchInput.test.tsx",
     "name": "SmartSearchInput"
    },
@@ -147726,6 +147739,18 @@
    {
     "file": "tests/components/search/client-search-route.test.ts",
     "name": "faz a busca de empresas apontar para a página de detalhe registrada"
+   },
+   {
+    "file": "tests/components/search/completarTermo.test.ts",
+    "name": "sugestoes enquanto digita"
+   },
+   {
+    "file": "tests/components/search/completarTermo.test.ts",
+    "name": "completa com o nome do produto real que aparece nas visualizacoes"
+   },
+   {
+    "file": "tests/components/search/completarTermo.test.ts",
+    "name": "nao repete a mesma sugestao vinda de origens diferentes"
    },
    {
     "file": "tests/components/search/useGlobalSearch-expanded-search.test.ts",
@@ -244291,7 +244316,7 @@
   },
   "src/components/search/GlobalSearchPaletteView.tsx": {
    "path": "src/components/search/GlobalSearchPaletteView.tsx",
-   "lines": 465,
+   "lines": 470,
    "exports": [
     "function GlobalSearchPaletteView"
    ],
@@ -244352,7 +244377,7 @@
   },
   "src/components/search/SmartSearchInput.tsx": {
    "path": "src/components/search/SmartSearchInput.tsx",
-   "lines": 597,
+   "lines": 652,
    "exports": [
     "const SmartSearchInput"
    ],
@@ -244644,13 +244669,15 @@
   },
   "src/components/search/useGlobalSearch.ts": {
    "path": "src/components/search/useGlobalSearch.ts",
-   "lines": 800,
+   "lines": 829,
    "exports": [
     "type SearchResultType",
     "interface SearchResult",
     "interface SearchIntent",
     "function createLocalSearchFallback",
     "function searchByIntent",
+    "interface TypingSuggestion",
+    "function completarTermo",
     "function useGlobalSearch",
     "function executeClientSearch",
     "function executeQuoteSearch",
@@ -300130,9 +300157,19 @@
     "ignora palavras da query menores que 2 caracteres"
    ]
   },
+  "tests/components/search/SmartSearchInput-produtos.test.tsx": {
+   "path": "tests/components/search/SmartSearchInput-produtos.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "tests": [
+    "SmartSearchInput — produto real enquanto digita",
+    "mostra o produto do catalogo que casa com o termo, com o SKU",
+    "ao clicar no produto, busca pelo nome real dele"
+   ]
+  },
   "tests/components/search/SmartSearchInput.test.tsx": {
    "path": "tests/components/search/SmartSearchInput.test.tsx",
-   "lines": 75,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "SmartSearchInput",
@@ -300207,6 +300244,16 @@
     "gera o destino usando o mesmo padrão registrado pelo roteador",
     "codifica o identificador sem alterar o prefixo da rota",
     "faz a busca de empresas apontar para a página de detalhe registrada"
+   ]
+  },
+  "tests/components/search/completarTermo.test.ts": {
+   "path": "tests/components/search/completarTermo.test.ts",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "sugestoes enquanto digita",
+    "completa com o nome do produto real que aparece nas visualizacoes",
+    "nao repete a mesma sugestao vinda de origens diferentes"
    ]
   },
   "tests/components/search/useGlobalSearch-expanded-search.test.ts": {
@@ -314949,10 +314996,26 @@
   }
  },
  "git": {
-  "sha": "b8d9b8348a98e42470b0afa29f0b599d016b9a52",
+  "sha": "0e6d737c6eb81cdcdc916676608f1cb6c121f3f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0e6d737",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)",
+    "files": [
+     "src/components/search/GlobalSearchIdleState.tsx",
+     "src/components/search/GlobalSearchPaletteView.tsx",
+     "src/components/search/SmartSearchInput.tsx",
+     "src/components/search/useGlobalSearch.ts",
+     "src/hooks/search/usePopularSearchItems.ts",
+     "tests/components/search/SmartSearchInput-produtos.test.tsx",
+     "tests/components/search/SmartSearchInput.test.tsx",
+     "tests/components/search/completarTermo.test.ts"
+    ]
+   },
    {
     "sha": "b8d9b83",
     "date": "2026-12-28",
@@ -315512,16 +315575,6 @@
      "supabase/functions/pre-login-ip-check/index.ts",
      "tests/edge-functions/client-ip-ordem-segura.test.ts"
     ]
-   },
-   {
-    "sha": "6f7acfa",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(admin): link de validade de precos aparece para quem pode abrir a tela (#1236)",
-    "files": [
-     "src/components/products/PriceFreshnessThresholdEditor.tsx",
-     "tests/components/PriceFreshnessAdminEntry.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -315598,11 +315651,11 @@
     2
    ],
    [
-    "src/components/products/PriceFreshnessThresholdEditor.tsx",
+    "src/hooks/useProductRegistrationImport.ts",
     2
    ],
    [
-    "src/hooks/useProductRegistrationImport.ts",
+    "tests/hooks/product-import-local-base.test.ts",
     2
    ]
   ]

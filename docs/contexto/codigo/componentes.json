@@ -13818,7 +13818,7 @@
     "GlobalSearchPaletteView"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 470,
    "dominio": "components/search",
    "hooks_locais": [],
    "tabelas": [],
@@ -13877,10 +13877,11 @@
     "SmartSearchInput"
    ],
    "export_default": null,
-   "linhas": 597,
+   "linhas": 652,
    "dominio": "components/search",
    "hooks_locais": [
     "useDebounce",
+    "usePopularSearchItems",
     "useSearch",
     "useSpeechRecognition"
    ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8d9b8348a98e42470b0afa29f0b599d016b9a52",
+  "commit": "0e6d737c6eb81cdcdc916676608f1cb6c121f3f2",
   "branch": "main",
-  "data_commit": "2026-12-29T02:16:01Z",
+  "data_commit": "2026-12-29T04:01:42Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0e6d737",
+    "data": "2026-12-29",
+    "assunto": "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)"
+   },
    {
     "sha": "b8d9b83",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "f3e66c1",
     "data": "2026-12-25",
     "assunto": "chore(orfaos): remove código morto duplicado de personalização e bulk-import (#1246)"
-   },
-   {
-    "sha": "8ab7e11",
-    "data": "2026-12-24",
-    "assunto": "feat(cadastros): importação em massa grava na base local de produtos (nova tabela local_products) (#1249)"
    }
   ],
-  "arquivos_mudados_7d": 529,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 79
+    "mudancas": 78
    },
    {
     "pasta": "src/components/ui",
@@ -188,18 +188,18 @@
     "mudancas": 42
    },
    {
-    "pasta": "tests/components/admin",
-    "mudancas": 37
+    "pasta": "src/components/search",
+    "mudancas": 38
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 36
+    "pasta": "tests/components/admin",
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6234,
-  "arquivos_codigo": 3844,
-  "linhas_codigo": 596489,
+  "arquivos_total": 6236,
+  "arquivos_codigo": 3846,
+  "linhas_codigo": 596675,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1371,
+  "testes": 1373,
   "workflows": 23,
   "scripts": 136,
   "docs_md": 1043
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1155,
-   "linhas": 176888
+   "linhas": 176977
   },
   "src/constants": {
    "arquivos": 3,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 271,
-   "linhas": 40452
+   "arquivos": 273,
+   "linhas": 40549
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1209,16 +1209,16 @@
    "linhas": 867
   },
   {
+   "arquivo": "src/components/search/useGlobalSearch.ts",
+   "linhas": 829
+  },
+  {
    "arquivo": "src/data/mockData.ts",
    "linhas": 825
   },
   {
    "arquivo": "src/pages/FavoritesPage.tsx",
    "linhas": 806
-  },
-  {
-   "arquivo": "src/components/search/useGlobalSearch.ts",
-   "linhas": 800
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
