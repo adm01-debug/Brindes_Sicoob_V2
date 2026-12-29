@@ -98,6 +98,15 @@ import type { LegacyMessages } from "./contracts/_base.ts";
 export type { LegacyMessages };
 
 /** Endpoints cujo contrato já é aplicado pela própria função. */
+// ========== outbound-event-worker ==========
+// Chamado pela cron `outbound-event-worker` (EDG-18) sem corpo. O handler l?
+// `limit` com `Number.isInteger` e cai no default quando o tipo est? errado ?
+// sem teto. Mesma forma do inbound-webhook-processor, que tamb?m s? recebe
+// `{ action, origem }` da cron.
+const OUTBOUND_EVENT_WORKER_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "int", required: false, min: 1, max: 500 },
+];
+
 export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec>> = {
   ...CONTRATOS_PEDIDOS,
   ...CONTRATOS_SEGURANCA,
@@ -251,15 +260,6 @@ const ATTESTATION_FIELDS_V2: readonly ContractFieldSpec[] = [
   { name: "quote", kind: "record", required: true },
   { name: "items", kind: "array", required: true, max: 200, fields: ATTESTATION_ITEM_FIELDS },
   { name: "history", kind: "array", required: true },
-];
-
-// ========== outbound-event-worker ==========
-// Chamado pela cron `outbound-event-worker` (EDG-18) sem corpo. O handler l?
-// `limit` com `Number.isInteger` e cai no default quando o tipo est? errado ?
-// sem teto. Mesma forma do inbound-webhook-processor, que tamb?m s? recebe
-// `{ action, origem }` da cron.
-const OUTBOUND_EVENT_WORKER_FIELDS: readonly ContractFieldSpec[] = [
-  { name: "limit", kind: "int", required: false, min: 1, max: 500 },
 ];
 
 export const EDGE_CONTRACTS_PENDENTES: Record<string, Record<ContractVersion, ContractSpec>> = {

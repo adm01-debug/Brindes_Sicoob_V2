@@ -24,14 +24,12 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useDebounce } from '@/hooks/useDebounce';
+import { usePopularSearchItems, type PopularProduct } from '@/hooks/search/usePopularSearchItems';
 import { useSearch, type SearchResult } from '@/hooks/useSearch';
-import { useExternalCategoriesQuery } from '@/hooks/useExternalCategoriesQuery';
+import { completarTermo } from './useGlobalSearch';
 import { useSpeechRecognition } from '@/hooks/useSpeechRecognition';
 import { cn } from '@/lib/utils';
 import { GroupedSearchResults } from './SearchResultGroups';
-import { SugestaoDeBusca } from './SugestaoDeBusca';
-import { sugerirCorrecao } from '@/utils/search-suggestion';
-import { looksLikeProductCode } from '@/hooks/useProductFuzzySearch';
 
 interface SmartSearchInputProps {
   placeholder?: string;
@@ -44,11 +42,15 @@ interface SmartSearchInputProps {
 
 type QuickSuggestion = { label: string; icon: string };
 
+const EMPTY_POPULAR_PRODUCTS: ReadonlyArray<PopularProduct> = [];
+
 interface SearchDropdownProps {
   query: string;
   suggestions: SearchResult[];
   quickSuggestions: QuickSuggestion[];
   history: string[];
+  /** Produtos que casam com o que foi digitado e que o cliente abriu de verdade. */
+  matchingProducts: PopularProduct[];
   selectedIndex: number;
   isSearching: boolean;
   onSelect: (result: SearchResult) => void;
@@ -57,8 +59,6 @@ interface SearchDropdownProps {
   onAddHistory: (term: string) => void;
   onRemoveHistory: (term: string) => void;
   onClearHistory: () => void;
-  /** Vocabulário real do catálogo, para a sugestão "Você quis dizer…" (PLB-03). */
-  vocabulario: readonly string[];
 }
 
 function useSearchingIndicator(query: string): boolean {
@@ -305,6 +305,29 @@ function RecentSearches({ history, onSubmit, onAdd, onRemove, onClear }: RecentS
   );
 }
 
+/** Produto que o cliente abriu de verdade; completa o termo enquanto digita. */
+function MatchingProducts({ products, onSubmit }: { products: PopularProduct[]; onSubmit: (term: string) => void }) {
+  return (
+    <div data-testid="sugestoes-produto" className="p-2">
+      <div className="flex items-center gap-2 px-2 py-1.5 text-xs font-medium text-muted-foreground">
+        <TrendingUp className="h-3 w-3" />
+        Produtos com esse nome
+      </div>
+      {products.map((product) => (
+        <button
+          key={product.id}
+          type="button"
+          onClick={() => onSubmit(product.name)}
+          className="flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left text-sm hover:bg-accent"
+        >
+          <span className="truncate">{product.name}</span>
+          {product.sku ? <span className="shrink-0 text-xs text-muted-foreground">{product.sku}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function PopularSuggestions({
   suggestions,
   onSubmit,
@@ -340,21 +363,7 @@ function PopularSuggestions({
   );
 }
 
-function EmptySearch({
-  query,
-  onSubmit,
-  vocabulario,
-}: {
-  query: string;
-  onSubmit: (query: string) => void;
-  vocabulario: readonly string[];
-}) {
-  // PLB-03: só sugere quando o termo não é código de produto (código errado não
-  // tem "grafia parecida", tem número trocado — sugerir levaria ao produto errado).
-  const sugestao = useMemo(
-    () => (looksLikeProductCode(query) ? null : sugerirCorrecao(query, vocabulario)),
-    [query, vocabulario],
-  );
+function EmptySearch({ query, onSubmit }: { query: string; onSubmit: (query: string) => void }) {
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -365,16 +374,9 @@ function EmptySearch({
       <p className="font-medium">
         Nenhum resultado para "<span className="text-foreground">{query}</span>"
       </p>
-      {sugestao ? null : (
-        <p className="mt-1.5 text-xs text-muted-foreground/70">
-          Tente buscar por nome, SKU ou categoria
-        </p>
-      )}
-      {sugestao ? (
-        <div className="mt-2">
-          <SugestaoDeBusca sugestao={sugestao} onAplicar={onSubmit} />
-        </div>
-      ) : null}
+      <p className="mt-1.5 text-xs text-muted-foreground/70">
+        Tente buscar por nome, SKU ou categoria
+      </p>
       <Button variant="outline" size="sm" className="mt-3 text-xs" onClick={() => onSubmit(query)}>
         <Search className="mr-1.5 h-3 w-3" />
         Buscar "{query}" no catálogo completo
@@ -406,13 +408,19 @@ function SearchDropdownContent(props: SearchDropdownProps) {
           onClear={props.onClearHistory}
         />
         <Separator className="opacity-50" />
-        <PopularSuggestions suggestions={props.quickSuggestions} onSubmit={props.onSubmit} />
+        {props.matchingProducts.length > 0 ? (
+          <MatchingProducts products={props.matchingProducts} onSubmit={props.onSubmit} />
+        ) : (
+          <PopularSuggestions suggestions={props.quickSuggestions} onSubmit={props.onSubmit} />
+        )}
       </>
     );
   }
-  return props.isSearching ? null : (
-    <EmptySearch query={props.query} onSubmit={props.onSubmit} vocabulario={props.vocabulario} />
-  );
+  if (props.isSearching) return null;
+  if (props.matchingProducts.length > 0) {
+    return <MatchingProducts products={props.matchingProducts} onSubmit={props.onSubmit} />;
+  }
+  return <EmptySearch query={props.query} onSubmit={props.onSubmit} />;
 }
 
 function KeyboardHints() {
@@ -533,7 +541,20 @@ function useSmartSearchController(props: SmartSearchInputProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const search = useSearch([], props.historyScope);
-  const vocabulario = useVocabularioDeBusca(search);
+  // O produto mais visto e o que casam com o termo vem do dado real de visualizacoes.
+  const popularProducts = usePopularSearchItems(true).data ?? EMPTY_POPULAR_PRODUCTS;
+  const matchingProducts = useMemo(
+    () =>
+      completarTermo(
+        search.query.trim().toLowerCase(),
+        [],
+        [],
+        popularProducts,
+      )
+        .map((suggestion) => popularProducts.find((product) => product.name === suggestion.term))
+        .filter((product): product is PopularProduct => Boolean(product)),
+    [search.query, popularProducts],
+  );
   const debouncedQuery = useDebounce(search.query, 150);
   const isSearching = useSearchingIndicator(debouncedQuery);
   const actions = useSmartSearchActions(search, navigate, props, inputRef);
@@ -549,10 +570,10 @@ function useSmartSearchController(props: SmartSearchInputProps) {
     actions.isFocused &&
     (search.suggestions.length > 0 ||
       search.quickSuggestions.length > 0 ||
+      matchingProducts.length > 0 ||
       search.history.length > 0);
   return {
     search,
-    vocabulario,
     inputRef,
     containerRef,
     selectedIndex,
@@ -562,28 +583,17 @@ function useSmartSearchController(props: SmartSearchInputProps) {
     actions,
     handleKeyDown,
     showDropdown,
+    matchingProducts,
   };
 }
 
 type SmartSearchController = ReturnType<typeof useSmartSearchController>;
 
-/**
- * PLB-03 — termos que existem de fato no catálogo: categorias e nomes de produto.
- * A sugestão só aponta para algo daqui, então nunca troca uma busca vazia por outra.
- */
-function useVocabularioDeBusca(search: SearchState): readonly string[] {
-  const { data: categorias } = useExternalCategoriesQuery();
-  return useMemo(() => {
-    const nomes = search.quickSuggestions.map((sugestao) => sugestao.label);
-    const categoriasNomes = (categorias ?? []).map((categoria) => categoria.name);
-    return Array.from(new Set([...categoriasNomes, ...nomes])).filter(Boolean);
-  }, [categorias, search.quickSuggestions]);
-}
-
 function buildDropdownProps(controller: SmartSearchController): SearchDropdownProps {
   const { search, actions } = controller;
   return {
     ...search,
+    matchingProducts: controller.matchingProducts,
     selectedIndex: controller.selectedIndex,
     isSearching: controller.isSearching,
     onSelect: actions.selectResult,
@@ -592,7 +602,6 @@ function buildDropdownProps(controller: SmartSearchController): SearchDropdownPr
     onAddHistory: search.addToHistory,
     onRemoveHistory: search.removeFromHistory,
     onClearHistory: search.clearHistory,
-    vocabulario: controller.vocabulario,
   };
 }
 

@@ -22,6 +22,14 @@ vi.mock('@/hooks/useSearch', () => ({
 
 vi.mock('@/hooks/useDebounce', () => ({ useDebounce: (value: string) => value }));
 
+// PLB-03: o componente le o vocabulario do catalogo (categorias reais) e
+// chama useExternalCategoriesQuery, que exige QueryClientProvider. O teste
+// exercita o produto real vindo de usePopularSearchItems, entao a fonte de
+// categorias ? mockada vazia.
+vi.mock('@/hooks/useExternalCategoriesQuery', () => ({
+  useExternalCategoriesQuery: () => ({ data: [], isLoading: false, error: null }),
+}));
+
 vi.mock('@/hooks/search/usePopularSearchItems', () => ({
   usePopularSearchItems: () => ({
     data: [
