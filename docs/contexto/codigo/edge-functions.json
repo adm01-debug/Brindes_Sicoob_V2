@@ -2970,7 +2970,7 @@
    "nome": "quote-price-attestation",
    "entrada": "supabase/functions/quote-price-attestation/index.ts",
    "arquivos": 3,
-   "linhas": 736,
+   "linhas": 744,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

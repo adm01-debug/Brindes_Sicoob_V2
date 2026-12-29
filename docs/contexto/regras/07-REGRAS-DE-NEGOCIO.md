@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ce0e0bf6b` · branch `main` · 2026-12-29 18:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c16deee41` · branch `main` · 2026-12-29 18:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5258,7 +5258,8 @@ _nenhum item encontrado_
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
 | `* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira` | `supabase/functions/comparison-price-watcher/index.ts` |
 | `* Antes devolvia 100% quando nao havia pedido nenhum: um mes sem operacao` | `supabase/functions/monthly-health-report/report-data.ts` |
-| `* bater com o catálogo ou, sem custo lá, com os 70% do front antigo.` | `supabase/functions/quote-price-attestation/contract.ts` |
+| `* manda os 70% mesmo quando o catálogo tem custo. Fora isso, só o custo vigente.` | `supabase/functions/quote-price-attestation/contract.ts` |
+| `// O front publicado troca o custo 0 salvo pelos 70% do preço.` | `supabase/functions/quote-price-attestation/contract.ts` |
 | `// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas).` | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s` | `tests/load/basic-smoke.js` |
 | `http_req_failed: ['rate<0.01'], // Error rate below 1%` | `tests/load/basic-smoke.js` |
@@ -6453,7 +6454,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9792 testes em 1142 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9795 testes em 1142 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6499,11 +6500,11 @@ _nenhum item encontrado_
 | `tests/stock-types.test.ts` | 27 | calculateStockStatus · returns out_of_stock when current is 0 · returns incoming when current is 0 but in transit > 0 · returns critical when current <= 25% of min … |
 | `tests/components/KitComposition.test.tsx` | 27 | KitComposition · renders trigger card with component count · renders header with correct component and piece counts in dialog · renders singular  … |
 | `tests/e2e/catalog-price-freshness-badge.test.tsx` | 27 | E2E Catálogo — visibilidade do PriceFreshnessBadge por host · Produto FRESH (5d, threshold 60d) — preço dentro do prazo · Card (icon-only) NÃO renderiza badge · EnhancedCard (icon-only) NÃO renderiza badge … |
+| `tests/edge-functions/quote-price-attestation.test.ts` | 27 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo … |
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
 | `tests/lib/product-types.test.ts` | 25 | getProductImageUrl · should prefer primary_image_url · should fallback to image_url · should fallback to first image in images array … |
-| `tests/edge-functions/quote-price-attestation.test.ts` | 24 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |

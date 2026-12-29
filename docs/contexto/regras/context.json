@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc",
+  "sha": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 18:25 UTC",
+  "generated_at": "2026-12-29 18:48 UTC",
   "files_total": 6334,
   "code_files": 4762,
-  "code_lines": 694600
+  "code_lines": 694637
  },
  "version": "1.3.2",
- "facts_hash": "f8b6defad6a1486b",
+ "facts_hash": "f63daf9f873ea998",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -78289,7 +78289,7 @@
   {
    "module": "supabase/functions",
    "files": 287,
-   "lines": 49092,
+   "lines": 49100,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78681,7 +78681,7 @@
   {
    "module": "tests",
    "files": 1105,
-   "lines": 132482,
+   "lines": 132511,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -135242,7 +135242,11 @@
    },
    {
     "file": "supabase/functions/quote-price-attestation/contract.ts",
-    "line": "* bater com o catálogo ou, sem custo lá, com os 70% do front antigo."
+    "line": "* manda os 70% mesmo quando o catálogo tem custo. Fora isso, só o custo vigente."
+   },
+   {
+    "file": "supabase/functions/quote-price-attestation/contract.ts",
+    "line": "// O front publicado troca o custo 0 salvo pelos 70% do preço."
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
@@ -151432,7 +151436,7 @@
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
-    "name": "recusa os 70% quando o catálogo tem custo real"
+    "name": "aceita os 70% do front publicado mesmo quando o catálogo tem custo real"
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
@@ -151477,6 +151481,18 @@
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
     "name": "calcula custo estimado com regra idêntica para preço %s"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "recusa custo inventado, com ou sem custo no catálogo"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "aceita o sku público da variante, já que o supplier_sku não chega à tela"
+   },
+   {
+    "file": "tests/edge-functions/quote-price-attestation.test.ts",
+    "name": "preserva o preço de item salvo sem custo quando o front publicado devolve os 70%"
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
@@ -289869,7 +289885,7 @@
   },
   "supabase/functions/quote-price-attestation/contract.ts": {
    "path": "supabase/functions/quote-price-attestation/contract.ts",
-   "lines": 306,
+   "lines": 314,
    "exports": [
     "interface QuoteCatalogProduct",
     "interface QuoteCatalogVariant",
@@ -289897,7 +289913,8 @@
     "Um produto do orçamento não existe no catálogo."
    ],
    "percents": [
-    "* bater com o catálogo ou, sem custo lá, com os 70% do front antigo."
+    "* manda os 70% mesmo quando o catálogo tem custo. Fora isso, só o custo vigente.",
+    "// O front publicado troca o custo 0 salvo pelos 70% do preço."
    ]
   },
   "supabase/functions/quote-price-attestation/handler.ts": {
@@ -304443,7 +304460,7 @@
   },
   "tests/edge-functions/quote-price-attestation.test.ts": {
    "path": "tests/edge-functions/quote-price-attestation.test.ts",
-   "lines": 311,
+   "lines": 340,
    "is_test": true,
    "tests": [
     "atestação de preço do orçamento",
@@ -304451,7 +304468,7 @@
     "desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno",
     "aceita o front publicado, que manda 70% do preço quando o catálogo não tem custo",
     "aceita o front novo (nulo ou 0) com catálogo %s, sem estimar custo",
-    "recusa os 70% quando o catálogo tem custo real",
+    "aceita os 70% do front publicado mesmo quando o catálogo tem custo real",
     "preserva o snapshot gravado sem custo quando o front novo devolve nulo",
     "usa o custo vigente do produto quando ele difere do percentual estimado",
     "recusa preço unitário adulterado mesmo que o cliente recalcule os totais",
@@ -304463,6 +304480,9 @@
     "aceita apenas imagens presentes no catálogo para itens novos ou alterados",
     "usa o custo estimado arredondado para centavos em produtos sem custo cadastrado",
     "calcula custo estimado com regra idêntica para preço %s",
+    "recusa custo inventado, com ou sem custo no catálogo",
+    "aceita o sku público da variante, já que o supplier_sku não chega à tela",
+    "preserva o preço de item salvo sem custo quando o front publicado devolve os 70%",
     "usa SKU da variante quando não há SKU de fornecedor e preserva variante sem SKU",
     "permite editar quantidade de linha antiga mantendo o snapshot imutável de SKU",
     "preserva o snapshot anterior quando produto e preço do item não mudaram",
@@ -317767,10 +317787,20 @@
   }
  },
  "git": {
-  "sha": "3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc",
+  "sha": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9c16dee",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)",
+    "files": [
+     "supabase/functions/quote-price-attestation/contract.ts",
+     "tests/edge-functions/quote-price-attestation.test.ts"
+    ]
+   },
    {
     "sha": "3ce0e0b",
     "date": "2026-12-29",
@@ -318315,21 +318345,6 @@
      "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "ac2c298",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(sentry): tira a gravacao de tela e impede que dado de pessoa saia para o Sentry (#1253)",
-    "files": [
-     "public/_headers",
-     "src/lib/sentry.test.ts",
-     "src/lib/sentry.ts",
-     "src/lib/sentryPrivacidade.test.ts",
-     "src/lib/sentryPrivacidade.ts",
-     "src/lib/telemetry/webVitals.ts",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -318344,6 +318359,14 @@
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
+   ],
+   [
+    "supabase/functions/quote-price-attestation/contract.ts",
+    2
+   ],
+   [
+    "tests/edge-functions/quote-price-attestation.test.ts",
+    2
    ],
    [
     "src/hooks/useProductRegistrationImport.ts",
@@ -318378,10 +318401,6 @@
     2
    ],
    [
-    "public/_headers",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     1
    ],
@@ -318407,10 +318426,6 @@
    ],
    [
     "src/pages/sicoob/GestorApprovalsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
     1
    ]
   ]

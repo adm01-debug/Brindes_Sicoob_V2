@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc` (2026-12-29T18:09:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c16deee41f94151b5e52baa6bf2e6849d1e36ff` (2026-12-29T18:43:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6330 |
 | arquivos_codigo | 3938 |
-| linhas_codigo | 609299 |
+| linhas_codigo | 609336 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -542,13 +542,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45792 nós · 78227 arestas · 3106 comunidades · grafo do commit `3ce0e0bf`
-- comunidades maiores: ref_lib (967), ref_components (729), ref_integrations (723), schema-baseline.sql (496), structured-logger.ts (345), react (334), ref_node_fs (294), framer-motion (259), react-router-dom (244), Verificação esperada de cada item do backlog (235), ref_pages (234), date-fns (205)
+- 45793 nós · 78231 arestas · 3110 comunidades · grafo do commit `9c16deee`
+- comunidades maiores: ref_lib (675), react (526), schema-baseline.sql (496), ref_components (356), structured-logger.ts (344), @tanstack/react-query (338), lucide-react (290), ref_node_fs (282), ref_contexts (251), sonner (243), framer-motion (240), react-router-dom (240)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (45)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (44)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (19)
@@ -796,6 +796,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `9c16dee` fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)
 - 2026-12-29 `3ce0e0b` chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)
 - 2026-12-29 `ef2afa5` docs(pendencias): fecha ADM-53 provando contra a main (#1231)
 - 2026-12-29 `1bbfd18` fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)
@@ -810,7 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `1f504b7` docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)
 - 2026-12-28 `73a24ab` chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)
 - 2026-12-27 `1d99009` chore(graph): regenera o grafo de código para a main atual (#1274)
-- 2026-12-27 `7bafb41` docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

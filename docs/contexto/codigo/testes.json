@@ -5706,11 +5706,11 @@
   {
    "arquivo": "tests/edge-functions/quote-price-attestation.test.ts",
    "tipo": "unit",
-   "linhas": 311,
+   "linhas": 340,
    "testa": [
     "supabase/functions/quote-price-attestation/contract.ts"
    ],
-   "casos": 23
+   "casos": 26
   },
   {
    "arquivo": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",

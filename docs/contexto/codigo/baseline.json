@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ce0e0bf6b5bb92b97f33d15e081fb4fa2eaf6bc",
+  "commit": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
   "branch": "main",
-  "data_commit": "2026-12-29T18:09:24Z",
+  "data_commit": "2026-12-29T18:43:40Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9c16dee",
+    "data": "2026-12-29",
+    "assunto": "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)"
+   },
    {
     "sha": "3ce0e0b",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "d0376a3",
     "data": "2026-12-26",
     "assunto": "chore: libera a migration da recompra com arte na allowlist (#1257)"
-   },
-   {
-    "sha": "f126830",
-    "data": "2026-12-26",
-    "assunto": "chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)"
    }
   ],
-  "arquivos_mudados_7d": 447,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 76
+    "mudancas": 75
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6330,
   "arquivos_codigo": 3938,
-  "linhas_codigo": 609299,
+  "linhas_codigo": 609336,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -900,7 +900,7 @@
   },
   "supabase/functions": {
    "arquivos": 287,
-   "linhas": 49092
+   "linhas": 49100
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 52,
-   "linhas": 4508
+   "linhas": 4537
   },
   "tests/fixtures": {
    "arquivos": 1,
