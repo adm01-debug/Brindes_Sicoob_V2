@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 
 // Mock dependencies
 vi.mock('@/contexts/AuthContext', () => ({
@@ -80,5 +80,51 @@ describe('useFavorites', () => {
     ]));
     const { result } = renderHook(() => useFavorites());
     expect(result.current.isFavorite('prod-x')).toBe(true);
+  });
+
+  // Casos de resiliencia do armazenamento local, vindos de
+  // src/tests/hooks/useFavorites.test.ts (fora do diretorio unico, PLC-16).
+  describe('armazenamento local corrompido', () => {
+    const STORAGE_KEY = 'product-favorites';
+    const ADDED_AT = '2026-10-06T12:00:00.000Z';
+
+    it('descarta um payload inválido sem quebrar o estado da página', async () => {
+      const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ productId: 'produto-1' }));
+
+      const { result } = renderHook(() => useFavorites());
+
+      await waitFor(() => expect(result.current.isLoaded).toBe(true));
+
+      expect(result.current.favorites).toEqual([]);
+      expect(result.current.favoriteCount).toBe(0);
+      expect(consoleError).toHaveBeenCalled();
+      consoleError.mockRestore();
+    });
+
+    it('mantém itens válidos do armazenamento local', async () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([
+        { productId: 'produto-1', addedAt: ADDED_AT },
+      ]));
+
+      const { result } = renderHook(() => useFavorites());
+
+      await waitFor(() => expect(result.current.isLoaded).toBe(true));
+
+      expect(result.current.favorites).toEqual([
+        { productId: 'produto-1', addedAt: ADDED_AT },
+      ]);
+    });
+
+    it('preserva os favoritos válidos quando a lista contém itens corrompidos', async () => {
+      const valid = { productId: 'produto-1', addedAt: ADDED_AT };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([valid, null, { productId: '' }]));
+
+      const { result } = renderHook(() => useFavorites());
+
+      await waitFor(() => expect(result.current.isLoaded).toBe(true));
+      expect(result.current.favorites).toEqual([valid]);
+      expect(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')).toEqual([valid]);
+    });
   });
 });
