@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c6103152c3dfbb7e31c7a277808a1cfa516b8add",
+  "sha": "1bbfd18ec6cb137183e4c1f114981d07ecd764fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 16:49 UTC",
+  "generated_at": "2026-12-29 18:00 UTC",
   "files_total": 6334,
   "code_files": 4762,
   "code_lines": 694600
@@ -317767,10 +317767,19 @@
   }
  },
  "git": {
-  "sha": "c6103152c3dfbb7e31c7a277808a1cfa516b8add",
+  "sha": "1bbfd18ec6cb137183e4c1f114981d07ecd764fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1bbfd18",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)",
+    "files": [
+     ".github/workflows/e2e.yml"
+    ]
+   },
    {
     "sha": "c610315",
     "date": "2026-12-29",
@@ -318327,17 +318336,6 @@
      "docs/auditoria-design/PLANO-150.md",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "e0f26bc",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(sicoob): pedir confirmação antes de aprovar orçamento e lote (#1250)",
-    "files": [
-     "docs/auditoria-design/PLANO-150.md",
-     "src/components/quotes/QuoteSingularApprovalActions.tsx",
-     "src/pages/sicoob/orders/OrdersPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -318347,7 +318345,7 @@
    ],
    [
     ".github/workflows/e2e.yml",
-    3
+    4
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -318355,10 +318353,6 @@
    ],
    [
     "src/hooks/useProductRegistrationImport.ts",
-    2
-   ],
-   [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
     2
    ],
    [
@@ -318394,10 +318388,6 @@
     2
    ],
    [
-    "docs/auditoria-design/PLANO-150.md",
-    2
-   ],
-   [
     ".github/actions/setup-node-deps/action.yml",
     1
    ],
@@ -318418,7 +318408,15 @@
     1
    ],
    [
+    "src/pages/sicoob/orders/OrdersPage.tsx",
+    1
+   ],
+   [
     "src/services/sicoob/approvalService.ts",
+    1
+   ],
+   [
+    "tests/components/BulkImportPanel.sku-existente.test.tsx",
     1
    ]
   ]

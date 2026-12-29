@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c6103152c3dfbb7e31c7a277808a1cfa516b8add` (2026-12-29T11:32:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1bbfd18ec6cb137183e4c1f114981d07ecd764fc` (2026-12-29T16:42:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -542,13 +542,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45792 nós · 78221 arestas · 3101 comunidades · grafo do commit `c6103152`
+- 45792 nós · 78221 arestas · 3101 comunidades · grafo do commit `1bbfd18e`
 - comunidades maiores: ref_components (569), ref_lib (532), react (497), schema-baseline.sql (496), ref_integrations (454), structured-logger.ts (418), @tanstack/react-query (368), ref_hooks (323), ref_node_fs (295), framer-motion (257), react-router-dom (239), ref_pages (234)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (46)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (45)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (18)
@@ -560,8 +560,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (10)
 - docs/RECUPERACAO/README.md (10)
 - package-lock.json (10)
-- src/components/layout/SidebarReorganized.tsx (8)
 - src/pages/QuoteBuilderPage.tsx (8)
+- src/components/layout/SidebarReorganized.tsx (7)
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
 
 ## Workflows
@@ -796,6 +796,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `1bbfd18` fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)
 - 2026-12-29 `c610315` feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)
 - 2026-12-29 `b09e653` feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)
 - 2026-12-29 `f237498` feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)
@@ -810,7 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `7bafb41` docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)
 - 2026-12-27 `42d58af` feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)
 - 2026-12-27 `dfde305` Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)
-- 2026-12-27 `e3e2561` fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

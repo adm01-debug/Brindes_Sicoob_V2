@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c6103152c3dfbb7e31c7a277808a1cfa516b8add",
+  "commit": "1bbfd18ec6cb137183e4c1f114981d07ecd764fc",
   "branch": "main",
-  "data_commit": "2026-12-29T11:32:58-03:00",
+  "data_commit": "2026-12-29T16:42:38Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1bbfd18",
+    "data": "2026-12-29",
+    "assunto": "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)"
+   },
    {
     "sha": "c610315",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "cb59019",
     "data": "2026-12-25",
     "assunto": "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)"
-   },
-   {
-    "sha": "3af7c48",
-    "data": "2026-12-25",
-    "assunto": "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -246,16 +246,20 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -270,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
     "mudancas": 6
    },
@@ -282,19 +282,19 @@
     "mudancas": 5
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/ROUTES.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 5
    },
    {
     "arquivo": "docs/secrets.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "mudancas": 5
    }
   ],

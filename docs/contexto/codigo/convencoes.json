@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)",
    "feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)",
    "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)",
    "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)",
-   "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
-   "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)"
+   "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
