@@ -29,3 +29,9 @@ description = "Nome de funcao SQL dentro de EXECUTE format: o generic-api-key ca
 paths = ['^supabase/voltas/.*\.sql$']
 regexTarget = "match"
 regexes = ['''(?i)authenticated',\s*'[a-z0-9_]+''']
+
+[[allowlists]]
+description = "Chaves de localStorage dos hooks SICOOB (prefixo plbNN-): identificador de chave de persistencia local, nao credencial"
+paths = ['''^src/hooks/sicoob/use(ProductionBatch|SupplierHandoff|OrderRevision)\.ts$''']
+regexTarget = "match"
+regexes = ['''plb(39|41|42)-[a-z0-9-]+''']
