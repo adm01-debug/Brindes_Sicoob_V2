@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 10:20 UTC
+
+- **functions** alterado (1): `public.copy_group_personalization_to_product(p_membership_id uuid)`
+
 ## 2026-12-26 18:48 UTC
 
 - **colunas** adicionado (33): `public.cron_dispatch_runs.completed_at`, `public.cron_dispatch_runs.dispatcher`, `public.cron_dispatch_runs.error_message`, `public.cron_dispatch_runs.id`, `public.cron_dispatch_runs.request_id`, `public.cron_dispatch_runs.requested_at`, `public.cron_dispatch_runs.state`, `public.cron_dispatch_runs.status_code`, `public.cron_dispatch_runs.target`, `public.local_products.brand`, `public.local_products.category_id`, `public.local_products.category_name`, `public.local_products.colors`, `public.local_products.cost_price`, `public.local_products.created_at`, `public.local_products.created_by`, `public.local_products.description`, `public.local_products.id`, `public.local_products.images`, `public.local_products.is_active`, `public.local_products.materials`, `public.local_products.min_quantity`, `public.local_products.model`, `public.local_products.name`, `public.local_products.price_updated_at`, `public.local_products.primary_image_url`, `public.local_products.sale_price`, `public.local_products.sku`, `public.local_products.stock_quantity`, `public.local_products.supplier_id`, `public.local_products.supplier_name`, `public.local_products.updated_at`, `public.local_products.weight_grams`
