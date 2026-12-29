@@ -1,5 +1,15 @@
 # Veredito — branches remotas sem PR (23/12/2026)
 
+> **Nota de integração (23/12/2026):** este veredito foi produzido contra `origin/main` `ca36a586a`.
+> No momento do resgate o `main` já estava em `cda411dc4`, com as branches `computador_local`,
+> `tmp/p1139`, `tmp/p1148` e `tmp/p1105` já mescladas (#1148, #1149, #1150). O objeto da triagem
+> **já entrou**; a tabela abaixo fica como registro do raciocínio e da evidência byte a byte.
+>
+> Também já foi incorporado: `mockCrmSyncFail` (PR #1201), adaptado para a RPC `sync_quote_to_crm`.
+> O `03-quote-blocked.spec.ts` da PR original **não** entrou: o `main` mantém `test.fixme` porque sem
+> sessão o `crm-db-bridge` nunca é chamado e `expect(chamadas).toBeGreaterThan(0)` falharia sempre
+> (e2e vermelho na run `51252939972`).
+
 Escopo: as **1.314** branches remotas que não têm PR aberta. Desse total, **1.309** são refs de
 arquivo já triadas (`arquivo/*`, `origin-arquivo/*`) e não entram aqui. Sobraram **5** candidatas,
 todas analisadas byte a byte contra `origin/main` (`ca36a586a`).

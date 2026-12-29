@@ -1,0 +1,23 @@
+name: Setup Node e dependências
+description: >
+  Configura o Node com cache de npm e instala as dependências. Existe para que
+  mudar a versão do Node ou o comando de instalação seja uma edição só: o
+  e2e.yml repetia este par de passos em quatro jobs (QA-39, item 4).
+
+inputs:
+  node-version:
+    description: Versão do Node.
+    required: false
+    default: '24'
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: 'npm'
+
+    - name: Install deps
+      shell: bash
+      run: npm ci --no-audit --no-fund

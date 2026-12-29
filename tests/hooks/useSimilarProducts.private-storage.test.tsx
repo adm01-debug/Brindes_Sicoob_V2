@@ -21,6 +21,52 @@ function createWrapper() {
   };
 }
 
+describe('produtos semelhantes pela tag real', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  const produto = { id: 'p1', supplier: { id: 'f1' }, category_id: 'c1' } as never;
+
+  it('casa produto pela tag em comum sem relacionamento direto', async () => {
+    vi.mocked(invokeExternalDb).mockImplementation(async ({ table, filters }) => {
+      if (table === 'product_relationships' || table === 'product_group_members') return { records: [], count: 0 };
+      if (table === 'product_tags') {
+        const porProduto = (filters as { product_id?: string }).product_id;
+        if (porProduto === 'p1') return { records: [{ tag_id: 't-dia-das-maes' }], count: 1 };
+        if (porProduto === 'p9') return { records: [{ tag_id: 't-dia-das-maes' }], count: 1 };
+        return { records: [{ product_id: 'p9' }, { product_id: 'p8' }], count: 2 };
+      }
+      if (table === 'tags') return { records: [{ id: 't-dia-das-maes', name: 'Dia das Mães' }], count: 1 };
+      if (table === 'products') {
+        return { records: [
+          { id: 'p9', name: 'Caneca', sku: 'S9', sale_price: 30, primary_image_url: '/c.png', supplier_id: 'f1', stock_quantity: 2, brand: 'X', category_id: 'c1' },
+          { id: 'p8', name: 'Sem tag', sku: 'S8', sale_price: 20, primary_image_url: '/d.png', supplier_id: 'f1', stock_quantity: 1, brand: 'X', category_id: 'c1' },
+        ], count: 2 };
+      }
+      return { records: [], count: 0 };
+    });
+
+    const { result } = renderHook(() => useSimilarProducts(produto), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(result.current.data?.map((item) => item.id)).toEqual(['p9']);
+    expect(result.current.data?.[0].tags).toEqual(['Dia das Mães']);
+  });
+
+  it('nao recomenda por tag quando o produto nao tem tag', async () => {
+    vi.mocked(invokeExternalDb).mockImplementation(async ({ table }) => {
+      if (table === 'product_relationships' || table === 'product_group_members') return { records: [], count: 0 };
+      if (table === 'product_tags') return { records: [], count: 0 };
+      return { records: [], count: 0 };
+    });
+
+    const { result } = renderHook(() => useSimilarProducts(produto), { wrapper: createWrapper() });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    expect(invokeExternalDb).not.toHaveBeenCalledWith(expect.objectContaining({ table: 'tags' }));
+    expect(result.current.data).toEqual([]);
+  });
+});
+
 describe('produtos semelhantes com storage privado', () => {
   beforeEach(() => vi.clearAllMocks());
 

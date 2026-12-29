@@ -1,3 +1,4 @@
+import { getTimeThreshold as getTimeThresholdHelper, rankTopOffenders } from './timeHelpers';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -35,19 +36,7 @@ export function useTelemetryData() {
   const [customDateFrom, setCustomDateFrom] = useState<Date | undefined>();
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>();
 
-  const getTimeThreshold = (): { from: string; to: string } => {
-    const now = new Date();
-    if (timeFilter === 'custom' && customDateFrom) {
-      const from = new Date(customDateFrom);
-      from.setHours(0, 0, 0, 0);
-      const to = customDateTo ? new Date(customDateTo) : new Date();
-      to.setHours(23, 59, 59, 999);
-      return { from: from.toISOString(), to: to.toISOString() };
-    }
-    const msMap: Record<string, number> = { '1h': 3600000, '6h': 21600000, '24h': 86400000, '7d': 604800000 };
-    const ms = msMap[timeFilter] || 86400000;
-    return { from: new Date(now.getTime() - ms).toISOString(), to: now.toISOString() };
-  };
+  const getTimeThreshold = () => getTimeThresholdHelper(timeFilter, customDateFrom, customDateTo);
 
   const { data: rows = [], isLoading, refetch, isRefetching } = useQuery<TelemetryRow[]>({
     queryKey: ['query-telemetry', severityFilter, timeFilter, customDateFrom?.toISOString(), customDateTo?.toISOString()],
@@ -83,16 +72,7 @@ export function useTelemetryData() {
   const avgDuration = rows.length > 0 ? Math.round(rows.reduce((s, r) => s + r.duration_ms, 0) / rows.length) : 0;
 
   // Top offenders
-  const tableStats = new Map<string, { count: number; totalMs: number; maxMs: number }>();
-  for (const r of rows) {
-    const key = r.rpc_name || r.table_name || 'unknown';
-    const prev = tableStats.get(key) || { count: 0, totalMs: 0, maxMs: 0 };
-    tableStats.set(key, { count: prev.count + 1, totalMs: prev.totalMs + r.duration_ms, maxMs: Math.max(prev.maxMs, r.duration_ms) });
-  }
-  const topOffenders: TableStat[] = [...tableStats.entries()]
-    .sort((a, b) => b[1].count - a[1].count)
-    .slice(0, 8)
-    .map(([name, stats]) => ({ name, ...stats }));
+  const topOffenders: TableStat[] = rankTopOffenders(rows);
 
   return {
     rows, isLoading, isRefetching, refetch, handleCleanup,

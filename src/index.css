@@ -521,8 +521,10 @@ html[data-scroll-locked] body {
     font-weight: 450;
   }
   :root .text-muted-foreground {
-    color: hsl(220 12% 38%);
     font-weight: 450;
+  }
+  :root:where(:not(.dark)) .text-muted-foreground {
+    color: hsl(220 12% 38%);
   }
   :root .font-medium {
     font-weight: 550;

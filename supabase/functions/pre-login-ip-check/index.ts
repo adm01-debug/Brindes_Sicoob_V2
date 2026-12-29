@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { guardPublicEndpoint } from "../_shared/public-endpoint-guard.ts";
+import { getClientIp } from "../_shared/client-ip.ts";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 /**
@@ -55,7 +56,7 @@ Deno.serve(withStructuredLogging("pre-login-ip-check", async (req: Request) => {
       return new Response(JSON.stringify({ allowed: true, reason: "email_invalido" }), { headers: jsonHeaders });
     }
     const emailNormalizado = parsed.data.email.trim().toLowerCase();
-    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const clientIp = getClientIp(req);
 
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,

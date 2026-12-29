@@ -131,7 +131,7 @@ function QueueRow({
           </a>
         )}
       </TableCell>
-      <TableCell className="text-right space-x-1">
+      <TableCell className="sticky right-0 bg-card px-2 text-right space-x-1">
         <Button variant="ghost" size="icon" aria-label="Aprovar arte" onClick={() => onApprove(item)}>
           <CheckCircle2 className="h-4 w-4 text-status-completed" />
         </Button>
@@ -245,7 +245,7 @@ export default function BrandArtworkQueuePage() {
                     <TableHead>Versão</TableHead>
                     <TableHead>Enviada em</TableHead>
                     <TableHead>Arte</TableHead>
-                    <TableHead className="text-right">Decisão</TableHead>
+                    <TableHead className="sticky right-0 bg-card bg-gradient-to-r from-primary/5 to-primary/5 px-2 text-right">Decisão</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

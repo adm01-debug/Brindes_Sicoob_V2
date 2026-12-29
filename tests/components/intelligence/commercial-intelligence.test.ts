@@ -14,17 +14,18 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import {
+  getSinceDate,
+  filterByProductIds,
+  aggregateSegments,
+  aggregateClients,
+} from '../../../src/hooks/intelligence/intelligenceHelpers';
+import { formatCurrency } from '../../../src/lib/format';
 
 // =============================================
 // 1. PURE LOGIC TESTS — getSinceDate equivalent
 // =============================================
 describe('getSinceDate logic', () => {
-  function getSinceDate(days: number): string {
-    const d = new Date();
-    d.setDate(d.getDate() - days);
-    return d.toISOString();
-  }
-
   it('should return ISO string for 30 days ago', () => {
     const result = getSinceDate(30);
     const parsed = new Date(result);
@@ -64,14 +65,6 @@ describe('getSinceDate logic', () => {
 // 2. filterByProductIds LOGIC
 // =============================================
 describe('filterByProductIds logic', () => {
-  function filterByProductIds<T extends { product_id?: string | null }>(
-    items: T[],
-    productIds: Set<string> | null | undefined,
-  ): T[] {
-    if (!productIds) return items;
-    return items.filter(item => item.product_id && productIds.has(item.product_id));
-  }
-
   it('should return all items when productIds is null (no filter)', () => {
     const items = [{ product_id: 'a' }, { product_id: 'b' }];
     expect(filterByProductIds(items, null)).toHaveLength(2);
@@ -566,28 +559,6 @@ describe('SupplierSales aggregation', () => {
 // 9. CLIENT AGGREGATION TESTS
 // =============================================
 describe('Client aggregation', () => {
-  function aggregateClients(orders: Array<{ client_name?: string | null; client_company?: string | null; total?: number | null }>) {
-    const clientMap = new Map<string, { company: string | null; orderCount: number; revenue: number }>();
-    orders.forEach(o => {
-      const name = o.client_name || o.client_company || 'Não identificado';
-      const existing = clientMap.get(name) || { company: o.client_company || null, orderCount: 0, revenue: 0 };
-      existing.orderCount += 1;
-      existing.revenue += (o.total ?? 0);
-      clientMap.set(name, existing);
-    });
-
-    return Array.from(clientMap.entries())
-      .map(([name, data]) => ({
-        clientName: name,
-        company: data.company,
-        orderCount: data.orderCount,
-        revenue: data.revenue,
-        averageTicket: data.orderCount > 0 ? data.revenue / data.orderCount : 0,
-      }))
-      .sort((a, b) => b.revenue - a.revenue)
-      .slice(0, 10);
-  }
-
   it('should group by client_name', () => {
     const orders = [
       { client_name: 'João', total: 1000 },
@@ -910,10 +881,6 @@ describe('Revenue trend date generation', () => {
 // 18. CURRENCY FORMATTING TESTS
 // =============================================
 describe('Currency formatting', () => {
-  function formatCurrency(v: number) {
-    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
-  }
-
   it('should format positive values', () => {
     expect(formatCurrency(1000)).toContain('1.000');
   });
@@ -926,9 +893,13 @@ describe('Currency formatting', () => {
     expect(formatCurrency(1_000_000)).toContain('1.000.000');
   });
 
-  it('should truncate decimals', () => {
-    const result = formatCurrency(1234.567);
-    expect(result).not.toContain(',567');
+  it('mantem os centavos definidos pelo contrato real de format', () => {
+    // src/lib/format.ts:18 usa o formatador pt-BR padrao (2 casas), nao 0.
+    expect(formatCurrency(1234.567)).toContain('1.234,57');
+  });
+
+  it('valor nulo vira "R$ 0,00" (contrato real)', () => {
+    expect(formatCurrency(null as unknown as number)).toBe('R$ 0,00');
   });
 
   it('should handle negative values', () => {

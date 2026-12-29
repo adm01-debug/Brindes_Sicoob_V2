@@ -54,10 +54,13 @@ Deno.serve(withStructuredLogging("collections-watcher", async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
+    // FE-061: mesmo defeito do favorites-watcher -- o filtro por
+    // `price_at_save IS NOT NULL` impedia que item sem snapshot fosse lido, logo
+    // ele nunca ganhava ponto base e o alerta nunca acontecia. Todos entram; o
+    // snapshot ausente é semeado depois que o catálogo é lido.
     const { data: items, error: itemErr } = await service
       .from("collection_items")
-      .select("id, collection_id, product_id, price_at_save")
-      .not("price_at_save", "is", null);
+      .select("id, collection_id, product_id, price_at_save");
     if (itemErr) throw itemErr;
     const rows = (items ?? []) as ColRow[];
 
@@ -102,6 +105,27 @@ Deno.serve(withStructuredLogging("collections-watcher", async (req) => {
       const preco = precoDoCatalogo(p);
       if (preco !== null) priceMap.set(p.id, { name: p.name ?? "Produto", price: preco });
     });
+
+    // FE-061: item sem snapshot recebe o preço de hoje como ponto base. Sem isso
+    // ficava fora do cálculo para sempre. A referência vale do próximo ciclo em
+    // diante -- este ainda não tem com o que comparar.
+    let semeados = 0;
+    for (const item of rows) {
+      if (item.price_at_save) continue;
+      const atual = priceMap.get(item.product_id);
+      if (!atual) continue;
+      const { error: seedErr } = await service
+        .from("collection_items")
+        .update({ price_at_save: atual.price })
+        .eq("id", item.id)
+        .is("price_at_save", null);
+      if (seedErr) {
+        console.warn("[collections-watcher] falha ao semear price_at_save:", seedErr.message);
+        continue;
+      }
+      item.price_at_save = atual.price;
+      semeados++;
+    }
 
     const userDrops = new Map<string, Array<{ name: string; pct: number; productId: string; collectionId: string }>>();
     let totalDrops = 0;
@@ -153,7 +177,7 @@ Deno.serve(withStructuredLogging("collections-watcher", async (req) => {
     }
 
     return new Response(
-      JSON.stringify({ ok: true, scanned: rows.length, drops: totalDrops, users_notified: notified }),
+      JSON.stringify({ ok: true, scanned: rows.length, seeded: semeados, drops: totalDrops, users_notified: notified }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   } catch (e) {
