@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eca8d02c02` · branch `main` · 2026-12-29 19:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3867b55f30` · branch `main` · 2026-12-29 20:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6224,6 +6224,7 @@ _nenhum item encontrado_
 | consulta sem resultado | `scripts/qa/simular-escopo-orcamento-ativo.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-eventos-status-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-financeiro-arte-sicoob.py` |
+| docker run falhou para  | `scripts/qa/simular-helper-vinculo-ativo.py` |
 | A consulta não retornou valor | `scripts/qa/simular-identidade-itens-orcamento.py` |
 | migração/snapshot da jornada falhou:  | `scripts/qa/simular-jornada-receita.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-kit-orcamento-sicoob.py` |
@@ -6332,8 +6333,7 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
-| … +1236 linhas — lista completa em `context.json` | |
+| … +1237 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6454,7 +6454,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9795 testes em 1142 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9801 testes em 1143 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6758,7 +6758,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +842 linhas — lista completa em `context.json` | | |
+| … +843 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7141,6 +7141,8 @@ _nenhum item encontrado_
 | - Setup = PISO MÍNIMO (não é somado!) | `src/components/pricing/simulator/PriceResultV51.tsx` |
 | - Faturamento mínimo (setup como piso, não soma!) | `src/components/pricing/simulator/QuantityAndResult.tsx` |
 | - Faturamento mínimo (setup como piso, não soma!) | `src/components/pricing/simulator/QuantityAndResult.tsx` |
+| * Opcoes de ordenacao do seletor: o vendedor escolhe pelo prazo ou pelo menor custo de setup. */ | `src/components/pricing/simulator/TechniqueSelector.tsx` |
+| * Compara numeros ausentes por ultimo: tecnica sem preco/prazo nao vai para o topo. */ | `src/components/pricing/simulator/TechniqueSelector.tsx` |
 | * Máximo de sugestões exibidas (padrão: 3) */ | `src/components/pricing/simulator/upsell/UpsellPlusPlus.tsx` |
 | * Faixas de quantidade com desconto progressivo */ | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | - Responsivo: labels escondidos em mobile, apenas ícones | `src/components/products/BulkActionBar.tsx` |
@@ -7272,6 +7274,4 @@ _nenhum item encontrado_
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
 | * CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis | `src/hooks/useNotificationTemplates.ts` |
-| * Converte NoveltyWithDetails para Product (mínimo necessário para o BulkVariantWizard) | `src/hooks/useNoveltiesSelectionMode.ts` |
-| abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
-| … +701 linhas — lista completa em `context.json` | |
+| … +704 linhas — lista completa em `context.json` | |

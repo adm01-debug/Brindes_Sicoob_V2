@@ -5674,7 +5674,7 @@
    "modulo": "components/pricing",
    "arquivos": 23,
    "testes": 0,
-   "linhas": 3085,
+   "linhas": 3147,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5748,6 +5748,7 @@
    "papeis": [
     "admin",
     "alert",
+    "group",
     "manager"
    ],
    "diretos": {
@@ -8013,7 +8014,7 @@
    "modulo": "hooks",
    "arquivos": 235,
    "testes": 0,
-   "linhas": 39130,
+   "linhas": 39137,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11307,7 +11308,7 @@
    "modulo": "lib",
    "arquivos": 84,
    "testes": 2,
-   "linhas": 10938,
+   "linhas": 10942,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
+  "sha": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 19:29 UTC",
-  "files_total": 6334,
-  "code_files": 4762,
-  "code_lines": 694637
+  "generated_at": "2026-12-29 20:15 UTC",
+  "files_total": 6335,
+  "code_files": 4763,
+  "code_lines": 694815
  },
  "version": "1.3.2",
- "facts_hash": "f63daf9f873ea998",
+ "facts_hash": "84cd7c5f5c2afd50",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -429,7 +429,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1907,
-   ".tsx": 1735,
+   ".tsx": 1736,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -73536,7 +73536,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1492,
+  "components_count": 1493,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -76513,7 +76513,7 @@
   {
    "module": "scripts",
    "files": 207,
-   "lines": 48215,
+   "lines": 48220,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76749,7 +76749,7 @@
   {
    "module": "src/components",
    "files": 1216,
-   "lines": 185555,
+   "lines": 185617,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77103,7 +77103,7 @@
   {
    "module": "src/hooks",
    "files": 358,
-   "lines": 54649,
+   "lines": 54656,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77405,7 +77405,7 @@
   {
    "module": "src/lib",
    "files": 212,
-   "lines": 27698,
+   "lines": 27702,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78680,8 +78680,8 @@
   },
   {
    "module": "tests",
-   "files": 1105,
-   "lines": 132511,
+   "files": 1106,
+   "lines": 132611,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -89535,6 +89535,10 @@
     "msg": "A consulta não retornou valor"
    },
    {
+    "file": "scripts/qa/simular-helper-vinculo-ativo.py",
+    "msg": "docker run falhou para "
+   },
+   {
     "file": "scripts/qa/simular-identidade-itens-orcamento.py",
     "msg": "A consulta não retornou valor"
    },
@@ -96043,6 +96047,14 @@
     "text": "- Faturamento mínimo (setup como piso, não soma!)"
    },
    {
+    "file": "src/components/pricing/simulator/TechniqueSelector.tsx",
+    "text": "* Opcoes de ordenacao do seletor: o vendedor escolhe pelo prazo ou pelo menor custo de setup. */"
+   },
+   {
+    "file": "src/components/pricing/simulator/TechniqueSelector.tsx",
+    "text": "* Compara numeros ausentes por ultimo: tecnica sem preco/prazo nao vai para o topo. */"
+   },
+   {
     "file": "src/components/pricing/simulator/upsell/UpsellPlusPlus.tsx",
     "text": "* Máximo de sugestões exibidas (padrão: 3) */"
    },
@@ -97049,6 +97061,10 @@
    {
     "file": "src/lib/feature-flags.ts",
     "text": "banco. Nada novo deve ser ligado por default escrito no código."
+   },
+   {
+    "file": "src/lib/fetch-print-areas.ts",
+    "text": "* Prazo de producao da tecnica, em dias uteis (quando a tabela traz). */"
    },
    {
     "file": "src/lib/freight-estimate.ts",
@@ -147133,6 +147149,30 @@
    {
     "file": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
     "name": "envia setup, manuseio, unitário e total da técnica no pricing do simulationData"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "TechniqueSelector — prazo e preco"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "sortTechniques poe a tecnica sem preco/prazo por ultimo nos dois criterios"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "a tela deixa ordenar por menor preco e por menor prazo"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "mostra setup e prazo de cada tecnica"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "nao mostra o ordenador quando o local tem uma unica tecnica"
+   },
+   {
+    "file": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+    "name": "trata carregando, erro e vazio"
    },
    {
     "file": "tests/components/pricing/simulator/ProductSearch.test.tsx",
@@ -225623,11 +225663,14 @@
   },
   "scripts/qa/simular-helper-vinculo-ativo.py": {
    "path": "scripts/qa/simular-helper-vinculo-ativo.py",
-   "lines": 88,
+   "lines": 93,
    "exports": [
     "def command",
     "def sql",
     "def flag"
+   ],
+   "errors": [
+    "docker run falhou para "
    ],
    "doc": "!/usr/bin/env python3"
   },
@@ -242702,9 +242745,15 @@
   },
   "src/components/pricing/simulator/TechniqueSelector.tsx": {
    "path": "src/components/pricing/simulator/TechniqueSelector.tsx",
-   "lines": 256,
+   "lines": 315,
    "exports": [
+    "function sortTechniques",
+    "function techniqueCostLine",
     "function TechniqueSelector"
+   ],
+   "rule_comments": [
+    "* Opcoes de ordenacao do seletor: o vendedor escolhe pelo prazo ou pelo menor custo de setup. */",
+    "* Compara numeros ausentes por ultimo: tecnica sem preco/prazo nao vai para o topo. */"
    ]
   },
   "src/components/pricing/simulator/index.ts": {
@@ -242714,7 +242763,7 @@
   },
   "src/components/pricing/simulator/types.ts": {
    "path": "src/components/pricing/simulator/types.ts",
-   "lines": 126,
+   "lines": 129,
    "exports": [
     "interface ProductColor",
     "interface Product",
@@ -252719,7 +252768,7 @@
   },
   "src/hooks/useExternalSimulator.ts": {
    "path": "src/hooks/useExternalSimulator.ts",
-   "lines": 390,
+   "lines": 397,
    "exports": [
     "interface ExternalProduct",
     "interface ExternalPrintArea",
@@ -263194,13 +263243,16 @@
   },
   "src/lib/fetch-print-areas.ts": {
    "path": "src/lib/fetch-print-areas.ts",
-   "lines": 183,
+   "lines": 187,
    "exports": [
     "interface PrintAreaFromProduct",
     "function fetchPrintAreasFromProduct"
    ],
    "invokes": [
     "external-db-bridge"
+   ],
+   "rule_comments": [
+    "* Prazo de producao da tecnica, em dias uteis (quando a tabela traz). */"
    ],
    "doc": "Busca áreas de gravação de um produto do BD externo. FONTE ÚNICA: tabela 'print_area_techniques' no BD externo. Dados da técnica vêm via lookup em 'tabela_preco_gravacao_oficial'.",
    "calc_fns": [
@@ -302209,6 +302261,23 @@
     "envia setup, manuseio, unitário e total da técnica no pricing do simulationData"
    ]
   },
+  "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx": {
+   "path": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "rule_comments": [
+    "ordenar as tecnicas do local por menor preco de setup e por menor prazo."
+   ],
+   "doc": "Tarefa 223 (item 4): o seletor de tecnica da tela viva de precificacao (`/simulador` -> ProductPriceSimulator -> TechniqueSelector) deixa o vendedor ordenar as tecnicas do local por menor preco de setup e por menor prazo. Antes so havia a ordem do banco.",
+   "tests": [
+    "TechniqueSelector — prazo e preco",
+    "sortTechniques poe a tecnica sem preco/prazo por ultimo nos dois criterios",
+    "a tela deixa ordenar por menor preco e por menor prazo",
+    "mostra setup e prazo de cada tecnica",
+    "nao mostra o ordenador quando o local tem uma unica tecnica",
+    "trata carregando, erro e vazio"
+   ]
+  },
   "tests/components/pricing/simulator/ProductSearch.test.tsx": {
    "path": "tests/components/pricing/simulator/ProductSearch.test.tsx",
    "lines": 47,
@@ -317787,10 +317856,34 @@
   }
  },
  "git": {
-  "sha": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
+  "sha": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3867b55",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/_ordem.md",
+     "scripts/qa/simular-helper-vinculo-ativo.py"
+    ]
+   },
+   {
+    "sha": "63e5678",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)",
+    "files": [
+     "src/components/pricing/simulator/TechniqueSelector.tsx",
+     "src/components/pricing/simulator/types.ts",
+     "src/hooks/useExternalSimulator.ts",
+     "src/lib/fetch-print-areas.ts",
+     "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx"
+    ]
+   },
    {
     "sha": "eca8d02",
     "date": "2026-12-29",
@@ -318329,29 +318422,6 @@
      "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
      "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
     ]
-   },
-   {
-    "sha": "cb59019",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)",
-    "files": [
-     "docs/pendencias/FE-061-alertas-de-queda-de-pre-o-sem-agendamento.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
-     "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
-     "supabase/migrations/20261223120000_var162_realtime_chaves_mcp.sql"
-    ]
-   },
-   {
-    "sha": "3af7c48",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)",
-    "files": [
-     "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -318364,8 +318434,8 @@
     4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    2
    ],
    [
     "supabase/functions/quote-price-attestation/contract.ts",
@@ -318408,31 +318478,31 @@
     2
    ],
    [
-    "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
+   ],
+   [
+    "scripts/qa/simular-helper-vinculo-ativo.py",
     1
    ],
    [
-    "docs/pendencias/ADM-09-views-sicoob-budget-audit-e-v-full-scope-grants-.md",
+    "src/components/pricing/simulator/TechniqueSelector.tsx",
     1
    ],
    [
-    "docs/pendencias/ADM-13-matriz-rbac-exibida-em-auditoria-rbac-diverge-da.md",
+    "src/components/pricing/simulator/types.ts",
     1
    ],
    [
-    "docs/pendencias/ADM-17-p-gina-de-exemplos-de-desafio-mfa-dev-sem-rota.md",
+    "src/hooks/useExternalSimulator.ts",
     1
    ],
    [
-    "docs/pendencias/ADM-21-central-de-seguran-a-da-pr-pria-conta-inacess-ve.md",
+    "src/lib/fetch-print-areas.ts",
     1
    ],
    [
-    "docs/pendencias/ADM-39-recomenda-es-por-ramo-de-atividade-curadoria-fix.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-46-exporta-o-de-relat-rios-da-intelig-ncia-comercia.md",
+    "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
     1
    ]
   ]

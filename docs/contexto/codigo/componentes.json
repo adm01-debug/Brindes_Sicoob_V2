@@ -11666,7 +11666,7 @@
     "TechniqueSelector"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 315,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useExternalPrintAreas"

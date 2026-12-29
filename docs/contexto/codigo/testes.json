@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1384,
+ "total": 1385,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1127
+  "unit": 1128
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1079
+   "arquivos": 1080
   },
   {
    "padrao": "e2e/",
@@ -1441,7 +1441,7 @@
   {
    "arquivo": "scripts/qa/simular-helper-vinculo-ativo.py",
    "tipo": "qa",
-   "linhas": 88,
+   "linhas": 93,
    "testa": [],
    "casos": 0
   },
@@ -4364,6 +4364,16 @@
     "src/components/pricing/simulator/ProductSearch.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "src/components/pricing/simulator/TechniqueSelector.tsx",
+    "src/components/pricing/simulator/types.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/components/product-price-card-trust.test.tsx",
@@ -12442,7 +12452,8 @@
   "src/components/pricing/calculator/types.ts": 1,
   "src/components/pricing/simulator/CustomizationOptions.tsx": 1,
   "src/components/pricing/simulator/ProductSearch.tsx": 1,
-  "src/components/pricing/simulator/types.ts": 1,
+  "src/components/pricing/simulator/TechniqueSelector.tsx": 1,
+  "src/components/pricing/simulator/types.ts": 2,
   "src/components/pricing/simulator/upsell/upsell-engine.ts": 1,
   "src/components/pricing/simulator/utils.ts": 1,
   "src/components/product-registration/BulkImportPanel.tsx": 1,

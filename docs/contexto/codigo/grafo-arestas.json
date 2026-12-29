@@ -6109,6 +6109,7 @@
   ],
   "src/components/pricing/simulator/TechniqueSelector.tsx": [
    "src/components/pricing/simulator/types.ts",
+   "src/components/pricing/simulator/utils.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",

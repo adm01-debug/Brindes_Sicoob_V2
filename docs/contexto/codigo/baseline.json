@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
+  "commit": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
   "branch": "main",
-  "data_commit": "2026-12-29T18:58:21Z",
+  "data_commit": "2026-12-29T20:03:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3867b55",
+    "data": "2026-12-29",
+    "assunto": "feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)"
+   },
+   {
+    "sha": "63e5678",
+    "data": "2026-12-29",
+    "assunto": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)"
+   },
    {
     "sha": "eca8d02",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "690e3b3",
     "data": "2026-12-26",
     "assunto": "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)"
-   },
-   {
-    "sha": "5b64e21",
-    "data": "2026-12-26",
-    "assunto": "ci(gates): fecha catracas cegas e bypass por ator no CI (#1239)"
-   },
-   {
-    "sha": "244a09c",
-    "data": "2026-12-26",
-    "assunto": "feat: mostra ao gestor o que está esperando a ação dele (#1255)"
    }
   ],
-  "arquivos_mudados_7d": 445,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -164,12 +164,12 @@
     "mudancas": 86
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "pasta": "src/components/ui",
     "mudancas": 74
    },
    {
-    "pasta": "src/components/ui",
-    "mudancas": 74
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 73
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6330,
-  "arquivos_codigo": 3938,
-  "linhas_codigo": 609336,
+  "arquivos_total": 6331,
+  "arquivos_codigo": 3939,
+  "linhas_codigo": 609514,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 323,
   "migrations": 760,
   "cron_jobs": 59,
-  "testes": 1384,
+  "testes": 1385,
   "workflows": 24,
   "scripts": 136,
   "docs_md": 1043
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 60,
-   "linhas": 13535
+   "linhas": 13540
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/components": {
    "arquivos": 1216,
-   "linhas": 185555
+   "linhas": 185617
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/hooks": {
    "arquivos": 358,
-   "linhas": 54649
+   "linhas": 54656
   },
   "src/integrations": {
    "arquivos": 2,
@@ -860,7 +860,7 @@
   },
   "src/lib": {
    "arquivos": 212,
-   "linhas": 27698
+   "linhas": 27702
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -939,8 +939,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 275,
-   "linhas": 40684
+   "arquivos": 276,
+   "linhas": 40784
   },
   "tests/constants": {
    "arquivos": 1,

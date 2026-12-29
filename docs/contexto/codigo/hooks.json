@@ -6426,7 +6426,7 @@
     "useExternalProductSearch",
     "useExternalProductsList"
    ],
-   "linhas": 390,
+   "linhas": 397,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
