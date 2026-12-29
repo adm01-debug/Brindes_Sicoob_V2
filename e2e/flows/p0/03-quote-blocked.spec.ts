@@ -15,7 +15,6 @@ import { gotoAndSettle } from '../../helpers/nav';
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
-import { gotoAndSettle } from '../../helpers/nav';
 import { mockCrmSyncFail, mockCrmBridgeOffline } from './_mocks';
 
 test.describe('P0 — Orçamento bloqueado', () => {
