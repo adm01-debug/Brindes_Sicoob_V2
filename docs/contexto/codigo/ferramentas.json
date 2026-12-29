@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3555)",
+   "TypeScript (3610)",
    "Markdown (1043)",
    "SQL (876)",
    "JSON (301)",
@@ -1584,6 +1584,11 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
+   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
+   "VITE_SICOOB_TEST_EMAIL_GESTOR",
+   "VITE_SICOOB_TEST_EMAIL_PA",
+   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
+   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1674,6 +1679,11 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
+   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
+   "VITE_SICOOB_TEST_EMAIL_GESTOR",
+   "VITE_SICOOB_TEST_EMAIL_PA",
+   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
+   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -2366,7 +2376,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 106
+    "ocorrencias": 107
    },
    {
     "papel": "status",
@@ -2406,7 +2416,7 @@
    },
    {
     "papel": "dialog",
-    "ocorrencias": 12
+    "ocorrencias": 13
    },
    {
     "papel": "group",
@@ -2425,6 +2435,10 @@
     "ocorrencias": 7
    },
    {
+    "papel": "region",
+    "ocorrencias": 7
+   },
+   {
     "papel": "authenticated",
     "ocorrencias": 6
    },
@@ -2433,7 +2447,7 @@
     "ocorrencias": 6
    },
    {
-    "papel": "region",
+    "papel": "progressbar",
     "ocorrencias": 6
    },
    {
@@ -2462,10 +2476,6 @@
    },
    {
     "papel": "navigation",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "progressbar",
     "ocorrencias": 5
    },
    {
@@ -2501,6 +2511,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "presentation",
+    "ocorrencias": 3
+   },
+   {
     "papel": "separator",
     "ocorrencias": 3
    },
@@ -2526,10 +2540,6 @@
    },
    {
     "papel": "owner",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "presentation",
     "ocorrencias": 2
    },
    {
@@ -2618,6 +2628,22 @@
    },
    {
     "papel": "service_role",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sicoob_central",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sicoob_gestor",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sicoob_pa",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "sicoob_singular",
     "ocorrencias": 1
    },
    {

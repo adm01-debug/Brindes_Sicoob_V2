@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0e6d737c6eb81cdcdc916676608f1cb6c121f3f2",
+  "sha": "412c4abb60ce525bbfecbcac310568caa2ec5fe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 04:03 UTC",
-  "files_total": 6240,
-  "code_files": 4670,
-  "code_lines": 681976
+  "generated_at": "2026-12-29 04:44 UTC",
+  "files_total": 6295,
+  "code_files": 4725,
+  "code_lines": 689653
  },
  "version": "1.3.2",
- "facts_hash": "721bd7baf19191c6",
+ "facts_hash": "806f6df2383eee73",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -422,8 +422,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1877,
-   ".tsx": 1673,
+   ".ts": 1894,
+   ".tsx": 1711,
    ".sql": 876,
    ".mjs": 191,
    ".py": 88,
@@ -73464,7 +73464,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1429,
+  "components_count": 1468,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73655,6 +73655,10 @@
     "file": "src/components/compare/SortableColumnWrapper.tsx"
    },
    {
+    "name": "useDashboardWidgets",
+    "file": "src/components/dashboard/DraggableDashboard.tsx"
+   },
+   {
     "name": "useInfiniteScroll",
     "file": "src/components/dashboard/widget-filters/useInfiniteScroll.ts"
    },
@@ -73695,6 +73699,10 @@
     "file": "src/components/mockup/logo-editor/useLogoProcessing.ts"
    },
    {
+    "name": "useBreadcrumbs",
+    "file": "src/components/navigation/Breadcrumbs.tsx"
+   },
+   {
     "name": "useNotificationsMetricsPanel",
     "file": "src/components/notifications/badge-stats/useNotificationsMetricsPanel.ts"
    },
@@ -73733,6 +73741,14 @@
    {
     "name": "useReportCampaigns",
     "file": "src/components/sicoob/ReportFilters.tsx"
+   },
+   {
+    "name": "useNicheRecommendations",
+    "file": "src/components/simulator/NicheRecommendationBadge.tsx"
+   },
+   {
+    "name": "useFocusTrap",
+    "file": "src/components/ui/FocusTrap.tsx"
    },
    {
     "name": "useAuth",
@@ -73921,6 +73937,14 @@
    {
     "name": "useFornecedoresGravacao",
     "file": "src/hooks/gravacao/useFornecedoresGravacao.ts"
+   },
+   {
+    "name": "useTecnicasGravacao",
+    "file": "src/hooks/gravacao/useTecnicasGravacao.ts"
+   },
+   {
+    "name": "useTecnicaGravacao",
+    "file": "src/hooks/gravacao/useTecnicasGravacao.ts"
    },
    {
     "name": "useVariantesGravacao",
@@ -74927,6 +74951,10 @@
     "file": "src/hooks/useIPValidation.ts"
    },
    {
+    "name": "useInfiniteScroll",
+    "file": "src/hooks/useInfiniteScroll.ts"
+   },
+   {
     "name": "useIntelligenceExport",
     "file": "src/hooks/useIntelligenceExport.ts"
    },
@@ -75319,6 +75347,14 @@
     "file": "src/hooks/useProductsLightweight.ts"
    },
    {
+    "name": "useProdutoPersonalizacao",
+    "file": "src/hooks/useProdutoPersonalizacao.ts"
+   },
+   {
+    "name": "useProdutoRamoAtividade",
+    "file": "src/hooks/useProdutoRamoAtividade.ts"
+   },
+   {
     "name": "usePromoSalesRanking",
     "file": "src/hooks/usePromoSalesRanking.ts"
    },
@@ -75453,6 +75489,10 @@
    {
     "name": "useRecentProducts",
     "file": "src/hooks/useRecentProducts.ts"
+   },
+   {
+    "name": "useRecentlyViewed",
+    "file": "src/hooks/useRecentlyViewed.ts"
    },
    {
     "name": "useRecommendationCriteria",
@@ -76628,8 +76668,8 @@
   },
   {
    "module": "src/components",
-   "files": 1155,
-   "lines": 176977,
+   "files": 1194,
+   "lines": 182931,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -76849,6 +76889,7 @@
     "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
     "src/components/admin/connections/CardSourceDiagnostic.tsx",
     "src/components/admin/connections/ConnectionDetailsDialog.tsx",
+    "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
     "src/components/admin/connections/ConnectionPreflightAlert.tsx",
     "src/components/admin/connections/ConnectionRowSourceBadge.tsx",
     "src/components/admin/connections/ConnectionStatusBadge.tsx",
@@ -76876,8 +76917,7 @@
     "src/components/admin/connections/ExplainModeToggle.tsx",
     "src/components/admin/connections/ExportButton.tsx",
     "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
-    "src/components/admin/connections/FailedDeliveriesPanel.tsx",
-    "src/components/admin/connections/FailureWindowCard.tsx"
+    "src/components/admin/connections/FailedDeliveriesPanel.tsx"
    ]
   },
   {
@@ -76982,8 +77022,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 351,
-   "lines": 53847,
+   "files": 356,
+   "lines": 54205,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77050,6 +77090,8 @@
     "portfolio_items",
     "postos_atendimento",
     "price_history",
+    "product_component_locations",
+    "product_components",
     "product_price_freshness_overrides",
     "product_views",
     "profiles",
@@ -77282,9 +77324,10 @@
   },
   {
    "module": "src/lib",
-   "files": 205,
-   "lines": 26914,
+   "files": 211,
+   "lines": 27573,
    "tables": [
+    "admin_audit_log",
     "local_products",
     "push_subscriptions",
     "quotes",
@@ -77294,9 +77337,11 @@
     "workspace_notifications"
    ],
    "exports": [
+    "admin-export-utils.ts: exportToExcel, importFromExcel",
     "ai-error-copy.ts: AiErrorCode, AiErrorCopy, detectAiErrorCode, describeAiError, aiErrorMessage",
     "assistant-message-window.ts: EXPERT_CHAT_MAX_MESSAGES, EXPERT_CHAT_MAX_CONTENT_LENGTH, EXPERT_CHAT_MAX_MESSAGE_LENGTH, AssistantMessageLike, selectExpertChatMessages",
     "assistant-stream.ts: parseExpertStreamLine, readExpertStream",
+    "audit-logger.ts: logAdminAction",
     "carriers-for-destination.ts: CarrierOption, carrierOptionFromEspelho, carriersForUf, fetchCarriersForUf, CotacaoTransportadora, cotarFreteNoEspelho",
     "catalog-filter-state.ts: canApplyCatalogFilter",
     "catalog-url-aliases.ts: CatalogUrlAliases, readCatalogUrlAliases",
@@ -77331,9 +77376,7 @@
     "masked-suffix.ts: normalizeMaskedSuffix, formatMaskedSuffix, MaskedSuffixStatus, MaskedSuffixDiagnosis, diagnoseMaskedSuffix, resolveDisplaySuffix",
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
     "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
-    "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
-    "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
-    "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget"
+    "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -77344,6 +77387,7 @@
     "catalog-url-aliases.ts: FE-022: produtores de deep link do catálogo usam nomes históricos para os mesmos parâmetros (`q` para busca, `categoria`/`category` para categoria, `fornecedor` para fornecedor, `sort` para ordenação). A página de filtros (`/filtros`) lê apenas os nomes canônicos; sem esta tradução o link abre a vit …"
    ],
    "deps": [
+    "@e965/xlsx",
     "@sentry/react",
     "@supabase/supabase-js",
     "@tanstack/react-query",
@@ -77372,9 +77416,11 @@
     "src/utils"
    ],
    "file_list": [
+    "src/lib/admin-export-utils.ts",
     "src/lib/ai-error-copy.ts",
     "src/lib/assistant-message-window.ts",
     "src/lib/assistant-stream.ts",
+    "src/lib/audit-logger.ts",
     "src/lib/carriers-for-destination.ts",
     "src/lib/catalog-filter-state.ts",
     "src/lib/catalog-url-aliases.ts",
@@ -77417,6 +77463,7 @@
     "src/lib/overlay.ts",
     "src/lib/preLoginIpCheck.ts",
     "src/lib/preview-auto-reload.ts",
+    "src/lib/print-area-grouping.ts",
     "src/lib/private-storage.ts",
     "src/lib/product-bounds-detector.ts",
     "src/lib/product-match.ts",
@@ -77437,6 +77484,7 @@
     "src/lib/sentryPrivacidade.ts",
     "src/lib/sicoob-status-config.ts",
     "src/lib/stock-chart-utils.ts",
+    "src/lib/storage-resilience.ts",
     "src/lib/supabase-untyped.ts",
     "src/lib/supplier-colors.ts",
     "src/lib/sw-register.ts",
@@ -77447,11 +77495,7 @@
     "src/lib/trending-score.ts",
     "src/lib/trends-export.ts",
     "src/lib/usage-telemetry.ts",
-    "src/lib/utils.ts",
-    "src/lib/uxMetrics.ts",
-    "src/lib/variant-matching.ts",
-    "src/lib/visitorInfo.ts",
-    "src/lib/webhook-events-catalog.ts"
+    "src/lib/utils.ts"
    ]
   },
   {
@@ -78031,10 +78075,11 @@
   },
   {
    "module": "src/utils",
-   "files": 33,
-   "lines": 4819,
+   "files": 36,
+   "lines": 5091,
    "tables": [
     "orders",
+    "quote_items",
     "quotes"
    ],
    "exports": [
@@ -78048,6 +78093,7 @@
     "color-variant-carousel.ts: MatchedColorVariant, resolveAllMatchingColors",
     "colorSorting.ts: sortByColorGroup, sortVariationsByColor, sortColorSummary",
     "excelExport.ts: ExcelExportConfig, ExcelColumn, exportToExcel, exportMultipleSheets, formatCurrency, formatPercentage",
+    "formatters.ts: formatCurrency, formatDate, formatCNPJ, formatPhone",
     "haptics.ts: Haptics",
     "image-utils.ts: CdnVariant, ImageTypeCode, ProductImageMeta, CategorizedImages, getCdnUrl, getSrcSet",
     "imageProxy.ts: getProxiedImageUrl, needsProxy",
@@ -78065,7 +78111,9 @@
     "productPdfExport.ts: exportProductPdf",
     "proposalPdfReactGenerator.ts: generateProposalPDFv2, downloadPDF",
     "quote-calculations.ts: calculateItemPersonalizationTotal, calculateItemPersonalizationCost, calculateItemTotal, calculateItemCost, calculateQuoteTotals, formatCurrency",
+    "quote-data-mapper.ts: mapQuoteToProposalData",
     "quoteExportUtils.ts: exportQuotesAsZip",
+    "quotePdfUtils.ts: generateQuotePDF",
     "templateExport.ts: ExportedTemplate, exportTemplatesToJson, exportSingleTemplate, validateImportedTemplates, readTemplateFile",
     "undoToast.tsx: showUndoToast, showSuccessToast, showErrorToast, showWarningToast, showInfoToast, createUndoableAction",
     "viacep.ts: ViaCepResult, fetchAddressByCep",
@@ -78081,6 +78129,7 @@
     "excelExport.ts: src/utils/excelExport.ts"
    ],
    "deps": [
+    "date-fns",
     "fuse.js",
     "jspdf",
     "jspdf-autotable",
@@ -78110,6 +78159,7 @@
     "src/utils/color-variant-carousel.ts",
     "src/utils/colorSorting.ts",
     "src/utils/excelExport.ts",
+    "src/utils/formatters.ts",
     "src/utils/haptics.ts",
     "src/utils/image-utils.ts",
     "src/utils/imageProxy.ts",
@@ -78127,7 +78177,9 @@
     "src/utils/productPdfExport.ts",
     "src/utils/proposalPdfReactGenerator.ts",
     "src/utils/quote-calculations.ts",
+    "src/utils/quote-data-mapper.ts",
     "src/utils/quoteExportUtils.ts",
+    "src/utils/quotePdfUtils.ts",
     "src/utils/templateExport.ts",
     "src/utils/undoToast.tsx",
     "src/utils/viacep.ts",
@@ -78542,8 +78594,8 @@
   },
   {
    "module": "tests",
-   "files": 1094,
-   "lines": 130894,
+   "files": 1096,
+   "lines": 131328,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78759,6 +78811,7 @@
     ],
     "insert": [
      "src/hooks/useDiscountApproval.ts",
+     "src/lib/audit-logger.ts",
      "supabase/functions/_shared/audit-log.ts",
      "supabase/functions/admin-audit-hook/index.ts",
      "supabase/functions/block-ip-temporarily/index.ts",
@@ -79121,6 +79174,7 @@
    },
    "connection_test_history": {
     "select": [
+     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
      "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
      "src/components/admin/connections/IntegrationsHealthCard.tsx",
      "src/components/admin/connections/useIncidentDetails.ts",
@@ -79446,6 +79500,7 @@
    },
    "external_connections": {
     "select": [
+     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
      "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
      "src/components/admin/connections/DataSourceDebugTab.tsx",
      "src/components/admin/connections/IntegrationsHealthCard.tsx",
@@ -80374,11 +80429,17 @@
      "supabase/functions/expert-chat/index.ts"
     ]
    },
+   "product_component_locations": {
+    "select": [
+     "src/hooks/useProdutoPersonalizacao.ts"
+    ]
+   },
    "product_components": {
     "select": [
      "src/components/admin/personalization-manager/usePersonalizationManager.ts",
      "src/components/products/ProductPersonalizationRules.tsx",
-     "src/components/search/useGlobalSearch.ts"
+     "src/components/search/useGlobalSearch.ts",
+     "src/hooks/useProdutoPersonalizacao.ts"
     ],
     "insert": [
      "src/components/admin/personalization-manager/usePersonalizationManager.ts"
@@ -80733,6 +80794,7 @@
      "src/hooks/useSalesHistory.ts",
      "src/hooks/useSalesHistoryMacro.ts",
      "src/services/QuoteService.ts",
+     "src/utils/quotePdfUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/quote-price-attestation/handler.ts",
      "supabase/functions/sicoob-reorder/index.ts"
@@ -80744,6 +80806,7 @@
      "src/hooks/useQuoteTemplates.ts"
     ],
     "select": [
+     "src/components/quotes/QuoteTemplatePicker.tsx",
      "src/hooks/useQuoteTemplates.ts"
     ],
     "delete": [
@@ -80777,6 +80840,7 @@
      "src/services/sicoob/campaignService.ts",
      "src/services/sicoob/orderDossierService.ts",
      "src/utils/quoteExportUtils.ts",
+     "src/utils/quotePdfUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/e2e-cleanup/index.ts",
@@ -82587,12 +82651,19 @@
     "category_id",
     "product_id"
    ],
+   "product_component_locations": [
+    "component_id",
+    "is_active"
+   ],
    "product_components": [
+    "component_code",
     "component_name",
     "deleted_at",
     "id",
     "is_active",
-    "product_id"
+    "is_personalizable",
+    "product_id",
+    "sort_order"
    ],
    "product_group_members": [
     "id",
@@ -82816,7 +82887,10 @@
     "unit_price"
    ],
    "quote_templates": [
-    "id"
+    "description",
+    "id",
+    "is_default",
+    "name"
    ],
    "quotes": [
     "approved_at",
@@ -84329,6 +84403,21 @@
    "VITE_SHOW_DEV_INFRA_MESSAGES": [
     "src/lib/system/dev-gate/providers.ts"
    ],
+   "VITE_SICOOB_TEST_EMAIL_CENTRAL": [
+    "src/components/auth/QuickTestLogin.tsx"
+   ],
+   "VITE_SICOOB_TEST_EMAIL_GESTOR": [
+    "src/components/auth/QuickTestLogin.tsx"
+   ],
+   "VITE_SICOOB_TEST_EMAIL_PA": [
+    "src/components/auth/QuickTestLogin.tsx"
+   ],
+   "VITE_SICOOB_TEST_EMAIL_SINGULAR": [
+    "src/components/auth/QuickTestLogin.tsx"
+   ],
+   "VITE_SICOOB_TEST_USER_PASSWORD": [
+    "src/components/auth/QuickTestLogin.tsx"
+   ],
    "VITE_SSO_PROVIDER": [
     "src/components/auth/GoogleLoginButton.tsx"
    ],
@@ -85083,6 +85172,7 @@
     "src/hooks/useLogoColorAnalysis.ts"
    ],
    "auth-integrity-check": [
+    "src/components/auth/QuickTestLogin.tsx",
     "src/services/authIntegrityService.ts"
    ],
    "bi-copilot": [
@@ -85136,6 +85226,7 @@
     "src/hooks/useExternalCategoriesQuery.ts",
     "src/hooks/useExternalSimulator.ts",
     "src/hooks/useProductSupplierSources.ts",
+    "src/hooks/useProdutoRamoAtividade.ts",
     "src/hooks/useTechniquePricing.ts",
     "src/hooks/useTechniquePricingOptions.ts",
     "src/lib/external-db-prewarm.ts",
@@ -85300,6 +85391,7 @@
     "src/services/sicoob/orderService.ts"
    ],
    "sicoob-seed": [
+    "src/components/auth/QuickTestLogin.tsx",
     "src/lib/qa-seed.ts"
    ],
    "sicoob-seed-qa": [
@@ -85491,6 +85583,10 @@
    {
     "file": "src/hooks/infrastructure/useSecurityLevels.ts",
     "count": 1
+   },
+   {
+    "file": "src/lib/storage-resilience.ts",
+    "count": 2
    },
    {
     "file": "src/pages/MeuPerfilPage.tsx",
@@ -85916,7 +86012,6 @@
    "personalization_techniques",
    "pontos_atendimento",
    "product_component_location_techniques",
-   "product_component_locations",
    "product_group_components",
    "product_group_location_techniques",
    "product_group_locations",
@@ -87553,6 +87648,11 @@
     "file": "src/components/favorites/FavoritesSortBar.tsx",
     "name": "FavoritesSort",
     "values": "recent | oldest | price-asc | price-desc | name-asc | name-desc | category"
+   },
+   {
+    "file": "src/components/inventory/StockBadge.tsx",
+    "name": "StockStatus",
+    "values": "in-stock | low-stock | out-of-stock | pre-order | incoming"
    },
    {
     "file": "src/components/inventory/risk/types.ts",
@@ -90541,6 +90641,10 @@
     "msg": "Não foi possível remover o dispositivo."
    },
    {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "msg": ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
+   },
+   {
     "file": "src/components/auth/StepUpAuthDialog.tsx",
     "msg": ";\nimport { ShieldCheck, Mail, KeyRound, Loader2 } from "
    },
@@ -90627,6 +90731,10 @@
    {
     "file": "src/components/cart/CouponInput.tsx",
     "msg": "Erro ao validar cupom"
+   },
+   {
+    "file": "src/components/cart/MiniCart.tsx",
+    "msg": " aria-live="
    },
    {
     "file": "src/components/cart/cart-utils/CartExport.ts",
@@ -91941,6 +92049,10 @@
     "msg": "Consulta de cores excedeu o limite seguro de vínculos"
    },
    {
+    "file": "src/hooks/useProdutoPersonalizacao.ts",
+    "msg": "Produto não identificado"
+   },
+   {
     "file": "src/hooks/usePushNotifications.tsx",
     "msg": ",\n      requireInteraction: type === "
    },
@@ -92333,6 +92445,10 @@
     "msg": "Registro não encontrado"
    },
    {
+    "file": "src/hooks/gravacao/useTecnicasGravacao.ts",
+    "msg": "Não é possível excluir: existem ${variantesResult.count} variante(s) vinculada(s)"
+   },
+   {
     "file": "src/hooks/infrastructure/useExportJobs.ts",
     "msg": "A exportação não pôde ser reenfileirada."
    },
@@ -92643,6 +92759,14 @@
    {
     "file": "src/integrations/supabase/client.ts",
     "msg": "Configuração do backend ausente: VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY são obrigatórios."
+   },
+   {
+    "file": "src/lib/admin-export-utils.ts",
+    "msg": "A planilha não contém abas para importar."
+   },
+   {
+    "file": "src/lib/admin-export-utils.ts",
+    "msg": "Não foi possível ler a primeira aba da planilha."
    },
    {
     "file": "src/lib/circuit-breaker.ts",
@@ -93827,6 +93951,10 @@
    {
     "file": "src/utils/quoteExportUtils.ts",
     "msg": "Orçamento ${quote.quote_number} sem PDF aprovado"
+   },
+   {
+    "file": "src/utils/quotePdfUtils.ts",
+    "msg": "Erro ao buscar dados do orçamento"
    },
    {
     "file": "src/utils/sicoob/orderDossierExport.ts",
@@ -95473,6 +95601,10 @@
     "text": "`limit > 100` (supabase/functions/_shared/portal-access-policy.ts:99), e essa"
    },
    {
+    "file": "src/components/categories/CategoryTreeNavigator.tsx",
+    "text": "usado em contextos onde o componente atua como navegador de seleção (não apenas exibição)."
+   },
+   {
     "file": "src/components/collections/ExportCollectionButton.tsx",
     "text": "Uma imagem remota inválida não deve interromper a exportação dos demais produtos."
    },
@@ -97063,6 +97195,14 @@
    {
     "file": "src/lib/navigation/dirty-registry.ts",
     "text": "Quem tem efeito colateral na saida agenda aqui e o portao executa somente"
+   },
+   {
+    "file": "src/lib/navigation/filter-dev-only-items.ts",
+    "text": "1. `devOnly: true`           → visível somente para `isDev`."
+   },
+   {
+    "file": "src/lib/navigation/filter-dev-only-items.ts",
+    "text": "2. `adminOnly: true`         → visível somente para `isAdmin` (ou `isDev`)."
    },
    {
     "file": "src/lib/navigation/mobile-nav-roles.ts",
@@ -111551,6 +111691,11 @@
     "value": "\"sicoob:enhanced-spotlight:open\""
    },
    {
+    "file": "src/components/common/GlassElements.tsx",
+    "name": "GLASS_BORDER",
+    "value": "\"border border-white/20 dark:border-white/10\""
+   },
+   {
     "file": "src/components/common/IntelligenceBadges.tsx",
     "name": "PULSE_ANIMATION",
     "value": "'animate-pulse'"
@@ -111574,6 +111719,11 @@
     "file": "src/components/common/SocialProof.tsx",
     "name": "SUCCESS_TEXT",
     "value": "\"text-success\""
+   },
+   {
+    "file": "src/components/common/StatusTimeline.tsx",
+    "name": "INFO_BACKGROUND",
+    "value": "\"bg-info/10\""
    },
    {
     "file": "src/components/compare/AIComparisonAdvisor.tsx",
@@ -113196,6 +113346,16 @@
     "value": "500"
    },
    {
+    "file": "src/lib/storage-resilience.ts",
+    "name": "PRIMARY_BUCKET",
+    "value": "'personalization-images'"
+   },
+   {
+    "file": "src/lib/storage-resilience.ts",
+    "name": "SECONDARY_BUCKET",
+    "value": "'personalization-images-secondary'"
+   },
+   {
     "file": "src/lib/theme-presets.ts",
     "name": "LIGHT_FOREGROUND",
     "value": "'222 25% 10%'"
@@ -113439,6 +113599,11 @@
     "file": "src/lib/external-db/products-lightweight.ts",
     "name": "LIGHTWEIGHT_INITIAL_BURST",
     "value": "4"
+   },
+   {
+    "file": "src/lib/kit-builder/mock-data.ts",
+    "name": "KRAFT_PAPER_MATERIAL",
+    "value": "'Papel Kraft'"
    },
    {
     "file": "src/lib/kit-builder/share-snapshot.ts",
@@ -116245,6 +116410,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "field": "role",
+    "value": "sicoob_pa",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "field": "role",
+    "value": "sicoob_singular",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "field": "role",
+    "value": "sicoob_central",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "field": "role",
+    "value": "sicoob_gestor",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/auth/StepUpAuthDialog.tsx",
     "field": "step",
     "value": "loading",
@@ -116569,6 +116758,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/common/StatusTimeline.tsx",
+    "field": "status",
+    "value": "delivered",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/common/StatusTimeline.tsx",
+    "field": "status",
+    "value": "cancelled",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/compare/ComparisonHighlights.tsx",
     "field": "type",
     "value": "neutral",
@@ -116765,6 +116966,18 @@
     "field": "type",
     "value": "error",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/effects/SuccessCelebration.tsx",
+    "field": "type",
+    "value": "spring",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/effects/SuccessCelebration.tsx",
+    "field": "type",
+    "value": "spring",
+    "kind": "escreve"
    },
    {
     "file": "src/components/errors/EnhancedErrorBoundary.tsx",
@@ -117001,6 +117214,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/inventory/StockBadge.tsx",
+    "field": "status",
+    "value": "low-stock",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/inventory/StockDashboard.tsx",
     "field": "status",
     "value": "all",
@@ -117125,6 +117344,12 @@
     "field": "status",
     "value": "success",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/layout/PanelComponents.tsx",
+    "field": "type",
+    "value": "spring",
+    "kind": "escreve"
    },
    {
     "file": "src/components/layout/SidebarReorganized.tsx",
@@ -117853,6 +118078,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/quotes/QuoteCard.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quotes/QuoteCard.tsx",
+    "field": "status",
+    "value": "converted",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/quotes/QuoteConvertToOrder.tsx",
     "field": "status",
     "value": "approved",
@@ -117914,6 +118151,18 @@
    },
    {
     "file": "src/components/quotes/QuoteListCellRenderer.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quotes/QuoteMetricsDashboard.tsx",
+    "field": "status",
+    "value": "approved",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/quotes/QuoteMetricsDashboard.tsx",
     "field": "status",
     "value": "pending",
     "kind": "compara"
@@ -118513,6 +118762,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/search/voice/VoiceOverlaySections.tsx",
+    "field": "phase",
+    "value": "idle",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/search/voice/VoiceOverlaySections.tsx",
+    "field": "phase",
+    "value": "processing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/search/voice/VoiceOverlaySections.tsx",
+    "field": "phase",
+    "value": "speaking",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/search/voice/VoiceSuggestionsPanel.tsx",
     "field": "phase",
     "value": "processing",
@@ -118690,6 +118957,12 @@
     "file": "src/components/sicoob/orders/LogisticsCommandCenter.tsx",
     "field": "status",
     "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+    "field": "sla_status",
+    "value": "critical",
     "kind": "compara"
    },
    {
@@ -121073,6 +121346,12 @@
     "field": "state",
     "value": "suspended",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/admin-export-utils.ts",
+    "field": "type",
+    "value": "array",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/ai-error-copy.ts",
@@ -128361,6 +128640,12 @@
     "body": "return Boolean(client.name.trim()) && productCount > 0 && !isLoading;"
    },
    {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "name": "validateTestUsers",
+    "params": "attempt: number, setValidating: (value: boolean",
+    "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
+   },
+   {
     "file": "src/components/bi/BIAiCopilot.tsx",
     "name": "canSendQuestion",
     "params": "question: string, loading: boolean, contextReady = true",
@@ -128799,6 +129084,12 @@
     "body": "const activeArea = areas.find((a) => a.id === activeAreaId); if (!activeArea?.logoPreview) { toast.error(\"Selecione uma área com logo primeiro\"); return; } onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview }))); toast.success(`Logo aplicado em ${areas.length} áreas`);"
    },
    {
+    "file": "src/components/navigation/Breadcrumbs.tsx",
+    "name": "generateBreadcrumbs",
+    "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },",
+    "body": "const segments = pathname.split(\"/\").filter(Boolean); if (segments.length === 0) return []; const breadcrumbs: BreadcrumbItem[] = []; let currentPath = \"\"; for (const [index, segment] of segments.entries()) { currentPath += `/${segment}`; const breadcrumb = createBreadcrumb({ segment, currentPath, index, total: segments.length, roles }); if (breadcrumb) breadcrumbs.push(breadcrumb); } return breadcrumbs;"
+   },
+   {
     "file": "src/components/notifications/badge-stats/useNotificationsMetricsPanel.ts",
     "name": "calculateStreakTrend",
     "params": "samples: RatioSample[], streakStartIndex: number",
@@ -129235,6 +129526,12 @@
     "name": "convertQuote",
     "params": "",
     "body": "convert({ quoteId, organizationId: currentOrg?.id || null }, {"
+   },
+   {
+    "file": "src/components/quotes/QuoteItemsList.tsx",
+    "name": "formatCurrency",
+    "params": "value: number",
+    "body": "new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
    },
    {
     "file": "src/components/quotes/QuoteItemsTable.tsx",
@@ -130059,6 +130356,12 @@
     "body": "const [faixas, markupPercent = 115] = pricing; const faixa = findPriceTier(quantidade, faixas); const markupMultiplier = 1 + (markupPercent / 100); if (!faixa) { return { faixa: null, custoUnitarioBase: 0, custoUnitarioTotal: 0, custoSetup: 0, custoManuseio: 0, custoTotalPecas: 0, precoUnitario: 0, precoMinimoUnitario: 0, subtotalPecas: 0, faturamentoMinimoGravacao: tabela.faturamento_minimo || 0, minimumApplied: false, total: 0, margemPercent: 0, prazoDias: null as number | null, }; } const cus …"
    },
    {
+    "file": "src/hooks/gravacao/useTecnicasGravacao.ts",
+    "name": "generateSlug",
+    "params": "nome: string",
+    "body": "return nome .toLowerCase() .normalize('NFD') .replace(/[\\u0300-\\u036f]/g, '') .replace(/[^a-z0-9]+/g, '-') .replace(/(^-|-$)/g, '');"
+   },
+   {
     "file": "src/hooks/gravacao/useVariantesGravacao.ts",
     "name": "generateSlug",
     "params": "nome: string",
@@ -130339,6 +130642,24 @@
     "name": "gerarSecretRef",
     "params": "",
     "body": "const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); return PREFIXO_SECRET_REF + Array.from(bytes, (b) => ALFABETO[b % ALFABETO.length]).join(\"\");"
+   },
+   {
+    "file": "src/lib/print-area-grouping.ts",
+    "name": "countTotalAreas",
+    "params": "groups: GroupedPrintArea[]",
+    "body": "let count = 0; for (const g of groups) { for (const loc of g.locations) { count += loc.techniques.length; } } return count;"
+   },
+   {
+    "file": "src/lib/print-area-grouping.ts",
+    "name": "countTotalLocations",
+    "params": "groups: GroupedPrintArea[]",
+    "body": "let count = 0; for (const g of groups) { count += g.locations.length; } return count;"
+   },
+   {
+    "file": "src/lib/print-area-grouping.ts",
+    "name": "countTotalComponents",
+    "params": "groups: GroupedPrintArea[]",
+    "body": "return groups.length;"
    },
    {
     "file": "src/lib/product-bounds-detector.ts",
@@ -131637,6 +131958,12 @@
     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);"
    },
    {
+    "file": "src/utils/formatters.ts",
+    "name": "formatCurrency",
+    "params": "value: number | null | undefined",
+    "body": "if (value === null || value === undefined) return \"R$ 0,00\"; return value.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
+   },
+   {
     "file": "src/utils/kitPdfGenerator.ts",
     "name": "drawPriceBreakdown",
     "params": "doc: jsPDF, kitState: KitState, kitQuantity: number, y: number",
@@ -131779,6 +132106,30 @@
     "name": "formatCurrency",
     "params": "value: number",
     "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
+   },
+   {
+    "file": "src/utils/quote-data-mapper.ts",
+    "name": "quoteDiscount",
+    "params": "quote: Quote, subtotal: number",
+    "body": "if (quote.discount_percent) { return Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100; } return valueOr(quote.discount_amount, 0);"
+   },
+   {
+    "file": "src/utils/quote-data-mapper.ts",
+    "name": "quoteShipping",
+    "params": "quote: Quote",
+    "body": "const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'; return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;"
+   },
+   {
+    "file": "src/utils/quotePdfUtils.ts",
+    "name": "itemTotal",
+    "params": "item: { quantity: number; unit_price: number | null; subtotal: number | null }",
+    "body": "return item.subtotal ?? item.quantity * (item.unit_price ?? 0);"
+   },
+   {
+    "file": "src/utils/quotePdfUtils.ts",
+    "name": "generateQuotePDF",
+    "params": "quoteId: string",
+    "body": "try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from(\"quotes\") .select(\"*\") .eq(\"id\", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from(\"quote_items\") .select(\"quantity, unit_price, subtotal, product_name, product_sku\") .eq(\"quote_id\", quoteId) .order(\"sort_order\", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …"
    },
    {
     "file": "src/utils/templateExport.ts",
@@ -132845,6 +133196,10 @@
     "line": "staleTime: 10 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/useProdutoRamoAtividade.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/usePromoSalesRanking.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -133011,6 +133366,10 @@
    {
     "file": "src/hooks/gravacao/useFornecedoresGravacao.ts",
     "line": "staleTime: 10 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/gravacao/useTecnicasGravacao.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/gravacao/useVariantesGravacao.ts",
@@ -134051,6 +134410,10 @@
     "line": "transition={{ delay: i * 0.1, type: \"spring\", stiffness: 300 }}"
    },
    {
+    "file": "src/components/common/StatusTimeline.tsx",
+    "line": "transition={{ delay: index * 0.1 }}"
+   },
+   {
     "file": "src/components/compare/FloatingCompareBar.tsx",
     "line": "transition={{ delay: idx * 0.05 }}"
    },
@@ -134061,6 +134424,18 @@
    {
     "file": "src/components/compare/SimilarProductsRail.tsx",
     "line": "const minP = avgPrice * 0.8;"
+   },
+   {
+    "file": "src/components/effects/MiniConfetti.tsx",
+    "line": "delay: Math.random() * 0.2,"
+   },
+   {
+    "file": "src/components/effects/SuccessCelebration.tsx",
+    "line": "delay: 0.5 + i * 0.05,"
+   },
+   {
+    "file": "src/components/effects/SuccessCelebration.tsx",
+    "line": "delay: i * 0.3,"
    },
    {
     "file": "src/components/intelligence/CategoryRanking.tsx",
@@ -134091,7 +134466,15 @@
     "line": "* semelhantes ao kit atual (overlap >=30% por SKU)."
    },
    {
+    "file": "src/components/loading/LoadingOverlay.tsx",
+    "line": "delay: i * 0.2"
+   },
+   {
     "file": "src/components/mobile/SmartMobileNav.tsx",
+    "line": "transition={{ delay: index * 0.05 }}"
+   },
+   {
+    "file": "src/components/navigation/DynamicBreadcrumbs.tsx",
     "line": "transition={{ delay: index * 0.05 }}"
    },
    {
@@ -159753,6 +160136,74 @@
     "name": "o canary usa o mesmo hash do rollout"
    },
    {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "filterDevOnlyItems — visibilidade por papel"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "dev vê TODOS os itens, inclusive devOnly"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "isItemVisibleForRoles — regras unitárias"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "item devOnly só é visível para dev"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "item adminOnly é visível para admin e dev"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "item sem flags é sempre visível"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "devOnly tem precedência: mesmo admin não vê"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "Defense-in-depth via SSOT: supervisor sem dev nunca vê rota técnica"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "supervisor sem dev é bloqueado em TODAS as rotas técnicas via SSOT, mesmo sem flag devOnly"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "supervisor sem dev é bloqueado mesmo se a flag declarativa não existir"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "dev vê tudo, com ou sem flag declarativa"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "agente puro (sem dev, sem admin) também não vê rotas técnicas via SSOT"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "Regressão: itens reais da Sidebar marcados devOnly"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "vendedor não vê NENHUMA rota técnica da sidebar"
+   },
+   {
+    "file": "tests/lib/filter-dev-only-items.test.ts",
+    "name": "dev vê TODAS as rotas técnicas da sidebar"
+   },
+   {
     "file": "tests/lib/filter-restricted-items.test.ts",
     "name": "filterByRoutePermission"
    },
@@ -160951,6 +161402,126 @@
    {
     "file": "tests/lib/preLoginIpCheck.test.ts",
     "name": "fail-open: exceção de rede libera o acesso no cliente"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "groupPrintAreasByComponent"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "groups areas by component and location"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "puts null component under "
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "sorts primary areas first within locations"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "calculates areaCm2 correctly"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "handles empty array"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "deduplicates identical techniques in same area+location"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "handles null dimensions for areaCm2"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "getUniqueTechniques"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "returns unique technique codes sorted"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "filterGroupsByTechnique"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "filters to only groups containing the technique"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "returns empty for unknown technique"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "counters"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "counts total areas"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "counts total locations"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "counts total components"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "summarizeGroups"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "produces complete summary"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "handles empty groups"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "findLargestArea"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "finds the largest area"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "returns null for empty groups"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "filterGroupsByComponent"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "filters to specific component"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "returns empty for unknown component"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "flattenTechniques"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "flattens hierarchy into a plain list"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "preserves primary and curved flags"
+   },
+   {
+    "file": "tests/lib/print-area-grouping.test.ts",
+    "name": "returns empty for empty groups"
    },
    {
     "file": "tests/lib/private-storage-persistence.test.ts",
@@ -173509,6 +174080,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/components/auth/QuickTestLogin.tsx",
+    "call": "invoke("
+   },
+   {
     "file": "src/components/bi/BIAiCopilot.tsx",
     "call": "invoke("
    },
@@ -173682,6 +174257,10 @@
    },
    {
     "file": "src/hooks/useProductsByCategory.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useProdutoRamoAtividade.ts",
     "call": "invoke("
    },
    {
@@ -194396,6 +194975,10 @@
     "limit": "12"
    },
    {
+    "file": "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+    "limit": "1"
+   },
+   {
     "file": "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
     "limit": "50"
    },
@@ -196155,9 +196738,11 @@
       "escreve:src/components/common/MicroInteractions.tsx",
       "escreve:src/components/common/SelectionCheckbox.tsx",
       "escreve:src/components/compare/FloatingCompareBar.tsx",
+      "escreve:src/components/effects/SuccessCelebration.tsx",
       "escreve:src/components/expert/FlowFilterPanel.tsx",
       "escreve:src/components/expert/chat/ChatEmptyState.tsx",
       "escreve:src/components/filters/StickyFilterBar.tsx",
+      "escreve:src/components/layout/PanelComponents.tsx",
       "escreve:src/components/mobile/SmartMobileNav.tsx",
       "escreve:src/components/notifications/NotificationDrawer.tsx",
       "escreve:src/components/pricing/simulator/upsell/UpsellPlusPlus.tsx",
@@ -196217,6 +196802,7 @@
      "array": [
       "escreve:src/components/admin/products/bulk-import/StepUpload.tsx",
       "escreve:src/hooks/useBulkImportFile.ts",
+      "escreve:src/lib/admin-export-utils.ts",
       "escreve:supabase/functions/comparison-ai-advisor/index.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/market-intelligence-insights/index.ts",
@@ -196980,6 +197566,18 @@
       "escreve:src/components/bi/BIAiCopilot.tsx",
       "escreve:src/components/expert/chat/useExpertChat.ts"
      ],
+     "sicoob_pa": [
+      "escreve:src/components/auth/QuickTestLogin.tsx"
+     ],
+     "sicoob_singular": [
+      "escreve:src/components/auth/QuickTestLogin.tsx"
+     ],
+     "sicoob_central": [
+      "escreve:src/components/auth/QuickTestLogin.tsx"
+     ],
+     "sicoob_gestor": [
+      "escreve:src/components/auth/QuickTestLogin.tsx"
+     ],
      "owner": [
       "escreve:src/contexts/OrganizationContext.tsx"
      ],
@@ -197062,6 +197660,7 @@
       "compara:src/components/orders/MultiLevelTracker.tsx",
       "compara:src/components/orders/PilotApprovalPanel.tsx",
       "compara:src/components/quotes/QuoteListCellRenderer.tsx",
+      "compara:src/components/quotes/QuoteMetricsDashboard.tsx",
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx",
       "compara:src/components/sicoob/orders/OrderPaymentsTab.tsx",
@@ -197115,8 +197714,10 @@
       "compara:src/components/admin/PasswordResetApproval.tsx",
       "compara:src/components/dashboard/QuickActionsPanel.tsx",
       "compara:src/components/quotes/QuoteApprovalCard.tsx",
+      "compara:src/components/quotes/QuoteCard.tsx",
       "compara:src/components/quotes/QuoteConvertToOrder.tsx",
       "compara:src/components/quotes/QuoteItemArtVersionsPanel.tsx",
+      "compara:src/components/quotes/QuoteMetricsDashboard.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/components/quotes/QuoteStatusTimeline.tsx",
       "compara:src/components/quotes/QuoteVersionCompare.tsx",
@@ -197326,6 +197927,7 @@
       "compara:src/components/admin/connections/IssueMcpKeyForm.tsx",
       "compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx",
       "compara:src/components/admin/security/keys/UpdateMcpKeyDialog.tsx",
+      "compara:src/components/common/StatusTimeline.tsx",
       "compara:src/components/orders/OrderStatusTimeline.tsx",
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/components/sicoob/orders/OrderPaymentsTab.tsx",
@@ -197530,6 +198132,12 @@
      "pronto_orcamento": [
       "compara:src/components/cart/CartHealthChecklist.tsx"
      ],
+     "delivered": [
+      "compara:src/components/common/StatusTimeline.tsx",
+      "compara:src/pages/sicoob/LogisticsReportPage.tsx",
+      "compara:src/services/sicoob/logisticsReportService.ts",
+      "escreve:supabase/functions/semantic-search/index.ts"
+     ],
      "out-of-stock": [
       "compara:src/components/compare/StockRiskBadge.tsx",
       "compara:src/components/compare/SupplierComparisonModal.tsx",
@@ -197541,6 +198149,7 @@
      "low-stock": [
       "compara:src/components/compare/StockRiskBadge.tsx",
       "compara:src/components/compare/SupplierComparisonModal.tsx",
+      "compara:src/components/inventory/StockBadge.tsx",
       "compara:src/components/products/ProductListItem.tsx",
       "compara:src/components/products/ProductQuickView.tsx",
       "compara:src/components/products/ProductTableView.tsx",
@@ -197718,6 +198327,7 @@
      ],
      "converted": [
       "compara:src/components/quotes/ConvertedQuoteNotice.tsx",
+      "compara:src/components/quotes/QuoteCard.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/hooks/useQuoteFunnel.ts",
       "compara:supabase/functions/expert-chat/index.ts",
@@ -197900,11 +198510,6 @@
      "in_transit": [
       "compara:src/pages/sicoob/LogisticsReportPage.tsx",
       "compara:src/services/sicoob/logisticsReportService.ts"
-     ],
-     "delivered": [
-      "compara:src/pages/sicoob/LogisticsReportPage.tsx",
-      "compara:src/services/sicoob/logisticsReportService.ts",
-      "escreve:supabase/functions/semantic-search/index.ts"
      ],
      "accepted": [
       "compara:src/pages/sicoob/SicoobInvitationsPage.tsx"
@@ -198203,6 +198808,7 @@
      "idle": [
       "compara:src/components/admin/connections/TestProgressIndicator.tsx",
       "compara:src/components/search/VoiceSearchOverlay.tsx",
+      "compara:src/components/search/voice/VoiceOverlaySections.tsx",
       "compara:src/components/search/voice/VoiceSuggestionsPanel.tsx",
       "compara:src/components/search/voice/VoiceTranscriptPanel.tsx"
      ],
@@ -198215,12 +198821,14 @@
      "processing": [
       "compara:src/components/search/VoiceSearchOverlay.tsx",
       "compara:src/components/search/voice/VoiceOrb.tsx",
+      "compara:src/components/search/voice/VoiceOverlaySections.tsx",
       "compara:src/components/search/voice/VoiceSuggestionsPanel.tsx",
       "compara:src/hooks/useVoiceAgent.ts"
      ],
      "speaking": [
       "compara:src/components/search/VoiceSearchOverlay.tsx",
       "compara:src/components/search/voice/VoiceOrb.tsx",
+      "compara:src/components/search/voice/VoiceOverlaySections.tsx",
       "compara:src/components/search/voice/VoiceSuggestionsPanel.tsx",
       "compara:src/components/search/voice/VoiceTranscriptPanel.tsx",
       "compara:src/hooks/useVoiceAgent.ts"
@@ -198375,6 +198983,21 @@
       "escreve:src/services/sicoob/paBudgetCloseService.ts"
      ]
     },
+    "sla_status": {
+     "critical": [
+      "compara:src/components/sicoob/orders/OrderAuditTimeline.tsx",
+      "compara:src/pages/sicoob/orders/OrdersKanbanPage.tsx",
+      "compara:src/pages/sicoob/orders/OrdersPage.tsx",
+      "compara:src/services/sicoob/orderService.ts",
+      "compara:supabase/migrations/20260504161835_585add0d-394c-4f4d-b587-589750c70f37.sql"
+     ],
+     "all": [
+      "compara:src/services/sicoob/orderService.ts"
+     ],
+     "met": [
+      "compara:supabase/functions/monthly-health-report/report-data.ts"
+     ]
+    },
     "stock_status": {
      "in-stock": [
       "escreve:src/hooks/useNovelties.ts"
@@ -198414,20 +199037,6 @@
      ],
      "warning": [
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx"
-     ]
-    },
-    "sla_status": {
-     "critical": [
-      "compara:src/pages/sicoob/orders/OrdersKanbanPage.tsx",
-      "compara:src/pages/sicoob/orders/OrdersPage.tsx",
-      "compara:src/services/sicoob/orderService.ts",
-      "compara:supabase/migrations/20260504161835_585add0d-394c-4f4d-b587-589750c70f37.sql"
-     ],
-     "all": [
-      "compara:src/services/sicoob/orderService.ts"
-     ],
-     "met": [
-      "compara:supabase/functions/monthly-health-report/report-data.ts"
      ]
     },
     "last_status": {
@@ -202982,7 +203591,8 @@
     "table": "admin_audit_log",
     "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "files": [
-     "src/hooks/useDiscountApproval.ts"
+     "src/hooks/useDiscountApproval.ts",
+     "src/lib/audit-logger.ts"
     ]
    },
    {
@@ -216168,15 +216778,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/inventory/StockDashboard.tsx",
-     "compara:src/hooks/useVariantStock.ts",
-     "compara:src/types/stock.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/kit-builder/VolumeIndicator.tsx"
@@ -216641,6 +217242,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/monthly-health-report/report-data.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `ready` para `cloudflare_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/lib/external-db/products-detail.ts"
@@ -216658,13 +217266,6 @@
     "msg": "valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/sicoob/DemoPortalPage.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/monthly-health-report/report-data.ts"
     ]
    },
    {
@@ -217117,7 +217718,8 @@
     "kind": "rls",
     "msg": "`admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
-     "src/hooks/useDiscountApproval.ts"
+     "src/hooks/useDiscountApproval.ts",
+     "src/lib/audit-logger.ts"
     ]
    },
    {
@@ -217507,6 +218109,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/infrastructure/useSecurityLevels.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/lib/storage-resilience.ts"
     ]
    },
    {
@@ -226919,6 +227528,46 @@
     "* Mostra **apenas** dados não-sensíveis:"
    ]
   },
+  "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx": {
+   "path": "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+   "lines": 263,
+   "exports": [
+    "function ConnectionErrorDetailsDialog"
+   ],
+   "tables": [
+    {
+     "table": "external_connections",
+     "op": "select"
+    },
+    {
+     "table": "external_connections",
+     "op": "select"
+    },
+    {
+     "table": "connection_test_history",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "external_connections": [
+     "id",
+     "type"
+    ],
+    "connection_test_history": [
+     "connection_id",
+     "error_kind",
+     "error_message",
+     "id",
+     "latency_ms",
+     "status_code",
+     "success",
+     "tested_at"
+    ]
+   },
+   "pagination": [
+    "1"
+   ]
+  },
   "src/components/admin/connections/ConnectionPreflightAlert.tsx": {
    "path": "src/components/admin/connections/ConnectionPreflightAlert.tsx",
    "lines": 47,
@@ -233595,11 +234244,71 @@
     "Não foi possível remover o dispositivo."
    ]
   },
+  "src/components/auth/PasskeyLogin.tsx": {
+   "path": "src/components/auth/PasskeyLogin.tsx",
+   "lines": 49,
+   "exports": [
+    "const PasskeyLogin"
+   ]
+  },
   "src/components/auth/PasswordStrengthIndicator.tsx": {
    "path": "src/components/auth/PasswordStrengthIndicator.tsx",
    "lines": 98,
    "exports": [
     "function PasswordStrengthIndicator"
+   ]
+  },
+  "src/components/auth/QuickTestLogin.tsx": {
+   "path": "src/components/auth/QuickTestLogin.tsx",
+   "lines": 239,
+   "exports": [
+    "function QuickTestLogin"
+   ],
+   "invokes": [
+    "auth-integrity-check",
+    "sicoob-seed"
+   ],
+   "env": [
+    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
+    "VITE_SICOOB_TEST_EMAIL_GESTOR",
+    "VITE_SICOOB_TEST_EMAIL_PA",
+    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
+    "VITE_SICOOB_TEST_USER_PASSWORD"
+   ],
+   "errors": [
+    ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "sicoob_pa",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "sicoob_singular",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "sicoob_central",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "sicoob_gestor",
+     "kind": "escreve"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validateTestUsers",
+     "params": "attempt: number, setValidating: (value: boolean",
+     "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
+    }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/auth/StepUpAuthDialog.tsx": {
@@ -234341,6 +235050,16 @@
     "notifyApplied"
    ]
   },
+  "src/components/cart/MiniCart.tsx": {
+   "path": "src/components/cart/MiniCart.tsx",
+   "lines": 152,
+   "exports": [
+    "function MiniCart"
+   ],
+   "errors": [
+    " aria-live="
+   ]
+  },
   "src/components/cart/SortableCartItem.tsx": {
    "path": "src/components/cart/SortableCartItem.tsx",
    "lines": 181,
@@ -234536,6 +235255,21 @@
    "exports": [
     "function CategorySidebarPanel"
    ]
+  },
+  "src/components/categories/CategoryTreeNavigation.tsx": {
+   "path": "src/components/categories/CategoryTreeNavigation.tsx",
+   "lines": 302,
+   "exports": [
+    "function CategoryTreeNavigation"
+   ]
+  },
+  "src/components/categories/CategoryTreeNavigator.tsx": {
+   "path": "src/components/categories/CategoryTreeNavigator.tsx",
+   "lines": 6,
+   "rule_comments": [
+    "usado em contextos onde o componente atua como navegador de seleção (não apenas exibição)."
+   ],
+   "doc": "CategoryTreeNavigator — alias semântico para CategoryTreeNavigation, usado em contextos onde o componente atua como navegador de seleção (não apenas exibição)."
   },
   "src/components/categories/index.ts": {
    "path": "src/components/categories/index.ts",
@@ -235026,6 +235760,26 @@
     "function FloatingBackButton"
    ]
   },
+  "src/components/common/GlassElements.tsx": {
+   "path": "src/components/common/GlassElements.tsx",
+   "lines": 216,
+   "exports": [
+    "function GlassCard",
+    "function GlassPanel",
+    "function GlassOverlay",
+    "function GlassButton",
+    "function GlassHeader",
+    "function GlassSidebar",
+    "function GlassInput",
+    "function GlassTooltip"
+   ],
+   "params": [
+    {
+     "name": "GLASS_BORDER",
+     "value": "\"border border-white/20 dark:border-white/10\""
+    }
+   ]
+  },
   "src/components/common/GlobalConfirmDialog.tsx": {
    "path": "src/components/common/GlobalConfirmDialog.tsx",
    "lines": 76,
@@ -235228,6 +235982,36 @@
      "params": "badges: React.ReactNode[], productFlags?: ProductBadgeFlags",
      "body": "const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
     }
+   ]
+  },
+  "src/components/common/StatusTimeline.tsx": {
+   "path": "src/components/common/StatusTimeline.tsx",
+   "lines": 280,
+   "exports": [
+    "function StatusTimeline",
+    "function HorizontalStatusBar",
+    "function CurrentStatus"
+   ],
+   "params": [
+    {
+     "name": "INFO_BACKGROUND",
+     "value": "\"bg-info/10\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "delivered",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelled",
+     "kind": "compara"
+    }
+   ],
+   "percents": [
+    "transition={{ delay: index * 0.1 }}"
    ]
   },
   "src/components/common/UnsavedChangesDialog.tsx": {
@@ -235724,6 +236508,25 @@
     "function SyncedZoomGallery"
    ]
   },
+  "src/components/dashboard/DraggableDashboard.tsx": {
+   "path": "src/components/dashboard/DraggableDashboard.tsx",
+   "lines": 369,
+   "exports": [
+    "interface DashboardWidget",
+    "interface WidgetConfig",
+    "interface DraggableDashboardProps",
+    "interface DraggableWidgetProps",
+    "interface UseDashboardWidgetsOptions",
+    "function useDashboardWidgets",
+    "function DraggableWidget",
+    "interface WidgetPickerProps",
+    "function WidgetPicker",
+    "function DraggableDashboard"
+   ],
+   "hooks": [
+    "useDashboardWidgets"
+   ]
+  },
   "src/components/dashboard/MyClientsWidget.tsx": {
    "path": "src/components/dashboard/MyClientsWidget.tsx",
    "lines": 253,
@@ -236192,6 +236995,16 @@
     "function bridgeBadge"
    ]
   },
+  "src/components/effects/MiniConfetti.tsx": {
+   "path": "src/components/effects/MiniConfetti.tsx",
+   "lines": 111,
+   "exports": [
+    "function MiniConfetti"
+   ],
+   "percents": [
+    "delay: Math.random() * 0.2,"
+   ]
+  },
   "src/components/effects/PageTransition.tsx": {
    "path": "src/components/effects/PageTransition.tsx",
    "lines": 197,
@@ -236207,6 +237020,29 @@
    "lines": 48,
    "exports": [
     "function SkeletonTransition"
+   ]
+  },
+  "src/components/effects/SuccessCelebration.tsx": {
+   "path": "src/components/effects/SuccessCelebration.tsx",
+   "lines": 230,
+   "exports": [
+    "function SuccessCelebration"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "spring",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "spring",
+     "kind": "escreve"
+    }
+   ],
+   "percents": [
+    "delay: 0.5 + i * 0.05,",
+    "delay: i * 0.3,"
    ]
   },
   "src/components/effects/index.ts": {
@@ -237621,6 +238457,37 @@
     "useEffect(() => { void fetchAll(); const interval = setInterval(() => void fetchAll(), 5 * 60 * 1000); return () => clearInterval(interval); }, [fetchAll]);"
    ]
   },
+  "src/components/inventory/StockBadge.tsx": {
+   "path": "src/components/inventory/StockBadge.tsx",
+   "lines": 187,
+   "exports": [
+    "type StockStatus",
+    "const StockBadge",
+    "function getStockStatus",
+    "const StockIndicator"
+   ],
+   "enums": [
+    {
+     "name": "StockStatus",
+     "values": "in-stock | low-stock | out-of-stock | pre-order | incoming"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "low-stock",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/inventory/StockCategoryTreeSelect.tsx": {
+   "path": "src/components/inventory/StockCategoryTreeSelect.tsx",
+   "lines": 140,
+   "exports": [
+    "function StockCategoryTreeSelect"
+   ],
+   "doc": "StockCategoryTreeSelect — Compact hierarchical category selector for stock filters. Uses useCategoriesTree to show full tree with expand/collapse."
+  },
   "src/components/inventory/StockDashboard.tsx": {
    "path": "src/components/inventory/StockDashboard.tsx",
    "lines": 273,
@@ -238533,6 +239400,23 @@
     "function PageHeaderCompact"
    ]
   },
+  "src/components/layout/PanelComponents.tsx": {
+   "path": "src/components/layout/PanelComponents.tsx",
+   "lines": 267,
+   "exports": [
+    "function SidePanel",
+    "function CollapsibleSidebar",
+    "function ResizablePanelGroup",
+    "function ExpandablePanel"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "spring",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/components/layout/PermissionsError.tsx": {
    "path": "src/components/layout/PermissionsError.tsx",
    "lines": 19,
@@ -238691,6 +239575,43 @@
      "body": "if (!hasDeclaredAccess(item, access) || !hasRouteAccess(item, access)) return false; const permission = item.requiredPermission; return !permission || access.hasPermission(permission.action, permission.resource);"
     }
    ]
+  },
+  "src/components/loading/LoadingOverlay.tsx": {
+   "path": "src/components/loading/LoadingOverlay.tsx",
+   "lines": 169,
+   "exports": [
+    "function LoadingOverlay",
+    "function Spinner",
+    "function LoadingDots",
+    "function ProgressLoader"
+   ],
+   "percents": [
+    "delay: i * 0.2"
+   ]
+  },
+  "src/components/loading/SkeletonShimmer.tsx": {
+   "path": "src/components/loading/SkeletonShimmer.tsx",
+   "lines": 359,
+   "exports": [
+    "function SkeletonShimmer",
+    "function TextSkeleton",
+    "function CardSkeleton",
+    "function TableRowSkeleton",
+    "function TableSkeleton",
+    "function AvatarSkeleton",
+    "function StatsCardSkeleton",
+    "function ChartSkeleton",
+    "function ProductCardSkeleton",
+    "function ListItemSkeleton",
+    "function FormSkeleton",
+    "function PageHeaderSkeleton",
+    "function PageSkeleton"
+   ]
+  },
+  "src/components/loading/index.ts": {
+   "path": "src/components/loading/index.ts",
+   "lines": 27,
+   "doc": "Loading Components"
   },
   "src/components/magic-up/AdImageResult.tsx": {
    "path": "src/components/magic-up/AdImageResult.tsx",
@@ -239563,6 +240484,43 @@
     "useLogoProcessing"
    ]
   },
+  "src/components/navigation/Breadcrumbs.tsx": {
+   "path": "src/components/navigation/Breadcrumbs.tsx",
+   "lines": 134,
+   "exports": [
+    "interface BreadcrumbItem",
+    "function Breadcrumbs",
+    "function useBreadcrumbs"
+   ],
+   "hooks": [
+    "useBreadcrumbs"
+   ],
+   "calc_fns": [
+    {
+     "name": "generateBreadcrumbs",
+     "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },",
+     "body": "const segments = pathname.split(\"/\").filter(Boolean); if (segments.length === 0) return []; const breadcrumbs: BreadcrumbItem[] = []; let currentPath = \"\"; for (const [index, segment] of segments.entries()) { currentPath += `/${segment}`; const breadcrumb = createBreadcrumb({ segment, currentPath, index, total: segments.length, roles }); if (breadcrumb) breadcrumbs.push(breadcrumb); } return breadcrumbs;"
+    }
+   ]
+  },
+  "src/components/navigation/DynamicBreadcrumbs.tsx": {
+   "path": "src/components/navigation/DynamicBreadcrumbs.tsx",
+   "lines": 205,
+   "exports": [
+    "function DynamicBreadcrumbs",
+    "function CompactBreadcrumbs"
+   ],
+   "percents": [
+    "transition={{ delay: index * 0.05 }}"
+   ]
+  },
+  "src/components/navigation/FlowProgressBar.tsx": {
+   "path": "src/components/navigation/FlowProgressBar.tsx",
+   "lines": 57,
+   "exports": [
+    "function FlowProgressBar"
+   ]
+  },
   "src/components/navigation/OrganizationSwitcher.tsx": {
    "path": "src/components/navigation/OrganizationSwitcher.tsx",
    "lines": 109,
@@ -239779,6 +240737,17 @@
     "function ExpiringNoveltiesWidget"
    ],
    "navigates": [
+    "/produto/"
+   ]
+  },
+  "src/components/novelties/NoveltiesSection.tsx": {
+   "path": "src/components/novelties/NoveltiesSection.tsx",
+   "lines": 257,
+   "exports": [
+    "function NoveltiesSection"
+   ],
+   "navigates": [
+    "/novidades",
     "/produto/"
    ]
   },
@@ -242592,6 +243561,14 @@
     }
    ]
   },
+  "src/components/quotes/ClientPicker.tsx": {
+   "path": "src/components/quotes/ClientPicker.tsx",
+   "lines": 60,
+   "exports": [
+    "interface ClientData",
+    "function ClientPicker"
+   ]
+  },
   "src/components/quotes/CompanyContactSelector.tsx": {
    "path": "src/components/quotes/CompanyContactSelector.tsx",
    "lines": 117,
@@ -242646,6 +243623,25 @@
     "function DraggableQuoteItems"
    ],
    "doc": "DraggableQuoteItems - Lista de itens do orçamento com drag-and-drop Permite reordenar itens arrastando e soltando"
+  },
+  "src/components/quotes/ItemsListEditor.tsx": {
+   "path": "src/components/quotes/ItemsListEditor.tsx",
+   "lines": 105,
+   "exports": [
+    "interface QuoteItemRow",
+    "function ItemsListEditor"
+   ],
+   "doc": "ItemsListEditor — editor de linha de itens de orçamento (qtd, preço unitário, observações)."
+  },
+  "src/components/quotes/OneClickReorderQuote.tsx": {
+   "path": "src/components/quotes/OneClickReorderQuote.tsx",
+   "lines": 56,
+   "exports": [
+    "function OneClickReorderQuote"
+   ],
+   "navigates": [
+    "/orcamentos/"
+   ]
   },
   "src/components/quotes/PdfGenerationDialog.tsx": {
    "path": "src/components/quotes/PdfGenerationDialog.tsx",
@@ -242958,6 +243954,27 @@
     }
    ]
   },
+  "src/components/quotes/QuoteCard.tsx": {
+   "path": "src/components/quotes/QuoteCard.tsx",
+   "lines": 125,
+   "exports": [
+    "interface QuoteCardData",
+    "function QuoteCard"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "converted",
+     "kind": "compara"
+    }
+   ],
+   "doc": "QuoteCard — card resumido de orçamento para listagens e Kanban."
+  },
   "src/components/quotes/QuoteClientInfo.tsx": {
    "path": "src/components/quotes/QuoteClientInfo.tsx",
    "lines": 53,
@@ -243082,6 +244099,15 @@
     "useCanRespondDiscountApproval"
    ]
   },
+  "src/components/quotes/QuoteFilters.tsx": {
+   "path": "src/components/quotes/QuoteFilters.tsx",
+   "lines": 53,
+   "exports": [
+    "interface QuoteFiltersValue",
+    "function QuoteFilters"
+   ],
+   "doc": "QuoteFilters — barra de filtros para listagem de orçamentos (status, busca, datas)."
+  },
   "src/components/quotes/QuoteHistoryPanel.tsx": {
    "path": "src/components/quotes/QuoteHistoryPanel.tsx",
    "lines": 211,
@@ -243140,6 +244166,20 @@
    "lines": 224,
    "exports": [
     "function QuoteItemDetailSheet"
+   ]
+  },
+  "src/components/quotes/QuoteItemsList.tsx": {
+   "path": "src/components/quotes/QuoteItemsList.tsx",
+   "lines": 64,
+   "exports": [
+    "function QuoteItemsList"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "value: number",
+     "body": "new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
+    }
    ]
   },
   "src/components/quotes/QuoteItemsTable.tsx": {
@@ -243221,6 +244261,25 @@
     }
    ]
   },
+  "src/components/quotes/QuoteMetricsDashboard.tsx": {
+   "path": "src/components/quotes/QuoteMetricsDashboard.tsx",
+   "lines": 31,
+   "exports": [
+    "function QuoteMetricsDashboard"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "approved",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/quotes/QuoteMobileActionBar.tsx": {
    "path": "src/components/quotes/QuoteMobileActionBar.tsx",
    "lines": 68,
@@ -243293,6 +244352,13 @@
    ],
    "pagination": [
     "1"
+   ]
+  },
+  "src/components/quotes/QuotePersonalizationSelector.tsx": {
+   "path": "src/components/quotes/QuotePersonalizationSelector.tsx",
+   "lines": 55,
+   "exports": [
+    "function QuotePersonalizationSelector"
    ]
   },
   "src/components/quotes/QuoteProductColorSelector.tsx": {
@@ -243540,6 +244606,28 @@
      "body": "return <><div className=\"space-y-4\"><h4 className=\"font-medium\">Configurações de Desconto</h4><div className=\"grid gap-4 md:grid-cols-2\"> <div className=\"space-y-2\"><Label htmlFor=\"discount_percent\">Desconto (%)</Label><Input id=\"discount_percent\" type=\"number\" min={0} max={100} step={0.1} value={form.discount_percent || \"\"} onChange={(event) => { update(\"discount_percent\", parseFloat(event.target.value) || 0); if (event.target.value) update(\"discount_amount\", 0); }} placeholder=\"0\" /></div> <di …"
     }
    ]
+  },
+  "src/components/quotes/QuoteTemplatePicker.tsx": {
+   "path": "src/components/quotes/QuoteTemplatePicker.tsx",
+   "lines": 48,
+   "exports": [
+    "function QuoteTemplatePicker"
+   ],
+   "tables": [
+    {
+     "table": "quote_templates",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "quote_templates": [
+     "description",
+     "id",
+     "is_default",
+     "name"
+    ]
+   },
+   "doc": "QuoteTemplatePicker — dropdown para selecionar e aplicar templates de orçamento salvos."
   },
   "src/components/quotes/QuoteTemplatePreview.tsx": {
    "path": "src/components/quotes/QuoteTemplatePreview.tsx",
@@ -245004,6 +246092,33 @@
     }
    ]
   },
+  "src/components/search/voice/VoiceOverlaySections.tsx": {
+   "path": "src/components/search/voice/VoiceOverlaySections.tsx",
+   "lines": 208,
+   "exports": [
+    "function VoiceSuggestions",
+    "function VoiceTextInput",
+    "function VoiceOverlayFooter"
+   ],
+   "status_values": [
+    {
+     "field": "phase",
+     "value": "idle",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "processing",
+     "kind": "compara"
+    },
+    {
+     "field": "phase",
+     "value": "speaking",
+     "kind": "compara"
+    }
+   ],
+   "doc": "Extracted sections from VoiceSearchOverlay — suggestions, text input, footer"
+  },
   "src/components/search/voice/VoiceSuggestionsPanel.tsx": {
    "path": "src/components/search/voice/VoiceSuggestionsPanel.tsx",
    "lines": 202,
@@ -245793,6 +246908,20 @@
     "function OrderAddItemDialog"
    ]
   },
+  "src/components/sicoob/orders/OrderAuditTimeline.tsx": {
+   "path": "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+   "lines": 108,
+   "exports": [
+    "const OrderAuditTimeline"
+   ],
+   "status_values": [
+    {
+     "field": "sla_status",
+     "value": "critical",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": {
    "path": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
    "lines": 252,
@@ -245968,6 +247097,13 @@
      "params": "{ balance, rows }: { balance: ReturnType<typeof useOrderItemDistributionBalance>['data']; rows: DistributionRow[] }",
      "body": "const distributed = distributedByItem(rows); const items = balance ?? []; const distinctDestinations = new Set(rows.filter(r => r.pa_id).map(r => r.pa_id)).size; return ( <div className=\"space-y-2\"> {items.map(item => { const current = distributed.get(item.order_item_id) ?? 0; const pending = item.quantity - current; return ( <div key={item.order_item_id} className=\"flex items-center justify-between rounded-lg border bg-muted/20 p-2 text-sm\"> <span className=\"font-medium\">{item.product_name}</sp …"
     }
+   ]
+  },
+  "src/components/sicoob/orders/OrderHistoryDiff.tsx": {
+   "path": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
+   "lines": 35,
+   "exports": [
+    "const OrderHistoryDiff"
    ]
   },
   "src/components/sicoob/orders/OrderIncidentDialog.tsx": {
@@ -246353,6 +247489,18 @@
     "ciclomática do formulário sob o limite."
    ],
    "doc": "Interpreta o valor digitado no formulário de nota fiscal. Trocar a vírgula por ponto lia \"1.250\" como 1,25 e gravava a nota mil vezes menor. Entrada malformada também era adivinhada: \"1.250.50\" virava 125050 (inflando o faturamento) e \"1250,OO\" caía como campo vazio. Só formas reconhecidas passam; o …"
+  },
+  "src/components/simulator/NicheRecommendationBadge.tsx": {
+   "path": "src/components/simulator/NicheRecommendationBadge.tsx",
+   "lines": 180,
+   "exports": [
+    "function NicheRecommendationBadge",
+    "function useNicheRecommendations"
+   ],
+   "doc": "src/components/simulator/NicheRecommendationBadge.tsx Melhoria #3: Recomendação inteligente por nicho do cliente",
+   "hooks": [
+    "useNicheRecommendations"
+   ]
   },
   "src/components/simulator/StockAlert.tsx": {
    "path": "src/components/simulator/StockAlert.tsx",
@@ -246763,6 +247911,15 @@
     "function ThemeInitializer"
    ]
   },
+  "src/components/ui/DataCard.tsx": {
+   "path": "src/components/ui/DataCard.tsx",
+   "lines": 208,
+   "exports": [
+    "function DataCard",
+    "function DataCardGrid",
+    "function MiniStatCard"
+   ]
+  },
   "src/components/ui/EmptyState.tsx": {
    "path": "src/components/ui/EmptyState.tsx",
    "lines": 248,
@@ -246784,6 +247941,19 @@
     }
    ]
   },
+  "src/components/ui/FocusTrap.tsx": {
+   "path": "src/components/ui/FocusTrap.tsx",
+   "lines": 289,
+   "exports": [
+    "function FocusTrap",
+    "function useFocusTrap",
+    "function AccessibleModal"
+   ],
+   "doc": "Focus Trap Component Traps keyboard focus within a container for accessibility",
+   "hooks": [
+    "useFocusTrap"
+   ]
+  },
   "src/components/ui/FormSection.tsx": {
    "path": "src/components/ui/FormSection.tsx",
    "lines": 138,
@@ -246800,6 +247970,23 @@
     "function KpiCard"
    ],
    "doc": "KpiCard compartilhado — usado em SalesHistoryChart, StockHistoryChart, e outros. Elimina duplicação de ~30 linhas entre módulos. v2: suporta tooltip explicativo opcional (retrocompatível)."
+  },
+  "src/components/ui/LoadingButton.tsx": {
+   "path": "src/components/ui/LoadingButton.tsx",
+   "lines": 134,
+   "exports": [
+    "const LoadingButton",
+    "const IconButton"
+   ]
+  },
+  "src/components/ui/LoadingOverlay.tsx": {
+   "path": "src/components/ui/LoadingOverlay.tsx",
+   "lines": 141,
+   "exports": [
+    "function LoadingOverlay",
+    "function InlineLoader",
+    "function SkeletonPulse"
+   ]
   },
   "src/components/ui/LoadingScreen.tsx": {
    "path": "src/components/ui/LoadingScreen.tsx",
@@ -246818,6 +248005,13 @@
     "* Mostra apenas o ícone (modo compacto, ex.: sidebar colapsada). */"
    ],
    "doc": "Badge canônico de role — usar em Header, tabelas e qualquer lugar que precise representar visualmente uma role do usuário."
+  },
+  "src/components/ui/Sparkline.tsx": {
+   "path": "src/components/ui/Sparkline.tsx",
+   "lines": 35,
+   "exports": [
+    "function Sparkline"
+   ]
   },
   "src/components/ui/StatCard.tsx": {
    "path": "src/components/ui/StatCard.tsx",
@@ -251176,6 +252370,17 @@
     "invoke("
    ]
   },
+  "src/hooks/useInfiniteScroll.ts": {
+   "path": "src/hooks/useInfiniteScroll.ts",
+   "lines": 40,
+   "exports": [
+    "function useInfiniteScroll"
+   ],
+   "doc": "useInfiniteScroll — observa um elemento sentinela e dispara loadMore quando entra na viewport.",
+   "hooks": [
+    "useInfiniteScroll"
+   ]
+  },
   "src/hooks/useIntelligenceExport.ts": {
    "path": "src/hooks/useIntelligenceExport.ts",
    "lines": 160,
@@ -253675,6 +254880,68 @@
     "staleTime: 10 * 60 * 1000,"
    ]
   },
+  "src/hooks/useProdutoPersonalizacao.ts": {
+   "path": "src/hooks/useProdutoPersonalizacao.ts",
+   "lines": 63,
+   "exports": [
+    "interface ComponentLocation",
+    "interface ComponentWithLocations",
+    "function useProdutoPersonalizacao"
+   ],
+   "tables": [
+    {
+     "table": "product_components",
+     "op": "select"
+    },
+    {
+     "table": "product_component_locations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "product_components": [
+     "component_code",
+     "component_name",
+     "id",
+     "is_active",
+     "is_personalizable",
+     "product_id",
+     "sort_order"
+    ],
+    "product_component_locations": [
+     "component_id",
+     "is_active"
+    ]
+   },
+   "errors": [
+    "Produto não identificado"
+   ],
+   "doc": "useProdutoPersonalizacao — busca regras de personalização de um produto local (componentes + locations já modeladas em product_components / product_component_locations).",
+   "hooks": [
+    "useProdutoPersonalizacao"
+   ]
+  },
+  "src/hooks/useProdutoRamoAtividade.ts": {
+   "path": "src/hooks/useProdutoRamoAtividade.ts",
+   "lines": 33,
+   "exports": [
+    "interface ProdutoRamo",
+    "function useProdutoRamoAtividade"
+   ],
+   "invokes": [
+    "external-db-bridge"
+   ],
+   "doc": "useProdutoRamoAtividade — busca os ramos de atividade vinculados a um produto. Consulta o banco externo Promobrind via external-db-bridge (SSOT).",
+   "hooks": [
+    "useProdutoRamoAtividade"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/usePromoSalesRanking.ts": {
    "path": "src/hooks/usePromoSalesRanking.ts",
    "lines": 32,
@@ -254540,6 +255807,16 @@
    "doc": "Hook para gerenciar produtos recentes do usuário Usa localStorage para persistência simples",
    "hooks": [
     "useRecentProducts"
+   ]
+  },
+  "src/hooks/useRecentlyViewed.ts": {
+   "path": "src/hooks/useRecentlyViewed.ts",
+   "lines": 29,
+   "exports": [
+    "function useRecentlyViewed"
+   ],
+   "hooks": [
+    "useRecentlyViewed"
    ]
   },
   "src/hooks/useRecommendationCriteria.ts": {
@@ -257664,6 +258941,32 @@
     "staleTime: 10 * 60 * 1000,"
    ]
   },
+  "src/hooks/gravacao/useTecnicasGravacao.ts": {
+   "path": "src/hooks/gravacao/useTecnicasGravacao.ts",
+   "lines": 193,
+   "exports": [
+    "function useTecnicasGravacao",
+    "function useTecnicaGravacao"
+   ],
+   "errors": [
+    "Não é possível excluir: existem ${variantesResult.count} variante(s) vinculada(s)"
+   ],
+   "doc": "Hook CRUD para Técnicas de Gravação (via external-db-bridge)",
+   "hooks": [
+    "useTecnicasGravacao",
+    "useTecnicaGravacao"
+   ],
+   "calc_fns": [
+    {
+     "name": "generateSlug",
+     "params": "nome: string",
+     "body": "return nome .toLowerCase() .normalize('NFD') .replace(/[\\u0300-\\u036f]/g, '') .replace(/[^a-z0-9]+/g, '-') .replace(/(^-|-$)/g, '');"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/gravacao/useVariantesGravacao.ts": {
    "path": "src/hooks/gravacao/useVariantesGravacao.ts",
    "lines": 159,
@@ -260215,6 +261518,25 @@
     "notify_hardening_regression"
    ]
   },
+  "src/lib/admin-export-utils.ts": {
+   "path": "src/lib/admin-export-utils.ts",
+   "lines": 40,
+   "exports": [
+    "function exportToExcel",
+    "function importFromExcel"
+   ],
+   "errors": [
+    "A planilha não contém abas para importar.",
+    "Não foi possível ler a primeira aba da planilha."
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "array",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/lib/ai-error-copy.ts": {
    "path": "src/lib/ai-error-copy.ts",
    "lines": 98,
@@ -260298,6 +261620,19 @@
     "function readExpertStream"
    ],
    "doc": "Leitura do stream SSE da edge function `expert-chat` (`data: {\"choices\":[{\"delta\":{\"content\":\"...\"}}]}` terminando em `data: [DONE]`). Compartilhado entre o chat comercial, o assistente de layouts e o `AIChat`."
+  },
+  "src/lib/audit-logger.ts": {
+   "path": "src/lib/audit-logger.ts",
+   "lines": 39,
+   "exports": [
+    "function logAdminAction"
+   ],
+   "tables": [
+    {
+     "table": "admin_audit_log",
+     "op": "insert"
+    }
+   ]
   },
   "src/lib/carriers-for-destination.ts": {
    "path": "src/lib/carriers-for-destination.ts",
@@ -261487,6 +262822,42 @@
     "function setupPreviewAutoReload"
    ]
   },
+  "src/lib/print-area-grouping.ts": {
+   "path": "src/lib/print-area-grouping.ts",
+   "lines": 306,
+   "exports": [
+    "function groupPrintAreasByComponent",
+    "function getUniqueTechniques",
+    "function filterGroupsByTechnique",
+    "function filterGroupsByComponent",
+    "interface FlattenedTechnique",
+    "function flattenTechniques",
+    "function countTotalAreas",
+    "function countTotalLocations",
+    "function countTotalComponents",
+    "interface PrintAreaSummary",
+    "function summarizeGroups",
+    "function findLargestArea"
+   ],
+   "doc": "print-area-grouping — Utilitário para agrupar áreas de personalização por componente e localização, facilitando exibição hierárquica no simulador. Features: - Agrupamento hierárquico: Componente → Localização → Técnicas - Priorização de áreas primárias - Filtragem por técnica - Estatísticas e resumo …",
+   "calc_fns": [
+    {
+     "name": "countTotalAreas",
+     "params": "groups: GroupedPrintArea[]",
+     "body": "let count = 0; for (const g of groups) { for (const loc of g.locations) { count += loc.techniques.length; } } return count;"
+    },
+    {
+     "name": "countTotalLocations",
+     "params": "groups: GroupedPrintArea[]",
+     "body": "let count = 0; for (const g of groups) { count += g.locations.length; } return count;"
+    },
+    {
+     "name": "countTotalComponents",
+     "params": "groups: GroupedPrintArea[]",
+     "body": "return groups.length;"
+    }
+   ]
+  },
   "src/lib/private-storage.ts": {
    "path": "src/lib/private-storage.ts",
    "lines": 191,
@@ -262116,6 +263487,25 @@
     "costPriceClose: 4.5 + seededRandom(baseSeed + dayIdx * 5) * 0.3,",
     "total_depleted_90d: Math.round(depletion30d * 90 * 0.9),",
     "velocity_trend: 0.7 + seededRandom(seed + 4) * 0.8,"
+   ]
+  },
+  "src/lib/storage-resilience.ts": {
+   "path": "src/lib/storage-resilience.ts",
+   "lines": 43,
+   "exports": [
+    "function resilientUpload",
+    "function getResilientUrl"
+   ],
+   "dyn_from": 2,
+   "params": [
+    {
+     "name": "PRIMARY_BUCKET",
+     "value": "'personalization-images'"
+    },
+    {
+     "name": "SECONDARY_BUCKET",
+     "value": "'personalization-images-secondary'"
+    }
    ]
   },
   "src/lib/supabase-untyped.ts": {
@@ -263863,6 +265253,21 @@
    "lines": 39,
    "doc": "Kit Builder Module Exportações centralizadas"
   },
+  "src/lib/kit-builder/mock-data.ts": {
+   "path": "src/lib/kit-builder/mock-data.ts",
+   "lines": 175,
+   "exports": [
+    "const MOCK_BOXES",
+    "const MOCK_ITEMS"
+   ],
+   "params": [
+    {
+     "name": "KRAFT_PAPER_MATERIAL",
+     "value": "'Papel Kraft'"
+    }
+   ],
+   "doc": "Mock/fallback data for Kit Builder Used when external DB is unavailable"
+  },
   "src/lib/kit-builder/price-calculator.ts": {
    "path": "src/lib/kit-builder/price-calculator.ts",
    "lines": 196,
@@ -264139,6 +265544,20 @@
     "* A tela saiu: volta a valer a regra antiga para essa rota. */",
     "autorização esquecida não pode liberar uma saída de minutos depois.",
     "Quem tem efeito colateral na saida agenda aqui e o portao executa somente"
+   ]
+  },
+  "src/lib/navigation/filter-dev-only-items.ts": {
+   "path": "src/lib/navigation/filter-dev-only-items.ts",
+   "lines": 56,
+   "exports": [
+    "interface NavFlagItem",
+    "interface NavRoles",
+    "function isItemVisibleForRoles",
+    "function filterDevOnlyItems"
+   ],
+   "rule_comments": [
+    "1. `devOnly: true`           → visível somente para `isDev`.",
+    "2. `adminOnly: true`         → visível somente para `isAdmin` (ou `isDev`)."
    ]
   },
   "src/lib/navigation/filter-restricted-items.ts": {
@@ -277699,6 +279118,23 @@
     }
    ]
   },
+  "src/utils/formatters.ts": {
+   "path": "src/utils/formatters.ts",
+   "lines": 28,
+   "exports": [
+    "function formatCurrency",
+    "function formatDate",
+    "function formatCNPJ",
+    "function formatPhone"
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "value: number | null | undefined",
+     "body": "if (value === null || value === undefined) return \"R$ 0,00\"; return value.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
+    }
+   ]
+  },
   "src/utils/haptics.ts": {
    "path": "src/utils/haptics.ts",
    "lines": 35,
@@ -278206,6 +279642,25 @@
     "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo"
    ]
   },
+  "src/utils/quote-data-mapper.ts": {
+   "path": "src/utils/quote-data-mapper.ts",
+   "lines": 124,
+   "exports": [
+    "function mapQuoteToProposalData"
+   ],
+   "calc_fns": [
+    {
+     "name": "quoteDiscount",
+     "params": "quote: Quote, subtotal: number",
+     "body": "if (quote.discount_percent) { return Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100; } return valueOr(quote.discount_amount, 0);"
+    },
+    {
+     "name": "quoteShipping",
+     "params": "quote: Quote",
+     "body": "const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'; return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;"
+    }
+   ]
+  },
   "src/utils/quoteExportUtils.ts": {
    "path": "src/utils/quoteExportUtils.ts",
    "lines": 68,
@@ -278239,6 +279694,51 @@
      "field": "type",
      "value": "blob",
      "kind": "escreve"
+    }
+   ]
+  },
+  "src/utils/quotePdfUtils.ts": {
+   "path": "src/utils/quotePdfUtils.ts",
+   "lines": 120,
+   "exports": [
+    "function generateQuotePDF"
+   ],
+   "tables": [
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "quote_items",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "quotes": [
+     "id"
+    ],
+    "quote_items": [
+     "product_name",
+     "product_sku",
+     "quantity",
+     "quote_id",
+     "subtotal",
+     "unit_price"
+    ]
+   },
+   "errors": [
+    "Erro ao buscar dados do orçamento"
+   ],
+   "calc_fns": [
+    {
+     "name": "itemTotal",
+     "params": "item: { quantity: number; unit_price: number | null; subtotal: number | null }",
+     "body": "return item.subtotal ?? item.quantity * (item.unit_price ?? 0);"
+    },
+    {
+     "name": "generateQuotePDF",
+     "params": "quoteId: string",
+     "body": "try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from(\"quotes\") .select(\"*\") .eq(\"id\", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from(\"quote_items\") .select(\"quantity, unit_price, subtotal, product_name, product_sku\") .eq(\"quote_id\", quoteId) .order(\"sort_order\", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …"
     }
    ]
   },
@@ -306787,6 +308287,30 @@
     "o canary usa o mesmo hash do rollout"
    ]
   },
+  "tests/lib/filter-dev-only-items.test.ts": {
+   "path": "tests/lib/filter-dev-only-items.test.ts",
+   "lines": 192,
+   "is_test": true,
+   "tests": [
+    "filterDevOnlyItems — visibilidade por papel",
+    "vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly",
+    "admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly",
+    "dev vê TODOS os itens, inclusive devOnly",
+    "isItemVisibleForRoles — regras unitárias",
+    "item devOnly só é visível para dev",
+    "item adminOnly é visível para admin e dev",
+    "item sem flags é sempre visível",
+    "devOnly tem precedência: mesmo admin não vê",
+    "Defense-in-depth via SSOT: supervisor sem dev nunca vê rota técnica",
+    "supervisor sem dev é bloqueado em TODAS as rotas técnicas via SSOT, mesmo sem flag devOnly",
+    "supervisor sem dev é bloqueado mesmo se a flag declarativa não existir",
+    "dev vê tudo, com ou sem flag declarativa",
+    "agente puro (sem dev, sem admin) também não vê rotas técnicas via SSOT",
+    "Regressão: itens reais da Sidebar marcados devOnly",
+    "vendedor não vê NENHUMA rota técnica da sidebar",
+    "dev vê TODAS as rotas técnicas da sidebar"
+   ]
+  },
   "tests/lib/filter-restricted-items.test.ts": {
    "path": "tests/lib/filter-restricted-items.test.ts",
    "lines": 78,
@@ -307335,6 +308859,43 @@
     "bloqueia quando a edge responde allowed: false",
     "fail-open: erro da edge libera o acesso no cliente",
     "fail-open: exceção de rede libera o acesso no cliente"
+   ]
+  },
+  "tests/lib/print-area-grouping.test.ts": {
+   "path": "tests/lib/print-area-grouping.test.ts",
+   "lines": 242,
+   "is_test": true,
+   "tests": [
+    "groupPrintAreasByComponent",
+    "groups areas by component and location",
+    "puts null component under ",
+    "sorts primary areas first within locations",
+    "calculates areaCm2 correctly",
+    "handles empty array",
+    "deduplicates identical techniques in same area+location",
+    "handles null dimensions for areaCm2",
+    "getUniqueTechniques",
+    "returns unique technique codes sorted",
+    "filterGroupsByTechnique",
+    "filters to only groups containing the technique",
+    "returns empty for unknown technique",
+    "counters",
+    "counts total areas",
+    "counts total locations",
+    "counts total components",
+    "summarizeGroups",
+    "produces complete summary",
+    "handles empty groups",
+    "findLargestArea",
+    "finds the largest area",
+    "returns null for empty groups",
+    "filterGroupsByComponent",
+    "filters to specific component",
+    "returns empty for unknown component",
+    "flattenTechniques",
+    "flattens hierarchy into a plain list",
+    "preserves primary and curved flags",
+    "returns empty for empty groups"
    ]
   },
   "tests/lib/private-storage-persistence.test.ts": {
@@ -314996,10 +316557,73 @@
   }
  },
  "git": {
-  "sha": "0e6d737c6eb81cdcdc916676608f1cb6c121f3f2",
+  "sha": "412c4abb60ce525bbfecbcac310568caa2ec5fe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "412c4ab",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: resgata 55 módulos órfãos de branches sem PR (#1296)",
+    "files": [
+     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+     "src/components/auth/PasskeyLogin.tsx",
+     "src/components/auth/QuickTestLogin.tsx",
+     "src/components/cart/MiniCart.tsx",
+     "src/components/categories/CategoryTreeNavigation.tsx",
+     "src/components/categories/CategoryTreeNavigator.tsx",
+     "src/components/common/GlassElements.tsx",
+     "src/components/common/StatusTimeline.tsx",
+     "src/components/dashboard/DraggableDashboard.tsx",
+     "src/components/effects/MiniConfetti.tsx",
+     "src/components/effects/SuccessCelebration.tsx",
+     "src/components/inventory/StockBadge.tsx",
+     "src/components/inventory/StockCategoryTreeSelect.tsx",
+     "src/components/layout/PanelComponents.tsx",
+     "src/components/loading/LoadingOverlay.tsx",
+     "src/components/loading/SkeletonShimmer.tsx",
+     "src/components/loading/index.ts",
+     "src/components/navigation/Breadcrumbs.tsx",
+     "src/components/navigation/DynamicBreadcrumbs.tsx",
+     "src/components/navigation/FlowProgressBar.tsx",
+     "src/components/novelties/NoveltiesSection.tsx",
+     "src/components/quotes/ClientPicker.tsx",
+     "src/components/quotes/ItemsListEditor.tsx",
+     "src/components/quotes/OneClickReorderQuote.tsx",
+     "src/components/quotes/QuoteCard.tsx",
+     "src/components/quotes/QuoteFilters.tsx",
+     "src/components/quotes/QuoteItemsList.tsx",
+     "src/components/quotes/QuoteMetricsDashboard.tsx",
+     "src/components/quotes/QuotePersonalizationSelector.tsx",
+     "src/components/quotes/QuoteTemplatePicker.tsx",
+     "src/components/search/voice/VoiceOverlaySections.tsx",
+     "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+     "src/components/sicoob/orders/OrderHistoryDiff.tsx",
+     "src/components/simulator/NicheRecommendationBadge.tsx",
+     "src/components/ui/DataCard.tsx",
+     "src/components/ui/FocusTrap.tsx",
+     "src/components/ui/LoadingButton.tsx",
+     "src/components/ui/LoadingOverlay.tsx",
+     "src/components/ui/Sparkline.tsx",
+     "src/hooks/gravacao/useTecnicasGravacao.ts",
+     "src/hooks/useInfiniteScroll.ts",
+     "src/hooks/useProdutoPersonalizacao.ts",
+     "src/hooks/useProdutoRamoAtividade.ts",
+     "src/hooks/useRecentlyViewed.ts",
+     "src/lib/admin-export-utils.ts",
+     "src/lib/audit-logger.ts",
+     "src/lib/kit-builder/mock-data.ts",
+     "src/lib/navigation/filter-dev-only-items.ts",
+     "src/lib/print-area-grouping.ts",
+     "src/lib/storage-resilience.ts",
+     "src/utils/formatters.ts",
+     "src/utils/quote-data-mapper.ts",
+     "src/utils/quotePdfUtils.ts",
+     "tests/lib/filter-dev-only-items.test.ts",
+     "tests/lib/print-area-grouping.test.ts"
+    ]
+   },
    {
     "sha": "0e6d737",
     "date": "2026-12-29",
@@ -315560,21 +317184,6 @@
      "tests/hooks/quoteHelpers.totais.test.ts",
      "tests/utils/quote-calculations.test.ts"
     ]
-   },
-   {
-    "sha": "b1ce8ba",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(edge): ler IP do chamador pela borda antes do x-forwarded-for (#1237)",
-    "files": [
-     "supabase/functions/_shared/audit-log.ts",
-     "supabase/functions/_shared/bot-protection.ts",
-     "supabase/functions/_shared/client-ip.ts",
-     "supabase/functions/_shared/public-endpoint-guard.ts",
-     "supabase/functions/_shared/rate-limiter.ts",
-     "supabase/functions/pre-login-ip-check/index.ts",
-     "tests/edge-functions/client-ip-ordem-segura.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -315591,71 +317200,71 @@
     3
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
+    "src/components/categories/CategoryTreeNavigation.tsx",
     2
    ],
    [
-    "graphify-out/manifest.json",
+    "src/components/categories/CategoryTreeNavigator.tsx",
     2
    ],
    [
-    "supabase/functions/sicoob-reorder/index.ts",
+    "src/components/common/GlassElements.tsx",
     2
    ],
    [
-    "src/components/admin/products/BulkImportDialog.tsx",
+    "src/components/common/StatusTimeline.tsx",
     2
    ],
    [
-    "src/components/admin/products/bulk-import/StepComplete.tsx",
+    "src/components/effects/MiniConfetti.tsx",
     2
    ],
    [
-    "src/components/admin/products/bulk-import/StepMapping.tsx",
+    "src/components/effects/SuccessCelebration.tsx",
     2
    ],
    [
-    "src/components/admin/products/bulk-import/StepPreview.tsx",
+    "src/components/layout/PanelComponents.tsx",
     2
    ],
    [
-    "src/components/admin/products/bulk-import/StepUpload.tsx",
+    "src/components/loading/LoadingOverlay.tsx",
     2
    ],
    [
-    "src/components/admin/products/bulk-import/types.ts",
+    "src/components/loading/SkeletonShimmer.tsx",
     2
    ],
    [
-    "src/components/filters/SavedFilters.tsx",
+    "src/components/loading/index.ts",
     2
    ],
    [
-    "src/components/personalization/TechniqueSelector.tsx",
+    "src/components/navigation/Breadcrumbs.tsx",
     2
    ],
    [
-    "src/components/products/RelatedProducts.tsx",
+    "src/components/navigation/DynamicBreadcrumbs.tsx",
     2
    ],
    [
-    "src/components/search/GlobalSearch.tsx",
+    "src/components/navigation/FlowProgressBar.tsx",
     2
    ],
    [
-    "src/components/search/SmartSuggestions.tsx",
+    "src/components/novelties/NoveltiesSection.tsx",
     2
    ],
    [
-    "src/pages/GestorApprovalsPage.tsx",
+    "src/components/quotes/ClientPicker.tsx",
     2
    ],
    [
-    "src/hooks/useProductRegistrationImport.ts",
+    "src/components/quotes/ItemsListEditor.tsx",
     2
    ],
    [
-    "tests/hooks/product-import-local-base.test.ts",
+    "src/components/quotes/OneClickReorderQuote.tsx",
     2
    ]
   ]

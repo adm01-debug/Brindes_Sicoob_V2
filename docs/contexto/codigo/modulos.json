@@ -106,6 +106,7 @@
    },
    "importado_por_outros_modulos": [
     "components/common",
+    "components/loading",
     "components/notifications",
     "components/products",
     "hooks"
@@ -169,13 +170,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 326,
+   "arquivos": 327,
    "testes": 1,
-   "linhas": 56986,
+   "linhas": 57249,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 267,
+   "componentes": 268,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -814,13 +815,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 5,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 738,
+   "linhas": 1026,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 7,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -832,14 +833,18 @@
     "useStepUpAuth",
     "useToast",
     "useUserProfile",
-    "useUserRoles"
+    "useUserRoles",
+    "useWebAuthn"
    ],
    "hooks_definidos": [],
    "edges": [
+    "auth-integrity-check",
     "crm-db-bridge",
     "detect-new-device",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "sicoob-seed",
+    "webauthn"
    ],
    "tabelas": [
     "profiles",
@@ -858,6 +863,11 @@
     "PROD",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
+    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
+    "VITE_SICOOB_TEST_EMAIL_GESTOR",
+    "VITE_SICOOB_TEST_EMAIL_PA",
+    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
+    "VITE_SICOOB_TEST_USER_PASSWORD",
     "VITE_SSO_PROVIDER",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -867,10 +877,17 @@
     "admin",
     "alert",
     "dialog",
-    "manager"
+    "manager",
+    "sicoob_central",
+    "sicoob_gestor",
+    "sicoob_pa",
+    "sicoob_singular"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "auth-integrity-check",
+     "sicoob-seed"
+    ],
     "tabelas": [
      "system_settings"
     ],
@@ -884,6 +901,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
+    "contexts",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -1014,17 +1032,18 @@
   },
   {
    "modulo": "components/cart",
-   "arquivos": 17,
+   "arquivos": 18,
    "testes": 0,
-   "linhas": 2636,
+   "linhas": 2788,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 16,
    "hooks_locais": [
     "useApprovalThreshold",
     "useAuth",
     "useAuthAAL",
+    "useCart",
     "useCartTemplates",
     "useOptionalSellerCartContext",
     "useSellerCartContext",
@@ -1040,6 +1059,7 @@
     "log-login-attempt"
    ],
    "tabelas": [
+    "cart_items",
     "cart_templates",
     "coupons",
     "pa_budgets",
@@ -1103,7 +1123,8 @@
     "hooks/sicoob",
     "integrations/supabase",
     "lib",
-    "lib/navigation"
+    "lib/navigation",
+    "stores"
    ],
    "pacotes_externos": [
     "@dnd-kit/sortable",
@@ -1398,13 +1419,13 @@
   },
   {
    "modulo": "components/categories",
-   "arquivos": 2,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 154,
+   "linhas": 462,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useCategoriesTree",
     "useCategorySelection"
@@ -1766,13 +1787,13 @@
   },
   {
    "modulo": "components/common",
-   "arquivos": 27,
+   "arquivos": 29,
    "testes": 0,
-   "linhas": 3658,
+   "linhas": 4154,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 25,
+   "componentes": 27,
    "hooks_locais": [
     "useA11y",
     "useAriaLive",
@@ -1877,6 +1898,7 @@
     "utils"
    ],
    "pacotes_externos": [
+    "date-fns",
     "framer-motion",
     "fuse.js",
     "lucide-react",
@@ -1983,13 +2005,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 10,
+   "arquivos": 11,
    "testes": 0,
-   "linhas": 1529,
+   "linhas": 1898,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 10,
    "hooks_locais": [
     "useActiveCommemorativeDates",
     "useAuth",
@@ -1998,6 +2020,7 @@
     "useCommemorativeDatesWithColors",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
+    "useDashboardWidgets",
     "useMonthlySalesGoal",
     "useOrganization",
     "useProductPrintAreasV2",
@@ -2014,6 +2037,7 @@
     "useUserRoles"
    ],
    "hooks_definidos": [
+    "useDashboardWidgets",
     "useInfiniteScroll"
    ],
    "edges": [
@@ -2096,6 +2120,7 @@
    "pacotes_externos": [
     "@tanstack/react-query",
     "date-fns",
+    "framer-motion",
     "lucide-react",
     "react-day-picker",
     "react-router-dom"
@@ -2234,13 +2259,13 @@
   },
   {
    "modulo": "components/effects",
-   "arquivos": 3,
+   "arquivos": 5,
    "testes": 0,
-   "linhas": 247,
+   "linhas": 588,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 4,
    "hooks_locais": [
     "useNavigationStore",
     "useReducedMotion"
@@ -2263,10 +2288,12 @@
     "components/layout"
    ],
    "depende_de_modulos": [
+    "hooks",
     "stores"
    ],
    "pacotes_externos": [
     "framer-motion",
+    "lucide-react",
     "react-router-dom"
    ]
   },
@@ -2987,17 +3014,19 @@
   },
   {
    "modulo": "components/inventory",
-   "arquivos": 16,
+   "arquivos": 18,
    "testes": 0,
-   "linhas": 2486,
+   "linhas": 2813,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 15,
+   "componentes": 17,
    "hooks_locais": [
     "useCategoriesByIds",
+    "useCategoriesTree",
     "useCategoryById",
     "useCategoryIcons",
+    "useCategorySelection",
     "useColorGroups",
     "useColorNuances",
     "useColorSystem",
@@ -3263,13 +3292,13 @@
   },
   {
    "modulo": "components/layout",
-   "arquivos": 19,
+   "arquivos": 20,
    "testes": 0,
-   "linhas": 3367,
+   "linhas": 3634,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 18,
+   "componentes": 19,
    "hooks_locais": [
     "useA11y",
     "useAIRecommendations",
@@ -3947,6 +3976,50 @@
     "lucide-react",
     "react-router-dom",
     "sonner"
+   ]
+  },
+  {
+   "modulo": "components/loading",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 555,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 2,
+   "hooks_locais": [
+    "useA11y",
+    "useAriaLive",
+    "useFocusTrap",
+    "useKeyboardShortcut"
+   ],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "presentation",
+    "progressbar",
+    "status"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "components/a11y",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "framer-motion",
+    "lucide-react"
    ]
   },
   {
@@ -4816,22 +4889,27 @@
   },
   {
    "modulo": "components/navigation",
-   "arquivos": 1,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 109,
+   "linhas": 505,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 4,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useBreadcrumbs",
+    "useNavigationStore",
     "useOrganization",
+    "useSmartNavigation",
     "useToast",
     "useUserProfile",
     "useUserRoles"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useBreadcrumbs"
+   ],
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
@@ -4861,9 +4939,13 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alertdialog",
     "dialog",
+    "listbox",
     "manager",
-    "owner"
+    "menu",
+    "owner",
+    "tooltip"
    ],
    "diretos": {
     "edges": [],
@@ -4877,10 +4959,13 @@
     "components/ui",
     "contexts",
     "hooks",
-    "lib"
+    "lib",
+    "lib/navigation"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "framer-motion",
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -5045,13 +5130,13 @@
   },
   {
    "modulo": "components/novelties",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 0,
-   "linhas": 1089,
+   "linhas": 1346,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -6154,13 +6239,13 @@
   },
   {
    "modulo": "components/quotes",
-   "arquivos": 70,
+   "arquivos": 79,
    "testes": 0,
-   "linhas": 9798,
+   "linhas": 10395,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 68,
+   "componentes": 77,
    "hooks_locais": [
     "useAIRecommendations",
     "useAuth",
@@ -6625,13 +6710,13 @@
   },
   {
    "modulo": "components/search",
-   "arquivos": 26,
+   "arquivos": 27,
    "testes": 0,
-   "linhas": 6510,
+   "linhas": 6718,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 21,
+   "componentes": 22,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -7026,13 +7111,13 @@
   },
   {
    "modulo": "components/sicoob",
-   "arquivos": 36,
+   "arquivos": 38,
    "testes": 0,
-   "linhas": 7147,
+   "linhas": 7290,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 35,
+   "componentes": 37,
    "hooks_locais": [
     "useAIOrderPredictor",
     "useAuth",
@@ -7044,6 +7129,7 @@
     "useDeliveryReceiptEvents",
     "useManagerDashboardStats",
     "useOpenOrderIncident",
+    "useOrderAudit",
     "useOrderIncidents",
     "useOrderInvoices",
     "useOrderItemDistributionBalance",
@@ -7239,13 +7325,13 @@
   },
   {
    "modulo": "components/simulator",
-   "arquivos": 20,
+   "arquivos": 21,
    "testes": 0,
-   "linhas": 3293,
+   "linhas": 3473,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 19,
+   "componentes": 20,
    "hooks_locais": [
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -7254,6 +7340,7 @@
     "useExternalProductSearch",
     "useExternalProductsList",
     "useLivePricePreview",
+    "useNicheRecommendations",
     "useProductPrintAreasV2",
     "useScenarioComparison",
     "useSimulatorWizard",
@@ -7262,7 +7349,9 @@
     "useWizardPersistence",
     "useWizardPricing"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useNicheRecommendations"
+   ],
    "edges": [
     "external-db-bridge",
     "system-healthcheck"
@@ -7389,14 +7478,15 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 52,
+   "arquivos": 57,
    "testes": 0,
-   "linhas": 4562,
+   "linhas": 5369,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 49,
+   "componentes": 54,
    "hooks_locais": [
+    "useFocusTrap",
     "useFormField",
     "useIsMobile",
     "useSidebar",
@@ -7404,6 +7494,7 @@
     "useToast"
    ],
    "hooks_definidos": [
+    "useFocusTrap",
     "useFormField",
     "useSidebar"
    ],
@@ -7769,6 +7860,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/auth",
     "components/bi",
     "components/cart",
     "components/catalog",
@@ -7876,9 +7968,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 231,
+   "arquivos": 235,
    "testes": 0,
-   "linhas": 38944,
+   "linhas": 39109,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8055,6 +8147,7 @@
     "useGlobalShortcuts",
     "useHasPrintAreas",
     "useIPValidation",
+    "useInfiniteScroll",
     "useIntelligenceExport",
     "useInvalidarCms",
     "useInvalidateTecnicas",
@@ -8174,6 +8267,8 @@
     "useProductsContext",
     "useProductsContextSafe",
     "useProductsLightweight",
+    "useProdutoPersonalizacao",
+    "useProdutoRamoAtividade",
     "usePromoSalesRanking",
     "usePullToRefresh",
     "usePushNotifications",
@@ -8198,6 +8293,8 @@
     "useRamosAtividadeGroups",
     "useRealtimeSync",
     "useRecentProducts",
+    "useRecentlyViewed",
+    "useRecentlyViewedStore",
     "useRecommendationCriteria",
     "useReducedMotion",
     "useRelatedProducts",
@@ -8466,6 +8563,7 @@
     "useProductPrintAreas",
     "useTabelaPrecoPorCodigo",
     "useTabelasPrecoOficial",
+    "useInfiniteScroll",
     "useIntelligenceExport",
     "useIPValidation",
     "useKitAutoSave",
@@ -8566,6 +8664,8 @@
     "useProductsCatalog",
     "useProductsLightweight",
     "useProductSupplierSources",
+    "useProdutoPersonalizacao",
+    "useProdutoRamoAtividade",
     "usePromoSalesRanking",
     "usePullToRefresh",
     "usePushNotifications",
@@ -8601,6 +8701,7 @@
     "useRamoAtividadeFilter",
     "useRBAC",
     "useRealtimeSync",
+    "useRecentlyViewed",
     "useRecentProducts",
     "useRecommendationCriteria",
     "useReducedMotion",
@@ -8788,6 +8889,8 @@
     "pa_category_thresholds",
     "portfolio_items",
     "price_history",
+    "product_component_locations",
+    "product_components",
     "product_price_freshness_overrides",
     "product_views",
     "profiles",
@@ -8993,6 +9096,8 @@
      "pa_budgets",
      "portfolio_items",
      "price_history",
+     "product_component_locations",
+     "product_components",
      "product_price_freshness_overrides",
      "product_views",
      "profiles",
@@ -9061,6 +9166,7 @@
     "components/dashboard",
     "components/debug",
     "components/dev",
+    "components/effects",
     "components/engraving",
     "components/expert",
     "components/favorites",
@@ -9797,9 +9903,9 @@
   },
   {
    "modulo": "hooks/gravacao",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 640,
+   "linhas": 833,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9814,6 +9920,8 @@
     "useProductPrintAreasV2",
     "useTabelaPrecoPorCodigo",
     "useTabelasPrecoOficial",
+    "useTecnicaGravacao",
+    "useTecnicasGravacao",
     "useVariantesGravacao"
    ],
    "hooks_definidos": [
@@ -9825,6 +9933,8 @@
     "useTabelasPrecoOficial",
     "useVariantesGravacao",
     "useFornecedoresGravacao",
+    "useTecnicaGravacao",
+    "useTecnicasGravacao",
     "useVariantesGravacao"
    ],
    "edges": [
@@ -11102,9 +11212,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 79,
+   "arquivos": 83,
    "testes": 2,
-   "linhas": 10385,
+   "linhas": 10813,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11696,6 +11806,7 @@
      "system-healthcheck"
     ],
     "tabelas": [
+     "admin_audit_log",
      "local_products",
      "push_subscriptions",
      "telemetry_events",
@@ -11730,6 +11841,7 @@
     "components/kit-builder",
     "components/kit-library",
     "components/layout",
+    "components/loading",
     "components/magic-up",
     "components/materials",
     "components/mobile",
@@ -11814,6 +11926,7 @@
     "types"
    ],
    "pacotes_externos": [
+    "@e965/xlsx",
     "@sentry/react",
     "@tanstack/react-query",
     "clsx",
@@ -12173,9 +12286,9 @@
   },
   {
    "modulo": "lib/kit-builder",
-   "arquivos": 8,
+   "arquivos": 9,
    "testes": 0,
-   "linhas": 1015,
+   "linhas": 1190,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12303,9 +12416,9 @@
   },
   {
    "modulo": "lib/navigation",
-   "arquivos": 5,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 299,
+   "linhas": 355,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12334,6 +12447,7 @@
     "components/common",
     "components/layout",
     "components/mobile",
+    "components/navigation",
     "components/routing",
     "contexts",
     "hooks",
@@ -17991,6 +18105,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/cart",
     "components/catalog",
     "components/common",
     "components/compare",
@@ -18322,9 +18437,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 31,
+   "arquivos": 34,
    "testes": 0,
-   "linhas": 4592,
+   "linhas": 4864,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -18417,6 +18532,7 @@
     "tabelas": [
      "orders",
      "proposals",
+     "quote_items",
      "quotes"
     ],
     "rpcs": []
@@ -18460,6 +18576,7 @@
    ],
    "pacotes_externos": [
     "@e965/xlsx",
+    "date-fns",
     "fuse.js",
     "html2canvas",
     "jspdf",

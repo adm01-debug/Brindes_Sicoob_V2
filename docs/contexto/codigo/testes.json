@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1373,
+ "total": 1375,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 67,
-  "unit": 1116
+  "unit": 1118
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1068
+   "arquivos": 1070
   },
   {
    "padrao": "e2e/",
@@ -8407,6 +8407,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/lib/filter-dev-only-items.test.ts",
+   "tipo": "unit",
+   "linhas": 192,
+   "testa": [
+    "src/lib/navigation/filter-dev-only-items.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "tests/lib/filter-restricted-items.test.ts",
    "tipo": "unit",
    "linhas": 78,
@@ -8769,6 +8778,16 @@
     "src/lib/preLoginIpCheck.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/lib/print-area-grouping.test.ts",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "src/lib/print-area-grouping.ts",
+    "src/types/gravacao.ts"
+   ],
+   "casos": 22
   },
   {
    "arquivo": "tests/lib/private-storage-persistence.test.ts",
@@ -12688,6 +12707,7 @@
   "src/lib/logger.ts": 1,
   "src/lib/masked-suffix.ts": 2,
   "src/lib/navigation/dirty-registry.ts": 6,
+  "src/lib/navigation/filter-dev-only-items.ts": 1,
   "src/lib/navigation/filter-restricted-items.ts": 1,
   "src/lib/navigation/mobile-nav-roles.ts": 1,
   "src/lib/navigation/restricted-routes.ts": 1,
@@ -12705,6 +12725,7 @@
   "src/lib/personalization/rpc-validator.ts": 1,
   "src/lib/personalization/services/pricing.service.ts": 1,
   "src/lib/preLoginIpCheck.ts": 1,
+  "src/lib/print-area-grouping.ts": 1,
   "src/lib/private-storage.ts": 1,
   "src/lib/product-match.ts": 1,
   "src/lib/push-subscription.ts": 1,
@@ -12869,6 +12890,7 @@
   "src/types/advancedFilters.ts": 1,
   "src/types/crm.ts": 1,
   "src/types/domain/simulator-wizard.ts": 1,
+  "src/types/gravacao.ts": 1,
   "src/types/orders.ts": 4,
   "src/types/product-catalog.ts": 7,
   "src/types/quote.ts": 1,
@@ -13129,6 +13151,7 @@
    "src/components/compare/ComparisonHighlights.tsx",
    "src/components/compare/FocusModeToggle.tsx",
    "src/components/compare/SortableColumnWrapper.tsx",
+   "src/components/dashboard/DraggableDashboard.tsx",
    "src/components/dashboard/widget-filters/useInfiniteScroll.ts",
    "src/components/expert/chat/useExpertChat.ts",
    "src/components/filters/filter-panel/useFilterPanelState.ts",
@@ -13137,6 +13160,7 @@
    "src/components/mockup/logo-editor/useElementSize.ts",
    "src/components/mockup/logo-editor/useLogoDrag.ts",
    "src/components/mockup/logo-editor/useLogoProcessing.ts",
+   "src/components/navigation/Breadcrumbs.tsx",
    "src/components/notifications/badge-stats/useNotificationsMetricsPanel.ts",
    "src/components/products/share/usePhotoDownload.ts",
    "src/components/quotes/QuoteOrderBadge.tsx",
@@ -13144,6 +13168,8 @@
    "src/components/search/voice/usePhaseColors.ts",
    "src/components/security/useSecurityData.ts",
    "src/components/sicoob/ReportFilters.tsx",
+   "src/components/simulator/NicheRecommendationBadge.tsx",
+   "src/components/ui/FocusTrap.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/sidebar.tsx",
    "src/contexts/BICategoryFocusContext.tsx",
@@ -13168,6 +13194,7 @@
    "src/hooks/common/useDuplicateEntity.ts",
    "src/hooks/gravacao/index.ts",
    "src/hooks/gravacao/useFornecedoresGravacao.ts",
+   "src/hooks/gravacao/useTecnicasGravacao.ts",
    "src/hooks/gravacao/useVariantesGravacao.ts",
    "src/hooks/infrastructure/useExportJobs.ts",
    "src/hooks/infrastructure/useNotificationPreferences.ts",
@@ -13235,6 +13262,7 @@
    "src/hooks/useGenericFuzzySearch.ts",
    "src/hooks/useGitHubConfigDrift.ts",
    "src/hooks/useGravacaoV2.ts",
+   "src/hooks/useInfiniteScroll.ts",
    "src/hooks/useKitBuilderQueries.ts",
    "src/hooks/useKitBuilderTransformers.ts",
    "src/hooks/useKitCollaboration.ts",
@@ -13262,6 +13290,8 @@
    "src/hooks/useProductsByMaterial.ts",
    "src/hooks/useProductSeoAI.ts",
    "src/hooks/useProductSupplierSources.ts",
+   "src/hooks/useProdutoPersonalizacao.ts",
+   "src/hooks/useProdutoRamoAtividade.ts",
    "src/hooks/usePromoSalesRanking.ts",
    "src/hooks/usePullToRefresh.ts",
    "src/hooks/usePushNotifications.tsx",
@@ -13270,6 +13300,7 @@
    "src/hooks/useRamoAtividade.ts",
    "src/hooks/useRamoAtividadeFilho.ts",
    "src/hooks/useRamoAtividadeFilter.ts",
+   "src/hooks/useRecentlyViewed.ts",
    "src/hooks/useRecentProducts.ts",
    "src/hooks/useReducedMotion.ts",
    "src/hooks/useRetestCooldownSetting.ts",

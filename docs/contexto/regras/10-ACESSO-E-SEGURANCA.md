@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e6d737c6e` · branch `main` · 2026-12-29 04:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `412c4abb60` · branch `main` · 2026-12-29 04:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -1038,7 +1038,7 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Problema | Arquivos |
 |---|---|---|
-| `admin_audit_log` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts` |
+| `admin_audit_log` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts`<br>`src/lib/audit-logger.ts` |
 | `catalog_marketing_term_usage` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
 | `espelho_colaboradores` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `espelho_fornecedores` | RLS ligado sem nenhuma política → só service_role acessa |  |

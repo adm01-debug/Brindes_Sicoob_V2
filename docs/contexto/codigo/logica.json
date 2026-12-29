@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 294,
+ "total": 303,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 203,
+  "lib": 209,
   "python": 3,
   "services": 43,
   "stores": 6,
-  "utils": 33
+  "utils": 36
  },
  "arquivos": [
   {
@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 473,
+   "usado_por": 481,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -484,7 +484,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -640,6 +640,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/admin-export-utils.ts",
+   "camada": "lib",
+   "exports": [
+    "exportToExcel",
+    "importFromExcel"
+   ],
+   "export_default": null,
+   "linhas": 40,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "@e965/xlsx"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/admin/ramos-slug.ts",
    "camada": "lib",
    "exports": [
@@ -744,6 +768,29 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/audit-logger.ts",
+   "camada": "lib",
+   "exports": [
+    "logAdminAction"
+   ],
+   "export_default": null,
+   "linhas": 39,
+   "tabelas": [
+    "admin_audit_log"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/auth/apply-seller-scope.ts",
@@ -2101,7 +2148,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2757,6 +2804,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/kit-builder/mock-data.ts",
+   "camada": "lib",
+   "exports": [
+    "MOCK_BOXES",
+    "MOCK_ITEMS"
+   ],
+   "export_default": null,
+   "linhas": 175,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/kit-builder/price-calculator.ts",
    "camada": "lib",
    "exports": [
@@ -2897,7 +2966,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/kit-builder",
     "hooks",
@@ -3306,6 +3375,30 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/navigation/filter-dev-only-items.ts",
+   "camada": "lib",
+   "exports": [
+    "NavFlagItem",
+    "NavRoles",
+    "filterDevOnlyItems",
+    "isItemVisibleForRoles"
+   ],
+   "export_default": null,
+   "linhas": 56,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/navigation/filter-restricted-items.ts",
    "camada": "lib",
    "exports": [
@@ -3376,10 +3469,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/common",
     "components/layout",
+    "components/navigation",
     "lib/navigation"
    ],
    "coberto_por_testes": 1,
@@ -3660,7 +3754,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "lib/bi",
     "pages/quotes-dashboard",
@@ -4354,6 +4448,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/print-area-grouping.ts",
+   "camada": "lib",
+   "exports": [
+    "FlattenedTechnique",
+    "PrintAreaSummary",
+    "countTotalAreas",
+    "countTotalComponents",
+    "countTotalLocations",
+    "filterGroupsByComponent",
+    "filterGroupsByTechnique",
+    "findLargestArea",
+    "flattenTechniques",
+    "getUniqueTechniques",
+    "groupPrintAreasByComponent",
+    "summarizeGroups"
+   ],
+   "export_default": null,
+   "linhas": 306,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/private-storage.ts",
    "camada": "lib",
    "exports": [
@@ -4379,7 +4505,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 25,
+   "usado_por": 26,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -4579,7 +4705,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/quotes",
     "hooks",
@@ -5140,7 +5266,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/sicoob",
     "lib",
@@ -5648,6 +5774,28 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/lib/storage-resilience.ts",
+   "camada": "lib",
+   "exports": [
+    "getResilientUrl",
+    "resilientUpload"
+   ],
+   "export_default": null,
+   "linhas": 43,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/supabase-untyped.ts",
@@ -6301,7 +6449,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 530,
+   "usado_por": 553,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -6328,6 +6476,7 @@
     "components/kit-builder",
     "components/kit-library",
     "components/layout",
+    "components/loading",
     "components/magic-up",
     "components/materials",
     "components/mobile",
@@ -8122,9 +8271,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "components/admin",
+    "components/cart",
     "components/common",
     "components/quotes",
     "components/sicoob",
@@ -8218,10 +8368,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/products",
     "contexts",
+    "hooks",
     "pages"
    ],
    "coberto_por_testes": 3,
@@ -8489,6 +8640,32 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/utils/formatters.ts",
+   "camada": "utils",
+   "exports": [
+    "formatCNPJ",
+    "formatCurrency",
+    "formatDate",
+    "formatPhone"
+   ],
+   "export_default": null,
+   "linhas": 28,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/utils/haptics.ts",
@@ -8988,6 +9165,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/utils/quote-data-mapper.ts",
+   "camada": "utils",
+   "exports": [
+    "mapQuoteToProposalData"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
    "arquivo": "src/utils/quoteExportUtils.ts",
    "camada": "utils",
    "exports": [
@@ -9014,6 +9214,34 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
+  },
+  {
+   "arquivo": "src/utils/quotePdfUtils.ts",
+   "camada": "utils",
+   "exports": [
+    "generateQuotePDF"
+   ],
+   "export_default": null,
+   "linhas": 120,
+   "tabelas": [
+    "quote_items",
+    "quotes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns",
+    "jspdf",
+    "jspdf-autotable"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/utils/sicoob/orderDossierExport.ts",

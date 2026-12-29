@@ -1,56 +1,56 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2474,
- "arestas": 10356,
+ "nos": 2527,
+ "arestas": 10497,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 697
+   "importado_por": 710
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 554
+   "importado_por": 561
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 532
+   "importado_por": 555
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 499
+   "importado_por": 507
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 430
+   "importado_por": 439
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 294
+   "importado_por": 300
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 194
+   "importado_por": 198
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 190
+   "importado_por": 193
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 186
+   "importado_por": 188
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 173
+   "importado_por": 176
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 158
+   "importado_por": 159
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 154
+   "importado_por": 159
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
@@ -61,12 +61,12 @@
    "importado_por": 113
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 94
+   "arquivo": "src/components/ui/scroll-area.tsx",
+   "importado_por": 96
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 93
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 94
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -74,11 +74,11 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 85
+   "importado_por": 86
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -89,11 +89,11 @@
    "importado_por": 79
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 66
+   "arquivo": "src/lib/external-db/index.ts",
+   "importado_por": 67
   },
   {
-   "arquivo": "src/lib/external-db/index.ts",
+   "arquivo": "src/components/ui/switch.tsx",
    "importado_por": 66
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 56
+   "importado_por": 57
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -118,11 +118,11 @@
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
@@ -134,7 +134,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 40
+   "importado_por": 41
   },
   {
    "arquivo": "supabase/functions/_shared/request-id.ts",
@@ -146,22 +146,22 @@
   },
   {
    "arquivo": "src/stores/useConfirmDialogStore.ts",
-   "importado_por": 35
+   "importado_por": 36
+  },
+  {
+   "arquivo": "src/components/admin/utils/nullish.ts",
+   "importado_por": 32
+  },
+  {
+   "arquivo": "src/hooks/quotes/useQuotes.ts",
+   "importado_por": 32
   },
   {
    "arquivo": "supabase/functions/_shared/contract-envelope.ts",
    "importado_por": 32
   },
   {
-   "arquivo": "src/components/admin/utils/nullish.ts",
-   "importado_por": 31
-  },
-  {
    "arquivo": "src/components/ui/checkbox.tsx",
-   "importado_por": 31
-  },
-  {
-   "arquivo": "src/types/product-catalog.ts",
    "importado_por": 31
   }
  ],
@@ -324,14 +324,31 @@
   "public/sw.js",
   "src/components/BridgeStatusBanner.tsx",
   "src/components/LoadingScreen.tsx",
+  "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
   "src/components/admin/products/kit-components/index.ts",
   "src/components/audit/index.ts",
+  "src/components/auth/PasskeyLogin.tsx",
+  "src/components/auth/QuickTestLogin.tsx",
+  "src/components/cart/MiniCart.tsx",
+  "src/components/categories/CategoryTreeNavigator.tsx",
+  "src/components/common/GlassElements.tsx",
+  "src/components/common/StatusTimeline.tsx",
+  "src/components/dashboard/DraggableDashboard.tsx",
   "src/components/effects/SkeletonTransition.tsx",
+  "src/components/effects/SuccessCelebration.tsx",
   "src/components/effects/index.ts",
   "src/components/filters/SavedFilters.tsx",
+  "src/components/inventory/StockBadge.tsx",
+  "src/components/inventory/StockCategoryTreeSelect.tsx",
+  "src/components/layout/PanelComponents.tsx",
   "src/components/layout/index.ts",
+  "src/components/loading/index.ts",
   "src/components/mobile/index.ts",
+  "src/components/navigation/Breadcrumbs.tsx",
+  "src/components/navigation/DynamicBreadcrumbs.tsx",
+  "src/components/navigation/FlowProgressBar.tsx",
+  "src/components/novelties/NoveltiesSection.tsx",
   "src/components/onboarding/index.ts",
   "src/components/personalization/TechniqueSelector.tsx",
   "src/components/personalization/index.ts",
@@ -340,32 +357,62 @@
   "src/components/products/RelatedProducts.tsx",
   "src/components/products/customization/index.ts",
   "src/components/products/index.ts",
+  "src/components/quotes/ClientPicker.tsx",
+  "src/components/quotes/ItemsListEditor.tsx",
+  "src/components/quotes/QuoteCard.tsx",
+  "src/components/quotes/QuoteFilters.tsx",
+  "src/components/quotes/QuoteItemsList.tsx",
+  "src/components/quotes/QuoteMetricsDashboard.tsx",
+  "src/components/quotes/QuotePersonalizationSelector.tsx",
+  "src/components/quotes/QuoteTemplatePicker.tsx",
   "src/components/ramo-atividade/index.ts",
   "src/components/search/GlobalSearch.tsx",
   "src/components/search/SmartSuggestions.tsx",
+  "src/components/search/voice/VoiceOverlaySections.tsx",
+  "src/components/sicoob/orders/OrderAuditTimeline.tsx",
+  "src/components/simulator/NicheRecommendationBadge.tsx",
+  "src/components/ui/DataCard.tsx",
+  "src/components/ui/FocusTrap.tsx",
+  "src/components/ui/LoadingButton.tsx",
+  "src/components/ui/LoadingOverlay.tsx",
+  "src/components/ui/Sparkline.tsx",
   "src/hooks/gravacao/index.ts",
+  "src/hooks/gravacao/useTecnicasGravacao.ts",
   "src/hooks/simulator/index.ts",
   "src/hooks/useAccessSecurity.ts",
   "src/hooks/useAuthIntegrityCheck.ts",
   "src/hooks/useColors.ts",
   "src/hooks/useComparison.ts",
   "src/hooks/useFavorites.ts",
+  "src/hooks/useInfiniteScroll.ts",
+  "src/hooks/useProdutoPersonalizacao.ts",
+  "src/hooks/useProdutoRamoAtividade.ts",
   "src/hooks/useQuotes.ts",
+  "src/hooks/useRecentlyViewed.ts",
   "src/hooks/useTechniquePricingOptions.ts",
+  "src/lib/admin-export-utils.ts",
+  "src/lib/audit-logger.ts",
   "src/lib/feature-flags.ts",
+  "src/lib/kit-builder/mock-data.ts",
+  "src/lib/navigation/filter-dev-only-items.ts",
+  "src/lib/print-area-grouping.ts",
   "src/lib/qa-seed.ts",
+  "src/lib/storage-resilience.ts",
+  "src/utils/formatters.ts",
+  "src/utils/quote-data-mapper.ts",
+  "src/utils/quotePdfUtils.ts",
   "supabase/functions/process-scheduled-reports/report-scope.ts"
  ],
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
    "depende_de": 52,
-   "importado_por": 75
+   "importado_por": 76
   },
   {
    "modulo": "lib",
    "depende_de": 13,
-   "importado_por": 93
+   "importado_por": 94
   },
   {
    "modulo": "pages",
@@ -385,7 +432,7 @@
   {
    "modulo": "contexts",
    "depende_de": 12,
-   "importado_por": 50
+   "importado_por": 51
   },
   {
    "modulo": "types",
@@ -435,7 +482,7 @@
   {
    "modulo": "stores",
    "depende_de": 2,
-   "importado_por": 23
+   "importado_por": 24
   },
   {
    "modulo": "components/catalog",

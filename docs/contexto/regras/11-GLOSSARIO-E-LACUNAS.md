@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0e6d737c6e` · branch `main` · 2026-12-29 04:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `412c4abb60` · branch `main` · 2026-12-29 04:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +263 linhas — lista completa em `context.json` | | | |
+| … +264 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -331,7 +331,6 @@
 | status | valor `sem-comparativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `underindex` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `in_stock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/types/stock.ts`<br>`escreve:src/components/simulator/StockAlert.tsx` |
-| status | valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/hooks/useVariantStock.ts`<br>`compara:src/types/stock.ts` |
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
 | status | valor `duplicate` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/newsletter/NewsletterSignupSection.tsx` |
@@ -395,10 +394,10 @@
 | status | valor `vencido` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `ilegivel` para `estado` usado no código não existe em nenhum enum do banco/TS | `escreve:src/hooks/useAutoSave.ts` |
 | status | valor `futuro` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAutoSave.ts`<br>`escreve:src/hooks/useAutoSave.ts` |
+| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `ready` para `cloudflare_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/external-db/products-detail.ts` |
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
-| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `not_populated` para `materialized_view_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/external-db-bridge/index.ts` |
 | coluna | coluna `campaign_id` usada no código não existe no schema de `quotes` |  |
 | coluna | coluna `client_name` usada no código não existe no schema de `sicoob_orders` |  |
@@ -473,7 +472,7 @@
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `v_commemorative_dates_with_colors` usada no código não existe nas migrations/types do repo | `supabase/functions/commemorative-dates/index.ts` |
-| rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts` |
+| rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts`<br>`src/lib/audit-logger.ts` |
 | rls | `catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
 | rls | `espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -530,6 +529,7 @@
 | dinâmico | 8 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/common/useDuplicateEntity.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/infrastructure/useSecurityLevels.ts` |
+| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/storage-resilience.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/MeuPerfilPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/SystemStatusPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/OrderService.ts` |

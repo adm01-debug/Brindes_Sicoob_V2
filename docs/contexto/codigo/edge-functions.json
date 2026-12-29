@@ -296,6 +296,7 @@
     "zod-validate.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/auth/QuickTestLogin.tsx",
     "src/services/authIntegrityService.ts"
    ],
    "chamada_por_edges": [],
@@ -1361,6 +1362,7 @@
     "src/hooks/useExternalCategoriesQuery.ts",
     "src/hooks/useExternalSimulator.ts",
     "src/hooks/useProductSupplierSources.ts",
+    "src/hooks/useProdutoRamoAtividade.ts",
     "src/hooks/useTechniquePricing.ts",
     "src/hooks/useTechniquePricingOptions.ts",
     "src/lib/external-db-prewarm.ts",
@@ -3800,6 +3802,7 @@
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/auth/QuickTestLogin.tsx",
     "src/lib/qa-seed.ts"
    ],
    "chamada_por_edges": [],
