@@ -312,8 +312,8 @@ export function useExternalPrintAreas(productId: string | null) {
           isCurved: area.is_curved,
           isPrimary: area.is_primary,
           servCode: area.serv_code,
-          setupCost: typeof area.setup_cost === 'number' ? area.setup_cost : null,
-          productionDays: typeof area.production_days === 'number' ? area.production_days : null,
+          setupCost: area.setup_cost ?? null,
+          productionDays: area.production_days ?? null,
         });
       }
 
