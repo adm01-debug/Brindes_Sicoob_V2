@@ -25,6 +25,8 @@ export interface SimilarProductItem {
   category_id?: string;
   colors_count?: number;
   stock?: number;
+  /** Nomes das tags reais do produto (tabela `tags` via `product_tags`). */
+  tags?: string[];
 }
 
 /** Lightweight product columns needed for similar product cards */
@@ -40,6 +42,75 @@ interface LightweightProduct {
   stock_quantity: number;
   brand: string;
   category_id: string;
+}
+
+/** Extrai a lista de `tag_id` de um produto sem falhar quando o campo vem vazio. */
+async function fetchProductTagIds(productId: string): Promise<string[]> {
+  try {
+    const { records } = await invokeExternalDb<{ tag_id: string }>({
+      table: 'product_tags',
+      operation: 'select',
+      select: 'tag_id',
+      filters: { product_id: productId },
+      limit: 50,
+    });
+    return [...new Set((records ?? []).map(item => item.tag_id).filter(Boolean))];
+  } catch (error) {
+    logger.warn('[useSimilarProducts] product_tags query failed:', error);
+    return [];
+  }
+}
+
+/** Nome de cada tag (só o que a base externa tem; nada é inventado). */
+async function fetchTagNames(tagIds: string[]): Promise<Map<string, string>> {
+  if (tagIds.length === 0) return new Map();
+  try {
+    const { records } = await invokeExternalDb<{ id: string; name: string }>({
+      table: 'tags',
+      operation: 'select',
+      select: 'id,name',
+      filters: { id: tagIds },
+      limit: tagIds.length,
+    });
+    return new Map((records ?? []).filter(tag => tag.name).map(tag => [tag.id, tag.name]));
+  } catch (error) {
+    logger.warn('[useSimilarProducts] tags query failed:', error);
+    return new Map();
+  }
+}
+
+/**
+ * Junta produtos com tags reais que o usuário vê (nome da tag) antes do
+ * preenchimento de relacionamento/grupo/fornecedor. Só entra produto com ao
+ * menos uma tag em comum — sem tag compartilhada não há recomendação.
+ */
+async function fetchTaggedProducts(productId: string, limit: number): Promise<SimilarProductItem[]> {
+  const tagIds = await fetchProductTagIds(productId);
+  if (tagIds.length === 0) return [];
+
+  const { records: links } = await invokeExternalDb<{ product_id: string }>({
+    table: 'product_tags',
+    operation: 'select',
+    select: 'product_id',
+    filters: { tag_id: tagIds },
+    limit: 200,
+  });
+  const neighbourIds = [...new Set((links ?? []).map(link => link.product_id).filter(id => id && id !== productId))];
+  if (neighbourIds.length === 0) return [];
+
+  const items = await fetchProductsByIds(neighbourIds.slice(0, limit));
+  const names = await fetchTagNames(tagIds);
+  const nomeadas = await Promise.all(items.map(async (item) => {
+    const itemTagIds = await fetchProductTagIds(item.id);
+    const compartilhadas = itemTagIds
+      .filter(tagId => tagIds.includes(tagId))
+      .map(tagId => names.get(tagId))
+      .filter((nome): nome is string => Boolean(nome));
+    return { item, compartilhadas };
+  }));
+  return nomeadas
+    .filter(({ compartilhadas }) => compartilhadas.length > 0)
+    .map(({ item, compartilhadas }) => ({ ...item, tags: compartilhadas }));
 }
 
 function mapLightweightToSimilarItem(p: LightweightProduct): SimilarProductItem {
@@ -165,7 +236,13 @@ async function findSimilarProducts(
   categoryId?: string,
 ): Promise<SimilarProductItem[]> {
   const related = await fetchRelationshipProducts(productId);
-  if (related.length > 0) return resolveSimilarItemImages(related);
+  if (related.length > 0) {
+    const tagged = await fetchTaggedProducts(productId, related.length);
+    const taggedById = new Map(tagged.map(item => [item.id, item]));
+    return resolveSimilarItemImages(related.map(item => taggedById.get(item.id) ?? item));
+  }
+  const tagged = await fetchTaggedProducts(productId, 8);
+  if (tagged.length > 0) return resolveSimilarItemImages(tagged);
   const grouped = await fetchGroupProducts(productId);
   const result = grouped.length > 0 ? grouped : await fetchFallbackProducts(productId, supplierId, categoryId);
   return resolveSimilarItemImages(result);
