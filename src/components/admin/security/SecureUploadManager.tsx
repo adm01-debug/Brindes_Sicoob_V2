@@ -49,6 +49,45 @@ function temEnvioSemAnalise(logs: FileScanLog[]): boolean {
   return Boolean(ultimoAceito) && getSituacao(ultimoAceito) === 'falhou';
 }
 
+/** EDG-34: o log mostra o que de fato aconteceu, não só o código HTTP. */
+function BadgeDeStatus({ log }: { log: FileScanLog }) {
+  const situacao = getSituacao(log);
+  if (log.status_code === 200) {
+    if (situacao === 'falhou') {
+      return (
+        <Badge variant="outline" className="gap-1 border-warning/30 bg-warning/10 text-warning">
+          <FileSearch className="h-3 w-3" /> Não analisado
+        </Badge>
+      );
+    }
+    return (
+      <Badge className="gap-1 border-success/20 bg-success/10 text-success hover:bg-success/20">
+        <CheckCircle2 className="h-3 w-3" /> OK
+      </Badge>
+    );
+  }
+  return (
+    <Badge variant="destructive" className="gap-1">
+      <XCircle className="h-3 w-3" />{' '}
+      {log.status_code !== 403 || situacao === 'reprovado' ? 'Reprovado' : 'Bloqueado'}
+    </Badge>
+  );
+}
+
+/** EDG-34: sem parecer de antivírus não existe contagem de detecções. */
+function CelulaDeDeteccoes({ log }: { log: FileScanLog }) {
+  const situacao = getSituacao(log);
+  if (situacao === 'falhou') return <span className="text-muted-foreground">—</span>;
+  if (situacao === 'reprovado') {
+    return (
+      <span className="font-bold text-destructive">
+        {`${getMaliciousCount(log.scan_result) || '—'}!`}
+      </span>
+    );
+  }
+  return <span className="text-success">0</span>;
+}
+
 export function SecureUploadManager() {
   const [logs, setLogs] = useState<FileScanLog[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -290,55 +329,10 @@ export function SecureUploadManager() {
                         </Badge>
                       </td>
                       <td className="p-3">
-                        {log.status_code === 200 && getSituacao(log) === 'falhou' ? (
-                          <Badge
-                            variant="outline"
-                            className="gap-1 border-warning/30 bg-warning/10 text-warning"
-                          >
-                            <FileSearch className="h-3 w-3" /> Não analisado
-                          </Badge>
-                        ) : log.status_code === 200 && getSituacao(log) === 'reprovado' ? (
-                          <Badge variant="destructive" className="gap-1">
-                            <FileSearch className="mr-1 h-3 w-3" />
-                            <span>Reprovado</span>
-                          </Badge>
-                        ) : log.status_code === 200 ? (
-                          <Badge className="gap-1 border-success/20 bg-success/10 text-success hover:bg-success/20">
-                            <CheckCircle2 className="h-3 w-3" /> OK
-                          </Badge>
-                        ) : log.status_code === 403 && getSituacao(log) === 'analisado' ? (
-                          <Badge variant="destructive" className="gap-1">
-                            <XCircle className="h-3 w-3" />{' '}
-                            Bloqueado
-                          </Badge>
-                        ) : log.status_code === 403 ? (
-                          <Badge variant="destructive" className="gap-1">
-                            <XCircle className="h-3 w-3" />{' '}
-                            {getSituacao(log) === 'reprovado' ? 'Reprovado' : 'Bloqueado'}
-                          </Badge>
-                        ) : (
-                          <Badge variant="destructive" className="gap-1">
-                            <XCircle className="h-3 w-3" /> Erro
-                          </Badge>
-                        )}
+                        <BadgeDeStatus log={log} />
                       </td>
                       <td className="p-3">
-                        {getSituacao(log) === 'falhou' ? (
-                          <span className="text-muted-foreground">—</span>
-                        ) : getSituacao(log) === 'reprovado' ? (
-                          <span className="font-bold text-destructive">
-                            {`${getMaliciousCount(log.scan_result) || '—'}!`}
-                          </span>
-                        ) : getSituacao(log) === 'analisado' &&
-                          getMaliciousCount(log.scan_result) === 0 ? (
-                          <span className="text-success">0</span>
-                        ) : getMaliciousCount(log.scan_result) > 0 ? (
-                          <span className="font-bold text-destructive">
-                            {getMaliciousCount(log.scan_result)}!
-                          </span>
-                        ) : (
-                          <span className="text-muted-foreground">—</span>
-                        )}
+                        <CelulaDeDeteccoes log={log} />
                       </td>
                     </tr>
                   ))

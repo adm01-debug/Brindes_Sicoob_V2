@@ -77,7 +77,8 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `VAPID_SUBJECT` | `send-notification`; contato exigido pelo RFC 8292 (`mailto:` ou URL). Quando ausente o codigo envia `mailto:suporte@sicoob.com.br` | **configurar nas Edge Functions antes de publicar** |
 | `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
-| `VIRUSTOTAL_API_KEY` | scan de upload | **preencher** |
+| `VIRUSTOTAL_API_KEY` | scan de upload por hash (fallback quando não há scanner próprio) | **preencher** |
+| `UPLOAD_SCAN_REQUIRED` | `secure-upload`; `true` obriga o parecer do antivírus em toda subida — sem scanner configurado a função responde 503 em vez de aceitar sem análise | **configurar `true` em produção** |
 | `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
 | `LOVABLE_API_KEY` | integração Lovable | **preencher** |
 | `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | **preencher** |
