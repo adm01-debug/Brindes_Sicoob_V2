@@ -1,4 +1,4 @@
-# Graph Report - Brindes_Sicoob_V2  (2026-12-27)
+# Graph Report - Brindes_Sicoob_V2  (2026-12-28)
 
 ## Corpus Check
 - 5614 files · ~4,383,657 words
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1d990091`
+- Built from commit: `73a24ab7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

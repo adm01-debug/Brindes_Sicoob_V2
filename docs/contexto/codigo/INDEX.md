@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d9900913000dba3d9c5a9ace2d767946db5902f` (2026-12-27T21:08:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73a24ab7bbb2785cf414b1b6e90cd5e8a00bec75` (2026-12-28T17:04:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -540,7 +540,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45127 nós · 76966 arestas · 3060 comunidades · grafo do commit `1d990091`
+- 45127 nós · 76966 arestas · 3060 comunidades · grafo do commit `73a24ab7`
 - comunidades maiores: ref_lib (747), ref_components (659), react (546), schema-baseline.sql (496), ref_integrations (440), @tanstack/react-query (343), structured-logger.ts (335), ref_node_fs (312), ref_pages (284), react-router-dom (248), sonner (236), date-fns (201)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -550,14 +550,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (16)
+- package.json (13)
 - .github/workflows/sicoob-ci.yml (12)
-- package.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/QuoteViewPage.tsx (11)
 - .github/workflows/ci.yml (10)
 - docs/RECUPERACAO/README.md (10)
-- package-lock.json (9)
+- package-lock.json (10)
 - src/components/layout/SidebarReorganized.tsx (8)
 - src/pages/QuoteBuilderPage.tsx (8)
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
@@ -793,6 +793,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-28 `73a24ab` chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)
 - 2026-12-27 `1d99009` chore(graph): regenera o grafo de código para a main atual (#1274)
 - 2026-12-27 `7bafb41` docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)
 - 2026-12-27 `42d58af` feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)
@@ -807,7 +808,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `f126830` chore(config): alinha runbook, cabecalhos da Vercel e URL da edge ao fluxo real (#1238)
 - 2026-12-25 `735059c` fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)
 - 2026-12-25 `cb59019` fix(crons): resgata os 3 crons orfaos de 18/12 sem duplicar o que ja roda (#1213)
-- 2026-12-25 `3af7c48` docs(pendencias): fecha ADM-25 provando o consumidor de n8n (#1232)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

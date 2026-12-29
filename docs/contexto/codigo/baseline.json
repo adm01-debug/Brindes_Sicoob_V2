@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d9900913000dba3d9c5a9ace2d767946db5902f",
+  "commit": "73a24ab7bbb2785cf414b1b6e90cd5e8a00bec75",
   "branch": "main",
-  "data_commit": "2026-12-27T21:08:22Z",
+  "data_commit": "2026-12-28T17:04:13-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "73a24ab",
+    "data": "2026-12-28",
+    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)"
+   },
    {
     "sha": "1d99009",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "8f6ec92",
     "data": "2026-12-24",
     "assunto": "fix(orcamentos): reverte #1240 ate a edge de atestado subir junto (#1248)"
-   },
-   {
-    "sha": "bffd543",
-    "data": "2026-12-24",
-    "assunto": "fix(orçamentos): para de gravar custo inventado de 70% e alinha os clamps de tela e payload (#1240)"
    }
   ],
-  "arquivos_mudados_7d": 661,
+  "arquivos_mudados_7d": 535,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -214,11 +214,11 @@
     "mudancas": 16
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 12
    },
    {
@@ -243,7 +243,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 12
    },
    {
     "autor": "github-actions[bot]",
