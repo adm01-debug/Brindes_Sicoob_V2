@@ -72,12 +72,14 @@ async function loadQuoteSearchProducts(search: string): Promise<Product[]> {
 export function useQuoteProductSearch() {
   const [productSearch, setProductSearch] = useState("");
   const [productSearchOpen, setProductSearchOpen] = useState(false);
+  // O diálogo de sugestões de IA usa o mesmo catálogo da busca de produto.
+  const [aiSuggestionsOpen, setAiSuggestionsOpen] = useState(false);
   const debouncedProductSearch = useDebounce(productSearch, 400);
 
   const { data: products, isLoading } = useQuery({
     queryKey: ["quote-products-promobrind-search", debouncedProductSearch],
     queryFn: () => loadQuoteSearchProducts(debouncedProductSearch),
-    enabled: productSearchOpen,
+    enabled: productSearchOpen || aiSuggestionsOpen,
     staleTime: 5 * 60 * 1000,
     placeholderData: (previousData) => previousData,
   });
@@ -89,6 +91,8 @@ export function useQuoteProductSearch() {
     setProductSearch,
     productSearchOpen,
     setProductSearchOpen,
+    aiSuggestionsOpen,
+    setAiSuggestionsOpen,
     filteredProducts,
     isLoading
   };

@@ -4281,6 +4281,87 @@ export type Database = {
           },
         ]
       }
+      local_products: {
+        Row: {
+          brand: string | null
+          category_id: string | null
+          category_name: string | null
+          colors: string[]
+          cost_price: number | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          images: string[]
+          is_active: boolean
+          materials: string[]
+          min_quantity: number
+          model: string | null
+          name: string
+          price_updated_at: string
+          primary_image_url: string | null
+          sale_price: number
+          sku: string
+          stock_quantity: number
+          supplier_id: string | null
+          supplier_name: string | null
+          updated_at: string
+          weight_grams: number | null
+        }
+        Insert: {
+          brand?: string | null
+          category_id?: string | null
+          category_name?: string | null
+          colors?: string[]
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          materials?: string[]
+          min_quantity?: number
+          model?: string | null
+          name: string
+          price_updated_at?: string
+          primary_image_url?: string | null
+          sale_price?: number
+          sku: string
+          stock_quantity?: number
+          supplier_id?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Update: {
+          brand?: string | null
+          category_id?: string | null
+          category_name?: string | null
+          colors?: string[]
+          cost_price?: number | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          images?: string[]
+          is_active?: boolean
+          materials?: string[]
+          min_quantity?: number
+          model?: string | null
+          name?: string
+          price_updated_at?: string
+          primary_image_url?: string | null
+          sale_price?: number
+          sku?: string
+          stock_quantity?: number
+          supplier_id?: string | null
+          supplier_name?: string | null
+          updated_at?: string
+          weight_grams?: number | null
+        }
+        Relationships: []
+      }
       login_attempts: {
         Row: {
           created_at: string
@@ -8660,8 +8741,6 @@ export type Database = {
           approved_at: string | null
           approved_by: string | null
           approved_pdf_url: string | null
-          bitrix_deal_id: string | null
-          bitrix_quote_id: string | null
           catalog_revalidated_at: string | null
           catalog_stock_is_reserved: boolean
           catalog_valid_until: string | null
@@ -8706,8 +8785,6 @@ export type Database = {
           status: string
           subtotal: number
           suggested_modifications: Json | null
-          synced_at: string | null
-          synced_to_bitrix: boolean | null
           tags: string[] | null
           tax_note: string | null
           taxes_included: string[]
@@ -8722,8 +8799,6 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_pdf_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_quote_id?: string | null
           catalog_revalidated_at?: string | null
           catalog_stock_is_reserved?: boolean
           catalog_valid_until?: string | null
@@ -8771,8 +8846,6 @@ export type Database = {
           status?: string
           subtotal?: number
           suggested_modifications?: Json | null
-          synced_at?: string | null
-          synced_to_bitrix?: boolean | null
           tags?: string[] | null
           total?: number
           total_cost?: number | null
@@ -8784,8 +8857,6 @@ export type Database = {
           approved_at?: string | null
           approved_by?: string | null
           approved_pdf_url?: string | null
-          bitrix_deal_id?: string | null
-          bitrix_quote_id?: string | null
           catalog_revalidated_at?: string | null
           catalog_stock_is_reserved?: boolean
           catalog_valid_until?: string | null
@@ -8833,8 +8904,6 @@ export type Database = {
           status?: string
           subtotal?: number
           suggested_modifications?: Json | null
-          synced_at?: string | null
-          synced_to_bitrix?: boolean | null
           tags?: string[] | null
           total?: number
           total_cost?: number | null

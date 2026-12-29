@@ -2,36 +2,38 @@
 
 - Origem: Proposta e solicitação (Plano original, benchmark e backlog)
 - Status auditoria: STUB/MOCK | Prioridade: P2 | Esforco: P
-- Impacto no negocio: o documento afirma uma autenticidade que não pode ser comprovada, o que é risco em auditoria.
+- Impacto no negocio: o documento afirmava autenticidade que nao podia ser comprovada (selo "Documento Autentico", hash tirado dos 8 primeiros caracteres do UUID e "Verificado em"), risco em auditoria.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+IMPLEMENTADO (2026-12-22).
 
-## O que falta (auditoria)
+- `src/components/pdf/proposal/ProposalFooter.tsx`: removidos o selo "Documento Autentico", a linha "Hash: ..." (que imprimia `idHash` ou "N/A") e o "Verificado em: <data de impressao>". O rodape passa a exibir apenas o QR que ja apontava para `/verificacao/:id` e o texto "Consulte este documento em" com a URL real — a pagina `/verificacao/:id` ja declara que confirma a existencia da proposta e a versao vigente, sem atestar assinatura digital. Versao impressa como `Versao N` a partir de `data.version`.
+- `src/components/quotes/PdfGenerationDialog.tsx`: deixou de derivar `idHash` de `quoteId.slice(0, 8)`; passa a receber `quoteVersion` (versao real de `quotes.version`) e inicializa o contador com `quoteVersion ?? proposalData?.version ?? 1`; cada download incrementa a versao impressa.
+- `src/pages/QuoteViewPage.tsx`: repassa `quoteVersion={quote.version}` ao dialogo.
+- `src/pages/quote-view/useQuoteViewData.ts` (`buildProposalData`): preenche `quoteId` e `version` a partir do orcamento carregado.
+- `src/components/pdf/ProposalHtmlTemplate.tsx`: removido `idHash` do `ProposalTemplateData`.
 
-imprimir o número da versão; usar hash real do conteúdo com verificação, ou retirar o selo.
+## O que faltava (auditoria)
+
+imprimir o numero da versao; usar hash real do conteudo com verificacao, ou retirar o selo. Resolvido retirando o selo e o hash falso; a versao real do banco passa a ser impressa.
 
 ## Camadas afetadas
 
-- 
-
-## Regras de negocio
-
-- ver `docs/agentes/regras-dominio.md`
-
-## Raio de impacto
-
-- 
-
-## Dependencias
-
-- 
+- `src/components/pdf/proposal/ProposalFooter.tsx`
+- `src/components/quotes/PdfGenerationDialog.tsx`
+- `src/components/pdf/ProposalHtmlTemplate.tsx`
+- `src/pages/QuoteViewPage.tsx`
+- `src/pages/quote-view/useQuoteViewData.ts`
+- `tests/pdf/plb31-rodape-verificacao.test.ts`
 
 ## Criterio de aceite
 
-- 
+- rodape sem "Documento Autentico", sem "Hash" e sem "Verificado em" — coberto por teste.
+- QR continua apontando para `/verificacao/${data.quoteId}` — coberto pelo teste existente.
+- versao impressa vem de `quotes.version`; teste garante ausencia de `useState(1)` e uso de `quoteVersion ?? proposalData?.version ?? 1`.
+- dialogo sem `idHash`; proposta carrega `quoteId` e `version` do banco.
 
 ## Estado final
 
-- NAO INICIADO
+IMPLEMENTADO e testado (`tests/pdf/plb31-rodape-verificacao.test.ts`).

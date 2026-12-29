@@ -8,10 +8,9 @@ interface Props {
   totalPages: number;
 }
 
-function VerificationStamp({ data, url, printDate }: {
+function VerificationStamp({ data, url }: {
   data: ProposalTemplateData;
   url: string;
-  printDate: string;
 }) {
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 36px 6px 36px" }}>
     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -19,8 +18,8 @@ function VerificationStamp({ data, url, printDate }: {
         <QRCodeSVG value={url} size={32} level="L" includeMargin={false} />
       </div>
       <div style={{ display: "flex", flexDirection: "column", fontSize: "7px", color: "#888", textTransform: "uppercase", letterSpacing: "0.5px" }}>
-        <span style={{ fontWeight: 800, color: "#555" }}>Documento Autêntico</span>
-        <span>Hash: {data.idHash || "N/A"}</span><span>Verificado em: {printDate}</span>
+        <span style={{ fontWeight: 800, color: "#555" }}>Consulte este documento em</span>
+        <span style={{ textTransform: "none", letterSpacing: 0, wordBreak: "break-all" }}>{url}</span>
       </div>
     </div>
     <div style={{ textAlign: "right", fontSize: "7px", color: "#aaa" }}>
@@ -30,13 +29,11 @@ function VerificationStamp({ data, url, printDate }: {
 }
 
 export function ProposalFooter({ data, pageNumber, totalPages }: Props) {
-  const printDate = new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
-  
   // URL base para verificação (em produção seria o domínio real)
   const verificationUrl = `${window.location.origin}/verificacao/${data.quoteId || 'preview'}`;
   return (
     <div style={{ width: "794px", flexShrink: 0, marginTop: "auto", position: "relative" }}>
-      <VerificationStamp data={data} url={verificationUrl} printDate={printDate} />
+      <VerificationStamp data={data} url={verificationUrl} />
 
       {/* Page info */}
       <div style={{ 

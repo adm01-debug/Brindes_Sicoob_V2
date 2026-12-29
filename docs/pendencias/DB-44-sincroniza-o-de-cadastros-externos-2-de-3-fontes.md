@@ -1,7 +1,7 @@
 # DB-44 — Sincronização de cadastros externos: colaboradores e o log de execução sem tela
 
 - Origem: Auditoria direta de banco (achado em 10/12/2026, fora do índice histórico de 685 itens)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 
 ## Estado real conferido
 
@@ -63,3 +63,7 @@ achado. Só `espelho_colaboradores` e `sincronizacoes_execucoes` continuam com *
   fora de `types.ts` — mesmo drift do PLC-19) e mostra, por alvo (fornecedores/transportadoras/
   colaboradores), status, contagens e "nunca executado" quando não há linha. Item 1
   (`espelho_colaboradores` sem consumidor de negócio) continua aberto — decisão do dono.
+- RESOLVIDO em 2026-12-22: item 1 atendido — `src/services/admin/UserService.ts:60-65` consome
+  `espelho_colaboradores` por `email_corporativo` para enriquecer `profiles` com cargo, departamento,
+  matricula e status (comentario DAT-02; falha do espelho nao derruba a lista). Item 2 ja estava em
+  `ExternalConnectionsSyncLogPanel`.

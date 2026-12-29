@@ -35,4 +35,31 @@ describe('PLB-31 - rastreabilidade da proposta em PDF', () => {
     const fonte = ler('src/components/quotes/PdfGenerationDialog.tsx');
     expect(fonte).toContain('setVersion((current) => current + 1)');
   });
+
+  it('o dialogo imprime a versao real do orcamento, nao um 1 fixo', () => {
+    const fonte = ler('src/components/quotes/PdfGenerationDialog.tsx');
+    expect(fonte).toContain('quoteVersion ?? proposalData?.version ?? 1');
+    expect(fonte).not.toContain('useState(1)');
+  });
+
+  it('a proposta carrega id e versao do banco para o rodape', () => {
+    const fonte = ler('src/pages/quote-view/useQuoteViewData.ts');
+    expect(fonte).toContain('quoteId: asOptional(quote.id)');
+    expect(fonte).toContain('version: typeof quote.version');
+  });
+
+  it('nao existe hash falso derivado do id', () => {
+    const dialogo = ler('src/components/quotes/PdfGenerationDialog.tsx');
+    expect(dialogo).not.toContain('idHash');
+    const rodape = ler('src/components/pdf/proposal/ProposalFooter.tsx');
+    expect(rodape).not.toContain('idHash');
+    expect(rodape).not.toContain('Hash:');
+  });
+
+  it('o rodape nao afirma autenticidade que nao pode comprovar', () => {
+    const rodape = ler('src/components/pdf/proposal/ProposalFooter.tsx');
+    expect(rodape).not.toContain('Documento Autêntico');
+    expect(rodape).not.toContain('Verificado em');
+    expect(rodape).toContain('Consulte este documento em');
+  });
 });

@@ -4,8 +4,11 @@ import { HelmetProvider } from "react-helmet-async";
 import EnhancedErrorBoundary from "@/components/errors/EnhancedErrorBoundary";
 import AuthEntry from "./AuthEntry";
 import { injectRequestId } from "@/lib/request-id-injection";
+import { setupLocale } from "@/lib/locale-config";
 import "./index.css";
 
+// DOC-58: locale pt-BR padrão do date-fns antes do primeiro format.
+setupLocale();
 
 // Inject traceability headers
 injectRequestId();

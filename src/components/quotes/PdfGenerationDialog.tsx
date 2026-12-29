@@ -46,6 +46,8 @@ interface PdfGenerationDialogProps {
   quoteId?: string;
   quoteNumber?: string;
   quoteStatus?: string;
+  /** PLB-31: versão real do orçamento no banco (não um contador da sessão). */
+  quoteVersion?: number;
   clientPhone?: string;
   approvalLink?: string | null;
   onWhatsApp?: () => void;
@@ -211,20 +213,20 @@ function ReadyStage({ document, finalizing, finalize, download, canFinalize }: {
   </div></div>;
 }
 
-export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteStatus, onStatusUpdate, trigger }: PdfGenerationDialogProps) {
+export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteStatus, quoteVersion, onStatusUpdate, trigger }: PdfGenerationDialogProps) {
   const { profile } = useAuth();
   const { logPdfGenerated } = useQuoteHistory();
   const [open, setOpen] = useState(false);
   const preferences = usePdfPreferences(profile);
-  const [version, setVersion] = useState(1);
-  const idHash = useMemo(() => quoteId?.slice(0, 8).toUpperCase(), [quoteId]);
+  // PLB-31: imprime a versão real do orçamento; cada download é uma nova
+  // emissão do documento e incrementa a versão impressa.
+  const [version, setVersion] = useState(quoteVersion ?? proposalData?.version ?? 1);
   const effectiveData = useMemo<ProposalTemplateData | null>(() => proposalData ? {
     ...proposalData,
     ...(quoteId ? { quoteId } : {}),
-    ...(idHash ? { idHash } : {}),
     ...(quoteStatus ? { status: quoteStatus } : {}),
     version,
-  } : null, [proposalData, quoteId, idHash, quoteStatus, version]);
+  } : null, [proposalData, quoteId, quoteStatus, version]);
   const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated);
   const finalization = usePdfFinalization({ blob: document.blob, quoteId, quoteNumber,
     version, onStatusUpdate, close: () => setOpen(false) });

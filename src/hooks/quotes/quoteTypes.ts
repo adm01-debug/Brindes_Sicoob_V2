@@ -76,6 +76,8 @@ export interface Quote {
   discount_amount: number;
   total: number;
   total_cost?: number | null;
+  /** Só na listagem: custo de cada item, para saber se `total_cost` está completo. */
+  quote_items?: Array<{ unit_cost?: number | null }>;
   notes?: string;
   payment_terms?: string;
   delivery_time?: string;
@@ -95,10 +97,6 @@ export interface Quote {
   real_discount_percent?: number;
   internal_notes?: string;
   valid_until?: string;
-  bitrix_deal_id?: string;
-  bitrix_quote_id?: string;
-  synced_to_bitrix?: boolean;
-  synced_at?: string;
   client_response?: string;
   client_response_at?: string;
   client_response_notes?: string;

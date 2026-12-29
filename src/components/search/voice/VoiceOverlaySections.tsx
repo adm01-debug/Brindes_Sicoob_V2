@@ -1,7 +1,7 @@
 /**
  * Extracted sections from VoiceSearchOverlay — suggestions, text input, footer
  */
-import { useRef, useState, type FormEventHandler, type RefObject } from 'react';
+import { useRef, useState, type RefObject, type FormEventHandler } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Keyboard, X } from 'lucide-react';
 import type { VoiceAgentPhase } from '@/hooks/useVoiceAgent';

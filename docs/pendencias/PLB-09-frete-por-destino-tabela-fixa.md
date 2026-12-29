@@ -36,15 +36,33 @@ Corrigido:
   `shippingCost={0}` voltar ou se a página deixar de usar o helper. Provada nos dois sentidos —
   revertendo o fix, 2 testes falham.
 
+## Elo estimador → orçamento (22/12/2026)
+
+Fechado em `copilot/fix-plb09-frete-estimador-para-orcamento`:
+
+- `FreightEstimator` ganhou `onCotacao?: (quote: FreightQuote | null) => void` e o helper exportado
+  `cotacaoParaOrcamento` — só repassa tarifa real do espelho ou estimativa com destino informado;
+  a referência SP sem destino não vira frete no orçamento. Botão **"Usar R$ X no orçamento"** +
+  efeito que emite a cotação escolhida; aviso "Informe o destino…" quando falta destino.
+- `KitSummary` repassa `freightUf`/`onFreightUfChange`/`onFreightQuoteChange` ao estimador; a UF fica
+  no `KitBuilderPage` porque o passo "Resumo" é recriado a cada render (o estado interno do estimador
+  se perderia). `handleFreightQuoteChange` compara os campos e devolve o estado anterior quando nada
+  mudou, evitando re-render em loop.
+- `handleAddToQuote(kitState, kitQuantity, freightQuote)` navega para
+  `/orcamentos/<id>?frete=<total>&freteUf=<uf>` via `freightQuerySuffix`.
+- `parseQuoteFreightParams` em `useQuoteInitialization.ts` lê `frete`/`freteUf` (aceita vírgula,
+  recusa ≤ 0, > R$ 1 milhão, não numérico e UF malformada), aplica `setShippingType("fob")` +
+  `setShippingCost` em orçamento novo e limpa só os parâmetros do frete da URL (preserva os do BI).
+- Testes: `tests/hooks/useQuoteInitialization.freight.test.ts`,
+  `tests/lib/freight-quote-to-budget.test.ts`, `tests/pages/kit-builder/useKitBuilderQuote.test.ts`
+  (15 verdes nesta rodada).
+
 ## O que falta
 
 1. **Cotação por CEP** — hoje o cálculo é por UF e faixa de peso (`freight-estimate.ts`), não por CEP
    de destino. Depende de contratar/ligar uma API de cotação (decisão do dono: custo).
-2. **O valor cotado não chega ao orçamento** — `FreightEstimator` recebe `totalWeightGrams`,
-   `kitQuantity`, `uf` e `onUfChange`, e **não tem callback de saída**
-   (`src/components/kit-builder/FreightEstimator.tsx:175`). O vendedor vê a estimativa no montador de
-   kit e tem de redigitar o número em "Frete" no orçamento. Ligar exige um `onCotacao` e o
-   `setShippingCost` do orçamento.
+2. **A edge `sicoob-kit-quote` não recebe o frete no payload** — o valor chega pela URL e é aplicado
+   no cliente; não há coluna de frete na criação atômica do kit.
 3. **O editor da tabela está dentro de "Usuários"** (`AdminUsuariosPage`), rota pouco óbvia para quem
    administra frete.
 
@@ -64,9 +82,10 @@ Corrigido:
 
 - [x] O frete somado ao total aparece no resumo do vendedor, com o mesmo valor.
 - [x] CIF não exibe linha de frete.
-- [ ] A estimativa do montador de kit preenche o campo de frete do orçamento.
+- [x] A estimativa do montador de kit preenche o campo de frete do orçamento.
 - [ ] Cotação por CEP.
 
 ## Estado final
 
-- PARCIAL — exibição e soma fechadas; cotação por CEP e o elo estimador→orçamento seguem abertos.
+- PARCIAL — exibição, soma e elo estimador→orçamento fechados; cotação por CEP (API paga) e o
+  editor de tabela fora de "Usuários" seguem abertos.

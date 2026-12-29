@@ -1,5 +1,8 @@
 # 🚀 Roadmap - Próximos Passos
 
+> **Documento histórico: não descreve o sistema atual.** Há itens marcados como concluídos que não
+> existem no código (ex.: `src/hooks/useOrgData.ts`). Use o [índice da documentação](./README.md).
+
 > **Sistema Multi-tenant Gifts Store**  
 > Guia completo do que fazer agora e no futuro
 

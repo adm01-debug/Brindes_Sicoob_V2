@@ -1,3 +1,4 @@
+import { formatBucketTime, aggregateTimeline } from '@/pages/admin/telemetry/timeHelpers';
 import { useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Download, Filter } from "lucide-react";
@@ -70,30 +71,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
   const timelineData = useMemo(() => {
     if (rows.length === 0) return [];
 
-    const bucketMs = timeFilter === "1h" ? 5 * 60 * 1000
-      : timeFilter === "6h" ? 30 * 60 * 1000
-      : timeFilter === "24h" ? 60 * 60 * 1000
-      : 6 * 60 * 60 * 1000; // 7d
-
-    const buckets = new Map<number, { slow: number; very_slow: number; error: number; avgMs: number; maxMs: number; count: number; totalMs: number }>();
-
-    for (const r of rows) {
-      const ts = new Date(r.created_at).getTime();
-      const bucketKey = Math.floor(ts / bucketMs) * bucketMs;
-      const prev = buckets.get(bucketKey) || { slow: 0, very_slow: 0, error: 0, avgMs: 0, maxMs: 0, count: 0, totalMs: 0 };
-
-      prev.count++;
-      prev.totalMs += r.duration_ms;
-      prev.maxMs = Math.max(prev.maxMs, r.duration_ms);
-      if (r.severity === "slow") prev.slow++;
-      if (r.severity === "very_slow") prev.very_slow++;
-      if (r.severity === "error") prev.error++;
-
-      buckets.set(bucketKey, prev);
-    }
-
-    return [...buckets.entries()]
-      .sort((a, b) => a[0] - b[0])
+    return aggregateTimeline(rows, timeFilter)
       .map(([ts, data]) => ({
         time: formatBucketTime(ts, timeFilter),
         timestamp: ts,
@@ -276,10 +254,3 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
   );
 }
 
-function formatBucketTime(ts: number, timeFilter: string): string {
-  const d = new Date(ts);
-  if (timeFilter === "7d") {
-    return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-  }
-  return d.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-}

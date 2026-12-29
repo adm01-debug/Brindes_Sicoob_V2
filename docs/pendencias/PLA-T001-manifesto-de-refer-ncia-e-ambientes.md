@@ -1,16 +1,40 @@
 # PLA-T001 — Manifesto de referência e ambientes
 
 - Origem: Fase 1 — Governança, ambientes e evidências (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P1 | Esforco: P
 - Impacto no negocio: ninguém consegue afirmar com certeza qual versão do portal o cliente está usando.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+ENTREGUE em 02/12/2026 e reconferido em 24/12/2026
+
+O manifesto existe em `docs/execucao/manifesto-ambientes.json` e cobre exatamente os campos que a
+ficha pedia:
+
+| Campo do manifesto | O que responde |
+| --- | --- |
+| `artefato_servido` | SHA e ref do artefato que esta no ar |
+| `publicador` | Vercel, projeto `brindes-sicoob-v2`, time `juca1` e dominio |
+| `banco` | banco canonico, projetos somente leitura e projetos proibidos como alvo de E2E |
+| `edges` | allowlist de edges publicadas contra o total no repo |
+| `migrations` | migrations no repo contra as autorizadas a aplicar |
+| `estado_medido` | estado do inventario no momento da medicao |
+| `medido_em` | data da medicao |
+| `regra_de_invalidacao` | a propria regra, declarada no artefato |
+
+Geracao e conferencia:
+
+- `npm run release:manifesto` — `scripts/release/gerar-manifesto-ambientes.mjs`
+- `npm run release:manifesto:conferir` — sai com **1** quando o SHA do checkout nao e o do manifesto
+  e tambem quando o manifesto foi gravado sem SHA
+- `tests/scripts/manifesto-ambientes.test.ts` — 12 testes cobrindo a regra
+
+Todo valor vem de fonte versionada; o script nao tem numero digitado a mao.
 
 ## O que falta (auditoria)
 
-manifesto com SHA da `main`, artefato servido, domínio, publicador, banco canônico, catálogo somente leitura e data. Também a regra que invalide evidência por mudança de SHA.
+Nada nesta ficha. Segue aberto em itens vizinhos: PLA-T095 (header servido em `/` nao provado, host
+bloqueado pelo proxy) e, por consequencia, PLA-T097.
 
 ## Camadas afetadas
 

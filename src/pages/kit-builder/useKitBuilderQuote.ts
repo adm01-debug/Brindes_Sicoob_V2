@@ -10,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import type { KitState } from '@/hooks/useKitBuilder';
+import type { FreightQuote } from '@/lib/freight-estimate';
 import { buildKitQuotePayload, kitQuoteFingerprint } from './kitQuoteRequest';
 
 interface KitQuoteResponse {
@@ -59,13 +60,25 @@ function notifyQuoteCreated(response: KitQuoteResponse) {
   });
 }
 
+/** PLB-09: leva a cotação escolhida no montador para o orçamento recém-criado. */
+export function freightQuerySuffix(freightQuote: FreightQuote | null | undefined): string {
+  if (!freightQuote || !(freightQuote.total > 0)) return '';
+  const params = new URLSearchParams({ frete: freightQuote.total.toFixed(2) });
+  if (freightQuote.uf) params.set('freteUf', freightQuote.uf);
+  return `?${params.toString()}`;
+}
+
 export function useKitBuilderQuote() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [isCreatingQuote, setIsCreatingQuote] = useState(false);
   const idempotencyRef = useRef<{ fingerprint: string; key: string } | null>(null);
 
-  const handleAddToQuote = async (kitState: KitState, kitQuantity: number) => {
+  const handleAddToQuote = async (
+    kitState: KitState,
+    kitQuantity: number,
+    freightQuote?: FreightQuote | null,
+  ) => {
     if (!user?.id) {
       toast.error('Você precisa estar logado para criar um orçamento.');
       return;
@@ -79,7 +92,7 @@ export function useKitBuilderQuote() {
       const payload = { ...candidate, idempotencyKey: idempotencyRef.current.key };
       const response = await createKitQuote(payload);
       notifyQuoteCreated(response);
-      navigate(`/orcamentos/${response.quoteId}`);
+      navigate(`/orcamentos/${response.quoteId}${freightQuerySuffix(freightQuote)}`);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Erro desconhecido';
       toast.error(`Erro ao criar orçamento: ${message}`);

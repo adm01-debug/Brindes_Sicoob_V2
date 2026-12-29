@@ -21,7 +21,7 @@ node scripts/auditoria-orfaos/rotas.cjs .
 
 ### Regras que o `scan.cjs` aplica
 
-- **Aliases:** `@/` resolve para `src/`.
+- **Aliases:** `@/` resolve para `src/`. Um apelido do `vite.config.ts` que aponta um pacote para um arquivo de `src/` (ex.: `'trim-canvas'` → `src/lib/vendor/trim-canvas.ts`) entra como ponto de entrada, porque quem o importa é a dependência em `node_modules`.
 - **Imports dinâmicos:** `import()` e `lazyWithRetry(() => import(...))` contam como uso.
 - **Barrels:** um re-export num `index.ts` só conta se o nome re-exportado for importado por código vivo. A resolução é por símbolo.
 - **Tipos:** `import type` não torna um arquivo vivo. Um arquivo de tipos alcançado a partir de código vivo é contado como "só tipo" e não é órfão.

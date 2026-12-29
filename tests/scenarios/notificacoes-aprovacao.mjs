@@ -3,27 +3,22 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
+import { carregarCompartilhado } from './_modulos-edge.mjs';
 
-const compartilhados = {};
+const SUPABASE_FALSO = {
+  createClient: () => ({
+    rpc: async () => ({ data: { allowed: true, retry_after_seconds: 0 }, error: null }),
+  }),
+};
+
+// O resolvedor antigo achatava o caminho do import, então `./contracts/_base.ts`
+// virava `_shared/_base.ts` e estourava ENOENT. `carregarCompartilhado` resolve
+// a partir do diretório de quem importa, como o Deno faz.
 function requireCompartilhado(modulo) {
-  if (compartilhados[modulo]) return compartilhados[modulo];
   if (modulo === 'structured-logger') return { withStructuredLogging: (_fn, callback) => callback };
-  const contexto = {
-    exports: {}, Response, URL, AbortSignal, Request, console,
-    Deno: { env: { get: () => undefined } },
-    require: (caminho) => {
-      const nome = String(caminho);
-      if (nome.startsWith('npm:@supabase/supabase-js')) {
-        return { createClient: () => ({ rpc: async () => ({ data: { allowed: true, retry_after_seconds: 0 }, error: null }) }) };
-      }
-      if (!nome.startsWith('.')) throw new Error(`Dependência inesperada: ${nome}`);
-      return requireCompartilhado(nome.slice(nome.lastIndexOf('/') + 1).replace(/\.ts$/, ''));
-    },
-  };
-  contexto.module = { exports: contexto.exports };
-  vm.runInNewContext(ts.transpileModule(readFileSync(`supabase/functions/_shared/${modulo}.ts`, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, contexto);
-  compartilhados[modulo] = contexto.exports;
-  return contexto.exports;
+  return carregarCompartilhado(modulo, {
+    stubs: { 'npm:@supabase/supabase-js': SUPABASE_FALSO },
+  });
 }
 
 function carregar({ segredo = 'segredo-sintetico', settings = [], erro = null, statusEntrega = 200, emailConfigurado = false, falhaConfirmacao = false, falhaRede = false, ackInvalido = false, amount = 25, contratoInvalido = false, eventKind = undefined, estadoInicial = [] } = {}) {

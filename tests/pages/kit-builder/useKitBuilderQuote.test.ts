@@ -2,6 +2,7 @@ import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { KitState } from '@/hooks/useKitBuilder';
 import { buildKitQuotePayload } from '@/pages/kit-builder/kitQuoteRequest';
+import { freightQuerySuffix } from '@/pages/kit-builder/useKitBuilderQuote';
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -140,6 +141,42 @@ describe('useKitBuilderQuote', () => {
     const firstKey = invoke.mock.calls[0][1].body.idempotencyKey;
     const secondKey = invoke.mock.calls[1][1].body.idempotencyKey;
     expect(secondKey).toBe(firstKey);
+  });
+
+  it('PLB-09: leva a cotação de frete escolhida para o orçamento criado', async () => {
+    const useHook = await loadHook({ id: USER_ID });
+    const { result } = renderHook(() => useHook());
+
+    await act(async () => result.current.handleAddToQuote(KIT_STATE, 3, {
+      method: 'transportadora',
+      totalWeightKg: 2,
+      total: 57.5,
+      perUnit: 57.5 / 3,
+      uf: 'MG',
+      assumedReference: false,
+    }));
+
+    expect(navigate).toHaveBeenCalledWith('/orcamentos/quote-1?frete=57.50&freteUf=MG');
+  });
+
+  it('PLB-09: não inventa frete no link quando a cotação é vazia ou zerada', () => {
+    expect(freightQuerySuffix(null)).toBe('');
+    expect(freightQuerySuffix(undefined)).toBe('');
+    expect(freightQuerySuffix({
+      method: 'transportadora',
+      totalWeightKg: 1,
+      total: 0,
+      perUnit: 0,
+      assumedReference: true,
+    })).toBe('');
+    expect(freightQuerySuffix({
+      method: 'transportadora',
+      totalWeightKg: 1,
+      total: 40,
+      perUnit: 40,
+      uf: 'SP',
+      assumedReference: false,
+    })).toBe('?frete=40.00&freteUf=SP');
   });
 
   it('não chama a Edge Function sem sessão', async () => {

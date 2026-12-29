@@ -9,12 +9,14 @@ import {
   Terminal,
   FileCode,
 } from 'lucide-react';
+// QA-33: snapshot servido da raiz, fora do bundle publico.
+const snapshotUrl = new URL('../../ci-health.json', import.meta.url).href;
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
 /**
- * FE-191 - os numeros desta tela vem de `public/ci-health.json`, gerado por
+ * FE-191 - os numeros desta tela vem de `ci-health.json` (raiz, QA-33), gerado por
  * `scripts/ci-health-snapshot.mjs` a partir das fontes versionadas do repo
  * (`scripts/coverage-baseline.json` e `docs/E2E_SMOKE_COVERAGE.md`).
  *
@@ -65,7 +67,7 @@ function useSnapshotCI(): { snapshot: SnapshotCI | null; erro: string | null } {
 
   useEffect(() => {
     let ativo = true;
-    fetch(`${import.meta.env.BASE_URL}ci-health.json`, { cache: 'no-cache' })
+    fetch(snapshotUrl, { cache: 'no-cache' })
       .then((resposta) => {
         if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
         return resposta.json() as Promise<SnapshotCI>;

@@ -36,7 +36,6 @@ export interface ProposalItem {
 export interface ProposalTemplateData {
   quoteId?: string;
   quoteNumber: string;
-  idHash?: string;
   /** Número da versão impressa do documento (1, 2, 3...). */
   version?: number;
   date: string;

@@ -1,5 +1,7 @@
 // supabase/functions/_shared/rate-limiter.ts
 
+import { findClientIp } from "./client-ip.ts";
+
 interface RateLimitConfig {
   maxRequests: number;
   windowMs: number;
@@ -91,7 +93,7 @@ export const rateLimiters = {
 export async function applyRateLimit(
   req: Request,
   limiter: RateLimiter,
-  getIdentifier: (req: Request) => string = (r) => r.headers.get('x-forwarded-for') || 'anonymous',
+  getIdentifier: (req: Request) => string = (r) => findClientIp(r) ?? 'anonymous',
   // Cabeçalhos a juntar na resposta 429 — use para o CORS em endpoint chamado
   // pelo navegador; sem ele o browser não consegue ler o corpo do 429.
   extraHeaders: Record<string, string> = {}

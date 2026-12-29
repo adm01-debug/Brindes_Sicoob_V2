@@ -59,8 +59,6 @@ CREATE TABLE public.quotes (
   total_cost numeric,
   valid_until timestamptz,
   version integer NOT NULL DEFAULT 1,
-  bitrix_deal_id text,
-  bitrix_quote_id text,
   approved_at timestamptz,
   approved_by uuid,
   client_response text,

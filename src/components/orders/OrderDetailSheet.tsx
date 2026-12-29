@@ -8,6 +8,7 @@ import { LogisticsPanel } from "./LogisticsPanel";
 import { FinancialPanel } from "./FinancialPanel";
 import { OrderAuditTimeline } from "./OrderAuditTimeline";
 import { OrderComments } from "./OrderComments";
+import { OrderIncidentsPanel } from "./OrderIncidentsPanel";
 import { Loader2, Package, ExternalLink } from "lucide-react";
 import { formatCurrency } from "@/utils/quote-calculations";
 import { useNavigate } from "react-router-dom";
@@ -63,6 +64,7 @@ function OrderDetails({ data, orderId }: { data: OrderDetailData; orderId: strin
           </table>
         </div>
       </div>
+      <div className="space-y-4"><OrderIncidentsPanel orderId={orderId} items={data.items} /></div>
       <div className="space-y-4"><h3 className="font-bold text-sm">Comentários e Chat</h3><OrderComments orderId={orderId} /></div>
     </>
   );

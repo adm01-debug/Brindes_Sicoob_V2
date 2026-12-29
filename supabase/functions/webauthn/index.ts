@@ -25,6 +25,13 @@ import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import {
+  contractResponseHeaders,
+  parseContractBody,
+  type ContractVersion,
+} from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 type ClienteAdmin = Extract<Awaited<ReturnType<typeof authorize>>, { ok: true }>["supabaseAdmin"];
 
@@ -35,6 +42,16 @@ interface CorpoPedido {
   action?: string;
   credential?: Record<string, unknown>;
   deviceName?: string;
+  /** Enviado por useWebAuthn.ts:220 e ignorado aqui: o usuario vem do JWT. */
+  email?: string;
+}
+
+/** Repete a versao negociada do contrato na resposta, sem tocar no corpo. */
+function comVersaoDoContrato(resposta: Response, version: ContractVersion): Response {
+  return new Response(resposta.body, {
+    status: resposta.status,
+    headers: contractResponseHeaders(version, Object.fromEntries(resposta.headers.entries())),
+  });
 }
 
 function responder(
@@ -287,7 +304,8 @@ async function verificarLogin(
 }
 
 Deno.serve(async (req) => {
-  const logger = createStructuredLogger({ fn: FN, requestId: getOrCreateRequestId(req), req });
+  const requestId = getOrCreateRequestId(req);
+  const logger = createStructuredLogger({ fn: FN, requestId, req });
   const corsHeaders = getCorsHeaders(req);
 
   if (req.method === "OPTIONS") {
@@ -307,25 +325,51 @@ Deno.serve(async (req) => {
       return responder(req, { error: "Login por passkey nao configurado" }, 503);
     }
 
-    const corpo = (await req.json().catch(() => ({}))) as CorpoPedido;
+    // Contrato depois do `authorize` e da config de RP, na mesma posicao em que
+    // o corpo ja era lido: quem nao tem sessao recebe 401 e nao aprende a forma
+    // do contrato.
+    const contrato = await parseContractBody<CorpoPedido>(
+      req,
+      z,
+      EDGE_CONTRACTS["webauthn"],
+      {
+        corsHeaders,
+        requestId,
+        legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["webauthn"],
+      },
+    );
+    if (!contrato.ok) return contrato.response;
+    const corpo = contrato.data;
     const { supabaseAdmin, user } = auth;
 
     switch (corpo.action) {
       case "registration-options":
-        return await opcoesDeRegistro(req, supabaseAdmin, user.id, user.email, cfg);
+        return comVersaoDoContrato(
+          await opcoesDeRegistro(req, supabaseAdmin, user.id, user.email, cfg),
+          contrato.version,
+        );
       case "verify-registration":
-        return await verificarRegistro(
-          req,
-          supabaseAdmin,
-          user.id,
-          corpo.credential,
-          corpo.deviceName,
-          cfg,
+        return comVersaoDoContrato(
+          await verificarRegistro(
+            req,
+            supabaseAdmin,
+            user.id,
+            corpo.credential,
+            corpo.deviceName,
+            cfg,
+          ),
+          contrato.version,
         );
       case "authentication-options":
-        return await opcoesDeLogin(req, supabaseAdmin, user.id, cfg);
+        return comVersaoDoContrato(
+          await opcoesDeLogin(req, supabaseAdmin, user.id, cfg),
+          contrato.version,
+        );
       case "verify-authentication":
-        return await verificarLogin(req, supabaseAdmin, user.id, corpo.credential, cfg);
+        return comVersaoDoContrato(
+          await verificarLogin(req, supabaseAdmin, user.id, corpo.credential, cfg),
+          contrato.version,
+        );
       default:
         return responder(req, { error: "action invalida" }, 400);
     }

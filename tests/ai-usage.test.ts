@@ -1,20 +1,6 @@
 import { describe, it, expect } from 'vitest';
-
-// Test estimateCost logic (mirror of edge function)
-const MODEL_PRICING: Record<string, { input: number; output: number }> = {
-  "google/gemini-2.5-pro": { input: 1.25, output: 10.0 },
-  "google/gemini-2.5-flash": { input: 0.15, output: 0.60 },
-  "google/gemini-2.5-flash-lite": { input: 0.04, output: 0.15 },
-  "google/gemini-3-flash-preview": { input: 0.10, output: 0.40 },
-  "openai/gpt-5": { input: 2.50, output: 10.0 },
-  "openai/gpt-5-mini": { input: 0.40, output: 1.60 },
-  "openai/gpt-5-nano": { input: 0.10, output: 0.40 },
-};
-
-function estimateCost(model: string, inputTokens: number, outputTokens: number): number {
-  const pricing = MODEL_PRICING[model] || { input: 0.50, output: 2.0 };
-  return (inputTokens * pricing.input + outputTokens * pricing.output) / 1_000_000;
-}
+// Importa o módulo puro real da edge function, em vez de uma cópia inline do cálculo.
+import { estimateCost } from '../supabase/functions/_shared/ai-usage-pricing';
 
 describe('AI Usage - Cost Estimation', () => {
   it('calculates Gemini 2.5 Flash cost correctly', () => {

@@ -160,6 +160,28 @@ function safeIdentifier(value: string | null): string | null {
   return normalized;
 }
 
+/**
+ * PLB-09: frete estimado no montador de kit chega ao orçamento por parâmetro,
+ * para o vendedor não ter de redigitar o número. Só valores plausíveis: até
+ * R$ 1 milhão, com no máximo 2 casas.
+ */
+export interface QuoteFreightParams {
+  shippingCost: number;
+  uf: string | null;
+}
+
+export function parseQuoteFreightParams(searchParams: URLSearchParams): QuoteFreightParams | null {
+  const raw = searchParams.get("frete");
+  if (raw === null) return null;
+  const valor = Number(raw.replace(",", "."));
+  if (!Number.isFinite(valor) || valor <= 0 || valor > 1_000_000) return null;
+  const uf = (searchParams.get("freteUf") ?? "").trim().toUpperCase();
+  return {
+    shippingCost: Math.round(valor * 100) / 100,
+    uf: /^[A-Z]{2}$/.test(uf) ? uf : null,
+  };
+}
+
 export function parseQuoteSuggestionParams(searchParams: URLSearchParams): QuoteSuggestionParams | null {
   const fromSuggestions = searchParams.get("source") === "bi-suggestions";
   const singleProductId = safeIdentifier(searchParams.get("produto"));
@@ -543,6 +565,24 @@ export function useQuoteInitialization({ isEditMode, quoteId, reloadKey = 0, fet
     return () => {
       cancelled = true;
     };
+  }, [isEditMode, searchParams, setters]);
+
+  // 5b. PLB-09: frete estimado no montador de kit, sem redigitar.
+  useEffect(() => {
+    if (isEditMode) return;
+    const frete = parseQuoteFreightParams(searchParams);
+    if (!frete) return;
+    setters.setShippingType("fob");
+    setters.setShippingCost(frete.shippingCost);
+    toast.success(
+      `Frete de ${frete.uf ?? "destino"} aplicado ao orçamento: ${frete.shippingCost.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}.`,
+      { description: "Confira a modalidade FOB e o valor antes de enviar ao cliente." },
+    );
+    // Limpa só os parâmetros do frete, sem apagar os das sugestões do BI.
+    const url = new URL(window.location.href);
+    url.searchParams.delete("frete");
+    url.searchParams.delete("freteUf");
+    window.history.replaceState({}, document.title, `${url.pathname}${url.search}`);
   }, [isEditMode, searchParams, setters]);
 
   // 6. Pre-fill from template (passed via state)
