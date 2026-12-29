@@ -1270,7 +1270,7 @@
     {
       "id": "legacy-4bf9cf3a74dae5a8",
       "kind": "legacy",
-      "files": ["docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx"],
+      "files": ["tests/hooks/kit-regressoes-S07-S09.test.tsx"],
       "manual": ["node", "scripts/automation.mjs", "doctor", "--static"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
@@ -1833,6 +1833,102 @@
       "manual": ["python3", "scripts/qa/simular-views-notifications-hardening.py"],
       "triggers": ["manual"],
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
+    },
+    {
+      "id": "legacy-qa-check-migration-safety.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-migration-safety.mjs"],
+      "manual": ["python3", "scripts/check-migration-safety.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-readonly-mode.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-readonly-mode.mjs"],
+      "manual": ["python3", "scripts/check-readonly-mode.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-single-write-path.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-single-write-path.mjs"],
+      "manual": ["python3", "scripts/check-single-write-path.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-sql-dialect.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-sql-dialect.mjs"],
+      "manual": ["python3", "scripts/check-sql-dialect.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-test-layout.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-test-layout.mjs"],
+      "manual": ["python3", "scripts/check-test-layout.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-test-quarantine.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-test-quarantine.mjs"],
+      "manual": ["python3", "scripts/check-test-quarantine.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-vercel-deployment-gate.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-vercel-deployment-gate.mjs"],
+      "manual": ["python3", "scripts/check-vercel-deployment-gate.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-workflow-alertas.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-workflow-alertas.mjs"],
+      "manual": ["python3", "scripts/check-workflow-alertas.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-check-workflow-supply-chain.mjs",
+      "kind": "legacy",
+      "files": ["scripts/check-workflow-supply-chain.mjs"],
+      "manual": ["python3", "scripts/check-workflow-supply-chain.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-falha-rotina.mjs",
+      "kind": "legacy",
+      "files": ["scripts/ci/falha-rotina.mjs"],
+      "manual": ["python3", "scripts/ci/falha-rotina.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-storage-gc.mjs",
+      "kind": "legacy",
+      "files": ["scripts/sicoob/storage-gc.mjs"],
+      "manual": ["python3", "scripts/sicoob/storage-gc.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-validate-commit-msg.mjs",
+      "kind": "legacy",
+      "files": ["scripts/validate-commit-msg.mjs"],
+      "manual": ["python3", "scripts/validate-commit-msg.mjs"],
+      "triggers": ["manual"],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
     }
   ],
   "ci": [

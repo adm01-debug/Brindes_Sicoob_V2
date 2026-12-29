@@ -108,7 +108,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
-  "cleanup-notifications": { category: "service", rationale: "Redundante: o unico efeito era supabase.rpc(cleanup_old_notifications), que o job cleanup-old-notifications ja executa direto no banco (medido: 0 funcoes no banco e 0 jobs citam o slug); fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "cleanup-notifications": { category: "service", rationale: "Redundante: o unico efeito era supabase.rpc(cleanup_old_notifications), que o job cleanup-old-notifications ja executa direto no banco; o cron cleanup-notifications saiu em 20261231230000_edg26_remove_cron_da_edge_redundante.sql. Fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
