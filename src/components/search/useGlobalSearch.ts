@@ -233,6 +233,9 @@ function useVoiceSearchShortcut(setVoiceOverlayOpen: Dispatch<SetStateAction<boo
   }, [setVoiceOverlayOpen]);
 }
 
+/** Lista vazia estavel: `?? []` cria referencia nova a cada render e refaz o efeito de sugestao. */
+const EMPTY_POPULAR_PRODUCTS: ReadonlyArray<PopularProduct> = [];
+
 /** Sugestao de completar a busca; `name` e o proprio termo, `hint` o dado real de apoio. */
 export interface TypingSuggestion {
   term: string;
@@ -430,7 +433,7 @@ export function useGlobalSearch() {
     searchQuery: query,
   });
   // Carrega ao abrir a paleta: as sugestoes de digitacao usam a mesma lista.
-  const popularProducts = usePopularSearchItems(open).data || [];
+  const popularProducts = usePopularSearchItems(open).data ?? EMPTY_POPULAR_PRODUCTS;
   const typingSuggestions = useTypingSuggestions(query, history, quickSuggestions, popularProducts);
   const { handleVoiceAction } = useVoiceSearchAction(
     setOpen,
