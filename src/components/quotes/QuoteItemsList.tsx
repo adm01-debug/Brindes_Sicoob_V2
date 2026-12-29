@@ -1,4 +1,3 @@
-import React from "react";
 import { DraggableQuoteItems } from "./DraggableQuoteItems";
 import { type QuoteItem } from "@/hooks/quotes/quoteTypes";
 
