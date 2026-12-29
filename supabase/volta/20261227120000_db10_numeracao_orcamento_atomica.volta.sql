@@ -61,7 +61,7 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.quote_number_counters) THEN
     RAISE EXCEPTION 'DB-10 desfazer: quote_number_counters tem linhas; numero ja emitido pelo contador atomico. Nao apagar.';
   END IF;
-  DROP TABLE public.quote_number_counters;
+  DROP TABLE IF EXISTS public.quote_number_counters;
 END $$;
 
 COMMIT;

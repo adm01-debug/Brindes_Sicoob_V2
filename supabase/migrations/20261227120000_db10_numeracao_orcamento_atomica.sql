@@ -21,6 +21,26 @@
 DROP TRIGGER IF EXISTS set_quote_number ON public.quotes;
 DROP TRIGGER IF EXISTS trigger_generate_quote_number ON public.quotes;
 
+-- 2. Tabela do contador. Precisa existir ANTES da funcao ser usada: sem ela
+-- o primeiro INSERT em quotes falha com "relation does not exist".
+CREATE TABLE IF NOT EXISTS public.quote_number_counters (
+  year        integer PRIMARY KEY,
+  last_number integer NOT NULL DEFAULT 10000,
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+
+COMMENT ON TABLE public.quote_number_counters IS
+'DB-10: contador anual de numero de orcamento. Uma linha por ano; o UPDATE ... RETURNING tranca a linha e serializa os INSERTs concorrentes.';
+
+-- Regra de linha e sem acesso de anon: e tabela de servico, so a funcao
+-- SECURITY DEFINER escreve nela. O dono da funcao (postgres) continua com acesso.
+ALTER TABLE public.quote_number_counters ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.quote_number_counters FROM PUBLIC;
+REVOKE ALL ON public.quote_number_counters FROM anon;
+REVOKE ALL ON public.quote_number_counters FROM authenticated;
+GRANT ALL ON public.quote_number_counters TO service_role;
+
 -- 2. Uma so funcao, com incremento atomico.
 CREATE OR REPLACE FUNCTION public.generate_quote_number()
 RETURNS trigger
