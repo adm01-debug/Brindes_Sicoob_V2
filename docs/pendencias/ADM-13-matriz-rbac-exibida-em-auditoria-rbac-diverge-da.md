@@ -6,17 +6,18 @@
 
 ## Estado real conferido
 
-RESOLVIDO: As 5 rotas admin sem entrada na matriz foram adicionadas (`src/lib/rbac/route-matrix.ts:91-95`) e `tests/sicoob/rbac-routes-integrity.test.ts` passou a reprovar qualquer rota sem linha correspondente. PR #504.
-
-NAO IMPLEMENTADO
+**RESOLVIDO.** As 5 rotas admin que existiam no roteador e ficavam fora da matriz foram adicionadas em
+`src/lib/rbac/route-matrix.ts:91-95`, cada uma com `guard`, `role` e `mfaAal2` explícitos. E
+`tests/sicoob/rbac-routes-integrity.test.ts` passou a reprovar **qualquer** rota sem linha correspondente — a
+divergência não pode voltar sem deixar a CI vermelha. Entrega original na PR #504.
 
 ## O que falta (auditoria)
 
-gerar a matriz a partir de `routes/config`.
+Nada. Nada pendente. A divergência entre o que a tela de auditoria mostra e o roteador real está fechada por teste.
 
 ## Camadas afetadas
 
-- 
+- src/lib/rbac/route-matrix.ts:91-95, tests/sicoob/rbac-routes-integrity.test.ts
 
 ## Regras de negocio
 
@@ -36,4 +37,4 @@ gerar a matriz a partir de `routes/config`.
 
 ## Estado final
 
-- NAO INICIADO
+- RESOLVIDO
