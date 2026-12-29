@@ -8,6 +8,9 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { deliverStepUpOtp } from "../_shared/step-up-otp-delivery.ts";
+import { contractResponseHeaders, parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
+import { z } from "../_shared/zod-validate.ts";
 
 
 type RpcEnvelope<T> = { data: T | null; error: { message: string } | null };
@@ -31,9 +34,9 @@ type Action =
 interface RequestBody {
   step: "request" | "verify_password" | "verify_otp" | "cancel";
   action?: Action;
-  action_label?: string;
+  action_label?: string | null;
   target_ref?: string | null;
-  challenge_id?: string;
+  challenge_id?: string | null;
   password?: string;
   otp?: string;
   /** Para step="cancel": motivo opcional (ex.: "user_closed_dialog", "client_error"). */
@@ -139,7 +142,23 @@ Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
       return json({ error: "unauthorized" }, 401);
     }
 
-    const body = (await req.json()) as RequestBody;
+    // O corpo entra onde ja entrava: depois da checagem de `Authorization` e do
+    // `getUser`, e antes da re-checagem de role dev — que audita `step` e
+    // `action` lidos daqui (abaixo, evento "unauthorized").
+    const contrato = await parseContractBody<RequestBody>(
+      req,
+      z,
+      EDGE_CONTRACTS["step-up-verify"],
+      { corsHeaders },
+    );
+    if (!contrato.ok) return contrato.response;
+    const body = contrato.data;
+    /** Sucesso ecoa a versao negociada; os erros seguem no formato de sempre. */
+    const jsonDoContrato = (data: unknown) =>
+      new Response(JSON.stringify(data), {
+        status: 200,
+        headers: contractResponseHeaders(contrato.version, corsHeaders),
+      });
     const action = body.action ?? null;
     const targetRef = body.target_ref ?? null;
     const actionLabel = safeLabel(body.action_label);
@@ -247,7 +266,7 @@ Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
         metadata: { email_dispatched: true, provider_id: delivery.providerId },
       });
 
-      return json({ challenge_id: row.challenge_id, expires_at: row.expires_at, delivery_status: "accepted" });
+      return jsonDoContrato({ challenge_id: row.challenge_id, expires_at: row.expires_at, delivery_status: "accepted" });
     }
 
     // ---------- STEP 2: verifica senha ----------
@@ -311,7 +330,7 @@ Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
         challenge_id: body.challenge_id,
       });
 
-      return json({ password_verified: true });
+      return jsonDoContrato({ password_verified: true });
     }
 
     // ---------- STEP 3: verifica OTP -> emite token ----------
@@ -367,7 +386,7 @@ Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
         metadata: { token_expires_at: row.expires_at ?? null },
       });
 
-      return json({ token: row.token, expires_at: row.expires_at });
+      return jsonDoContrato({ token: row.token, expires_at: row.expires_at });
     }
 
     // ---------- STEP 4: cancelamento explícito do cliente ----------
@@ -383,7 +402,7 @@ Deno.serve(withStructuredLogging("step-up-verify", async (req) => {
           reason: body.cancel_reason ?? "user_dismissed",
         },
       });
-      return json({ ok: true });
+      return jsonDoContrato({ ok: true });
     }
 
     return json({ error: "invalid_step" }, 400);
