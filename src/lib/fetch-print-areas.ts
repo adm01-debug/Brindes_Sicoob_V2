@@ -41,6 +41,7 @@ export interface PrintAreaFromProduct {
   technique_code?: string | null;
   technique_group?: string | null;
   setup_cost?: number | null;
+  production_days?: number | null;
   charges_per_color?: boolean;
 }
 
@@ -131,6 +132,7 @@ function mapPrintArea(
   const maxWidth = definedOr(area.max_width, definedOr(area.largura_max, 0));
   const maxHeight = definedOr(area.max_height, definedOr(area.altura_max, 0));
   const setupCost = definedOr(technique.custo_setup, definedOr(technique.setup_price, null));
+  const productionDays = definedOr(technique.production_days, definedOr(technique.prazo_dias, null));
   return {
     id: area.id || `${productId}-area-${index}`,
     product_id: productId,
@@ -161,6 +163,7 @@ function mapPrintArea(
       definedOr(technique.nome_grupo, definedOr(technique.group, definedOr(technique.grupo_tecnica, null))),
     ),
     setup_cost: typeof setupCost === 'number' ? setupCost : null,
+    production_days: typeof productionDays === 'number' ? productionDays : null,
     charges_per_color: Boolean(definedOr(technique.charges_per_color, technique.cobra_por_cor)),
   };
 }

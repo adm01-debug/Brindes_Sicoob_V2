@@ -132,6 +132,19 @@ function dropRepeatedSkus(valid: ValidRow[], errors: RowErrors): ValidRow[] {
   });
 }
 
+/** Quantas linhas gravadas eram SKU que ja existia: o upsert atualizou em vez de criar. */
+function countUpdated(
+  valid: ValidRow[],
+  saved: number,
+  existingSkus: ReadonlySet<string>,
+): number {
+  if (saved === 0 || existingSkus.size === 0) return 0;
+  const skus = new Set(valid.map(({ data }) => data.sku.trim()));
+  let count = 0;
+  for (const sku of skus) if (existingSkus.has(sku)) count++;
+  return Math.min(count, saved);
+}
+
 /**
  * Destino da planilha: base local do banco oficial (decisão do dono, 24/12/2026). O catálogo
  * mestre externo segue somente leitura; createProduct continua barrado para ele.
@@ -216,7 +229,9 @@ export function useProductImport(
 
   const importProducts = useCallback(async (
     rows: BulkImportRow[],
-    onProgress?: (progress: typeof importProgress) => void
+    onProgress?: (progress: typeof importProgress) => void,
+    /** SKUs da planilha que ja existiam na base local: foram atualizados, nao criados. */
+    existingSkus: ReadonlySet<string> = new Set<string>(),
   ) => {
     const { suppliers, categories } = referenceData;
     const progress = { total: rows.length, processed: 0, succeeded: 0, failed: 0 };
@@ -235,17 +250,23 @@ export function useProductImport(
       onProgress?.(update);
     };
     const saved = await saveToLocalBase(valid, errors, namesOf, reportChunk);
+    const updatedCount = countUpdated(valid, saved, existingSkus);
     progress.succeeded = saved;
     progress.failed += valid.length - saved;
     progress.processed = rows.length;
     setImportProgress({ ...progress });
     onProgress?.({ ...progress });
 
-    if (progress.succeeded > 0) toast.success(`${progress.succeeded} produto(s) gravado(s) na base local`);
+    if (progress.succeeded > 0) {
+      const resumo = updatedCount > 0
+        ? `${updatedCount} atualizado(s) e ${progress.succeeded - updatedCount} criado(s) na base local`
+        : `${progress.succeeded} produto(s) gravado(s) na base local`;
+      toast.success(resumo);
+    }
     if (progress.failed > 0) toast.error(`${progress.failed} produto(s) falharam na importação`);
     setImportProgress(null);
     errors.sort((a, b) => a.row - b.row);
-    return { succeeded: progress.succeeded, failed: progress.failed, errors };
+    return { succeeded: progress.succeeded, failed: progress.failed, updated: updatedCount, errors };
   }, [referenceData, validateImportRow]);
 
   const generateTemplate = useCallback(() => {
