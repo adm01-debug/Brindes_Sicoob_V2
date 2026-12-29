@@ -12,6 +12,9 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+import { parseContractBody } from "../_shared/contract-envelope.ts";
+import { EDGE_CONTRACT_LEGACY_MESSAGES, EDGE_CONTRACTS } from "../_shared/edge-contracts.ts";
 import {
   classificarExcecao,
   classificarResposta,
@@ -34,9 +37,10 @@ function json(body: unknown, status: number, headers: Record<string, string>): R
 
 Deno.serve(async (req) => {
   const headers = getCorsHeaders(req);
+  const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({
     fn: "outbound-event-worker",
-    requestId: getOrCreateRequestId(req),
+    requestId,
     req,
   });
 
@@ -47,11 +51,18 @@ Deno.serve(async (req) => {
   const segredo = Deno.env.get("INTERNAL_FUNCTION_SECRET")!;
   const supabase = createClient(urlBase, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-  const body = await req.json().catch(() => ({}));
-  const lote = Math.min(
-    LOTE_MAXIMO,
-    Number.isInteger(body?.limit) ? Number(body.limit) : LOTE_PADRAO,
+  const contrato = await parseContractBody<{ limit?: number }>(
+    req,
+    z,
+    EDGE_CONTRACTS["outbound-event-worker"],
+    {
+      corsHeaders: headers,
+      requestId,
+      legacyMessages: EDGE_CONTRACT_LEGACY_MESSAGES["outbound-event-worker"],
+    },
   );
+  if (!contrato.ok) return contrato.response;
+  const lote = Math.min(LOTE_MAXIMO, contrato.data.limit ?? LOTE_PADRAO);
 
   const { data: reivindicados, error: claimError } = await supabase.rpc("claim_outbound_events", {
     p_limit: lote,
