@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, type MouseEvent, type ReactNode } from "react";
+import { useState, useMemo, useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { askConfirm } from "@/stores/useConfirmDialogStore";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
@@ -33,6 +33,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import * as XLSX from "@e965/xlsx";
 import { Input } from "@/components/ui/input";
+import { SavedFilters, useSavedFilters } from "@/components/filters/SavedFilters";
 import {
   Card,
   CardContent,
@@ -94,6 +95,37 @@ function initialRange(searchParams: URLSearchParams): DateRange | undefined {
   return { from: new Date(from), to: to ? new Date(to) : undefined };
 }
 
+type OrderSavedFilters = {
+  searchTerm: string;
+  statusFilter: string;
+  paFilter: string;
+  singularFilter: string;
+  slaFilter: string;
+  from?: string;
+  to?: string;
+};
+
+const ORDERS_FILTERS_KEY = "sicoob_orders";
+
+function currentOrderFilters(f: {
+  searchTerm: string;
+  statusFilter: string;
+  paFilter: string;
+  singularFilter: string;
+  slaFilter: string;
+  dateRange?: DateRange;
+}): OrderSavedFilters {
+  return {
+    searchTerm: f.searchTerm,
+    statusFilter: f.statusFilter,
+    paFilter: f.paFilter,
+    singularFilter: f.singularFilter,
+    slaFilter: f.slaFilter,
+    from: f.dateRange?.from?.toISOString(),
+    to: f.dateRange?.to?.toISOString(),
+  };
+}
+
 function useOrderFilters(searchParams: URLSearchParams, setSearchParams: ReturnType<typeof useSearchParams>[1]) {
   const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
   const [statusFilter, setStatusFilter] = useState(searchParams.get("status") || ALL_FILTER);
@@ -116,7 +148,34 @@ function useOrderFilters(searchParams: URLSearchParams, setSearchParams: ReturnT
   }, [searchTerm, statusFilter, paFilter, singularFilter, slaFilter, dateRange, setSearchParams]);
   const clear = () => { setStatusFilter(ALL_FILTER); setPaFilter(ALL_FILTER); setSingularFilter(ALL_FILTER); setSlaFilter(ALL_FILTER); setDateRange(undefined); };
   const activeCount = Number(statusFilter !== ALL_FILTER) + Number(paFilter !== ALL_FILTER) + Number(singularFilter !== ALL_FILTER) + Number(slaFilter !== ALL_FILTER) + Number(Boolean(dateRange?.from));
-  return { searchTerm, setSearchTerm, statusFilter, setStatusFilter, paFilter, setPaFilter, singularFilter, setSingularFilter, slaFilter, setSlaFilter, dateRange, setDateRange, page, setPage, clear, activeCount };
+  const { savedFilters } = useSavedFilters<OrderSavedFilters>(ORDERS_FILTERS_KEY);
+  const defaultApplied = useRef(false);
+
+  /** Filtro salvo como padrão volta sozinho ao abrir a tela, sem atropelar link com filtro explícito. */
+  useEffect(() => {
+    if (defaultApplied.current || savedFilters.length === 0) return;
+    defaultApplied.current = true;
+    const saved = savedFilters.find((f) => f.isDefault);
+    if (saved && [...searchParams.keys()].length === 0) applySaved(saved.filters);
+    // applySaved é recriada a cada render; o guarda acima já limita a uma aplicação
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [savedFilters, searchParams]);
+
+  const applySaved = (f: OrderSavedFilters) => {
+    setSearchTerm(f.searchTerm || "");
+    setStatusFilter(f.statusFilter || ALL_FILTER);
+    setPaFilter(f.paFilter || ALL_FILTER);
+    setSingularFilter(f.singularFilter || ALL_FILTER);
+    setSlaFilter(f.slaFilter || ALL_FILTER);
+    setDateRange(f.from ? { from: new Date(f.from), to: f.to ? new Date(f.to) : undefined } : undefined);
+  };
+
+  const clearSaved = () => {
+    setSearchTerm("");
+    clear();
+  };
+
+  return { searchTerm, setSearchTerm, statusFilter, setStatusFilter, paFilter, setPaFilter, singularFilter, setSingularFilter, slaFilter, setSlaFilter, dateRange, setDateRange, page, setPage, clear, activeCount, applySaved, clearSaved, currentSaved: currentOrderFilters({ searchTerm, statusFilter, paFilter, singularFilter, slaFilter, dateRange }) };
 }
 
 type FilterController = ReturnType<typeof useOrderFilters>;
@@ -303,7 +362,7 @@ function ActiveFilters({ filters }: { filters: FilterController }) {
 }
 
 function FiltersBar({ filters, data }: { filters: FilterController; data: OrdersData }) {
-  return <><div className="flex flex-col sm:flex-row gap-2"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" /><Input placeholder="Buscar por PA, Singular ou ID do pedido..." className="pl-10" value={filters.searchTerm} onChange={event => filters.setSearchTerm(event.target.value)} /></div><FilterPopover filters={filters} data={data} /></div><ActiveFilters filters={filters} /><div className="text-sm text-muted-foreground">{data.total} {data.total === 1 ? "pedido encontrado" : "pedidos encontrados"}</div></>;
+  return <><div className="flex flex-col sm:flex-row gap-2"><div className="relative flex-1"><Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" /><Input placeholder="Buscar por PA, Singular ou ID do pedido..." className="pl-10" value={filters.searchTerm} onChange={event => filters.setSearchTerm(event.target.value)} /></div><FilterPopover filters={filters} data={data} /><SavedFilters<OrderSavedFilters> storageKey={ORDERS_FILTERS_KEY} currentFilters={filters.currentSaved} onApplyFilter={filters.applySaved} onClearFilters={filters.clearSaved} hasActiveFilters={filters.activeCount > 0 || Boolean(filters.searchTerm)} /></div><ActiveFilters filters={filters} /><div className="text-sm text-muted-foreground">{data.total} {data.total === 1 ? "pedido encontrado" : "pedidos encontrados"}</div></>;
 }
 
 const SLA_STYLES = { critical: { label: "CRÍTICO", className: "bg-destructive/10 text-destructive border-destructive/20" }, warning: { label: "ATENÇÃO", className: "bg-warning/10 text-warning-foreground dark:text-warning border-warning/20" }, normal: { label: "NORMAL", className: "bg-success/10 text-success border-success/20" } } as const;
