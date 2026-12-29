@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
+  "commit": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
   "branch": "main",
-  "data_commit": "2026-12-29T18:43:40Z",
+  "data_commit": "2026-12-29T18:58:21Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "eca8d02",
+    "data": "2026-12-29",
+    "assunto": "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)"
+   },
    {
     "sha": "9c16dee",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "244a09c",
     "data": "2026-12-26",
     "assunto": "feat: mostra ao gestor o que está esperando a ação dele (#1255)"
-   },
-   {
-    "sha": "d0376a3",
-    "data": "2026-12-26",
-    "assunto": "chore: libera a migration da recompra com arte na allowlist (#1257)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 445,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/components/mockup",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package.json",

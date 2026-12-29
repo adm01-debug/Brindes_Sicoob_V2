@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
+  "sha": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 18:48 UTC",
+  "generated_at": "2026-12-29 19:29 UTC",
   "files_total": 6334,
   "code_files": 4762,
   "code_lines": 694637
@@ -317787,10 +317787,27 @@
   }
  },
  "git": {
-  "sha": "9c16deee41f94151b5e52baa6bf2e6849d1e36ff",
+  "sha": "eca8d02c02b0504480fca59f1b19ad9ff584feac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "eca8d02",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)",
+    "files": [
+     "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
+     "docs/pendencias/ADM-09-views-sicoob-budget-audit-e-v-full-scope-grants-.md",
+     "docs/pendencias/ADM-13-matriz-rbac-exibida-em-auditoria-rbac-diverge-da.md",
+     "docs/pendencias/ADM-17-p-gina-de-exemplos-de-desafio-mfa-dev-sem-rota.md",
+     "docs/pendencias/ADM-21-central-de-seguran-a-da-pr-pria-conta-inacess-ve.md",
+     "docs/pendencias/ADM-39-recomenda-es-por-ramo-de-atividade-curadoria-fix.md",
+     "docs/pendencias/ADM-46-exporta-o-de-relat-rios-da-intelig-ncia-comercia.md",
+     "docs/pendencias/ADM-51-erros-de-cr-dito-limite-de-ia-n-o-traduzidos-moc.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "9c16dee",
     "date": "2026-12-29",
@@ -318335,16 +318352,6 @@
      "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "399ea0a",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(sic072): arte ja passa pela edge secure-upload com scanner e quarentena (#1228)",
-    "files": [
-     "docs/pendencias/SIC-072-upload-de-arte-sem-quarentena-nem-scanner.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -318401,31 +318408,31 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
     1
    ],
    [
-    "docs/pendencias/ADM-53-colabora-o-no-magic-up-coment-rios-link-p-blico-.md",
+    "docs/pendencias/ADM-09-views-sicoob-budget-audit-e-v-full-scope-grants-.md",
     1
    ],
    [
-    ".github/actions/setup-node-deps/action.yml",
+    "docs/pendencias/ADM-13-matriz-rbac-exibida-em-auditoria-rbac-diverge-da.md",
     1
    ],
    [
-    ".github/workflows/alerta-falha-main.yml",
+    "docs/pendencias/ADM-17-p-gina-de-exemplos-de-desafio-mfa-dev-sem-rota.md",
     1
    ],
    [
-    "src/components/product-registration/BulkImportPanel.tsx",
+    "docs/pendencias/ADM-21-central-de-seguran-a-da-pr-pria-conta-inacess-ve.md",
     1
    ],
    [
-    "src/lib/local-products.ts",
+    "docs/pendencias/ADM-39-recomenda-es-por-ramo-de-atividade-curadoria-fix.md",
     1
    ],
    [
-    "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "docs/pendencias/ADM-46-exporta-o-de-relat-rios-da-intelig-ncia-comercia.md",
     1
    ]
   ]

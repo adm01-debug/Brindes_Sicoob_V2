@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)",
    "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)",
    "chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)",
    "docs(pendencias): fecha ADM-53 provando contra a main (#1231)",
-   "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)",
-   "feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)"
+   "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
