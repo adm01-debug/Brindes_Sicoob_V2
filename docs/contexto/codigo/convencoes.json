@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)",
    "feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)",
    "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)",
    "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)",
-   "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)",
-   "chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)"
+   "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

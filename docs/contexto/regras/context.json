@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
+  "sha": "c037ba592fa245d69263d8783033eb44545d8c9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-29 20:15 UTC",
-  "files_total": 6335,
+  "generated_at": "2026-12-29 21:18 UTC",
+  "files_total": 6337,
   "code_files": 4763,
   "code_lines": 694815
  },
@@ -317856,10 +317856,20 @@
   }
  },
  "git": {
-  "sha": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
+  "sha": "c037ba592fa245d69263d8783033eb44545d8c9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c037ba5",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)",
+    "files": [
+     "docs/auditoria/migrations-fora-do-banco-2026-12-29.md",
+     "docs/auditoria/objetos-faltantes-cruzamento-codigo-2026-12-29.md"
+    ]
+   },
    {
     "sha": "3867b55",
     "date": "2026-12-29",
@@ -318406,22 +318416,6 @@
      "src/hooks/useFavoriteReactions.ts",
      "tests/scenarios/csp-providers.mjs"
     ]
-   },
-   {
-    "sha": "735059c",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(banco): uma regra por coluna de verba e coletor que faz o cron de monitor falhar de verdade (#1241)",
-    "files": [
-     "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
-     "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
-     "docs/db/reversoes/README.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/cart/CartPaBudgetBalance.tsx",
-     "src/pages/admin/AdminVerbasPage.tsx",
-     "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
-     "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -318478,8 +318472,12 @@
     2
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    2
+    "docs/auditoria/migrations-fora-do-banco-2026-12-29.md",
+    1
+   ],
+   [
+    "docs/auditoria/objetos-faltantes-cruzamento-codigo-2026-12-29.md",
+    1
    ],
    [
     "scripts/qa/simular-helper-vinculo-ativo.py",
@@ -318499,10 +318497,6 @@
    ],
    [
     "src/lib/fetch-print-areas.ts",
-    1
-   ],
-   [
-    "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx",
     1
    ]
   ]

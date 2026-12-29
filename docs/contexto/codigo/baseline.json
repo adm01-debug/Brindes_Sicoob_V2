@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3867b55f30e33d90bb82b8aedce3d26f9c5183ed",
+  "commit": "c037ba592fa245d69263d8783033eb44545d8c9a",
   "branch": "main",
-  "data_commit": "2026-12-29T20:03:58Z",
+  "data_commit": "2026-12-29T17:51:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c037ba5",
+    "data": "2026-12-29",
+    "assunto": "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)"
+   },
    {
     "sha": "3867b55",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "6c4130b",
     "data": "2026-12-26",
     "assunto": "ci: verificações de tela só quando a PR muda a interface (#1268)"
-   },
-   {
-    "sha": "690e3b3",
-    "data": "2026-12-26",
-    "assunto": "fix(orcamentos): atestado aceita item sem custo informado sem exigir os 70% (#1265)"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6331,
+  "arquivos_total": 6333,
   "arquivos_codigo": 3939,
   "linhas_codigo": 609514,
   "rotas": 171,
@@ -331,7 +331,7 @@
   "testes": 1385,
   "workflows": 24,
   "scripts": 136,
-  "docs_md": 1043
+  "docs_md": 1045
  },
  "por_pasta": {
   "docs/execucao": {

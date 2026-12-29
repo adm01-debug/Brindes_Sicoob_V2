@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3867b55f30e33d90bb82b8aedce3d26f9c5183ed` (2026-12-29T20:03:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c037ba592fa245d69263d8783033eb44545d8c9a` (2026-12-29T17:51:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3648), Markdown (1043), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (33), CSS (7)
+- linguagens: TypeScript (3648), Markdown (1045), SQL (876), JSON (301), JavaScript (206), Python (88), YAML (33), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6331 |
+| arquivos_total | 6333 |
 | arquivos_codigo | 3939 |
 | linhas_codigo | 609514 |
 | rotas | 171 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1385 |
 | workflows | 24 |
 | scripts | 136 |
-| docs_md | 1043 |
+| docs_md | 1045 |
 
 ## Onde ficam as coisas
 - telas: src/pages (148)
@@ -542,13 +542,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45804 nós · 78262 arestas · 3090 comunidades · grafo do commit `3867b55f`
-- comunidades maiores: ref_integrations (659), ref_components (649), ref_lib (604), schema-baseline.sql (496), ref_hooks (426), lucide-react (393), react (329), ref_node_fs (308), structured-logger.ts (306), ref_pages (236), date-fns (221), react-router-dom (210)
+- 45819 nós · 78275 arestas · 3090 comunidades · grafo do commit `c037ba59`
+- comunidades maiores: ref_components (555), ref_lib (526), schema-baseline.sql (496), react (376), ref_hooks (343), lucide-react (342), structured-logger.ts (307), ref_node_fs (294), ref_integrations (261), react-router-dom (261), ref_pages (253), ref_npm_supabase (242)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (42)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (41)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - scripts/automation.config.json (24)
 - docs/pendencias/_ordem.md (21)
@@ -792,10 +792,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (109 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (77 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (164 linhas)
-- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/audits (16), docs/adr (11), docs/pesquisa (11), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/security (2), docs/testing (2), docs/db (1), docs/externo (1), docs/garimpo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (697), docs/execucao (117), docs/RECUPERACAO (28), docs/plano-implementacao (24), docs/audits (16), docs/adr (11), docs/pesquisa (11), docs/agentes (7), docs/RUNBOOKS (6), docs/qa (6), docs/auditoria-design (4), docs/architecture (2), docs/auditoria (2), docs/security (2), docs/testing (2), docs/db (1), docs/externo (1), docs/garimpo (1), docs/historico (1), docs/recuperacao (1), docs/resgate-bd-docker (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `c037ba5` docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)
 - 2026-12-29 `3867b55` feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)
 - 2026-12-29 `63e5678` feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)
 - 2026-12-29 `eca8d02` docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)
@@ -810,7 +811,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `a40c751` fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)
 - 2026-12-29 `412c4ab` feat: resgata 55 módulos órfãos de branches sem PR (#1296)
 - 2026-12-29 `0e6d737` feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)
-- 2026-12-29 `b8d9b83` feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
