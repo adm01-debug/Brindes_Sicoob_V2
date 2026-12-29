@@ -62,6 +62,21 @@ Deno.serve(async (req: Request) => {
     zappUrl: Deno.env.get("ZAPP_MENSAGENS_URL"),
     zappSecret: Deno.env.get("ZAPP_MENSAGENS_SECRET"),
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
+    // EDG-23: credencial da Twilio so no segredo da edge, nunca no banco.
+    twilio: {
+      accountSid: Deno.env.get("TWILIO_ACCOUNT_SID"),
+      authToken: Deno.env.get("TWILIO_AUTH_TOKEN"),
+      from: Deno.env.get("TWILIO_SMS_FROM"),
+    },
+    buscarTelefoneSms: async (userId) => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("phone")
+        .eq("user_id", userId)
+        .maybeSingle();
+      const telefone = (data as { phone?: string | null } | null)?.phone ?? undefined;
+      return telefone?.trim() || undefined;
+    },
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
         .from("scheduled_notifications")

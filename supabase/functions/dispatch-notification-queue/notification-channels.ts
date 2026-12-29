@@ -3,12 +3,13 @@
  * gravadas na UI e nunca aplicadas — nada lia `notification_preferences`.
  * Este módulo concentra a decisão de canal usada pelo despachante.
  */
-export type NotificationChannel = "app" | "email" | "whatsapp";
+export type NotificationChannel = "app" | "email" | "whatsapp" | "sms";
 
 export interface NotificationPreferences {
   email_enabled?: boolean | null;
   push_enabled?: boolean | null;
   whatsapp_enabled?: boolean | null;
+  sms_enabled?: boolean | null;
   dnd_enabled?: boolean | null;
   dnd_start?: string | null;
   dnd_end?: string | null;
@@ -24,6 +25,7 @@ export function canaisHabilitados(prefs: NotificationPreferences | null): Notifi
   const canais: NotificationChannel[] = ["app"];
   if (prefs.email_enabled) canais.push("email");
   if (prefs.whatsapp_enabled) canais.push("whatsapp");
+  if (prefs.sms_enabled) canais.push("sms");
   return canais;
 }
 
