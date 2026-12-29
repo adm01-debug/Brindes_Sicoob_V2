@@ -32,6 +32,25 @@ function imagesOf(data: ProductFormData): { images: string[]; primary: string | 
   return { images, primary: orNull(primary) };
 }
 
+/** Tamanho do lote ao consultar quais SKUs ja existem na base local. */
+export const LOCAL_PRODUCTS_LOOKUP_CHUNK = 200;
+
+/**
+ * Quais dos SKUs da planilha ja estao na base local. O upsert grava por cima do registro
+ * existente, entao a tela avisa antes: "SKU ja existe, sera atualizado".
+ */
+export async function listExistingLocalSkus(skus: string[]): Promise<Set<string>> {
+  const unique = [...new Set(skus.map((sku) => sku.trim()).filter(Boolean))];
+  const found = new Set<string>();
+  for (let start = 0; start < unique.length; start += LOCAL_PRODUCTS_LOOKUP_CHUNK) {
+    const chunk = unique.slice(start, start + LOCAL_PRODUCTS_LOOKUP_CHUNK);
+    const { data, error } = await supabase.from('local_products').select('sku').in('sku', chunk);
+    if (error) throw new Error(traduzirErroLocal(error.message));
+    for (const item of data ?? []) found.add(item.sku);
+  }
+  return found;
+}
+
 export interface LocalProductNames {
   supplier_name?: string;
   category_name?: string;
