@@ -19,7 +19,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { QUOTE_STATUS_CONFIG } from "@/lib/quote-status-config";
-import { formatCurrency } from "@/utils/quote-calculations";
+import { formatCurrency, savedQuoteCost } from "@/utils/quote-calculations";
 import { 
   Clock, 
   ArrowRight, 
@@ -106,7 +106,7 @@ function getMarginColor(margin: number): string {
 }
 
 function quoteCardMetrics(quote: Quote) {
-  const totalCost = quote.total_cost || 0;
+  const totalCost = savedQuoteCost(quote);
   const totalValue = quote.total || 0;
   const isStale = quote.updated_at ? Date.now() - new Date(quote.updated_at).getTime() > 7 * 24 * 60 * 60 * 1000 : false;
   return {
@@ -114,7 +114,7 @@ function quoteCardMetrics(quote: Quote) {
     totalValue,
     isHighValue: totalValue > 5000,
     isPendingResponse: quote.status === "sent" && isStale,
-    margin: totalValue > 0 ? ((totalValue - totalCost) / totalValue) * 100 : 0,
+    margin: totalValue > 0 ? ((totalValue - (totalCost ?? 0)) / totalValue) * 100 : 0,
   };
 }
 
@@ -400,7 +400,7 @@ function CardHeader({ props, metrics, supervisor }: {
       {metrics.isHighValue && <Badge variant="outline" className="h-4 px-1 text-[8px] bg-amber-500/10 text-amber-600 border-amber-500/20">Alta Alçada</Badge>}
       {metrics.isPendingResponse && <Badge variant="outline" className="h-4 px-1 text-[8px] bg-destructive/10 text-destructive border-destructive/20 animate-pulse">
         <Clock className="h-2 w-2 mr-1" />Follow-up Pendente</Badge>}
-      {supervisor && <TooltipProvider><Tooltip><TooltipTrigger asChild><Badge variant="outline" className={cn("h-4 px-1 text-[8px] border", getMarginColor(metrics.margin))}>
+      {supervisor && metrics.totalCost !== null && <TooltipProvider><Tooltip><TooltipTrigger asChild><Badge variant="outline" className={cn("h-4 px-1 text-[8px] border", getMarginColor(metrics.margin))}>
         {metrics.margin > 0 ? <TrendingUp className="h-2 w-2 mr-0.5" /> : <TrendingDown className="h-2 w-2 mr-0.5" />}{metrics.margin.toFixed(1)}%
       </Badge></TooltipTrigger><TooltipContent side="top" className="text-[10px] p-2"><p className="font-bold">Rentabilidade Estimada</p>
         <p>Valor: {formatCurrency(metrics.totalValue)}</p><p>Custo: {formatCurrency(metrics.totalCost)}</p>
