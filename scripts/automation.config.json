@@ -1957,7 +1957,8 @@
       "id": "qa-transacoes-var020-vinculo-ativo",
       "kind": "legacy",
       "files": [
-        "scripts/qa/simular-helper-vinculo-ativo.py"
+        "scripts/qa/simular-helper-vinculo-ativo.py",
+        "scripts/qa/var020_seed.sql"
       ],
       "manual": [
         "python3",
@@ -3300,6 +3301,397 @@
         "manual"
       ],
       "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "hook-original-d2bc4bbf14ea",
+      "kind": "legacy",
+      "files": [
+        ".husky/pre-commit"
+      ],
+      "manual": [
+        "sh",
+        ".husky/pre-commit"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Hook original preservado; acionado pelo Git conforme hooksPath local. Registro manual limita apenas o dispatcher novo, que encadeia o original pela ponte."
+    },
+    {
+      "id": "hook-original-43bbc75a027a",
+      "kind": "legacy",
+      "files": [
+        ".husky/pre-push"
+      ],
+      "manual": [
+        "sh",
+        ".husky/pre-push"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Hook original preservado; acionado pelo Git conforme hooksPath local. Registro manual limita apenas o dispatcher novo, que encadeia o original pela ponte."
+    },
+    {
+      "id": "legacy-57ff9b456d9f1284",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-benchmark.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-benchmark.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-d70498ea532e00fd",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-matriz.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-matriz.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-394ce2f38280b8ba",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-plano-150-20260927.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-plano-150-20260927.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-cdb03390b1818a24",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-664724ef4d6ce0f2",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-24.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-5258911293d826b6",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-f17c35faa1a38b01",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-d638e077100d84ed",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-4bf9cf3a74dae5a8",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-c9a935beaeb87bfc",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-e29fef671384cae6",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-699c30cc432734dd",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/simular-lacunas.mjs"
+      ],
+      "manual": [
+        "node",
+        "docs/historico/scripts-revisao/simular-lacunas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: docs/historico/scripts-revisao/gerar-matriz.py. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-43a8999adec0e669",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/simular-pendencias-2026-09-12.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-81e2cdaf0afbc485",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/simular-status-20260927.py"
+      ],
+      "manual": [
+        "python3",
+        "docs/historico/scripts-revisao/simular-status-20260927.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-5233bafbfcb001e8",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/vitest-lacunas-20260927.config.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-99404365c329c7d8",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/vitest-lacunas-20260928.config.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-7329eaa4ac10a8c4",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/vitest-pendencias-2026-09-12.config.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: docs/historico/scripts-revisao/gerar-revisao-2026-09-12.py. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-a0e6a606769362a1",
+      "kind": "legacy",
+      "files": [
+        "docs/historico/scripts-revisao/vitest-rascunhos-20260924.config.ts"
+      ],
+      "manual": [
+        "node",
+        "scripts/automation.mjs",
+        "doctor",
+        "--static"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
+    },
+    {
+      "id": "legacy-qa-catalogo-eventos-notificacao",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-numeracao-anual",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-rascunho-por-unidade",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-vendas-reais-sicoob",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-versionamento-kits",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
     }
   ],
   "ci": [
