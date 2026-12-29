@@ -329,9 +329,9 @@ function TypingSuggestions({ search }: { search: GlobalSearchState }) {
     <CommandGroup heading="Sugestões" className="duration-200 animate-in fade-in-0">
       {search.typingSuggestions.map((suggestion, index) => (
         <CommandItem
-          key={suggestion}
-          value={`suggestion-${suggestion}`}
-          onSelect={() => search.handleSuggestionClick(suggestion)}
+          key={suggestion.term}
+          value={`suggestion-${suggestion.term}`}
+          onSelect={() => search.handleSuggestionClick(suggestion.term)}
           className={cn(
             'mx-2 flex items-center gap-3.5 rounded-xl px-3 py-3 duration-200 animate-in fade-in-0 slide-in-from-bottom-1',
             paletteItemStateClass,
@@ -341,7 +341,12 @@ function TypingSuggestions({ search }: { search: GlobalSearchState }) {
           <div className="from-primary/12 to-primary/4 flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br">
             <Sparkles className="h-4 w-4 text-primary/70" />
           </div>
-          <span className="flex-1 text-[13px] font-medium">{suggestion}</span>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[13px] font-medium">{suggestion.label}</span>
+            {suggestion.hint ? (
+              <span className="block truncate text-[11px] [color:hsl(var(--command-text-muted))]">{suggestion.hint}</span>
+            ) : null}
+          </span>
           <ChevronRight className="h-3.5 w-3.5 [color:hsl(var(--command-text-subtle))]" />
         </CommandItem>
       ))}

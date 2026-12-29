@@ -186,7 +186,7 @@ function NavCard({
 /* ── Main Idle State Component ── */
 interface GlobalSearchIdleStateProps {
   history: string[];
-  popularProducts: Array<{ id: string; name: string; sku: string; view_count: number }>;
+  popularProducts: ReadonlyArray<{ id: string; name: string; sku: string; view_count: number }>;
   contextualSuggestions: Array<{ id: string; text: string; icon: string; type: string }>;
   quickSuggestions: Array<{ label: string; icon: string }>;
   routeContext: { section: string };
@@ -295,7 +295,7 @@ function PopularProductsSection({
   products,
   onSelect,
 }: {
-  products: PopularProduct[];
+  products: ReadonlyArray<PopularProduct>;
   onSelect: GlobalSearchIdleStateProps['onSelect'];
 }) {
   if (products.length === 0) return null;
