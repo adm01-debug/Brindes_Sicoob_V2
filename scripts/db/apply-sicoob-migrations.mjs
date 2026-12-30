@@ -1137,16 +1137,14 @@ const TARGETS = [
     sha256: "9a17ba3bb419bf2feefabfb9e5e73e424df22ae79e0b4febf8b712dc86f7318a",
   },
   {
-    file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
-    sha256: "5eeb5a4ff622c3e99eb23965461073ebb596acde118639c2a3bedc2cf5530566",
-  },
-  {
     file: "supabase/migrations/20261226132000_edg34_upload_direto_no_storage_so_imagem.sql",
     sha256: "e359d506461fd045ba1968b7d9070d9d56b0543bb5544295806a08c394dd3b4b",
   },
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "1994df6c890d25cef0583b4ae492a0dca1c28d93fe1551f6882052a12049782c",
+  },
+  {
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
