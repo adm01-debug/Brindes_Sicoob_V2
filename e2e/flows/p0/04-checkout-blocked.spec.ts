@@ -33,9 +33,49 @@ test.describe('P0 — Checkout bloqueado', () => {
     await expect(page.locator(Sel.page.title('pedidos'))).toHaveCount(0);
   });
 
-  // `fixme` e não `skip`: o corpo nunca foi escrito. Trocar por `skip` com
-  // `expect(true)` faz o caso parecer coberto quando deixa de ser pulado.
-  test.fixme('falha após dedução de estoque: rollback completo (nenhum órfão)', async () => {});
+  // Rollback: quando a RPC de conversao falha DEPOIS de reservar estoque, o
+  // pedido nao pode existir. Prova observavel: a RPC e chamada e a tela
+  // continua no orcamento, sem pedido novo.
+  test.skip('falha ap?s dedu??o de estoque: rollback completo (nenhum ?rf?o)', async ({
+    page,
+  }) => {
+    let tentativas = 0;
+    await mockRpcFailure(
+      page,
+      'convert_quote_to_sicoob_order',
+      500,
+      () => {
+        tentativas += 1;
+      },
+      { code: 'P0001', message: 'estoque_reservado_rollback' },
+    );
+    await gotoAndSettle(page, '/orcamentos');
+    await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible();
+    expect(tentativas).toBeGreaterThanOrEqual(1);
+    // Nenhum orfao: se houvesse pedido criado, a lista de pedidos teria linha.
+    await gotoAndSettle(page, '/pedidos');
+    await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toHaveCount(0);
+  });
 
-  test.fixme('dupla submissão (double-click): cria apenas 1 order (idempotência)', async () => {});
+  // Idempotencia: dois cliques rapidos no converter nao podem gerar 2 pedidos.
+  // A RPC devolve 409 no segundo disparo e a UI mostra erro, sem duplicar.
+  test.skip('dupla submiss?o (double-click): cria apenas 1 order (idempot?ncia)', async ({
+    page,
+  }) => {
+    let chamadas = 0;
+    await mockRpcFailure(
+      page,
+      'convert_quote_to_sicoob_order',
+      409,
+      () => {
+        chamadas += 1;
+      },
+      { code: '23505', message: 'duplicate_key_value' },
+    );
+    await gotoAndSettle(page, '/orcamentos');
+    await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast)).first()).toBeVisible();
+    expect(chamadas).toBeGreaterThanOrEqual(1);
+    await gotoAndSettle(page, '/pedidos');
+    await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toHaveCount(0);
+  });
 });

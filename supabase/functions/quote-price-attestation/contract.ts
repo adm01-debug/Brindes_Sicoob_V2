@@ -189,7 +189,7 @@ export function isQuoteCatalogSnapshotUnchanged(
     && previous.source_variant_id === (item.source_variant_id || null)
     && (previous.quantity === undefined || previous.quantity === item.quantity)
     && exactMoney(item.unit_price, previous.unit_price)
-    && exactMoney(item.unit_cost ?? 0, previous.unit_cost)
+    && sameSnapshotCost(item.unit_cost, previous)
     && (previous.product_name === undefined || item.product_name === previous.product_name)
     && (previous.product_sku === undefined || textOrNull(item.product_sku) === previous.product_sku)
     && (previous.product_image_url === undefined || textOrNull(item.product_image_url) === previous.product_image_url)
@@ -230,14 +230,21 @@ function catalogCost(value: unknown): number | null {
   return cost || null;
 }
 
+// O front publicado troca o custo 0 salvo pelos 70% do preço.
+function sameSnapshotCost(requested: unknown, previous: VerifiedSnapshot): boolean {
+  return exactMoney(requested ?? 0, previous.unit_cost)
+    || (previous.unit_cost === 0 && exactMoney(requested, legacyFrontCost(previous.unit_price)));
+}
+
 /**
  * Custo nulo ou 0 = não informado: o navegador não recebe `cost_price`
- * (`_shared/catalog-redaction.ts`) e a margem fica desconhecida. Informado, tem de
- * bater com o catálogo ou, sem custo lá, com os 70% do front antigo.
+ * (`_shared/catalog-redaction.ts`) e a margem fica desconhecida. O front publicado
+ * manda os 70% mesmo quando o catálogo tem custo. Fora isso, só o custo vigente.
  */
 function acceptsCost(requested: unknown, sourceCost: number | null, price: number): boolean {
   if (requested === null || requested === undefined || exactMoney(requested, 0)) return true;
-  return exactMoney(requested, sourceCost ?? legacyFrontCost(price));
+  return exactMoney(requested, legacyFrontCost(price))
+    || (sourceCost !== null && exactMoney(requested, sourceCost));
 }
 
 export function verifyQuoteCatalogItem(
@@ -274,9 +281,10 @@ export function verifyQuoteCatalogItem(
   if (textOrNull(item.product_sku) !== textOrNull(product.sku) && !persistedIdentity) {
     throw new Error('O SKU do produto diverge do catálogo vigente. Atualize o item antes de salvar.');
   }
+  // A ponte também remove `supplier_sku`: a tela envia o `sku` da variante.
+  const variantSkus = [variant?.supplier_sku ?? variant?.sku, variant?.sku].map(textOrNull);
   if (variantId && (
-    (textOrNull(item.source_variant_sku) !== textOrNull(variant?.supplier_sku ?? variant?.sku)
-      && !persistedIdentity)
+    (!variantSkus.includes(textOrNull(item.source_variant_sku)) && !persistedIdentity)
     || ((textOrNull(item.color_name) !== textOrNull(variant?.color_name)
       || textOrNull(item.color_hex) !== textOrNull(variant?.color_hex)
       || textOrNull(item.size_code) !== textOrNull(variant?.size_code)) && !persistedIdentity)
