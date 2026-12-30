@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "389d259e59dc38bf9068e010af2bd49c69da71c4",
+  "sha": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 02:31 UTC",
-  "files_total": 6342,
-  "code_files": 4767,
-  "code_lines": 695382
+  "generated_at": "2026-12-30 04:06 UTC",
+  "files_total": 6348,
+  "code_files": 4773,
+  "code_lines": 696138
  },
  "version": "1.3.2",
- "facts_hash": "3d584cfa6efdeb11",
+ "facts_hash": "c673eaa031bd8553",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -430,11 +430,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1908,
-   ".tsx": 1736,
-   ".sql": 878,
+   ".ts": 1909,
+   ".tsx": 1737,
+   ".sql": 881,
    ".mjs": 192,
-   ".py": 88,
+   ".py": 89,
    ".cjs": 10,
    ".js": 6
   },
@@ -18958,11 +18958,32 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql"
+     },
+     {
+      "name": "user_email",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+     },
+     {
+      "name": "user_agent",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+     },
+     {
+      "name": "purpose",
+      "type": "text NOT NULL DEFAULT 'operacao'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
      }
     ],
     "constraints": [],
     "src": "supabase/migrations/20260503210856_c31b8c3b-7810-4295-b4ec-89988b27b0b4.sql",
-    "comment": "",
+    "comment": "DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal.",
     "origin": "migration"
    },
    "sicoob_manager_audit": {
@@ -47334,6 +47355,28 @@
      "v_total",
      "v_uid"
     ]
+   },
+   "consultar_dado_pessoal": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "lgpd_resumo_acesso": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
    }
   },
   "enums": {
@@ -52839,6 +52882,30 @@
     "src": "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
    },
    {
+    "name": "idx_sensitive_access_logs_access_time",
+    "table": "sensitive_access_logs",
+    "columns": "access_time DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "name": "idx_sensitive_access_logs_table_time",
+    "table": "sensitive_access_logs",
+    "columns": "table_name, access_time DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "name": "idx_sensitive_access_logs_user_time",
+    "table": "sensitive_access_logs",
+    "columns": "user_id, access_time DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
     "name": "idx_profiles_central_id",
     "table": "profiles",
     "columns": "central_id",
@@ -53804,6 +53871,7 @@
    "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql",
    "supabase/migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",
    "supabase/migrations/20261222040000_rls_backup_bitrix_deny_all.sql",
+   "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
    "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "supabase/migrations/20261222210000_sic002_papel_central.sql",
    "supabase/migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql",
@@ -53817,6 +53885,7 @@
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
+   "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -63842,6 +63911,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "consultar_dado_pessoal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "consultar_dado_pessoal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lgpd_resumo_acesso",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_resumo_acesso",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "expirar_orcamentos_vencidos",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -64046,6 +64171,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "delete",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
    },
    {
     "kind": "grant",
@@ -64580,6 +64737,21 @@
     "function": "dispatch_internal_edge",
     "msg": "VAR-102: nome de funcao invalido: %",
     "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "function": "consultar_dado_pessoal",
+    "msg": "consulta exige usuario autenticado",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "function": "consultar_dado_pessoal",
+    "msg": "recurso obrigatorio",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "function": "lgpd_resumo_acesso",
+    "msg": "DB-26: resumo de acesso a dado pessoal e restrito a admin e dev",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
    },
    {
     "function": "vincular_usuario_central",
@@ -65330,6 +65502,8 @@
    "column:seller_crm_map.user_id": "Usuario de auth.users resolvido pelo e-mail do vendedor (trigger seller_crm_map_fill_user_id).",
    "table:seller_crm_map": "CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes.",
    "table:crm_deals": "CRM nativo (substitui os negocios do Bitrix24): um negocio por orcamento (quote_id unico), criado/atualizado por sync_quote_to_crm ou pelo painel /admin/conexoes (aba CRM).",
+   "table:sensitive_access_logs": "DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal.",
+   "column:sensitive_access_logs.purpose": "DB-26: finalidade declarada do acesso (LGPD art. 37, principio da finalidade).",
    "column:pa_budgets.verba_total": "Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.",
    "column:cooperativa_budgets.verba_total": "Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.",
    "table:cron_dispatch_runs": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
@@ -68608,6 +68782,7 @@
      "bulk_update_quote_status_atomic",
      "confirm_sicoob_order",
      "consolidate_sicoob_quotes",
+     "consultar_dado_pessoal",
      "convert_quote_to_sicoob_order",
      "create_organization_with_owner",
      "duplicate_order_atomic",
@@ -68628,7 +68803,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 193
+    "deps_count": 194
    },
    {
     "path": "/orcamentos/:id/editar",
@@ -72012,6 +72187,13 @@
     "guard": "",
     "roles": [],
     "file": "src/routes/config/admin.ts"
+   },
+   {
+    "path": "/admin/lgpd-acesso",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/dev.ts"
    },
    {
     "path": "/admin/limites-desconto",
@@ -76580,8 +76762,8 @@
   },
   {
    "module": "scripts",
-   "files": 208,
-   "lines": 48511,
+   "files": 209,
+   "lines": 48609,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76817,7 +76999,7 @@
   {
    "module": "src/components",
    "files": 1215,
-   "lines": 185476,
+   "lines": 185478,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77452,7 +77634,7 @@
   {
    "module": "src/integrations",
    "files": 2,
-   "lines": 14433,
+   "lines": 14455,
    "tables": [],
    "exports": [
     "client.ts: supabaseUrl, supabasePublishableKey, getSupabaseFunctionUrl, supabase",
@@ -77473,7 +77655,7 @@
   {
    "module": "src/lib",
    "files": 212,
-   "lines": 27702,
+   "lines": 27703,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -77648,8 +77830,8 @@
   },
   {
    "module": "src/pages",
-   "files": 222,
-   "lines": 60209,
+   "files": 223,
+   "lines": 60532,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -77700,6 +77882,7 @@
     "role_permissions",
     "search_analytics",
     "seller_discount_limits",
+    "sensitive_access_logs",
     "sicoob_centrais",
     "sicoob_manager_audit",
     "sicoob_order_history",
@@ -77885,7 +78068,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 625,
+   "lines": 629,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -77919,8 +78102,8 @@
   },
   {
    "module": "src/services",
-   "files": 43,
-   "lines": 6784,
+   "files": 44,
+   "lines": 6849,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -77978,6 +78161,7 @@
     "authIntegrityService.ts: AUTH_INTEGRITY_MAX_EMAILS, AUTH_INTEGRITY_MAX_EMAIL_LENGTH, AuthIntegrityVerdict, AuthIntegrityResult, AuthIntegrityInputError, normalizeEmails",
     "authService.ts: authService",
     "crmDealsService.ts: CRM_DEALS_QUERY_KEY, CRM_DEAL_STAGES, CrmDealStage, crmDealStageLabel, CrmDeal, CrmDealUpsert",
+    "lgpdAuditoriaService.ts: FinalidadeAcesso, RegistroAcessoParams, CAMPOS_PESSOAIS, registrarAcessoDadoPessoal",
     "materialService.ts: MaterialGroup, MaterialType, MaterialComplete, materialService",
     "quoteConsolidationService.ts: ConsolidatedOrder, ConsolidationFailure, DispatchResult, dispatchQuoteConsolidation, CONSOLIDATION_CONVERTED_EVENT",
     "quoteCrmSync.ts: isQuoteEligibleForCrmSync, QuoteCrmSyncError, QuoteCrmSyncResult, syncQuoteToCrm",
@@ -78010,16 +78194,15 @@
     "orderService.ts: sicoobOrderService",
     "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers",
     "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias",
-    "reorderIdempotency.ts: beginReorderIntent, completeReorderIntent",
-    "salesGoalService.ts: SalesGoal, GoalProgress, computeGoalProgress, fetchCurrentMonthlyGoal, UpsertGoalInput, upsertMonthlyGoal"
+    "reorderIdempotency.ts: beginReorderIntent, completeReorderIntent"
    ],
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
     "crmDealsService.ts: Negócios do CRM nativo (`crm_deals`) — substitui a edge `bitrix-sync`. A criação automática a partir do orçamento passa pela RPC `sync_quote_to_crm`.",
+    "lgpdAuditoriaService.ts: DB-26 — trilha LGPD das consultas a dado pessoal. O registro é feito no servidor pela RPC `consultar_dado_pessoal`, que lê o autor de `auth.uid()`: o cliente não escolhe quem aparece no log. Falha de registro nunca bloqueia a consulta em si — a tela avisa, a leitura segue.",
     "quoteConsolidationService.ts: SIC-046: desdobramento da consolidação de orçamentos em pedidos. A RPC `dispatch_sicoob_quote_consolidation` converte cada orçamento do grupo via `convert_quote_to_sicoob_order` e despacha o lote; o retorno diz o que entrou e o que falhou.",
     "quoteCrmSync.ts: Sincronização do orçamento com o CRM nativo (`sync_quote_to_crm`). Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, montagem dos itens e da trilha. O negócio é único por orçamento (idempotente), então reenviar é seguro. Substituiu a edge `sync-quote-bitrix` (Bitrix24) — …",
-    "quoteItemArtVersionService.ts: PLB-18 — versão de arte por item de proposta. Reaproveita art_file_attachments (já usado pelo ArtFileUpload para mockup/proposta inteira) adicionando granularidade por item, versionamento automático, especificação técnica congelada e fluxo de aprovação. O upload passa pela mesma quarentena (secure-u …",
-    "magicUpCollaborationService.ts: magicUpCollaborationService — compartilhamento público de uma geração Magic Up. Comentários e reações do dono vivem em useMagicUpFeedback; aqui fica só o link público."
+    "quoteItemArtVersionService.ts: PLB-18 — versão de arte por item de proposta. Reaproveita art_file_attachments (já usado pelo ArtFileUpload para mockup/proposta inteira) adicionando granularidade por item, versionamento automático, especificação técnica congelada e fluxo de aprovação. O upload passa pela mesma quarentena (secure-u …"
    ],
    "deps": [],
    "imports_modules": [
@@ -78037,6 +78220,7 @@
     "src/services/authIntegrityService.ts",
     "src/services/authService.ts",
     "src/services/crmDealsService.ts",
+    "src/services/lgpdAuditoriaService.ts",
     "src/services/materialService.ts",
     "src/services/quoteConsolidationService.ts",
     "src/services/quoteCrmSync.ts",
@@ -78628,8 +78812,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 761,
-   "lines": 75969,
+   "files": 762,
+   "lines": 76109,
    "tables": [
     "products"
    ],
@@ -78748,21 +78932,22 @@
   },
   {
    "module": "supabase/volta",
-   "files": 1,
-   "lines": 70,
+   "files": 2,
+   "lines": 96,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 1108,
-   "lines": 132780,
+   "files": 1109,
+   "lines": 132855,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -81245,6 +81430,9 @@
     ]
    },
    "sensitive_access_logs": {
+    "select": [
+     "src/pages/admin/AdminLgpdAcessoPage.tsx"
+    ],
     "insert": [
      "supabase/functions/expert-chat/index.ts"
     ]
@@ -83174,6 +83362,15 @@
     "notes",
     "user_id"
    ],
+   "sensitive_access_logs": [
+    "access_time",
+    "columns_accessed",
+    "id",
+    "purpose",
+    "record_id",
+    "table_name",
+    "user_email"
+   ],
    "sicoob_approval_deliveries": [
     "attempts",
     "channel",
@@ -84781,6 +84978,9 @@
    "consolidate_sicoob_quotes": [
     "src/services/QuoteService.ts"
    ],
+   "consultar_dado_pessoal": [
+    "src/services/lgpdAuditoriaService.ts"
+   ],
    "consume_step_up_token": [
     "supabase/functions/mcp-keys-issue/index.ts",
     "supabase/functions/mcp-keys-revoke/index.ts",
@@ -85059,6 +85259,9 @@
    ],
    "issue_sicoob_invitation": [
     "src/pages/sicoob/SicoobInvitationsPage.tsx"
+   ],
+   "lgpd_resumo_acesso": [
+    "src/pages/admin/AdminLgpdAcessoPage.tsx"
    ],
    "list_sicoob_approval_delegate_candidates": [
     "src/services/sicoob/approvalDelegationService.ts"
@@ -88516,6 +88719,11 @@
     "file": "src/services/crmDealsService.ts",
     "name": "CRM_DEAL_STAGES",
     "values": "{ value: 'novo', label: 'Novo' }, { value: 'em_negociacao', label: 'Em negociação' }, { value: 'proposta_enviada', label: 'Proposta enviada' }, { value: 'ganho', label: 'Ganho' }, { value: 'perdido', label: 'Perdido' },"
+   },
+   {
+    "file": "src/services/lgpdAuditoriaService.ts",
+    "name": "FinalidadeAcesso",
+    "values": "operacao | suporte | auditoria | exportacao"
    },
    {
     "file": "src/services/magic-up/magicUpPublicShareService.ts",
@@ -93371,6 +93579,14 @@
     "msg": "Falha ao testar RPC"
    },
    {
+    "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "msg": "Nada para exportar no período."
+   },
+   {
     "file": "src/pages/admin/AdminNewsletterPage.tsx",
     "msg": "${sent} e-mail(s) enviados, ${failed} falharam"
    },
@@ -98005,6 +98221,10 @@
    {
     "file": "src/services/crmDealsService.ts",
     "text": "(`created_at desc, id desc`). Antes devolvia no máximo 50 linhas e sumia com o resto da base."
+   },
+   {
+    "file": "src/services/lgpdAuditoriaService.ts",
+    "text": "(teste/mock) ou rede fora deixam apenas o rastro local no console."
    },
    {
     "file": "src/services/quoteCrmSync.ts",
@@ -107851,6 +108071,11 @@
     "rule": "default now()"
    },
    {
+    "table": "sensitive_access_logs",
+    "column": "purpose",
+    "rule": "default 'operacao'"
+   },
+   {
     "table": "sicoob_manager_audit",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -114061,6 +114286,21 @@
     "file": "src/pages/TrendsPage.tsx",
     "name": "NO_EXPORT_MESSAGE",
     "value": "'Nada para exportar ainda.'"
+   },
+   {
+    "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "100"
+   },
+   {
+    "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "name": "PLACEHOLDER_BUSCA",
+    "value": "\"E-mail, recurso ou registro\""
+   },
+   {
+    "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "name": "FORMATO_DATA",
+    "value": "\"dd/MM/yyyy HH:mm\""
    },
    {
     "file": "src/pages/admin/AdminTestSuitesPage.tsx",
@@ -123068,6 +123308,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "vendedor",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "dev",
     "kind": "escreve"
    },
    {
@@ -134651,6 +134897,14 @@
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
     "line": "assert.match(migration, /DELETE FROM public\\.webhook_retry_claims[\\s\\S]*claimed_at < now\\(\\) - interval '90 days'/);"
+   },
+   {
+    "file": "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql",
+    "line": "('dev@promo.test', 'customers', now() - interval '1 day'),"
+   },
+   {
+    "file": "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql",
+    "line": "('outro@promo.test', 'quote_items', now() - interval '2 day');"
    },
    {
     "file": "tests/scenarios/sql/public-quote-approval-fixture.sql",
@@ -194421,6 +194675,28 @@
      "v_total",
      "v_uid"
     ]
+   },
+   "consultar_dado_pessoal": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "lgpd_resumo_acesso": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
    }
   },
   "db_enums": {
@@ -195000,6 +195276,21 @@
     "function": "dispatch_internal_edge",
     "msg": "VAR-102: nome de funcao invalido: %",
     "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "function": "consultar_dado_pessoal",
+    "msg": "consulta exige usuario autenticado",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "function": "consultar_dado_pessoal",
+    "msg": "recurso obrigatorio",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "function": "lgpd_resumo_acesso",
+    "msg": "DB-26: resumo de acesso a dado pessoal e restrito a admin e dev",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
    },
    {
     "function": "vincular_usuario_central",
@@ -215024,6 +215315,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, delete, truncate",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "consultar_dado_pessoal",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "consultar_dado_pessoal",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "lgpd_resumo_acesso",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "lgpd_resumo_acesso",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "expirar_orcamentos_vencidos",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -215228,6 +215575,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "delete",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sensitive_access_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql"
    },
    {
     "kind": "grant",
@@ -219196,7 +219575,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "281/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
+   "280/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -225938,6 +226317,16 @@
     "stale_stamp = checked_at(\"now() - interval '10 minutes'\")"
    ],
    "uses_service_role": true
+  },
+  "scripts/qa/simular-lgpd-resumo-acesso-acl.py": {
+   "path": "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
+   "lines": 98,
+   "exports": [
+    "def command",
+    "def sql",
+    "def actor"
+   ],
+   "doc": "Prova quem pode ler o resumo de acesso a dado pessoal (DB-26)."
   },
   "scripts/qa/simular-logistica-canonica.py": {
    "path": "scripts/qa/simular-logistica-canonica.py",
@@ -240309,7 +240698,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 881,
+   "lines": 883,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -262649,7 +263038,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14361,
+   "lines": 14383,
    "exports": [
     "type Json",
     "type Database",
@@ -267482,7 +267871,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 270,
+   "lines": 271,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -268205,6 +268594,11 @@
     {
      "field": "role",
      "value": "vendedor",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "dev",
      "kind": "escreve"
     },
     {
@@ -271506,6 +271900,51 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/pages/admin/AdminLgpdAcessoPage.tsx": {
+   "path": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+   "lines": 323,
+   "exports": [
+    "function AdminLgpdAcessoPage"
+   ],
+   "tables": [
+    {
+     "table": "sensitive_access_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sensitive_access_logs": [
+     "access_time",
+     "columns_accessed",
+     "id",
+     "purpose",
+     "record_id",
+     "table_name",
+     "user_email"
+    ]
+   },
+   "rpc": [
+    "lgpd_resumo_acesso"
+   ],
+   "errors": [
+    " className=",
+    "Nada para exportar no período."
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "100"
+    },
+    {
+     "name": "PLACEHOLDER_BUSCA",
+     "value": "\"E-mail, recurso ou registro\""
+    },
+    {
+     "name": "FORMATO_DATA",
+     "value": "\"dd/MM/yyyy HH:mm\""
+    }
    ]
   },
   "src/pages/admin/AdminLoginAttemptsPage.tsx": {
@@ -276172,7 +276611,7 @@
   },
   "src/routes/config/dev.ts": {
    "path": "src/routes/config/dev.ts",
-   "lines": 104,
+   "lines": 108,
    "exports": [
     "const devRoutes"
    ],
@@ -276203,6 +276642,12 @@
     },
     {
      "path": "/admin/seguranca-acesso",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/lgpd-acesso",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -277405,7 +277850,7 @@
   },
   "src/services/crmDealsService.ts": {
    "path": "src/services/crmDealsService.ts",
-   "lines": 101,
+   "lines": 110,
    "exports": [
     "const CRM_DEALS_QUERY_KEY",
     "const CRM_DEAL_STAGES",
@@ -277471,6 +277916,29 @@
     "(`created_at desc, id desc`). Antes devolvia no máximo 50 linhas e sumia com o resto da base."
    ],
    "doc": "Negócios do CRM nativo (`crm_deals`) — substitui a edge `bitrix-sync`. A criação automática a partir do orçamento passa pela RPC `sync_quote_to_crm`."
+  },
+  "src/services/lgpdAuditoriaService.ts": {
+   "path": "src/services/lgpdAuditoriaService.ts",
+   "lines": 56,
+   "exports": [
+    "type FinalidadeAcesso",
+    "interface RegistroAcessoParams",
+    "const CAMPOS_PESSOAIS",
+    "function registrarAcessoDadoPessoal"
+   ],
+   "rpc": [
+    "consultar_dado_pessoal"
+   ],
+   "enums": [
+    {
+     "name": "FinalidadeAcesso",
+     "values": "operacao | suporte | auditoria | exportacao"
+    }
+   ],
+   "rule_comments": [
+    "(teste/mock) ou rede fora deixam apenas o rastro local no console."
+   ],
+   "doc": "DB-26 — trilha LGPD das consultas a dado pessoal. O registro é feito no servidor pela RPC `consultar_dado_pessoal`, que lê o autor de `auth.uid()`: o cliente não escolhe quem aparece no log. Falha de registro nunca bloqueia a consulta em si — a tela avisa, a leitura segue."
   },
   "src/services/materialService.ts": {
    "path": "src/services/materialService.ts",
@@ -297233,6 +297701,10 @@
    "lines": 40,
    "uses_service_role": true
   },
+  "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql": {
+   "path": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
+   "lines": 140
+  },
   "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql": {
    "path": "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
    "lines": 344,
@@ -297310,6 +297782,10 @@
    "path": "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "lines": 147,
    "is_test": true
+  },
+  "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql": {
+   "path": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
+   "lines": 26
   },
   "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql": {
    "path": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
@@ -313258,7 +313734,7 @@
   },
   "tests/rls/critical-tables-rls.test.ts": {
    "path": "tests/rls/critical-tables-rls.test.ts",
-   "lines": 204,
+   "lines": 207,
    "is_test": true,
    "env": [
     "SUPABASE_ACCESS_TOKEN",
@@ -314556,6 +315032,14 @@
    "path": "tests/scenarios/sql/group-personalization-fixture.sql",
    "lines": 44,
    "uses_service_role": true
+  },
+  "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql": {
+   "path": "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql",
+   "lines": 72,
+   "temporal": [
+    "('dev@promo.test', 'customers', now() - interval '1 day'),",
+    "('outro@promo.test', 'quote_items', now() - interval '2 day');"
+   ]
   },
   "tests/scenarios/sql/order-duplicate-atomic-fixture.sql": {
    "path": "tests/scenarios/sql/order-duplicate-atomic-fixture.sql",
@@ -318045,10 +318529,33 @@
   }
  },
  "git": {
-  "sha": "389d259e59dc38bf9068e010af2bd49c69da71c4",
+  "sha": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f1aaa66",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
+    "files": [
+     "docs/ROUTES.md",
+     "scripts/automation.config.json",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminLgpdAcessoPage.tsx",
+     "src/routes/config/dev.ts",
+     "src/services/crmDealsService.ts",
+     "src/services/lgpdAuditoriaService.ts",
+     "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
+     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
+     "tests/rls/critical-tables-rls.test.ts",
+     "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql"
+    ]
+   },
    {
     "sha": "389d259",
     "date": "2026-12-29",
@@ -318469,60 +318976,6 @@
      "docs/pendencias/ADM-41-alertas-inteligentes-com-lista-fixa-e-rf-o.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "42d58af",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): lote de entregas de telas — relatório, logística, recompra, dossiê e editor de orçamento (#1272)",
-    "files": [
-     "docs/05_ROADMAP_PROXIMOS_PASSOS.md",
-     "docs/order-workflow.md",
-     "docs/pendencias/SIC-120-relat-rio-sicoob-sem-pagina-o-e-sem-os-recortes-.md",
-     "src/components/admin/products/ProductFormFullscreen.tsx",
-     "src/components/admin/products/hooks/useProductFormDraft.ts",
-     "src/components/ai/AIRecommendationsPanel.tsx",
-     "src/components/orders/OrderHistoryTimeline.tsx",
-     "src/components/products/SmartRecommendations.tsx",
-     "src/components/quotes/QuoteAIRecommendationsDialog.tsx",
-     "src/components/quotes/ReorderCatalogValidityBanner.tsx",
-     "src/components/sicoob/ReportFilters.tsx",
-     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-     "src/hooks/quote/useQuoteProductSearch.ts",
-     "src/hooks/useAIRecommendations.ts",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/hooks/useRecommendationCriteria.ts",
-     "src/lib/external-db/product-types.ts",
-     "src/lib/recommendation-criteria.ts",
-     "src/lib/sicoob/ordersReport.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "src/pages/admin/AdminProductFormPage.tsx",
-     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-     "src/pages/sicoob/reports/SicoobReportsPage.tsx",
-     "src/services/quotes/quoteVersionService.ts",
-     "src/services/sicoob/fulfillmentService.ts",
-     "src/services/sicoob/orderDossierService.ts",
-     "src/services/sicoob/orderService.ts",
-     "src/utils/sicoob/orderDossierExport.ts",
-     "supabase/functions/sicoob-reorder/index.ts",
-     "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
-     "tests/components/orders/OrderDossier.test.tsx",
-     "tests/components/quotes/AIRecommendationsPanel.test.tsx",
-     "tests/components/quotes/ReorderCatalogValidityBanner.test.tsx",
-     "tests/components/sicoob/OrderLogisticsTab.test.tsx",
-     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-     "tests/hooks/useAIRecommendations.test.ts",
-     "tests/hooks/useQuoteBuilderState.alteracoesNaoSalvas.test.tsx",
-     "tests/lib/product-types.test.ts",
-     "tests/lib/recommendation-criteria.test.ts",
-     "tests/pages/SicoobReportsPage.pdfScope.test.tsx",
-     "tests/pages/quote-builder-reconsulta-rascunho.test.tsx",
-     "tests/pages/quote-builder-sugestoes-ia.test.tsx",
-     "tests/pages/sicoob-reports-orders.test.ts",
-     "tests/services/quoteVersionService.test.ts",
-     "tests/services/sicoob/orderService.revalidacao.test.ts",
-     "tests/services/sicoobFulfillmentService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -318533,6 +318986,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "scripts/automation.config.json",
+    2
    ],
    [
     "src/components/auth/QuickTestLogin.tsx",
@@ -318555,55 +319012,51 @@
     2
    ],
    [
-    "e2e/flows/p0/03-quote-blocked.spec.ts",
+    "docs/ROUTES.md",
     1
    ],
    [
-    "scripts/check-critical-test-skip-budget.mjs",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     1
    ],
    [
-    "scripts/qa/simular-plc35-alertas-operacionais.py",
+    "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
     1
    ],
    [
-    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    "src/components/layout/SidebarReorganized.tsx",
     1
    ],
    [
-    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+    "src/integrations/supabase/types.ts",
     1
    ],
    [
-    "src/components/admin/DiscountManagementPanel.tsx",
+    "src/lib/rbac/route-matrix.ts",
     1
    ],
    [
-    ".env.production.example",
+    "src/pages/admin/AdminLgpdAcessoPage.tsx",
     1
    ],
    [
-    ".github/workflows/security.yml",
+    "src/routes/config/dev.ts",
     1
    ],
    [
-    ".gitleaks.toml",
+    "src/services/crmDealsService.ts",
     1
    ],
    [
-    "docs/execucao/inventario-credenciais.json",
+    "src/services/lgpdAuditoriaService.ts",
     1
    ],
    [
-    "docs/pendencias/PLA-T007-invent-rio-de-credenciais-e-configura-o-p-blica.md",
+    "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
     1
    ],
    [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/security/inventario-credenciais.mjs",
+    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
     1
    ]
   ]

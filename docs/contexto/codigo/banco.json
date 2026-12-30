@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 761,
+ "migrations": 762,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -209,6 +209,7 @@
   "confirm_sicoob_order",
   "connections_auto_test_interval_from_schedule",
   "consolidate_sicoob_quotes",
+  "consultar_dado_pessoal",
   "consume_quote_price_attestation",
   "consume_step_up_token",
   "convert_quote_to_sicoob_order",
@@ -362,6 +363,7 @@
   "is_vendedor",
   "is_vendedor_role",
   "issue_sicoob_invitation",
+  "lgpd_resumo_acesso",
   "limpar_pre_login_ip_checks",
   "list_sicoob_approval_delegate_candidates",
   "list_sicoob_pending_artworks_for_brand_actor",
@@ -34461,6 +34463,13 @@
      "default": "gen_random_uuid()",
      "ref": null
     },
+    "purpose": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'operacao'",
+     "ref": null
+    },
     "record_id": {
      "tipo": "uuid",
      "nn": false,
@@ -34471,6 +34480,20 @@
     "table_name": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_agent": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_email": {
+     "tipo": "text",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -34490,12 +34513,33 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "sensitive_access_logs_leitura_auditor",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [
     {
      "nome": "idx_fk_sensitive_access_logs_user_id_fkey",
      "colunas": "user_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_sensitive_access_logs_access_time",
+     "colunas": "access_time DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_sensitive_access_logs_table_time",
+     "colunas": "table_name, access_time DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_sensitive_access_logs_user_time",
+     "colunas": "user_id, access_time DESC",
      "unico": false
     }
    ],
@@ -34508,15 +34552,18 @@
     "client_ip": "string | null",
     "columns_accessed": "string[] | null",
     "id": "string",
+    "purpose": "string",
     "record_id": "string | null",
     "table_name": "string",
+    "user_agent": "string | null",
+    "user_email": "string | null",
     "user_id": "string | null"
    },
    "drift": {
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "expert-chat"
    ],
@@ -44133,6 +44180,11 @@
    "usada_em": 1
   },
   {
+   "nome": "consultar_dado_pessoal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "consume_step_up_token",
    "definida": true,
    "usada_em": 4
@@ -44519,6 +44571,11 @@
   },
   {
    "nome": "issue_sicoob_invitation",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "lgpd_resumo_acesso",
    "definida": true,
    "usada_em": 1
   },

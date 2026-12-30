@@ -12038,6 +12038,17 @@
    "src/lib/telemetry/structuredLogger.ts",
    "src/pages/admin/engraving-schema-diff.ts"
   ],
+  "src/pages/admin/AdminLgpdAcessoPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/pages/admin/AdminLoginAttemptsPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -13350,6 +13361,7 @@
    "src/pages/admin/AdminAiUsagePage.tsx",
    "src/pages/admin/AdminConexoesPage.tsx",
    "src/pages/admin/AdminExternalDbPage.tsx",
+   "src/pages/admin/AdminLgpdAcessoPage.tsx",
    "src/pages/admin/AdminLoginAttemptsPage.tsx",
    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
    "src/pages/admin/AdminPerformancePage.tsx",
@@ -13505,13 +13517,17 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/services/crmDealsService.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/services/lgpdAuditoriaService.ts"
   ],
   "src/services/favorites/publicFavoriteListService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
   "src/services/infrastructure/BaseHttpService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/services/lgpdAuditoriaService.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/services/magic-up/magicUpCollaborationService.ts": [

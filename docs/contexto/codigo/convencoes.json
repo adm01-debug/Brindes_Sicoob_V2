@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (148)"
+   "src/pages (149)"
   ],
   "componentes": [
    "src/components (1076)",
-   "src/pages (180)",
+   "src/pages (181)",
    "src/contexts (10)"
   ],
   "hooks": [
@@ -17,13 +17,13 @@
   ],
   "servicos_logica": [
    "src/lib (210)",
-   "src/services (43)",
+   "src/services (44)",
    "src/utils (37)"
   ],
   "testes": [
    "tests/ (1082)",
    "e2e/ (160)",
-   "outro (76)"
+   "outro (77)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1269)"
+  ".tsx (1270)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
    "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
    "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
    "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)",
-   "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)",
-   "feat(busca): escolher o tipo de resultado na busca global (#1292)"
+   "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

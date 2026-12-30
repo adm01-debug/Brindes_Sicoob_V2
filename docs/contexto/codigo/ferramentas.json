@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3649)",
+   "TypeScript (3651)",
    "Markdown (1045)",
-   "SQL (878)",
+   "SQL (881)",
    "JSON (302)",
    "JavaScript (207)",
-   "Python (88)",
+   "Python (89)",
    "YAML (33)",
    "CSS (7)"
   ],
@@ -1414,7 +1414,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 184
+   "linhas": 185
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -2401,7 +2401,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 108
+    "ocorrencias": 109
    },
    {
     "papel": "status",
@@ -2732,6 +2732,7 @@
    "/*",
    "/*",
    "/403",
+   "/admin/lgpd-acesso",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

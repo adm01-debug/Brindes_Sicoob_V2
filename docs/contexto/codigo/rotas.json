@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 171,
+  "urls": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 138,
+  "itens_menu": 139,
   "lazy": 87
  },
  "urls": [
@@ -1812,6 +1812,7 @@
    ],
    "rpcs": [
     "can_grant_mcp_full",
+    "consultar_dado_pessoal",
     "get_auto_test_job_status",
     "get_connection_failure_window_minutes",
     "get_connections_auto_test_interval",
@@ -1853,7 +1854,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -2043,6 +2044,7 @@
    ],
    "rpcs": [
     "can_grant_mcp_full",
+    "consultar_dado_pessoal",
     "get_auto_test_job_status",
     "get_connection_failure_window_minutes",
     "get_connections_auto_test_interval",
@@ -2084,7 +2086,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 200
+   "arquivos_puxados": 201
   },
   {
    "protegida": true,
@@ -2448,6 +2450,43 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 14
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/lgpd-acesso",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+   "definida_em": "src/routes/config/dev.ts",
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useMemo",
+    "useQuery",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config",
+    "sensitive_access_logs"
+   ],
+   "rpcs": [
+    "lgpd_resumo_acesso"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert"
+   ],
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -10392,6 +10431,7 @@
     "bulk_update_quote_status_atomic",
     "confirm_sicoob_order",
     "consolidate_sicoob_quotes",
+    "consultar_dado_pessoal",
     "convert_quote_to_sicoob_order",
     "create_organization_with_owner",
     "duplicate_order_atomic",
@@ -10434,7 +10474,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 182
   },
   {
    "protegida": true,
@@ -10782,6 +10822,7 @@
     "bulk_update_quote_status_atomic",
     "confirm_sicoob_order",
     "consolidate_sicoob_quotes",
+    "consultar_dado_pessoal",
     "convert_quote_to_sicoob_order",
     "create_organization_with_owner",
     "duplicate_order_atomic",
@@ -10824,7 +10865,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 182
   },
   {
    "protegida": true,
@@ -15571,6 +15612,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/QAPage.tsx"
+  },
+  {
+   "rotulo": "LGPD — Acessos",
+   "destino": "/admin/lgpd-acesso",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminLgpdAcessoPage.tsx"
   },
   {
    "rotulo": "Limites de desconto",

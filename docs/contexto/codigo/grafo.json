@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2555,
- "arestas": 10577,
+ "nos": 2557,
+ "arestas": 10589,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 716
+   "importado_por": 717
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,19 +14,19 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 566
+   "importado_por": 567
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 508
+   "importado_por": 510
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 443
+   "importado_por": 444
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 301
+   "importado_por": 302
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 190
+   "importado_por": 191
   },
   {
    "arquivo": "src/components/ui/label.tsx",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 159
+   "importado_por": 160
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
-   "importado_por": 130
+   "importado_por": 131
   },
   {
    "arquivo": "supabase/functions/_shared/structured-logger.ts",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 91
+   "importado_por": 92
   },
   {
    "arquivo": "src/hooks/useProducts.ts",

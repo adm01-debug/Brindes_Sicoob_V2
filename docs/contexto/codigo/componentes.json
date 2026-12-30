@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1269,
+ "total": 1270,
  "orfaos": 51,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9414,7 +9414,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 881,
+   "linhas": 883,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14992,7 +14992,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "orfao": false
   },
   {
@@ -16147,7 +16147,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 562,
+   "usado_por": 563,
    "orfao": false
   },
   {
@@ -16182,7 +16182,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 710,
+   "usado_por": 711,
    "orfao": false
   },
   {
@@ -16216,7 +16216,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 438,
+   "usado_por": 439,
    "orfao": false
   },
   {
@@ -16497,7 +16497,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 299,
+   "usado_por": 300,
    "orfao": false
   },
   {
@@ -16706,7 +16706,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -16796,7 +16796,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 190,
+   "usado_por": 191,
    "orfao": false
   },
   {
@@ -16905,7 +16905,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -17499,6 +17499,22 @@
    "edges": [
     "external-db-inspect"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+   "exports": [
+    "AdminLgpdAcessoPage"
+   ],
+   "export_default": "AdminLgpdAcessoPage",
+   "linhas": 323,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "sensitive_access_logs"
+   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },

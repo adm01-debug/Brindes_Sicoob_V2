@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `389d259e59` · branch `main` · 2026-12-30 02:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1aaa665ed` · branch `main` · 2026-12-30 04:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -251,7 +251,7 @@
 | `seller_crm_map` | CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes. | 7 colunas | migration |
 | `seller_discount_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `seller_gamification` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `sensitive_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `sensitive_access_logs` | DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal. | 10 colunas | migration |
 | `sicoob_approval_delegations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sicoob_approval_deliveries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `sicoob_approval_delivery_archive` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -307,7 +307,7 @@
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `test_suites_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `two_factor_secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +264 linhas — lista completa em `context.json` | | | |
+| … +265 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -638,7 +638,7 @@
 - `sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 281/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …
+- 280/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

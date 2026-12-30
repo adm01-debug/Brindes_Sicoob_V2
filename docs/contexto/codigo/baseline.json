@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "389d259e59dc38bf9068e010af2bd49c69da71c4",
+  "commit": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
   "branch": "main",
-  "data_commit": "2026-12-30T01:45:01Z",
+  "data_commit": "2026-12-30T00:21:05-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f1aaa66",
+    "data": "2026-12-30",
+    "assunto": "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)"
+   },
    {
     "sha": "389d259",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "0e6d737",
     "data": "2026-12-29",
     "assunto": "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)"
-   },
-   {
-    "sha": "b8d9b83",
-    "data": "2026-12-29",
-    "assunto": "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 106
+    "mudancas": 107
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -238,20 +238,20 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -282,6 +282,10 @@
     "mudancas": 5
    },
    {
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 5
+   },
+   {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
     "mudancas": 5
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6338,
-  "arquivos_codigo": 3941,
-  "linhas_codigo": 609935,
-  "rotas": 171,
+  "arquivos_total": 6344,
+  "arquivos_codigo": 3944,
+  "linhas_codigo": 610453,
+  "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 138,
+  "itens_menu": 139,
   "modulos": 151,
-  "componentes": 1269,
+  "componentes": 1270,
   "hooks": 447,
   "edge_functions": 113,
   "tabelas": 323,
-  "migrations": 761,
+  "migrations": 762,
   "cron_jobs": 59,
-  "testes": 1387,
+  "testes": 1388,
   "workflows": 24,
   "scripts": 137,
   "docs_md": 1045
@@ -739,8 +739,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 60,
-   "linhas": 13583
+   "arquivos": 61,
+   "linhas": 13681
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/components": {
    "arquivos": 1215,
-   "linhas": 185476
+   "linhas": 185478
   },
   "src/constants": {
    "arquivos": 3,
@@ -860,27 +860,27 @@
   },
   "src/integrations": {
    "arquivos": 2,
-   "linhas": 14433
+   "linhas": 14455
   },
   "src/lib": {
    "arquivos": 212,
-   "linhas": 27702
+   "linhas": 27703
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 129
   },
   "src/pages": {
-   "arquivos": 222,
-   "linhas": 60209
+   "arquivos": 223,
+   "linhas": 60532
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 625
+   "linhas": 629
   },
   "src/services": {
-   "arquivos": 43,
-   "linhas": 6784
+   "arquivos": 44,
+   "linhas": 6849
   },
   "src/stores": {
    "arquivos": 6,
@@ -1040,7 +1040,7 @@
   },
   "tests/rls": {
    "arquivos": 15,
-   "linhas": 1757
+   "linhas": 1760
   },
   "tests/routes": {
    "arquivos": 2,
@@ -1146,7 +1146,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14361
+   "linhas": 14383
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -1206,7 +1206,7 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 881
+   "linhas": 883
   },
   {
    "arquivo": "src/pages/sicoob/admin/CampaignsPage.tsx",

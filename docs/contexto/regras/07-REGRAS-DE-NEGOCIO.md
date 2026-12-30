@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `389d259e59` · branch `main` · 2026-12-30 02:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1aaa665ed` · branch `main` · 2026-12-30 04:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| … +2127 linhas — lista completa em `context.json` | | |
+| … +2128 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -951,6 +951,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
 | `verificar_evidencia_aprovacao` | acesso negado | `supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql` |
 | `dispatch_internal_edge` | VAR-102: nome de funcao invalido: % | `supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql` |
+| `consultar_dado_pessoal` | consulta exige usuario autenticado | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
+| `consultar_dado_pessoal` | recurso obrigatorio | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
+| `lgpd_resumo_acesso` | DB-26: resumo de acesso a dado pessoal e restrito a admin e dev | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
 | `vincular_usuario_central` | operacao exige usuario autenticado | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `vincular_usuario_central` | somente administrador pode vincular Central | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `vincular_usuario_central` | central inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
@@ -1706,6 +1709,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MagicUpCampaignStatus | draft \| review \| sent \| approved \| rejected | `src/pages/magic-up/magicUpStrategy.ts` |
 | CRM_DEALS_QUERY_KEY | 'crm-deals' | `src/services/crmDealsService.ts` |
 | CRM_DEAL_STAGES | { value: 'novo', label: 'Novo' }, { value: 'em_negociacao', label: 'Em negociação' }, { value: 'proposta_enviada', label: 'Proposta enviada' }, { value: 'ganho', label: 'Ganho' }, { value: 'perdido', label: 'Perdido' }, | `src/services/crmDealsService.ts` |
+| FinalidadeAcesso | operacao \| suporte \| auditoria \| exportacao | `src/services/lgpdAuditoriaService.ts` |
 | MAGIC_UP_PUBLIC_REACTIONS | "👍", "❤️", "🔥", "💡" | `src/services/magic-up/magicUpPublicShareService.ts` |
 | CampaignStatus | rascunho \| ativa \| encerrada \| cancelada | `src/services/sicoob/campaignService.ts` |
 | SicoobDocumentPurpose | invoice_pdf \| invoice_xml \| delivery_proof | `src/services/sicoob/documentIngestService.ts` |
@@ -5566,7 +5570,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +412 linhas — lista completa em `context.json` | | |
+| … +415 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5872,7 +5876,7 @@ _nenhum item encontrado_
 | `? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1000))])` | `src/utils/proposalPdfReactGenerator.ts` |
 | `setTimeout(resolve, 5000);` | `src/utils/proposalPdfReactGenerator.ts` |
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
-| … +164 linhas — lista completa em `context.json` | |
+| … +166 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6329,7 +6333,7 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| … +1236 linhas — lista completa em `context.json` | |
+| … +1238 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -7269,4 +7273,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +705 linhas — lista completa em `context.json` | |
+| … +706 linhas — lista completa em `context.json` | |

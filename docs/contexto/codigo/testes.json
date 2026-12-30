@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1387,
+ "total": 1388,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
-  "qa": 67,
+  "qa": 68,
   "unit": 1130
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 76
+   "arquivos": 77
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1477,6 +1477,13 @@
    "arquivo": "scripts/qa/simular-kit-orcamento-sicoob.py",
    "tipo": "qa",
    "linhas": 262,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
+   "tipo": "qa",
+   "linhas": 98,
    "testa": [],
    "casos": 0
   },
@@ -10195,7 +10202,7 @@
   {
    "arquivo": "tests/rls/critical-tables-rls.test.ts",
    "tipo": "unit",
-   "linhas": 204,
+   "linhas": 207,
    "testa": [
     "scripts/db/supabase-sql-client.mjs"
    ],
@@ -13192,6 +13199,7 @@
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminEvidenciaAprovacaoPage.tsx",
    "src/pages/admin/AdminExternalDbPage.tsx",
+   "src/pages/admin/AdminLgpdAcessoPage.tsx",
    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
    "src/pages/admin/AdminPerformancePage.tsx",
@@ -13566,6 +13574,7 @@
    "src/services/AiWorkflowRunner.ts",
    "src/services/authService.ts",
    "src/services/infrastructure/BaseHttpService.ts",
+   "src/services/lgpdAuditoriaService.ts",
    "src/services/materialService.ts",
    "src/services/quoteConsolidationService.ts",
    "src/services/ramoAtividadeService.ts",
