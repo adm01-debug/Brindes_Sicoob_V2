@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "464488ea4a601bd6f01a638772352ee25e0372c5",
+  "commit": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
   "branch": "main",
-  "data_commit": "2026-12-30T11:21:56Z",
+  "data_commit": "2026-12-30T12:25:59Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "db92383",
+    "data": "2026-12-30",
+    "assunto": "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)"
+   },
    {
     "sha": "464488e",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "f237498",
     "data": "2026-12-29",
     "assunto": "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)"
-   },
-   {
-    "sha": "326e2b0",
-    "data": "2026-12-29",
-    "assunto": "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)"
    }
   ],
-  "arquivos_mudados_7d": 440,
+  "arquivos_mudados_7d": 434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/automation.config.json",

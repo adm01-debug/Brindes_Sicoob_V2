@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "464488ea4a601bd6f01a638772352ee25e0372c5",
+  "sha": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 12:49 UTC",
+  "generated_at": "2026-12-30 13:14 UTC",
   "files_total": 6357,
   "code_files": 4782,
   "code_lines": 697730
@@ -319370,10 +319370,19 @@
   }
  },
  "git": {
-  "sha": "464488ea4a601bd6f01a638772352ee25e0372c5",
+  "sha": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "db92383",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)",
+    "files": [
+     ".github/workflows/despublicar-funcoes-inertes.yml"
+    ]
+   },
    {
     "sha": "464488e",
     "date": "2026-12-30",
@@ -319809,25 +319818,12 @@
      "src/pages/ProductDetail.tsx",
      "tests/hooks/useSimilarProducts.private-storage.test.tsx"
     ]
-   },
-   {
-    "sha": "1f504b7",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)",
-    "files": [
-     "docs/pendencias/EDG-46-system-healthcheck-com-resultado-fixo.md",
-     "docs/pendencias/EDG-47-connections-hub-audit-aprova-sem-verificar-e-exe.md",
-     "docs/pendencias/FE-007-command-palette-k-com-destinos-e-a-es-sem-efeito.md",
-     "docs/pendencias/FE-081-limite-de-desconto-exibido-fixo-em-10.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    5
+    4
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -319856,6 +319852,10 @@
    [
     ".github/workflows/e2e.yml",
     2
+   ],
+   [
+    ".github/workflows/despublicar-funcoes-inertes.yml",
+    1
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -319899,10 +319899,6 @@
    ],
    [
     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderReceiptCard.test.tsx",
     1
    ]
   ]
