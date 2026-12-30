@@ -245,6 +245,8 @@ try:
     for name, override in {
         'cores': [dict(base, colors_count=4)],
         'largura': [dict(base, width_cm=9)],
+        # Mesma arte, mesma posicao, posicoes e cores iguais: so a MEDIDA muda (8x5 -> 8x6).
+        'medida': [dict(base, height_cm=6)],
         'tecnica': [dict(base, technique_id='silk')],
         'sem_dimensoes': [dict(base, width_cm=None, height_cm=None)],
         'gravacao_removida': [],
