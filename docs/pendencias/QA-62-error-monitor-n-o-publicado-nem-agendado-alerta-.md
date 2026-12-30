@@ -73,3 +73,9 @@ decidir o monitor (função ou Sentry), agendar e enviar a canal externo.
   `.edge-allowlist-baseline.json` (a UI a invoca e ela ainda não tem caminho de publicação).
 - Defeito vizinho, fora deste escopo: `error-monitor` insere em `workspace_notifications` a coluna
   `content`, que não existe (a tabela tem `message`), e avisa `role = 'admin'`; o aviso dele falharia ao gravar.
+
+## Atualização 26/12/2026 (EDG-43)
+
+O monitor passa a rodar em SQL (`record_error_monitor_run`, migration `20261226134300`, pendente de
+aplicação), sem `error-monitor` nem `qa-block-monitor`: não há mais publicação nem cron de edge a fazer. O
+aviso continua só dentro do app (canal externo segue em aberto). A regra "telemetria parada" não foi portada.
