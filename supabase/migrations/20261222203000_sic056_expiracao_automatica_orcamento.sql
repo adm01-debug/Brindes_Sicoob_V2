@@ -83,10 +83,9 @@ SELECT cron.schedule(
 --    Recriação integral a partir de 20261221150000_plc43 (que é imutável, já
 --    merged) somando apenas o bloqueio abaixo; nenhuma outra regra mudou.
 CREATE OR REPLACE FUNCTION public.guard_quote_governance_write()
-RETURNS trigger
-LANGUAGE plpgsql
-SECURITY INVOKER
-SET search_path = pg_catalog, public
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
   v_commercial_keys constant text[] := ARRAY[
@@ -121,6 +120,19 @@ BEGIN
         MESSAGE = 'Um orçamento enviado ou decidido não pode ser excluído; preserve seu histórico.';
     END IF;
     RETURN OLD;
+  END IF;
+
+  -- SIC-056: orçamento vencido não pode ser aprovado. O link público já
+  -- recusava (apply_local_quote_approval_response), mas a aprovação interna do
+  -- vendedor gravava approved com `valid_until` no passado e o orçamento vencido
+  -- seguia aprovável e conversível em pedido.
+  IF NEW.status::text = 'approved'
+     AND OLD.status::text IS DISTINCT FROM 'approved'
+     AND NEW.valid_until IS NOT NULL
+     AND NEW.valid_until::date < CURRENT_DATE THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '42501',
+      MESSAGE = 'Orçamento vencido não pode ser aprovado; revise e reenvie a proposta.';
   END IF;
 
   IF TG_OP = 'INSERT' THEN
@@ -259,19 +271,6 @@ BEGIN
     RAISE EXCEPTION USING
       ERRCODE = '42501',
       MESSAGE = 'Atualização sem alteração efetiva não é permitida no orçamento.';
-  END IF;
-
-  -- SIC-056: orçamento vencido não pode ser aprovado. O link público já
-  -- recusava (apply_local_quote_approval_response), mas a aprovação interna do
-  -- vendedor gravava approved com `valid_until` no passado e o orçamento vencido
-  -- seguia aprovável e conversível em pedido.
-  IF NEW.status::text = 'approved'
-     AND OLD.status::text IS DISTINCT FROM 'approved'
-     AND NEW.valid_until IS NOT NULL
-     AND NEW.valid_until::date < CURRENT_DATE THEN
-    RAISE EXCEPTION USING
-      ERRCODE = '42501',
-      MESSAGE = 'Orçamento vencido não pode ser aprovado; revise e reenvie a proposta.';
   END IF;
 
   IF NEW.id IS DISTINCT FROM OLD.id
