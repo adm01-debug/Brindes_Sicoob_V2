@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 22:26 UTC
+
+- **functions** alterado (2): `public.check_rls_denials()`, `public.is_dev(_user_id uuid)`
+
 ## 2026-12-30 04:39 UTC
 
 - **functions** alterado (6): `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.is_dev(_user_id uuid)`, `public.sicoob_actor_can_manage_fulfillment(p_actor_id uuid, p_order_id uuid)`, `public.sicoob_current_actor_can_read_order(p_order_id uuid)`, `public.sicoob_open_order_incident(p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid, p_evidencias jsonb)`

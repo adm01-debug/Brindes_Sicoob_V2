@@ -62172,9 +62172,13 @@
             {
               "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "86:sicoob-rls-denial-health"
           ],
@@ -69393,9 +69397,13 @@
             {
               "file": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 24,
+          "code_total_files": 25,
           "cron": [],
           "db": [
             "public.audit_actor_email",
