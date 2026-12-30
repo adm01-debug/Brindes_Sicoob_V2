@@ -6,7 +6,7 @@ BEGIN;
 
 DROP POLICY IF EXISTS "sicoob_attachment_retention_read" ON public.sicoob_attachment_retention;
 DROP TRIGGER IF EXISTS "trg_sicoob_attachment_retention_updated_at" ON public.sicoob_attachment_retention;
-DROP INDEX IF EXISTS public.idx_sicoob_attachment_retention_revogados;
+DROP INDEX IF EXISTS public.idx_sicoob_attachment_retention_revogados CASCADE;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='pla_t076_politica_retencao' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'pla_t076_politica_retencao', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='register_sicoob_attachment_retention' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'register_sicoob_attachment_retention', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='revoke_sicoob_attachment' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'revoke_sicoob_attachment', a); END LOOP; END $volta$;

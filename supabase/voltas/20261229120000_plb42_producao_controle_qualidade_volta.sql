@@ -6,8 +6,8 @@ BEGIN;
 
 DROP POLICY IF EXISTS "sicoob_production_batches_read" ON public.sicoob_production_batches;
 DROP TRIGGER IF EXISTS "trg_sicoob_production_batches_updated_at" ON public.sicoob_production_batches;
-DROP INDEX IF EXISTS public.idx_sicoob_production_batches_order;
-DROP INDEX IF EXISTS public.ux_sicoob_production_batches_aberto;
+DROP INDEX IF EXISTS public.idx_sicoob_production_batches_order CASCADE;
+DROP INDEX IF EXISTS public.ux_sicoob_production_batches_aberto CASCADE;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='open_sicoob_production_batch' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'open_sicoob_production_batch', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='confirm_sicoob_production_batch_material' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'confirm_sicoob_production_batch_material', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='record_sicoob_production_batch' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'record_sicoob_production_batch', a); END LOOP; END $volta$;
