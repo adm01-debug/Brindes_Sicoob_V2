@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5558e1728ad87e33a2717ce89da996dfe13f0fe9` (2026-12-30T19:11:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `12c1fcb595e27dde29f0f007498768e8527b6fa5` (2026-12-30T22:53:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -543,7 +543,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45992 nós · 78532 arestas · 3151 comunidades · grafo do commit `5558e172`
+- 45992 nós · 78532 arestas · 3151 comunidades · grafo do commit `12c1fcb5`
 - comunidades maiores: ref_lib (813), ref_components (641), react (519), @tanstack/react-query (506), schema-baseline.sql (496), ref_integrations (318), ref_node_fs (307), getCorsHeaders (303), framer-motion (247), react-router-dom (242), structured-logger.ts (239), ref_pages (222)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -553,10 +553,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db/apply-sicoob-migrations.mjs (29)
 - scripts/automation.config.json (25)
 - docs/pendencias/_ordem.md (21)
-- package.json (14)
+- package.json (15)
+- package-lock.json (12)
 - .github/workflows/sicoob-ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
-- package-lock.json (11)
 - src/pages/QuoteViewPage.tsx (11)
 - docs/RECUPERACAO/README.md (10)
 - .github/workflows/ci.yml (9)
@@ -799,6 +799,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `12c1fcb` chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)
 - 2026-12-30 `5558e17` fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)
 - 2026-12-30 `d10d3c9` fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)
 - 2026-12-30 `7703f32` fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)
@@ -813,7 +814,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `389d259` test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)
 - 2026-12-29 `c0738c2` fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)
 - 2026-12-29 `e44ecea` fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)
-- 2026-12-29 `529ac50` fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

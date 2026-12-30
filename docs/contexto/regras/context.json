@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5558e1728ad87e33a2717ce89da996dfe13f0fe9",
+  "sha": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 22:19 UTC",
+  "generated_at": "2026-12-30 23:05 UTC",
   "files_total": 6361,
   "code_files": 4786,
   "code_lines": 698037
@@ -319533,10 +319533,20 @@
   }
  },
  "git": {
-  "sha": "5558e1728ad87e33a2717ce89da996dfe13f0fe9",
+  "sha": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "12c1fcb",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "5558e17",
     "date": "2026-12-30",
@@ -319870,24 +319880,6 @@
      ".github/workflows/alerta-falha-main.yml",
      ".github/workflows/e2e.yml"
     ]
-   },
-   {
-    "sha": "b09e653",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)",
-    "files": [
-     "src/components/product-registration/BulkImportPanel.tsx",
-     "src/hooks/useProductRegistrationImport.ts",
-     "src/lib/local-products.ts",
-     "src/pages/sicoob/GestorApprovalsPage.tsx",
-     "src/pages/sicoob/orders/OrdersPage.tsx",
-     "src/services/sicoob/approvalService.ts",
-     "tests/components/BulkImportPanel.sku-existente.test.tsx",
-     "tests/lib/local-products.test.ts",
-     "tests/pages/GestorApprovalsPage.history.test.tsx",
-     "tests/pages/sicoob-orders-filtro-padrao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -319896,8 +319888,16 @@
     4
    ],
    [
+    "package.json",
+    3
+   ],
+   [
     "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "package-lock.json",
+    2
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -319917,10 +319917,6 @@
    ],
    [
     "scripts/automation.config.json",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -319965,10 +319961,6 @@
    ],
    [
     "src/pages/admin/AdminTelemetriaPage.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/telemetry/useQaBlockMonitor.ts",
     1
    ]
   ]

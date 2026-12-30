@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5558e1728ad87e33a2717ce89da996dfe13f0fe9",
+  "commit": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
   "branch": "main",
-  "data_commit": "2026-12-30T19:11:19-03:00",
+  "data_commit": "2026-12-30T22:53:45Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "12c1fcb",
+    "data": "2026-12-30",
+    "assunto": "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)"
+   },
    {
     "sha": "5558e17",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "eca8d02",
     "data": "2026-12-29",
     "assunto": "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)"
-   },
-   {
-    "sha": "9c16dee",
-    "data": "2026-12-29",
-    "assunto": "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)"
    }
   ],
   "arquivos_mudados_7d": 419,
@@ -215,7 +215,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 15
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 281
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "github-actions[bot]",

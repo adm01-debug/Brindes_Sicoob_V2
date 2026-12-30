@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)",
    "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)",
    "fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)",
    "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)",
-   "chore(inventario): renova contrato da Data API [auto] (#1326)",
-   "chore(e125): manifesto de migrations remedido contra producao (#1332)"
+   "chore(inventario): renova contrato da Data API [auto] (#1326)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
