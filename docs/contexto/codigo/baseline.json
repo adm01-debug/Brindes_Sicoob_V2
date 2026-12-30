@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "80cc7ca9467b6c44b6ad8ae6424003c6a0c428e7",
+  "commit": "464488ea4a601bd6f01a638772352ee25e0372c5",
   "branch": "main",
-  "data_commit": "2026-12-30T10:35:03Z",
+  "data_commit": "2026-12-30T11:21:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "464488e",
+    "data": "2026-12-30",
+    "assunto": "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)"
+   },
    {
     "sha": "80cc7ca",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "326e2b0",
     "data": "2026-12-29",
     "assunto": "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)"
-   },
-   {
-    "sha": "a40c751",
-    "data": "2026-12-29",
-    "assunto": "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)"
    }
   ],
   "arquivos_mudados_7d": 440,

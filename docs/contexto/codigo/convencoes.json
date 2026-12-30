@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)",
    "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)",
    "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
    "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
-   "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
-   "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)"
+   "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
