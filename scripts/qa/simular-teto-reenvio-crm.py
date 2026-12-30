@@ -18,7 +18,7 @@ from postgres_ready import start_supabase_postgres, wait_for_postgres
 ROOT = Path(__file__).resolve().parents[2]
 CONTAINER = "sicoob-crm-rate-" + uuid.uuid4().hex[:10]
 MIGRATION_PLC42 = ROOT / "supabase/migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql"
-MIGRATION_PLC66 = ROOT / "supabase/migrations/20261223120000_plc66_teto_de_reenvio_no_crm_nativo.sql"
+MIGRATION_PLC66 = ROOT / "supabase/migrations/20261227120200_plc66_teto_de_reenvio_no_crm_nativo.sql"
 SELLER = "11111111-1111-4111-8111-111111111111"
 QUOTE = "33333333-3333-4333-8333-333333333333"
 
@@ -251,7 +251,7 @@ BEGIN
   IF p_action NOT IN (
     'created', 'updated', 'item_added', 'item_removed', 'item_updated',
     'pdf_generated', 'pdf_exported_bulk', 'sync_started', 'sync_error',
-    'sync_success', 'note'
+    'sync_success', 'crm_sync_success', 'note'
   ) THEN
     RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Tipo de anotacao nao permitido.';
   END IF;
@@ -331,7 +331,7 @@ try:
     checks["trilha_com_cinco_eventos"] = sql(
         f"""SELECT count(*) FROM public.quote_history
             WHERE quote_id = '{QUOTE}'::uuid
-              AND action = 'sync_success'
+              AND action = 'crm_sync_success'
               AND metadata ->> 'channel' = 'crm_nativo';"""
     ).stdout.strip() == "5"
 
@@ -342,7 +342,7 @@ try:
     # 4. tentativa barrada nao infla a contagem (senao a janela nunca abriria)
     checks["barrada_nao_conta"] = sql(
         f"""SELECT count(*) FROM public.quote_history
-            WHERE quote_id = '{QUOTE}'::uuid AND action = 'sync_success';"""
+            WHERE quote_id = '{QUOTE}'::uuid AND action = 'crm_sync_success';"""
     ).stdout.strip() == "5"
     checks["negocio_nao_duplicou"] = sql(
         f"SELECT count(*) FROM public.crm_deals WHERE quote_id = '{QUOTE}'::uuid;"
@@ -363,7 +363,7 @@ try:
     sql(f"""SET request.jwt.claim.sub = '{SELLER}';
             INSERT INTO public.quotes (id, quote_number, client_name, status, seller_id, total)
             VALUES ('{outro}', 'ORC-002', 'Outro Cliente', 'approved', '{SELLER}', 500);
-            SELECT public.append_quote_history_note('{outro}'::uuid, 'sync_success', 'Sincronizado com o CRM', NULL, NULL, NULL,
+            SELECT public.append_quote_history_note('{outro}'::uuid, 'crm_sync_success', 'Sincronizado com o CRM', NULL, NULL, NULL,
                    jsonb_build_object('channel', 'crm_nativo'))
               FROM generate_series(1, 5);""")
     response = sql(f"""
