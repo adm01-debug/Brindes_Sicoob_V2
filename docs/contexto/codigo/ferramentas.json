@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3657)",
+   "TypeScript (3658)",
    "Markdown (1045)",
-   "SQL (883)",
+   "SQL (886)",
    "JSON (302)",
    "JavaScript (208)",
    "Python (89)",
@@ -1129,7 +1129,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Brindes Sicoob V2",
-   "linhas": 172
+   "linhas": 173
   },
   {
    "arquivo": "AUDIT_EXPORT_FILTERED.md",

@@ -2880,9 +2880,7 @@
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [
-    "src/pages/admin/telemetry/useQaBlockMonitor.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

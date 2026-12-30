@@ -21,7 +21,7 @@
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1085)",
+   "tests/ (1086)",
    "e2e/ (160)",
    "outro (77)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)",
+   "fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)",
    "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)",
    "chore(inventario): renova contrato da Data API [auto] (#1326)",
-   "chore(e125): manifesto de migrations remedido contra producao (#1332)",
-   "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)",
-   "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)"
+   "chore(e125): manifesto de migrations remedido contra producao (#1332)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

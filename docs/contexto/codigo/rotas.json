@@ -3972,12 +3972,12 @@
     "get_platform_failure_metrics",
     "get_query_telemetry_p95",
     "lookup_request_id",
-    "reset_optimization_queue"
+    "reset_optimization_queue",
+    "run_error_monitor_now"
    ],
    "edges": [
     "external-db-bridge",
-    "get-app-logs",
-    "qa-block-monitor"
+    "get-app-logs"
    ],
    "canais_realtime": [],
    "flags": [],

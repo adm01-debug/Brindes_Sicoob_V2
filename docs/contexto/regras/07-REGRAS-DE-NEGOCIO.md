@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7703f3244b` · branch `main` · 2026-12-30 18:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5558e1728a` · branch `main` · 2026-12-30 22:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -235,7 +235,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | Public read access for supplier logos | SELECT | public | permissive | `bucket_id = 'supplier-logos'` |  |
 | `storage.objects` | Authenticated users can update supplier logos | UPDATE | authenticated | permissive | `bucket_id = 'supplier-logos'` |  |
 | `profiles` | Users can update own profile | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
-| `query_telemetry` | Authenticated users can insert own telemetry | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
 | `organizations` | Owners can update their organization | UPDATE | authenticated | permissive | `public.has_org_role(auth.uid(), id, 'owner')` | `public.has_org_role(auth.uid(), id, 'owner')` |
 | `organization_members` | Members can view org members | SELECT | authenticated | permissive | `organization_id IN (SELECT public.get_user_org_ids(auth.uid()))` |  |
 | `organization_members` | Org owners can update members | UPDATE | authenticated | permissive | `public.has_org_role(auth.uid(), organization_id, 'owner')` | `public.has_org_role(auth.uid(), organization_id, 'owner')` |
@@ -311,6 +310,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `mockup_templates` | Users insert own mockup templates | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `mockup_templates` | Users update own mockup templates | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `mockup_templates` | Users delete own mockup templates | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | … +617 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
@@ -958,6 +958,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vincular_usuario_central` | somente administrador pode vincular Central | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `vincular_usuario_central` | central inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `vincular_usuario_central` | perfil inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
+| `run_error_monitor_now` | apenas o papel dev pode disparar a verificacao | `supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |
@@ -1698,7 +1699,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ErrorKindFilter | all \| timeout \| postgrest_error \| validation \| network \| rate_limit \| auth \| unknown | `src/pages/admin/telemetry/useHighLimitTelemetry.ts` |
 | AlertLevel | ok \| breach_503 \| breach_cold_start \| breach_both | `src/pages/admin/telemetry/usePlatformFailureAlert.ts` |
 | LatencyAlertSeverity | ok \| warning \| critical | `src/pages/admin/telemetry/useProductsListingLatencyAlert.ts` |
-| QaBlockType | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
 | QA_BLOCK_RUNS_KEY | 'qa-block-monitor-runs' | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
 | GuardrailStatus | ok \| warning \| regression \| insufficient_data \| error | `src/pages/admin/telemetry/useRegressionGuardrail.ts` |
 | ComparisonWindow | 24h \| 7d \| 30d | `src/pages/admin/telemetry/useResolveProductsSelectComparison.ts` |
@@ -5894,7 +5894,7 @@ _nenhum item encontrado_
 | `? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1000))])` | `src/utils/proposalPdfReactGenerator.ts` |
 | `setTimeout(resolve, 5000);` | `src/utils/proposalPdfReactGenerator.ts` |
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
-| … +166 linhas — lista completa em `context.json` | |
+| … +168 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6472,7 +6472,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9836 testes em 1147 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9843 testes em 1148 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6776,7 +6776,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
-| … +847 linhas — lista completa em `context.json` | | |
+| … +848 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6930,7 +6930,6 @@ _nenhum item encontrado_
 | `publish(` | `src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx` |
 | `slack.com` | `src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx` |
 | `enqueue(` | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
-| `invoke(` | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
 | `invoke(` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
 | `notifyQuoteCreated` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
 | `invoke(` | `src/services/AiWorkflowRunner.ts` |
@@ -7291,4 +7290,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +708 linhas — lista completa em `context.json` | |
+| … +709 linhas — lista completa em `context.json` | |

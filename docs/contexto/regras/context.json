@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7703f3244b0a0a8ab01b35dc78ef3e867325ff7d",
+  "sha": "5558e1728ad87e33a2717ce89da996dfe13f0fe9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 18:16 UTC",
-  "files_total": 6357,
-  "code_files": 4782,
-  "code_lines": 697731
+  "generated_at": "2026-12-30 22:19 UTC",
+  "files_total": 6361,
+  "code_files": 4786,
+  "code_lines": 698037
  },
  "version": "1.3.2",
- "facts_hash": "94ea6e0879d897e1",
+ "facts_hash": "08fc36c3b50b6782",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -430,9 +430,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1913,
+   ".ts": 1914,
    ".tsx": 1739,
-   ".sql": 883,
+   ".sql": 886,
    ".mjs": 193,
    ".py": 89,
    ".cjs": 10,
@@ -30700,16 +30700,6 @@
     "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
    },
    {
-    "name": "Authenticated users can insert own telemetry",
-    "table": "query_telemetry",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
-    "check": "user_id = auth.uid()",
-    "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
-   },
-   {
     "name": "Owners can update their organization",
     "table": "organizations",
     "cmd": "UPDATE",
@@ -37628,6 +37618,16 @@
     "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "Authenticated users can insert own telemetry",
+    "table": "query_telemetry",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(user_id = ( SELECT auth.uid() AS uid))",
+    "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    }
   ],
   "triggers": [
@@ -47498,6 +47498,17 @@
     "raises": [],
     "tables": []
    },
+   "run_error_monitor_now": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "lgpd_resumo_acesso": {
     "args": "",
     "returns": "?",
@@ -54062,12 +54073,14 @@
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+   "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
+   "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64420,6 +64433,46 @@
     "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_error_monitor_run",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_error_monitor_run",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_error_monitor_now",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_error_monitor_now",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "query_telemetry",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -64466,6 +64519,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "query_telemetry",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    }
   ],
   "raises": [
@@ -65003,6 +65064,11 @@
     "function": "vincular_usuario_central",
     "msg": "perfil inexistente",
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "run_error_monitor_now",
+    "msg": "apenas o papel dev pode disparar a verificacao",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -76703,8 +76769,8 @@
   },
   {
    "module": "docs",
-   "files": 73,
-   "lines": 9465,
+   "files": 74,
+   "lines": 9491,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -76779,6 +76845,7 @@
    "file_list": [
     "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
     "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
+    "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql",
     "docs/execucao/auditoria-20260922/auditar-wrappers.cjs",
     "docs/execucao/auditoria-20260922/coletar.py",
     "docs/execucao/auditoria-20260922/inventario-remoto-pendente.sql",
@@ -77004,7 +77071,7 @@
   {
    "module": "scripts",
    "files": 209,
-   "lines": 48613,
+   "lines": 48615,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77240,7 +77307,7 @@
   {
    "module": "src/components",
    "files": 1216,
-   "lines": 185824,
+   "lines": 185829,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77875,7 +77942,7 @@
   {
    "module": "src/integrations",
    "files": 2,
-   "lines": 14455,
+   "lines": 14456,
    "tables": [],
    "exports": [
     "client.ts: supabaseUrl, supabasePublishableKey, getSupabaseFunctionUrl, supabase",
@@ -79054,8 +79121,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 763,
-   "lines": 76398,
+   "files": 764,
+   "lines": 76587,
    "tables": [
     "products"
    ],
@@ -79174,8 +79241,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 3,
-   "lines": 145,
+   "files": 4,
+   "lines": 161,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79184,13 +79251,14 @@
    "file_list": [
     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
-    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql"
+    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
+    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 1112,
-   "lines": 133389,
+   "files": 1113,
+   "lines": 133456,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85669,6 +85737,10 @@
    "rotate_quote_approval_evidence_key": [
     "src/hooks/useQuoteEvidence.ts"
    ],
+   "run_error_monitor_now": [
+    "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+    "tests/migrations/edg43-monitor-unico-de-erros.test.ts"
+   ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -85943,9 +86015,6 @@
    ],
    "process-scheduled-reports": [
     "src/hooks/useScheduledReports.ts"
-   ],
-   "qa-block-monitor": [
-    "src/pages/admin/telemetry/useQaBlockMonitor.ts"
    ],
    "quote-approval": [
     "src/hooks/useQuoteApprovalToken.ts",
@@ -88930,11 +88999,6 @@
     "file": "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts",
     "name": "LatencyAlertSeverity",
     "values": "ok | warning | critical"
-   },
-   {
-    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
-    "name": "QaBlockType",
-    "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
    },
    {
     "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
@@ -99807,6 +99871,10 @@
    {
     "file": "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
     "text": "INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1;"
+   },
+   {
+    "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+    "text": "a regra \"RLS_VIOLATION\" das edges tambem nao: nada grava"
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -135315,6 +135383,14 @@
     "line": "AND n.created_at > now() - interval '24 hours'"
    },
    {
+    "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+    "line": "WHERE h.ran_at > now() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+    "line": "v_janela constant interval := interval '5 minutes';"
+   },
+   {
     "file": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "line": "v_janela interval := interval '1 hour';"
    },
@@ -165943,6 +166019,34 @@
     "name": "mantém as duas funções admin-only"
    },
    {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "EDG-43 monitor unico de erros"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "o cron chama a funcao em SQL, sem depender de edge publicada"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "desagenda antes de agendar, porque o job em producao esta inativo"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "o alerta nao e forjavel nem silenciavel pelo cliente"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "grava o historico e avisa usando a coluna "
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "fecha a funcao interna e exige dev na verificacao manual"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "o botao da tela usa a RPC, nao a edge nao publicada"
+   },
+   {
     "file": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
     "name": "quote_respects_pa_alcada — verba do PA no servidor"
    },
@@ -175935,10 +176039,6 @@
     "call": "enqueue("
    },
    {
-    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
-    "call": "invoke("
-   },
-   {
     "file": "src/pages/kit-builder/useKitBuilderQuote.ts",
     "call": "invoke("
    },
@@ -178397,16 +178497,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "user_id = auth.uid()",
-    "check": "user_id = auth.uid()",
-    "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
-   },
-   {
-    "name": "Authenticated users can insert own telemetry",
-    "table": "query_telemetry",
-    "cmd": "INSERT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "",
     "check": "user_id = auth.uid()",
     "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
    },
@@ -185329,6 +185419,16 @@
     "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "Authenticated users can insert own telemetry",
+    "table": "query_telemetry",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(user_id = ( SELECT auth.uid() AS uid))",
+    "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    }
   ],
   "db_triggers": [
@@ -195199,6 +195299,17 @@
     "raises": [],
     "tables": []
    },
+   "run_error_monitor_now": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "lgpd_resumo_acesso": {
     "args": "",
     "returns": "?",
@@ -195823,6 +195934,11 @@
     "function": "vincular_usuario_central",
     "msg": "perfil inexistente",
     "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+   },
+   {
+    "function": "run_error_monitor_now",
+    "msg": "apenas o papel dev pode disparar a verificacao",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -203632,7 +203748,7 @@
      "authenticated: public.is_dev(auth.uid())"
     ],
     "INSERT": [
-     "authenticated: user_id = auth.uid()"
+     "authenticated: (user_id = ( SELECT auth.uid() AS uid))"
     ],
     "UPDATE": [],
     "DELETE": [
@@ -205568,6 +205684,7 @@
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+   "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -216169,6 +216286,46 @@
     "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "record_error_monitor_run",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "record_error_monitor_run",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "run_error_monitor_now",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "run_error_monitor_now",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert",
+    "object": "query_telemetry",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -216215,6 +216372,14 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "query_telemetry",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    }
   ],
   "guards": [
@@ -220295,6 +220460,10 @@
   "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql": {
    "path": "docs/db/reversoes/20261223235700_monitor_de_disparos_cron_pg_net_down.sql",
    "lines": 123
+  },
+  "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql": {
+   "path": "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql",
+   "lines": 26
   },
   "docs/execucao/auditoria-20260922/auditar-wrappers.cjs": {
    "path": "docs/execucao/auditoria-20260922/auditar-wrappers.cjs",
@@ -225401,7 +225570,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2711,
+   "lines": 2713,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -235511,7 +235680,7 @@
   },
   "src/components/admin/telemetry/QaBlockMonitorCard.tsx": {
    "path": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
-   "lines": 198,
+   "lines": 203,
    "exports": [
     "function QaBlockMonitorCard"
    ],
@@ -235519,7 +235688,7 @@
     "\n      className=",
     "Verificação concluída: ${resultado.blocks.length} bloqueio(s) encontrado(s)."
    ],
-   "doc": "QaBlockMonitorCard -------------------------------------------------------------- \"Bloqueios de QA\": resultado do vigia `qa-block-monitor` (picos de erro, violações de RLS e telemetria parada) com histórico das últimas verificações (`qa_block_monitor_runs`) e o botão \"Verificar agora\"."
+   "doc": "QaBlockMonitorCard -------------------------------------------------------------- \"Bloqueios de QA\": resultado do monitor de erros (EDG-43: picos de erro de consulta) com histórico das últimas verificações (`qa_block_monitor_runs`) e o botão \"Verificar agora\". Negação de RLS não aparece aqui: quem a …"
   },
   "src/components/admin/telemetry/RegressionGuardrailBanner.tsx": {
    "path": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
@@ -263666,7 +263835,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14383,
+   "lines": 14384,
    "exports": [
     "type Json",
     "type Database",
@@ -274941,14 +275110,10 @@
      "trigger"
     ]
    },
-   "invokes": [
-    "qa-block-monitor"
+   "rpc": [
+    "run_error_monitor_now"
    ],
    "enums": [
-    {
-     "name": "QaBlockType",
-     "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
-    },
     {
      "name": "QA_BLOCK_RUNS_KEY",
      "values": "'qa-block-monitor-runs'"
@@ -274962,9 +275127,6 @@
    ],
    "hooks": [
     "useQaBlockMonitor"
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/pages/admin/telemetry/useRegressionGuardrail.ts": {
@@ -298503,6 +298665,18 @@
    "lines": 289,
    "uses_service_role": true
   },
+  "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql": {
+   "path": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+   "lines": 189,
+   "rule_comments": [
+    "a regra \"RLS_VIOLATION\" das edges tambem nao: nada grava"
+   ],
+   "temporal": [
+    "WHERE h.ran_at > now() - interval '1 hour'",
+    "v_janela constant interval := interval '5 minutes';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -298527,6 +298701,10 @@
   "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql": {
    "path": "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "lines": 48
+  },
+  "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql": {
+   "path": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+   "lines": 16
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -302195,12 +302373,12 @@
   },
   "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx": {
    "path": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
-   "lines": 107,
+   "lines": 119,
    "is_test": true,
    "errors": [
     ")).toHaveTextContent("
    ],
-   "doc": "O card \"Bloqueios de QA\" precisa distinguir carregando, falha de leitura, nenhuma verificação e resultado com/sem bloqueios, e disparar a edge pelo botão.",
+   "doc": "O card \"Bloqueios de QA\" precisa distinguir carregando, falha de leitura, nenhuma verificação e resultado com/sem bloqueios, e disparar o monitor pelo botão.",
    "tests": [
     "QaBlockMonitorCard",
     "mostra skeleton enquanto carrega",
@@ -312909,6 +313087,23 @@
    ],
    "uses_service_role": true
   },
+  "tests/migrations/edg43-monitor-unico-de-erros.test.ts": {
+   "path": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "rpc": [
+    "run_error_monitor_now"
+   ],
+   "tests": [
+    "EDG-43 monitor unico de erros",
+    "o cron chama a funcao em SQL, sem depender de edge publicada",
+    "desagenda antes de agendar, porque o job em producao esta inativo",
+    "o alerta nao e forjavel nem silenciavel pelo cliente",
+    "grava o historico e avisa usando a coluna ",
+    "fecha a funcao interna e exige dev na verificacao manual",
+    "o botao da tela usa a RPC, nao a edge nao publicada"
+   ]
+  },
   "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts": {
    "path": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
    "lines": 88,
@@ -319338,10 +319533,44 @@
   }
  },
  "git": {
-  "sha": "7703f3244b0a0a8ab01b35dc78ef3e867325ff7d",
+  "sha": "5558e1728ad87e33a2717ce89da996dfe13f0fe9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5558e17",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)",
+    "files": [
+     "AGENTS.md",
+     "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql",
+     "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
+     "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md",
+     "docs/pendencias/EDG-43-monitores-de-erro-sem-execu-o-e-sem-substituto.md",
+     "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
+     "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/AdminTelemetriaPage.tsx",
+     "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+     "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+     "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+     "tests/migrations/edg43-monitor-unico-de-erros.test.ts"
+    ]
+   },
+   {
+    "sha": "d10d3c9",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)",
+    "files": [
+     ".gitleaks.toml"
+    ]
+   },
    {
     "sha": "7703f32",
     "date": "2026-12-30",
@@ -319659,67 +319888,28 @@
      "tests/pages/GestorApprovalsPage.history.test.tsx",
      "tests/pages/sicoob-orders-filtro-padrao.test.tsx"
     ]
-   },
-   {
-    "sha": "f237498",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)",
-    "files": [
-     "src/components/admin/personalization/GroupInheritance.tsx",
-     "src/components/admin/personalization/usePersonalizationData.ts",
-     "src/components/common/ImageWithFallback.tsx",
-     "src/components/mockup/GenerateButton.tsx",
-     "src/components/orders/OrderPilotWorkflow.tsx",
-     "src/components/products/EnhancedProductCard.tsx",
-     "src/components/products/KitVisualComposition.tsx",
-     "src/components/products/ProductIntelligence.tsx",
-     "src/components/products/ProductVariations.tsx",
-     "src/components/products/RecentlyViewedBar.tsx",
-     "src/components/products/ZoomableGallery.tsx",
-     "src/components/products/customization/ConfigurationPanel.tsx",
-     "src/components/products/customization/LocationCard.tsx",
-     "src/components/products/customization/TechniqueOption.tsx",
-     "src/components/products/customization/VariationSelector.tsx",
-     "src/components/products/zoomable-gallery/GalleryThumbnails.tsx",
-     "src/components/products/zoomable-gallery/GalleryToolbar.tsx",
-     "src/components/products/zoomable-gallery/useGalleryZoom.ts",
-     "src/components/simulation/SimulationPriceSourceBadge.tsx",
-     "src/components/simulator/MockupPreview.tsx",
-     "src/components/ui/LoadingState.tsx",
-     "src/components/ui/StatusBadge.tsx",
-     "src/hooks/simulation/simulationClipboard.ts",
-     "src/hooks/simulation/simulationPriceFetcher.ts",
-     "src/lib/export-collection-pdf.ts",
-     "src/types/mockup.ts",
-     "src/types/product.ts",
-     "src/utils/resilience.ts",
-     "tests/components/SimulationPriceSourceBadge.test.tsx",
-     "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-     "tests/integration/simulator-wizard-pricing-parity.test.ts"
-    ]
-   },
-   {
-    "sha": "326e2b0",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha DOC-02, DOC-08 e EDG-02 (#1234)",
-    "files": [
-     "docs/pendencias/DOC-02-copiar-link-e-whatsapp-na-lista-enviam-url-inter.md",
-     "docs/pendencias/DOC-08-estimativa-de-frete-sedex-pac-do-montador-de-kit.md",
-     "docs/pendencias/EDG-02-respostas-determin-sticas-fixas-quando-a-ia-falh.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/_ordem.md",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     4
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "docs/pendencias/_ordem.md",
     3
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    ".gitleaks.toml",
+    2
    ],
    [
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
@@ -319742,55 +319932,43 @@
     2
    ],
    [
-    "scripts/db/.inventory-cache.json",
+    "AGENTS.md",
     1
    ],
    [
-    "supabase/migrations_manifest.json",
+    "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql",
     1
    ],
    [
-    ".github/workflows/despublicar-funcoes-inertes.yml",
+    "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
     1
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
+    "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md",
     1
    ],
    [
-    "docs/pendencias/SIC-131-recebimento-e-confer-ncia-de-pedido-avulso.md",
+    "docs/pendencias/EDG-43-monitores-de-erro-sem-execu-o-e-sem-substituto.md",
     1
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderReceiptCard.tsx",
+    "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
     1
    ],
    [
-    "src/hooks/sicoob/useOrderReceipt.ts",
+    "src/pages/admin/AdminTelemetriaPage.tsx",
     1
    ],
    [
-    "src/lib/sicoob/orderReceipt.ts",
-    1
-   ],
-   [
-    "src/services/sicoob/orderReceiptService.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
+    "src/pages/admin/telemetry/useQaBlockMonitor.ts",
     1
    ]
   ]

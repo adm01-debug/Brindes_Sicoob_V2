@@ -4174,7 +4174,7 @@
     "QaBlockMonitorCard"
    ],
    "export_default": null,
-   "linhas": 198,
+   "linhas": 203,
    "dominio": "components/admin",
    "hooks_locais": [
     "useQaBlockMonitor"

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1391,
+ "total": 1392,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 68,
-  "unit": 1133
+  "unit": 1134
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1085
+   "arquivos": 1086
   },
   {
    "padrao": "e2e/",
@@ -2853,7 +2853,7 @@
   {
    "arquivo": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 119,
    "testa": [
     "src/components/admin/telemetry/QaBlockMonitorCard.tsx"
    ],
@@ -9371,6 +9371,13 @@
    "linhas": 88,
    "testa": [],
    "casos": 12
+  },
+  {
+   "arquivo": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",

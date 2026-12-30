@@ -10827,10 +10827,10 @@
    "tabelas": [
     "qa_block_monitor_runs"
    ],
-   "rpcs": [],
-   "edges": [
-    "qa-block-monitor"
+   "rpcs": [
+    "run_error_monitor_now"
    ],
+   "edges": [],
    "hooks_internos": [
     "useMutation",
     "useQueryClient"
