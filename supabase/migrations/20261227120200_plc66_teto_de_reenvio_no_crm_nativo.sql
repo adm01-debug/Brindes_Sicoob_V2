@@ -1,24 +1,10 @@
--- PLC-66: o CRM nativo herda o teto de reenvio do antigo sync-quote-bitrix.
+-- PLC-66: teto de reenvio no CRM nativo.
 --
--- Contexto: a edge `sync-quote-bitrix` (EDG-12) aplicava CRM_SYNC_RATE_LIMIT =
--- 5 requisicoes por 60s por orcamento (supabase/functions/sync-quote-bitrix/
--- sync-rules.ts). O PLC-42 trocou a integracao pela RPC `sync_quote_to_crm`, mas
--- trouxe apenas a elegibilidade por status: o teto nao veio. Hoje o botao
--- "Sincronizar com CRM" so tem guarda de `isPending` no React
--- (src/hooks/quotes/useQuoteCrmSync.ts) e o cliente tenta de novo pela fila local
--- com backoff (src/lib/crmSyncQueue.ts). Aba recarregada, clique em duas abas ou
--- chamada direta da RPC nao passam por nenhuma dessas guardas: cada chamada faz
--- upsert em crm_deals e grava trilha em quote_history.
---
--- Regra: no maximo 5 chamadas efetivadas por orcamento numa janela de 60
--- segundos, contadas em quote_history (action = 'sync_success',
--- metadata.channel = 'crm_nativo'). A trilha e o melhor relogio disponivel:
--- ja e escrita pela RPC em toda chamada que mexeu no negocio, entao tentativa
--- barrada nao entra na contagem.
---
--- Corpo identico ao da PLC-42 mais o bloco de teto; CREATE OR REPLACE mantem
--- os grants existentes (authenticated, service_role).
-
+-- O botao "Sincronizar com CRM" podia ser clicado sem limite: cada envio
+-- reescrevia o negocio e gravava uma linha em quote_history. Esta migration
+-- NAO reescreve a funcao de producao: parte dela como esta e acrescenta apenas
+-- o teto de 5 sincronizacoes por minuto por orcamento, contadas pela propria
+-- trilha (action = 'crm_sync_success', metadata.channel = 'crm_nativo').
 CREATE OR REPLACE FUNCTION public.sync_quote_to_crm(p_quote_id uuid)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -68,7 +54,7 @@ BEGIN
   SELECT count(*) INTO v_recent
   FROM public.quote_history h
   WHERE h.quote_id = p_quote_id
-    AND h.action = 'sync_success'
+    AND h.action = 'crm_sync_success'
     AND h.metadata ->> 'channel' = 'crm_nativo'
     AND h.created_at > now() - interval '60 seconds';
 
@@ -166,10 +152,7 @@ BEGIN
     seller_user_id = COALESCE(EXCLUDED.seller_user_id, d.seller_user_id),
     seller_color = COALESCE(EXCLUDED.seller_color, d.seller_color),
     products = EXCLUDED.products,
-    -- PLC-66: a foto gravada e o snapshot, nao a coluna crua. Sem o COALESCE,
-    -- um freight nulo sobrescrevia o valor anterior e o reenvio do MESMO estado
-    -- virava 'mudanca', gravando trilha a cada clique (e estourando o teto).
-    freight = COALESCE(EXCLUDED.freight, d.freight),
+    freight = EXCLUDED.freight,
     discount_percent = EXCLUDED.discount_percent
   RETURNING d.id, (xmax = 0) INTO v_deal_id, v_inserted;
 
@@ -178,30 +161,22 @@ BEGIN
 
   -- Sem mudanca real nao entra linha na trilha: o botao pode ser reenviado
   -- quantas vezes o vendedor quiser sem encher o historico do orcamento.
-  -- PLC-66 corrige a comparacao: `v_snapshot` guarda os valores NOVOS (o que foi
-  -- para o CRM) e por isso tem de ser comparado com o negocio ANTERIOR
-  -- (`v_existing`). Comparar com `v_deal` (linha recem-escrita) dava sempre
-  -- igual, exceto quando um COALESCE do upsert trocava o valor.
   IF v_created
-     OR v_existing.id IS NULL
-     OR v_existing.title IS DISTINCT FROM v_snapshot ->> 'title'
-     OR v_existing.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
-     OR v_existing.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
-     OR v_existing.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
-     OR v_existing.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
-     OR v_existing.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
-     OR v_existing.products IS DISTINCT FROM v_snapshot -> 'products'
-     OR v_existing.freight IS DISTINCT FROM v_snapshot -> 'freight'
+     OR v_deal.title IS DISTINCT FROM v_snapshot ->> 'title'
+     OR v_deal.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
+     OR v_deal.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
+     OR v_deal.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
+     OR v_deal.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
+     OR v_deal.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
+     OR v_deal.products IS DISTINCT FROM v_snapshot -> 'products'
+     OR v_deal.freight IS DISTINCT FROM v_snapshot -> 'freight'
   THEN
-    -- PLC-66: a trilha nasce do que foi para o CRM (metadata.channel = crm_nativo),
-    -- porque e ela que o teto conta. Escrita direta em quote_history e negada ao
-    -- papel authenticated (a tabela so tem policy de SELECT); a via autorizada do
-    -- sistema e append_quote_history_note, que roda como definer.
-    PERFORM public.append_quote_history_note(
+    INSERT INTO public.quote_history (quote_id, user_id, action, description, metadata)
+    VALUES (
       p_quote_id,
-      'sync_success',
+      v_actor,
+      'crm_sync_success',
       CASE WHEN v_created THEN 'Orcamento sincronizado com o CRM' ELSE 'Orcamento atualizado no CRM' END,
-      NULL, NULL, NULL,
       jsonb_build_object(
         'channel', 'crm_nativo',
         'deal_id', v_deal.id,
@@ -213,3 +188,6 @@ BEGIN
   RETURN jsonb_build_object('deal_id', v_deal.id, 'created', v_created);
 END
 $function$;
+
+REVOKE ALL ON FUNCTION public.sync_quote_to_crm(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.sync_quote_to_crm(uuid) TO authenticated, service_role;

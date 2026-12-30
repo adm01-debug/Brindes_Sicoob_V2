@@ -1,15 +1,15 @@
--- Desfazer de 20261227120200_plc66_teto_de_reenvio_no_crm_nativo.sql.
--- Copiado do rascunho do conferente; o rascunho devolveu o original (SIM).
 \set ON_ERROR_STOP on
-BEGIN;
--- RASCUNHO gerado por conferir-entrega.py a partir da estrutura real. Leia, complete o que estiver em FALTA e rode a conferencia de novo.
+-- Desfazer de 20261227120200_plc66_teto_de_reenvio_no_crm_nativo.sql.
+-- Devolve public.sync_quote_to_crm exatamente como esta em producao hoje:
+-- sem o teto de 5/min e com a trilha em 'crm_sync_success'.
 BEGIN;
 CREATE OR REPLACE FUNCTION public.sync_quote_to_crm(p_quote_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'pg_catalog', 'public'
+RETURNS jsonb
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $function$
+
 DECLARE
   v_actor uuid := auth.uid();
   v_quote public.quotes%ROWTYPE;
@@ -171,5 +171,7 @@ BEGIN
   RETURN jsonb_build_object('deal_id', v_deal.id, 'created', v_created);
 END
 $function$;
-COMMIT;
+
+REVOKE ALL ON FUNCTION public.sync_quote_to_crm(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.sync_quote_to_crm(uuid) TO authenticated, service_role;
 COMMIT;
