@@ -35,10 +35,12 @@ describe('RLS da tabela de backup do legado Bitrix (PLC-43)', () => {
     expect(ultima?.sql).toContain('AS RESTRICTIVE FOR ALL TO PUBLIC USING (false)');
   });
 
-  it('nao apaga a policy em nenhuma migration', () => {
+  it('nao apaga a policy em nenhuma migration (o DROP IF EXISTS de ida e volta pode)', () => {
+    // DROP POLICY IF EXISTS antes do CREATE e idempotencia; o que nao pode
+    // aparecer e o DROP sem IF EXISTS, que apaga a protecao e nao a recria.
     for (const { arquivo, sql } of arquivos) {
-      expect(sql, `${arquivo} remove a policy de negacao`).not.toMatch(
-        new RegExp(`DROP POLICY[^;]*ON ${TABELA.replace(/\./g, '\\.')}\\s*;`, 'i'),
+      expect(sql, `${arquivo} remove a policy de negacao sem recriar`).not.toMatch(
+        new RegExp(`DROP\\s+POLICY\\s+(?!IF\\s+EXISTS)[^;]*ON\\s+${TABELA.replace(/\./g, '\\.')}\\s*;`, 'i'),
       );
     }
   });
