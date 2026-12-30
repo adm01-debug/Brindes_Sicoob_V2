@@ -1122,7 +1122,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
-    sha256: "1994df6c890d25cef0583b4ae492a0dca1c28d93fe1551f6882052a12049782c",
+    sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
