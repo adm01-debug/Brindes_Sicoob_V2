@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db923835e0` · branch `main` · 2026-12-30 13:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dc523c8939` · branch `main` · 2026-12-30 14:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -975,7 +975,6 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
-| grant | anon | execute | `check_cron_jobs_failing`, `check_rls_denials` |
 | grant | anon | insert | `newsletter_subscribers` |
 | grant | anon, authenticated | execute | `get_sicoob_invitation` |
 | grant | anon, authenticated, service_role | execute | `search_products_semantic`, `get_public_quote_approval`, `submit_quote_response`, `submit_signed_quote_response`, `get_quote_token_by_value`, `set_postgrest_request_timeout`, `get_public_favorite_list`, `get_public_favorite_reactions`, `get_public_favorite_reactions` |

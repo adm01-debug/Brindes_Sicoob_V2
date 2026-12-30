@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
+  "sha": "dc523c893960c2cdd1eb073ca1ed582cc9fcbabe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 13:14 UTC",
+  "generated_at": "2026-12-30 14:02 UTC",
   "files_total": 6357,
   "code_files": 4782,
-  "code_lines": 697730
+  "code_lines": 697731
  },
  "version": "1.3.2",
- "facts_hash": "b269e06869ae9d03",
+ "facts_hash": "94ea6e0879d897e1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -64456,22 +64456,6 @@
     "privs": "execute",
     "object": "check_cron_jobs_failing",
     "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_rls_denials",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_cron_jobs_failing",
-    "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    },
@@ -79191,7 +79175,7 @@
   {
    "module": "supabase/volta",
    "files": 3,
-   "lines": 144,
+   "lines": 145,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -216221,22 +216205,6 @@
     "privs": "execute",
     "object": "check_cron_jobs_failing",
     "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_rls_denials",
-    "objkind": "function",
-    "roles": "anon",
-    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_cron_jobs_failing",
-    "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    },
@@ -298551,7 +298519,7 @@
   },
   "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql": {
    "path": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
-   "lines": 70,
+   "lines": 71,
    "temporal": [
     "v_janela interval := interval '1 hour';"
    ]
@@ -319370,10 +319338,19 @@
   }
  },
  "git": {
-  "sha": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
+  "sha": "dc523c893960c2cdd1eb073ca1ed582cc9fcbabe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "dc523c8",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)",
+    "files": [
+     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+    ]
+   },
    {
     "sha": "db92383",
     "date": "2026-12-30",
@@ -319807,23 +319784,16 @@
      "tests/components/search/SmartSearchInput.test.tsx",
      "tests/components/search/completarTermo.test.ts"
     ]
-   },
-   {
-    "sha": "b8d9b83",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)",
-    "files": [
-     "src/hooks/useSimilarProducts.ts",
-     "src/pages/ProductDetail.tsx",
-     "tests/hooks/useSimilarProducts.private-storage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     4
+   ],
+   [
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+    2
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -319895,10 +319865,6 @@
    ],
    [
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderOperationalTabs.test.tsx",
     1
    ]
   ]

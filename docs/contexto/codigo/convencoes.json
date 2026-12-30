@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)",
    "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)",
    "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)",
    "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)",
-   "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
-   "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)"
+   "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

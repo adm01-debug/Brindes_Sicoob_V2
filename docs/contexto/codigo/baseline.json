@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db923835e0f4ff7e30e5eaa50cd8ab5e8402f405",
+  "commit": "dc523c893960c2cdd1eb073ca1ed582cc9fcbabe",
   "branch": "main",
-  "data_commit": "2026-12-30T12:25:59Z",
+  "data_commit": "2026-12-30T11:01:52-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "dc523c8",
+    "data": "2026-12-30",
+    "assunto": "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)"
+   },
    {
     "sha": "db92383",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "b09e653",
     "data": "2026-12-29",
     "assunto": "feat(importacao): aviso de SKU que ja existe vira atualizacao na importacao em massa (#1289)"
-   },
-   {
-    "sha": "f237498",
-    "data": "2026-12-29",
-    "assunto": "feat: resgata 34 módulos órfãos da stash6 (simulador, produtos, personalização) (#1298)"
    }
   ],
-  "arquivos_mudados_7d": 434,
+  "arquivos_mudados_7d": 429,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "scripts/automation.config.json",
