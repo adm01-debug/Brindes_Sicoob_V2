@@ -94,3 +94,111 @@ export function parseDistributionCsv(text: string, items: DistributionItem[]): D
   });
   return { rows, errors };
 }
+export interface DistributionPreviewPa {
+  pa_id: string;
+  pa_codigo: string;
+  pa_nome: string;
+}
+
+export interface DistributionPreviewBalance {
+  order_item_id?: string;
+  product_name?: string;
+  quantidade_pedida?: number;
+  quantidade_distribuida?: number;
+  saldo?: number;
+}
+
+export interface DistributionPreviewRow {
+  line: number;
+  pa_codigo: string;
+  pa_nome: string | null;
+  order_item_id: string;
+  quantity: number;
+  status: 'ok' | 'erro';
+  problemas: string[];
+}
+
+export interface DistributionPreviewSaldo {
+  order_item_id: string;
+  product_name: string;
+  quantidade_pedida: number;
+  quantidade_distribuida: number;
+  saldo: number;
+  excedido: boolean;
+}
+
+export interface DistributionPreview {
+  rows: DistributionPreviewRow[];
+  descartadas: string[];
+  saldoPorItem: DistributionPreviewSaldo[];
+  okCount: number;
+  erroCount: number;
+  /** Alguma linha estourou o saldo do destino? Basta uma para travar o aplicar. */
+  temExcesso: boolean;
+}
+
+/** Cabecalho + uma linha por item, para o vendedor so preencher PA e quantidade. */
+export function distributionTemplateRows(items: DistributionItem[]): string[][] {
+  const linhas: string[][] = [
+    ['codigo_pa', 'produto', 'quantidade', 'data_necessaria', 'restricoes'],
+  ];
+  for (const item of items) linhas.push(['', item.product_name, '', '', '']);
+  return linhas;
+}
+
+/**
+ * Veredito da distribuicao: para cada linha do CSV decide se pode entrar
+ * (PA existe, produto e do pedido, quantidade dentro do saldo do destino).
+ */
+export function previewDistributionImport(entrada: {
+  parsed: DistributionCsvResult;
+  pas: DistributionPreviewPa[];
+  balance: DistributionPreviewBalance[];
+}): DistributionPreview {
+  const { parsed, pas, balance } = entrada;
+  const paPorCodigo = new Map(pas.map(pa => [pa.pa_codigo.trim().toLowerCase(), pa]));
+  const saldoPorItem: DistributionPreviewSaldo[] = balance.map(item => {
+    const pedida = Number(item.quantidade_pedida ?? 0);
+    const distribuida = Number(item.quantidade_distribuida ?? 0);
+    const saldo = Number(item.saldo ?? pedida - distribuida);
+    return {
+      order_item_id: String(item.order_item_id ?? ''),
+      product_name: String(item.product_name ?? ''),
+      quantidade_pedida: pedida,
+      quantidade_distribuida: distribuida,
+      saldo,
+      excedido: saldo < 0,
+    };
+  });
+  const consumidoPorItem = new Map<string, number>();
+  const rows: DistributionPreviewRow[] = parsed.rows.map((row, index) => {
+    const problemas: string[] = [];
+    const pa = paPorCodigo.get(row.pa_codigo.trim().toLowerCase());
+    if (!pa) problemas.push(`PA ${row.pa_codigo} nao existe neste pedido.`);
+    const jaColocado = consumidoPorItem.get(row.order_item_id) ?? 0;
+    const saldoItem = saldoPorItem.find(item => item.order_item_id === row.order_item_id);
+    const disponivel = saldoItem ? saldoItem.saldo - jaColocado : null;
+    if (disponivel !== null && row.quantity > disponivel) {
+      problemas.push(`Quantidade ${row.quantity} acima do saldo (${Math.max(disponivel, 0)}).`);
+    }
+    consumidoPorItem.set(row.order_item_id, jaColocado + row.quantity);
+    return {
+      line: index + 1,
+      pa_codigo: row.pa_codigo,
+      pa_nome: pa?.pa_nome ?? null,
+      order_item_id: row.order_item_id,
+      quantity: row.quantity,
+      status: problemas.length === 0 ? 'ok' : 'erro',
+      problemas,
+    };
+  });
+  const okCount = rows.filter(row => row.status === 'ok').length;
+  return {
+    rows,
+    descartadas: parsed.errors,
+    saldoPorItem,
+    okCount,
+    erroCount: rows.length - okCount,
+    temExcesso: saldoPorItem.some(item => item.excedido),
+  };
+}
