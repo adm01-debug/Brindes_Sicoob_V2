@@ -49,6 +49,7 @@
 | `/admin/performance` | `@/pages/admin/AdminPerformancePage` |
 | `/admin/seguranca` | `@/pages/admin/AdminSegurancaPage` |
 | `/admin/seguranca-acesso` | `@/pages/admin/AdminSegurancaAcessoPage` |
+| `/admin/lgpd-acesso` | `@/pages/admin/AdminLgpdAcessoPage` |
 | `/admin/conexoes` | `@/pages/admin/AdminConexoesPage` |
 | `/admin/conexoes/status` | `@/pages/admin/AdminConexoesPage` |
 | `/admin/external-db` | `@/pages/admin/AdminExternalDbPage` |

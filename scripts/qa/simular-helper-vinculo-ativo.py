@@ -36,10 +36,15 @@ def flag(statement):
 
 checks = {}
 try:
-    command(['docker', 'run', '-d', '--name', CONTAINER,
+    # Sem 'check=True' a falha do docker run passava em silencio e o script
+    # seguia chamando docker exec num container que nunca existiu.
+    subida = command(['docker', 'run', '-d', '--name', CONTAINER,
              '-e', 'POSTGRES_HOST_AUTH_METHOD=trust',
              'supabase/postgres:15.8.1.085',
              'postgres', '-D', '/var/lib/postgresql/data'], check=False)
+    if subida.returncode != 0:
+        raise RuntimeError('docker run falhou para ' + CONTAINER + ': '
+                           + (subida.stderr or subida.stdout or ''))
     for _ in range(60):
         probe = command(['docker', 'exec', '-u', 'postgres', CONTAINER, 'pg_isready', '-U', 'postgres'], check=False)
         if probe.returncode == 0:
@@ -84,4 +89,4 @@ try:
 
     print(json.dumps(checks, indent=2, ensure_ascii=False))
 finally:
-    command(['docker', 'rm', '-f', CONTAINER], check=False)
+    command(['docker', 'rm', '-f', '-v', CONTAINER], check=False)
