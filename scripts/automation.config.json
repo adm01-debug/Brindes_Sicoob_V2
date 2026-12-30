@@ -3632,6 +3632,21 @@
         "manual"
       ],
       "reason": "Simulador PLC-35: prova em PostgreSQL descartavel que consulta negada nao vaza dado. Resgatado sem registro no dispatcher; roda manualmente contra o container isolado (scripts/qa/postgres_ready.py)."
+    },
+    {
+      "id": "legacy-security-inventario-credenciais",
+      "kind": "legacy",
+      "files": [
+        "scripts/security/inventario-credenciais.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/security/inventario-credenciais.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
