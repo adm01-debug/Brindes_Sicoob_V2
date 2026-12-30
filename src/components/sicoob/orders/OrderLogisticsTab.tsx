@@ -12,6 +12,7 @@ import type { OrderStatus } from '@/types/sicoob/orders';
 import { sicoobDocumentIngestService } from '@/services/sicoob/documentIngestService';
 import { OrderDeliveryDetailsCard } from '@/components/sicoob/orders/OrderDeliveryDetailsCard';
 import { OrderDestinationDistributionCard } from '@/components/sicoob/orders/OrderDestinationDistributionCard';
+import { OrderReceiptCard } from '@/components/sicoob/orders/OrderReceiptCard';
 
 interface OrderLogisticsTabProps {
   orderId: string;
@@ -156,6 +157,7 @@ export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperative
           <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
         </>
       )}
+      <OrderReceiptCard orderId={orderId} orderStatus={orderStatus} canManage={canManage} />
       <OrderDeliveryDetailsCard orderId={orderId} canManage={canManage} />
       <OrderDestinationDistributionCard orderId={orderId} orderStatus={orderStatus} cooperativeId={cooperativeId ?? null} canManage={canManage} />
     </div>
