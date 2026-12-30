@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "071f34039d459e4df7ff119241b0c80a8f72da29",
+  "sha": "7703f3244b0a0a8ab01b35dc78ef3e867325ff7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 17:13 UTC",
+  "generated_at": "2026-12-30 18:16 UTC",
   "files_total": 6357,
   "code_files": 4782,
   "code_lines": 697731
@@ -319338,10 +319338,19 @@
   }
  },
  "git": {
-  "sha": "071f34039d459e4df7ff119241b0c80a8f72da29",
+  "sha": "7703f3244b0a0a8ab01b35dc78ef3e867325ff7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7703f32",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)",
+    "files": [
+     "scripts/db/.check-runtime-refs-allowlist.json"
+    ]
+   },
    {
     "sha": "071f340",
     "date": "2026-12-30",
@@ -319701,28 +319710,6 @@
      "docs/pendencias/EDG-02-respostas-determin-sticas-fixas-quando-a-ia-falh.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "a40c751",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)",
-    "files": [
-     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-     "src/components/quotes/QuoteKanbanBoard.tsx",
-     "src/components/quotes/QuoteSummary.tsx",
-     "src/components/quotes/QuoteTotalsSummary.tsx",
-     "src/hooks/quotes/quoteHelpers.ts",
-     "src/hooks/quotes/quoteTypes.ts",
-     "src/pages/QuotesDashboardPage.tsx",
-     "src/pages/quotes-dashboard/useQuotesDashboard.ts",
-     "src/services/QuoteService.ts",
-     "src/utils/quote-calculations.ts",
-     "tests/hooks/quoteHelpers-atomic.test.ts",
-     "tests/hooks/quoteHelpers.totais.test.ts",
-     "tests/pages/quotes-dashboard-margem.test.ts",
-     "tests/utils/quote-calculations.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -319731,11 +319718,11 @@
     4
    ],
    [
-    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
-    2
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    3
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     2
    ],
    [

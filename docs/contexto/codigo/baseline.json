@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "071f34039d459e4df7ff119241b0c80a8f72da29",
+  "commit": "7703f3244b0a0a8ab01b35dc78ef3e867325ff7d",
   "branch": "main",
-  "data_commit": "2026-12-30T13:47:14-03:00",
+  "data_commit": "2026-12-30T14:43:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7703f32",
+    "data": "2026-12-30",
+    "assunto": "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)"
+   },
    {
     "sha": "071f340",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "ef2afa5",
     "data": "2026-12-29",
     "assunto": "docs(pendencias): fecha ADM-53 provando contra a main (#1231)"
-   },
-   {
-    "sha": "1bbfd18",
-    "data": "2026-12-29",
-    "assunto": "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)"
    }
   ],
   "arquivos_mudados_7d": 421,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 385
+    "mudancas": 384
    },
    {
     "pasta": "src/components/products",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 111
+    "mudancas": 110
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 107
+    "mudancas": 105
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 66
+    "mudancas": 63
    },
    {
     "pasta": "src/components/sicoob",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/components/search",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 8
    },
    {
@@ -254,19 +250,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 6
    },
    {
@@ -282,11 +270,19 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ROUTES.md",
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 5
    },
    {
     "arquivo": "docs/auditoria-design/PLANO-150.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 5
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
     "mudancas": 5
    }
   ],

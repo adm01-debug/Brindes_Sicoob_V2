@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `071f34039d459e4df7ff119241b0c80a8f72da29` (2026-12-30T13:47:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7703f3244b0a0a8ab01b35dc78ef3e867325ff7d` (2026-12-30T14:43:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -543,14 +543,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45977 nós · 78513 arestas · 3095 comunidades · grafo do commit `071f3403`
+- 45977 nós · 78513 arestas · 3095 comunidades · grafo do commit `7703f324`
 - comunidades maiores: ref_lib (792), schema-baseline.sql (496), react (438), lucide-react (356), ref_components (342), ref_node_fs (335), structured-logger.ts (319), @tanstack/react-query (298), ref_integrations (283), ref_pages (242), react-router-dom (234), ref_contexts (233)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (35)
-- scripts/db/apply-sicoob-migrations.mjs (30)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (34)
+- scripts/db/apply-sicoob-migrations.mjs (29)
 - scripts/automation.config.json (26)
 - docs/pendencias/_ordem.md (21)
 - package.json (14)
@@ -560,10 +560,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/QuoteViewPage.tsx (11)
 - docs/RECUPERACAO/README.md (10)
 - .github/workflows/ci.yml (9)
-- src/integrations/supabase/types.ts (9)
-- src/components/layout/SidebarReorganized.tsx (8)
+- src/integrations/supabase/types.ts (8)
 - src/pages/QuoteBuilderPage.tsx (8)
-- supabase/functions/_shared/edge-authz-manifest.ts (7)
+- src/components/layout/SidebarReorganized.tsx (7)
+- .github/workflows/e2e.yml (6)
 
 ## Workflows
 - `alerta-falha-main.yml` — Alerta de falha na main (workflow_run)
@@ -799,6 +799,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `7703f32` fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)
 - 2026-12-30 `071f340` chore(inventario): renova contrato da Data API [auto] (#1326)
 - 2026-12-30 `0a64963` chore(e125): manifesto de migrations remedido contra producao (#1332)
 - 2026-12-30 `dc523c8` fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)
@@ -813,7 +814,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `529ac50` fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)
 - 2026-12-29 `a7a5f1c` feat(busca): escolher o tipo de resultado na busca global (#1292)
 - 2026-12-29 `e85a976` test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)
-- 2026-12-29 `a2f60e3` feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
