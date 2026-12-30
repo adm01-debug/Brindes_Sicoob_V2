@@ -213,6 +213,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/qa/release-evidences", label: "Evidências QA", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
   { path: "/admin/conexoes", label: "Conexões externas", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_connections / can_manage_connections", category: "connections" },
   { path: "/admin/conexoes/status", label: "Status de conexões", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_connections", category: "connections" },
+  { path: "/admin/lgpd-acesso", label: "LGPD — Acessos", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "DB-26: trilha de consulta a dado pessoal em sensitive_access_logs." },
   { path: "/admin/telemetria", label: "Telemetria", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "telemetry" },
   { path: "/admin/external-db", label: "External DB", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "ops" },
   { path: "/admin/rate-limit", label: "Rate Limit", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "ops" },
