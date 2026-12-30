@@ -3,7 +3,7 @@
  * (limites por vendedor + fila de aprovações). Extraído da antiga
  * AdminDiscountApprovalsPage para reutilização dentro de Usuários.
  */
-import { useState, useEffect, useMemo, type Dispatch, type SetStateAction } from "react";
+import { forwardRef, useState, useEffect, useMemo, type Dispatch, type SetStateAction } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -604,8 +604,9 @@ function ApprovalNotes({ request }: { request: DiscountApprovalWithQuote }) {
   );
 }
 
-function ApprovalCard({ request, index, navigate, setRespondDialog }: ApprovalCardProps) { return (
-    <motion.div layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+const ApprovalCard = forwardRef<HTMLDivElement, ApprovalCardProps>(
+  function ApprovalCard({ request, index, navigate, setRespondDialog }, ref) { return (
+    <motion.div ref={ref} layout initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }} transition={{ delay: index * 0.03 }}>
       <Card className={cn("transition-all hover:shadow-md", approvalCardClass(request.status))}>
         <CardContent className="p-4">
@@ -652,4 +653,5 @@ function ApprovalCard({ request, index, navigate, setRespondDialog }: ApprovalCa
         </CardContent>
       </Card>
     </motion.div>
-  ); }
+  ); },
+);
