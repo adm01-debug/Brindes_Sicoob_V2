@@ -109,6 +109,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.sicoob_supplier_proposals TO auth
 GRANT SELECT, INSERT, UPDATE ON public.sicoob_single_supplier_exceptions TO authenticated;
 GRANT EXECUTE ON FUNCTION public.sicoob_proposal_total(integer, numeric, numeric, numeric) TO authenticated;
 
+DROP POLICY IF EXISTS "propostas da propria unidade" ON public.sicoob_supplier_proposals;
 CREATE POLICY "propostas da propria unidade" ON public.sicoob_supplier_proposals
   FOR ALL TO authenticated
   USING (
@@ -160,6 +161,7 @@ CREATE POLICY "excecoes registradas em nome proprio (escrita)" ON public.sicoob_
     )
   );
 
+DROP POLICY IF EXISTS "excecoes revogadas por quem autorizou ou admin" ON public.sicoob_single_supplier_exceptions;
 CREATE POLICY "excecoes revogadas por quem autorizou ou admin" ON public.sicoob_single_supplier_exceptions
   FOR UPDATE TO authenticated
   USING (

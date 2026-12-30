@@ -1,0 +1,14 @@
+-- volta de 20261231190000_edg13_recebimento_de_eventos_de_crm.sql
+
+\set ON_ERROR_STOP on
+
+BEGIN;
+
+DROP POLICY IF EXISTS "crm_deal_events_leitura" ON public.crm_deal_events;
+DROP INDEX IF EXISTS public.uq_crm_deals_origem_externa;
+DROP INDEX IF EXISTS public.idx_crm_deal_events_deal;
+DROP FUNCTION IF EXISTS public.crm_valor_do_evento(jsonb,text[]) CASCADE;
+DROP FUNCTION IF EXISTS public.apply_crm_deal_event(text,text,jsonb,uuid) CASCADE;
+DROP TABLE IF EXISTS public.crm_deal_events CASCADE;
+
+COMMIT;
