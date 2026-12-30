@@ -1,6 +1,6 @@
 /**
  * O card "Bloqueios de QA" precisa distinguir carregando, falha de leitura,
- * nenhuma verificação e resultado com/sem bloqueios, e disparar a edge pelo botão.
+ * nenhuma verificação e resultado com/sem bloqueios, e disparar o monitor pelo botão.
  */
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -31,7 +31,9 @@ const RUN_BLOQUEADO = {
   id: 'r2',
   ran_at: '2026-12-09T12:05:00.000Z',
   trigger: 'cron',
-  blocks: [{ type: 'TELEMETRY_OFFLINE', message: 'Telemetria sem novos registros há mais de 10 minutos' }],
+  blocks: [
+    { type: 'ERROR_SPIKE', count: 12, message: '12 erros de consulta nos últimos 5 min (limite 10)' },
+  ],
   blocks_count: 1,
 };
 
@@ -74,8 +76,8 @@ describe('QaBlockMonitorCard', () => {
   it('última verificação com bloco lista o tipo e a mensagem', () => {
     estado({ data: [RUN_BLOQUEADO, RUN_LIMPO] });
     render(<QaBlockMonitorCard />);
-    expect(screen.getAllByText('Telemetria parada').length).toBeGreaterThan(0);
-    expect(screen.getByText(/mais de 10 minutos/)).toBeInTheDocument();
+    expect(screen.getAllByText('Pico de erros').length).toBeGreaterThan(0);
+    expect(screen.getByText(/12 erros de consulta/)).toBeInTheDocument();
     expect(screen.getAllByText(/Automática/).length).toBeGreaterThan(0);
   });
 
@@ -99,8 +101,18 @@ describe('QaBlockMonitorCard', () => {
     fireEvent.click(screen.getByRole('button', { name: /Verificar agora/i }));
     expect(mocks.toast.success).toHaveBeenCalled();
 
-    mocks.mutate.mockImplementation((_v, opts) => opts.onError(new Error('monitor_failed')));
+    // Erro do PostgREST: objeto simples com `message`/`code`.
+    mocks.mutate.mockImplementation((_v, opts) => opts.onError({ message: 'monitor_failed' }));
     fireEvent.click(screen.getByRole('button', { name: /Verificar agora/i }));
     expect(mocks.toast.error).toHaveBeenCalledWith(expect.stringContaining('monitor_failed'));
+
+    mocks.mutate.mockImplementation((_v, opts) => opts.onError({ code: '42501', message: 'x' }));
+    fireEvent.click(screen.getByRole('button', { name: /Verificar agora/i }));
+    expect(mocks.toast.error).toHaveBeenCalledWith('Apenas o papel dev pode disparar a verificação.');
+
+    // Front publicado antes da migration: a RPC ainda não existe.
+    mocks.mutate.mockImplementation((_v, opts) => opts.onError({ code: 'PGRST202', message: 'x' }));
+    fireEvent.click(screen.getByRole('button', { name: /Verificar agora/i }));
+    expect(mocks.toast.error).toHaveBeenCalledWith('O monitor de erros ainda não foi ativado no banco.');
   });
 });

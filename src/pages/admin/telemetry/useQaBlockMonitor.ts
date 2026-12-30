@@ -2,14 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 // ============================================================================
-// useQaBlockMonitor — histórico e disparo manual do vigia de bloqueios de QA
+// useQaBlockMonitor — histórico e disparo manual do monitor de erros (EDG-43)
 // ----------------------------------------------------------------------------
 // Histórico: lê public.qa_block_monitor_runs (RLS: can_view_telemetry).
-// Disparo: invoca a edge `qa-block-monitor` com o JWT do usuário (papel dev);
-// a edge grava a execução na mesma tabela e o histórico é recarregado.
+// Disparo: RPC `run_error_monitor_now` (só papel dev); é a mesma medição do cron
+// `sicoob-error-monitor`, grava na mesma tabela e o histórico é recarregado.
 // ============================================================================
 
-export type QaBlockType = 'ERROR_SPIKE' | 'RLS_VIOLATION' | 'TELEMETRY_OFFLINE';
+export type QaBlockType = 'ERROR_SPIKE';
 
 export interface QaBlock {
   type: QaBlockType;
@@ -48,9 +48,9 @@ export function useQaBlockMonitor() {
 
   const verificar = useMutation({
     mutationFn: async () => {
-      const { data, error } = await supabase.functions.invoke('qa-block-monitor', { body: {} });
+      const { data, error } = await supabase.rpc('run_error_monitor_now');
       if (error) throw error;
-      return data as { run_id: string; ran_at: string; blocks: QaBlock[] };
+      return data as unknown as { run_id: string; ran_at: string; blocks: QaBlock[] };
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: QA_BLOCK_RUNS_KEY }),
   });
