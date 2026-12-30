@@ -6,6 +6,10 @@ const migration = readFileSync(
   'utf8',
 );
 const hook = readFileSync('src/pages/admin/telemetry/useQaBlockMonitor.ts', 'utf8');
+const volta = readFileSync(
+  'supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql',
+  'utf8',
+);
 
 describe('EDG-43 monitor unico de erros', () => {
   it('o cron chama a funcao em SQL, sem depender de edge publicada', () => {
@@ -45,6 +49,13 @@ describe('EDG-43 monitor unico de erros', () => {
     expect(migration).toContain(
       'REVOKE ALL ON FUNCTION public.run_error_monitor_now() FROM PUBLIC, anon;',
     );
+  });
+
+  it('a volta nao devolve acesso a visitante', () => {
+    // A migration faz REVOKE INSERT ... FROM anon, authenticated. Desfazer
+    // pode restaurar o que um dia existiu, nunca abrir para quem nao esta logado.
+    expect(volta).toContain('GRANT INSERT ON query_telemetry TO authenticated;');
+    expect(volta).not.toMatch(/GRANT\s+INSERT\s+ON\s+query_telemetry\s+TO\s+anon/);
   });
 
   it('o botao da tela usa a RPC, nao a edge nao publicada', () => {
