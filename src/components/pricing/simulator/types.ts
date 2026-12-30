@@ -109,6 +109,9 @@ export interface TechniqueData {
   isCurved: boolean;
   isPrimary: boolean;
   servCode: string | null;
+  /** Custo de setup da tecnica; `null` quando a tabela de preco nao informa. */
+  setupCost?: number | null;
+  productionDays?: number | null;
 }
 
 // ============================================
