@@ -4,12 +4,12 @@
 
 BEGIN;
 
-DROP POLICY IF EXISTS "sicoob_supplier_handoffs_read" ON public.sicoob_supplier_handoffs;
-DROP TRIGGER IF EXISTS "plb41_supplier_acceptance_before_production" ON public.sicoob_orders;
-DROP TRIGGER IF EXISTS "plb41_protect_supplier_handoff" ON public.sicoob_supplier_handoffs;
-DROP INDEX IF EXISTS public.idx_sicoob_supplier_handoffs_order CASCADE;
-DROP INDEX IF EXISTS public.idx_sicoob_supplier_handoffs_pending CASCADE;
-DROP INDEX IF EXISTS public.ux_sicoob_supplier_handoffs_live CASCADE;
+DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename='sicoob_supplier_handoffs' AND policyname='sicoob_supplier_handoffs_read') THEN EXECUTE 'DROP POLICY "' || replace('sicoob_supplier_handoffs_read','"','""') || '" ON public.sicoob_supplier_handoffs'; END IF; END $volta$;
+DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='sicoob_orders' AND t.tgname='plb41_supplier_acceptance_before_production') THEN EXECUTE 'DROP TRIGGER "' || replace('plb41_supplier_acceptance_before_production','"','""') || '"' || ' ON public.sicoob_orders';END IF; END $volta$;
+DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname='sicoob_supplier_handoffs' AND t.tgname='plb41_protect_supplier_handoff') THEN EXECUTE 'DROP TRIGGER "' || replace('plb41_protect_supplier_handoff','"','""') || '"' || ' ON public.sicoob_supplier_handoffs';END IF; END $volta$;
+DO $volta$ BEGIN IF to_regclass('public.idx_sicoob_supplier_handoffs_order') IS NOT NULL THEN DROP INDEX public.idx_sicoob_supplier_handoffs_order; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regclass('public.idx_sicoob_supplier_handoffs_pending') IS NOT NULL THEN DROP INDEX public.idx_sicoob_supplier_handoffs_pending; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regclass('public.ux_sicoob_supplier_handoffs_live') IS NOT NULL THEN DROP INDEX public.ux_sicoob_supplier_handoffs_live; END IF; END $volta$;
 DO $volta$ BEGIN IF to_regprocedure('public.plb41_actor_can_read_quote(uuid,uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.plb41_actor_can_read_quote(uuid,uuid) RESTRICT'; END IF; END $volta$;
 DO $volta$ BEGIN IF to_regprocedure('public.plb41_order_handoff_editable(text)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.plb41_order_handoff_editable(text) RESTRICT'; END IF; END $volta$;
 DO $volta$ BEGIN IF to_regprocedure('public.plb41_require_supplier_acceptance_before_production()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.plb41_require_supplier_acceptance_before_production() RESTRICT'; END IF; END $volta$;
