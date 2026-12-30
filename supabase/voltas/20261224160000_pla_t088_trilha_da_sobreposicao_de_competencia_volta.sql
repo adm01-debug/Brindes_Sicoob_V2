@@ -4,6 +4,7 @@
 
 BEGIN;
 
-DO $volta$ BEGIN IF to_regprocedure('public.pa_budget_close_competence(uuid,int,int,boolean,boolean,text)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.pa_budget_close_competence(uuid,int,int,boolean,boolean,text) RESTRICT'; END IF; END $volta$;
+SELECT 1;
+-- esta migration nao cria objeto de banco: so dado ou remocao de objeto.
 
 COMMIT;
