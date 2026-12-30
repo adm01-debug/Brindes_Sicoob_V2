@@ -51,7 +51,8 @@ $$;
 REVOKE ALL ON FUNCTION public.sic014_pode_gerir_carteira(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.sic014_pode_gerir_carteira(uuid) TO authenticated, service_role;
 
-"o vendedor enxerga a própria carteira; a gestão enxerga a da cooperativa"
+COMMENT ON POLICY sicoob_carteira_vendedor_select ON public.sicoob_carteira_vendedor IS
+  'o vendedor enxerga a própria carteira; a gestão enxerga a da cooperativa';
 DROP POLICY IF EXISTS sicoob_carteira_vendedor_select ON public.sicoob_carteira_vendedor;
 CREATE POLICY sicoob_carteira_vendedor_select
   ON public.sicoob_carteira_vendedor FOR SELECT TO authenticated
