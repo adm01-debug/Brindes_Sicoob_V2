@@ -13,6 +13,7 @@ vi.mock('@/contexts/OrganizationContext', () => ({
   useOrganization: () => ({ currentOrg: { id: 'org-1' } }),
 }));
 
+vi.mock('@/hooks/useTransactionalEmail', () => ({ sendTransactionalEmail: vi.fn() }));
 vi.mock('@/hooks/orders/useOrders', () => ({
   useConvertQuoteToOrder: () => ({ mutate: convertQuote, isPending: false }),
 }));

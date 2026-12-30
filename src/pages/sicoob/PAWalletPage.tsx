@@ -151,9 +151,18 @@ function RequestHistory({ requests }: { requests?: LimitIncreaseRequest[] }) {
   );
 }
 
-function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
+export function BudgetKpis({
+  amounts,
+  unconfigured = false,
+}: {
+  amounts: PaBudgetAmounts;
+  unconfigured?: boolean;
+}) {
   const { planejada, reservada, comprometida, consumida, disponivel, percentualConsumido } =
     amounts;
+  // SIC-028: competencia so nao aberta aparece como "Nao configurada", nunca
+  // como R$ 0,00 — o gestor leria zero como "sem saldo" e travaria pedidos.
+  const naoConfigurada = 'Nao configurada';
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
       <Card className="border-[1.5px] shadow-sm">
@@ -162,8 +171,15 @@ function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
           <Wallet className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{formatCurrency(planejada)}</div>
+          <div className="text-2xl font-bold">
+            {unconfigured ? naoConfigurada : formatCurrency(planejada)}
+          </div>
           <p className="mt-1 text-xs text-muted-foreground">Limite total aprovado pela Singular</p>
+          {unconfigured && (
+            <p className="mt-1 text-xs font-medium text-warning">
+              Solicite o aumento de limite a Singular para esta competencia.
+            </p>
+          )}
         </CardContent>
       </Card>
       <Card className="border-[1.5px] shadow-sm">
@@ -172,26 +188,28 @@ function BudgetKpis({ amounts }: { amounts: PaBudgetAmounts }) {
           <TrendingUp className="h-4 w-4 text-destructive" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-destructive">{formatCurrency(consumida)}</div>
+          <div className="text-2xl font-bold text-destructive">
+            {unconfigured ? naoConfigurada : formatCurrency(consumida)}
+          </div>
           <p className="mt-1 text-xs text-muted-foreground">
-            {percentualConsumido.toFixed(1)}% do limite consumido
+            {unconfigured ? naoConfigurada : `${percentualConsumido.toFixed(1)}% do limite consumido`}
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            {formatCurrency(reservada)} reservado · {formatCurrency(comprometida)} empenhado
+            {formatCurrency(reservada)} reservado ? {formatCurrency(comprometida)} empenhado
           </p>
         </CardContent>
       </Card>
       <Card className="border-[1.5px] border-sicoob-green/20 bg-sicoob-green/5 shadow-sm">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium">Saldo Disponível</CardTitle>
+          <CardTitle className="text-sm font-medium">Saldo Disponivel</CardTitle>
           <Wallet className="h-4 w-4 text-sicoob-green" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold text-sicoob-green-dark">
-            {formatCurrency(disponivel)}
+            {unconfigured ? naoConfigurada : formatCurrency(disponivel)}
           </div>
           <p className="mt-1 text-xs font-medium text-muted-foreground text-sicoob-green-dark/80">
-            Disponível para novos pedidos
+            Disponivel para novos pedidos
           </p>
         </CardContent>
       </Card>
