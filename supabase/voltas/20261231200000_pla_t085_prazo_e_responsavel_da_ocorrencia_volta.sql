@@ -10,8 +10,6 @@ DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='sicoob_order_incidents' AND column_name='alerta_prazo_em') THEN ALTER TABLE public.sicoob_order_incidents DROP COLUMN alerta_prazo_em CASCADE; END IF; END $volta$;
 DROP INDEX IF EXISTS public.sicoob_order_incidents_responsavel_idx CASCADE;
 DROP INDEX IF EXISTS public.sicoob_order_incidents_prazo_idx CASCADE;
-DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sicoob_assign_order_incident' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'sicoob_assign_order_incident', a); END LOOP; END $volta$;
-DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sicoob_order_incidents_em_atraso' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'sicoob_order_incidents_em_atraso', a); END LOOP; END $volta$;
 DROP FUNCTION IF EXISTS public.sicoob_order_incident_prazo_before_write() CASCADE;
 DROP FUNCTION IF EXISTS public.sicoob_assign_order_incident(uuid,uuid,timestamptz) CASCADE;
 DROP FUNCTION IF EXISTS public.sicoob_order_incidents_em_atraso(integer) CASCADE;
