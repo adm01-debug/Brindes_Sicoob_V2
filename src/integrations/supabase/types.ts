@@ -9668,8 +9668,11 @@ export type Database = {
           client_ip: string | null
           columns_accessed: string[] | null
           id: string
+          purpose: string
           record_id: string | null
           table_name: string
+          user_agent: string | null
+          user_email: string | null
           user_id: string | null
         }
         Insert: {
@@ -9677,8 +9680,11 @@ export type Database = {
           client_ip?: string | null
           columns_accessed?: string[] | null
           id?: string
+          purpose?: string
           record_id?: string | null
           table_name: string
+          user_agent?: string | null
+          user_email?: string | null
           user_id?: string | null
         }
         Update: {
@@ -9686,8 +9692,11 @@ export type Database = {
           client_ip?: string | null
           columns_accessed?: string[] | null
           id?: string
+          purpose?: string
           record_id?: string | null
           table_name?: string
+          user_agent?: string | null
+          user_email?: string | null
           user_id?: string | null
         }
         Relationships: []
@@ -12855,6 +12864,10 @@ export type Database = {
       }
       current_user_cooperativa_id: { Args: never; Returns: string }
       current_user_pa_id: { Args: never; Returns: string }
+      consultar_dado_pessoal: {
+        Args: { _recurso: string; _registro_id?: string; _campos?: string[]; _finalidade?: string }
+        Returns: Json
+      }
       decide_sicoob_order_artwork: {
         Args: { p_artwork_id: string; p_feedback?: string; p_status: string }
         Returns: undefined
@@ -14103,6 +14116,15 @@ export type Database = {
         Returns: {
           expires_at: string
           token: string
+        }[]
+      }
+      lgpd_resumo_acesso: {
+        Args: { _dias?: number }
+        Returns: {
+          user_email: string
+          recurso: string
+          acessos: number
+          ultimo_acesso: string
         }[]
       }
     }
