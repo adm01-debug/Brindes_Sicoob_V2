@@ -3,10 +3,10 @@
   "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
   "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
   "resumo": {
-    "total": 79,
+    "total": 80,
     "segredos": 31,
     "publicas": 16,
-    "configuracoes": 32
+    "configuracoes": 33
   },
   "pendencias": {
     "segredo_sem_prazo_de_rotacao": [],
@@ -583,6 +583,7 @@
         "supabase_edge"
       ],
       "consumidores": [
+        "supabase/functions/secure-upload",
         "supabase/functions/sicoob-document-ingest"
       ],
       "declarada_em_exemplo": false,
@@ -595,6 +596,7 @@
         "supabase_edge"
       ],
       "consumidores": [
+        "supabase/functions/secure-upload",
         "supabase/functions/sicoob-document-ingest"
       ],
       "declarada_em_exemplo": false,
@@ -964,6 +966,18 @@
       ],
       "declarada_em_exemplo": false,
       "rotacao_dias": 30
+    },
+    {
+      "nome": "UPLOAD_SCAN_REQUIRED",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/secure-upload"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
     },
     {
       "nome": "VAPID_PRIVATE_KEY",
