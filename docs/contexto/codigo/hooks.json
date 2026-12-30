@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 447,
+ "total": 448,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -4040,10 +4040,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/sicoob/orders/OrderIncidentDialog.tsx",
-    "src/components/sicoob/orders/OrderIncidentsTab.tsx"
+    "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+    "src/hooks/sicoob/useOrderReceipt.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -4067,6 +4068,32 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/sicoob/useOrderReceipt.ts",
+   "hooks_exportados": [
+    "useOrderReceipt",
+    "useRecordOrderReceipt"
+   ],
+   "linhas": 115,
+   "dominio": "hooks/sicoob",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useReceiptSender",
+    "useRef"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/sicoob/orders/OrderReceiptCard.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -11304,7 +11331,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_arquivos": [
     "src/components/admin/BudgetCompetenceDialog.tsx",
     "src/components/admin/CouponManager.tsx",
@@ -11319,6 +11346,7 @@
     "src/components/quotes/QuoteSingularApprovalActions.tsx",
     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
     "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+    "src/components/sicoob/orders/OrderReceiptCard.tsx",
     "src/hooks/useSmartNavigation.ts",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/admin/AdminCMSPage.tsx",
@@ -11334,8 +11362,7 @@
     "src/pages/sicoob/GestorApprovalsPage.tsx",
     "src/pages/sicoob/admin/BrandCompetencesPage.tsx",
     "src/pages/sicoob/admin/CampaignsPage.tsx",
-    "src/pages/sicoob/admin/CostCentersPage.tsx",
-    "src/pages/sicoob/orders/OrderDetailPage.tsx"
+    "src/pages/sicoob/admin/CostCentersPage.tsx"
    ],
    "coberto_por_testes": 5
   },

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 762,
+ "migrations": 763,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -551,6 +551,7 @@
   "sicoob_order_incident_before_write",
   "sicoob_pa_notification_settings_set",
   "sicoob_pa_slack_webhook",
+  "sicoob_record_order_receipt",
   "sicoob_register_incident_item_outcome",
   "sicoob_revoke_incident_item_outcome",
   "sicoob_transition_order_incident",
@@ -27865,7 +27866,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 44,
+   "usada_no_front": 45,
    "usada_em_edges": [
     "crm-db-bridge",
     "dispatch-notification-queue",
@@ -38221,7 +38222,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "sicoob-document-ingest",
     "sicoob-reorder"
@@ -38434,6 +38435,202 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "sicoob_order_receipt_items": {
+   "colunas": {
+    "damaged_incident_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_incidents"
+    },
+    "damaged_quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "missing_incident_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_incidents"
+    },
+    "missing_quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_orders"
+    },
+    "order_item_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_items"
+    },
+    "receipt_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_receipts"
+    },
+    "received_quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_order_receipt_items_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_order_receipt_items_damaged_incident_idx",
+     "colunas": "damaged_incident_id",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_order_receipt_items_item_idx",
+     "colunas": "order_item_id",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_order_receipt_items_missing_incident_idx",
+     "colunas": "missing_incident_id",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_order_receipt_items_order_idx",
+     "colunas": "order_id, order_item_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "damaged_incident_id->sicoob_order_incidents",
+    "missing_incident_id->sicoob_order_incidents",
+    "order_id->sicoob_orders",
+    "order_item_id->sicoob_order_items",
+    "receipt_id->sicoob_order_receipts"
+   ],
+   "criada_em": "20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "sicoob_order_receipts": {
+   "colunas": {
+    "document_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_document_registry"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "idempotency_key": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_orders"
+    },
+    "proof_path": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "received_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "received_by": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_order_receipts_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_order_receipts_order_idx",
+     "colunas": "order_id, received_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_order_receipts_received_by_idx",
+     "colunas": "received_by",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "document_id->sicoob_document_registry",
+    "order_id->sicoob_orders",
+    "received_by->auth"
+   ],
+   "criada_em": "20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "sicoob_order_shipments": {
    "colunas": {
@@ -38988,7 +39185,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 12,
+   "usada_no_front": 13,
    "usada_em_edges": [
     "_shared",
     "monthly-health-report",
@@ -44886,6 +45083,11 @@
   },
   {
    "nome": "sicoob_pa_slack_webhook",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sicoob_record_order_receipt",
    "definida": true,
    "usada_em": 1
   },

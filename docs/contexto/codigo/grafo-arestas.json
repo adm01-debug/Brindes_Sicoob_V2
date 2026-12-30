@@ -8089,6 +8089,7 @@
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": [
    "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
    "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx",
+   "src/components/sicoob/orders/OrderReceiptCard.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
@@ -8136,6 +8137,18 @@
    "src/lib/utils.ts",
    "src/types/sicoob/orders.ts",
    "src/utils/sicoob/orderFinancials.ts"
+  ],
+  "src/components/sicoob/orders/OrderReceiptCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/sicoob/useOrderReceipt.ts",
+   "src/lib/sicoob/orderReceipt.ts",
+   "src/services/sicoob/orderReceiptService.ts",
+   "src/stores/useConfirmDialogStore.ts",
+   "src/types/sicoob/orders.ts"
   ],
   "src/components/sicoob/orders/OrderStatusBadge.tsx": [
    "src/components/ui/badge.tsx",
@@ -9085,6 +9098,12 @@
   "src/hooks/sicoob/useOrderItemDistribution.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/sicoob/orderDistributionService.ts"
+  ],
+  "src/hooks/sicoob/useOrderReceipt.ts": [
+   "src/hooks/sicoob/useOrderIncidents.ts",
+   "src/lib/sicoob/orderReceipt.ts",
+   "src/services/sicoob/documentIngestService.ts",
+   "src/services/sicoob/orderReceiptService.ts"
   ],
   "src/hooks/sicoob/usePaDashboardStats.ts": [
    "src/contexts/AuthContext.tsx",
@@ -10681,6 +10700,9 @@
    "src/types/sicoob/orders.ts"
   ],
   "src/lib/sicoob/orderDistribution.ts": [
+   "src/types/sicoob/orders.ts"
+  ],
+  "src/lib/sicoob/orderReceipt.ts": [
    "src/types/sicoob/orders.ts"
   ],
   "src/lib/sicoob/ordersReport.ts": [
@@ -13629,6 +13651,11 @@
    "src/lib/sicoob/order-permissions.ts",
    "src/services/authService.ts",
    "src/types/sicoob/orders.ts"
+  ],
+  "src/services/sicoob/orderReceiptService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/sicoob/orderReceipt.ts",
+   "src/lib/supabase-untyped.ts"
   ],
   "src/services/sicoob/orderService.ts": [
    "src/integrations/supabase/client.ts",

@@ -6,22 +6,22 @@
    "src/pages (149)"
   ],
   "componentes": [
-   "src/components (1076)",
+   "src/components (1077)",
    "src/pages (181)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (330)",
+   "src/hooks (331)",
    "src/components (71)",
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (210)",
-   "src/services (44)",
+   "src/lib (211)",
+   "src/services (45)",
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1082)",
+   "tests/ (1085)",
    "e2e/ (160)",
    "outro (77)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (48%)",
+  "servicos": "camelCase (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1270)"
+  ".tsx (1271)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
    "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
    "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
    "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
-   "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)",
-   "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)"
+   "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

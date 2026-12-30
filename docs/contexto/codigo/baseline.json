@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
+  "commit": "05db4a2595cb62b5ba839b2799838ea13359e345",
   "branch": "main",
-  "data_commit": "2026-12-30T00:21:05-03:00",
+  "data_commit": "2026-12-30T04:06:12Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "05db4a2",
+    "data": "2026-12-30",
+    "assunto": "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)"
+   },
    {
     "sha": "f1aaa66",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "412c4ab",
     "data": "2026-12-29",
     "assunto": "feat: resgata 55 módulos órfãos de branches sem PR (#1296)"
-   },
-   {
-    "sha": "0e6d737",
-    "data": "2026-12-29",
-    "assunto": "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 486,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 46
+    "mudancas": 48
    },
    {
     "pasta": "src/components/kit-builder",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6344,
-  "arquivos_codigo": 3944,
-  "linhas_codigo": 610453,
+  "arquivos_total": 6353,
+  "arquivos_codigo": 3951,
+  "linhas_codigo": 611708,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 139,
   "modulos": 151,
-  "componentes": 1270,
-  "hooks": 447,
+  "componentes": 1271,
+  "hooks": 448,
   "edge_functions": 113,
-  "tabelas": 323,
-  "migrations": 762,
+  "tabelas": 325,
+  "migrations": 763,
   "cron_jobs": 59,
-  "testes": 1388,
+  "testes": 1391,
   "workflows": 24,
   "scripts": 137,
   "docs_md": 1045
@@ -628,7 +628,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5778
+   "linhas": 5782
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -839,8 +839,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1215,
-   "linhas": 185478
+   "arquivos": 1216,
+   "linhas": 185824
   },
   "src/constants": {
    "arquivos": 3,
@@ -855,16 +855,16 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 358,
-   "linhas": 54656
+   "arquivos": 359,
+   "linhas": 54771
   },
   "src/integrations": {
    "arquivos": 2,
    "linhas": 14455
   },
   "src/lib": {
-   "arquivos": 212,
-   "linhas": 27703
+   "arquivos": 213,
+   "linhas": 27825
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -879,8 +879,8 @@
    "linhas": 629
   },
   "src/services": {
-   "arquivos": 44,
-   "linhas": 6849
+   "arquivos": 45,
+   "linhas": 6983
   },
   "src/stores": {
    "arquivos": 6,
@@ -943,8 +943,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 277,
-   "linhas": 40869
+   "arquivos": 278,
+   "linhas": 41122
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1003,8 +1003,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 137,
-   "linhas": 13869
+   "arquivos": 138,
+   "linhas": 13940
   },
   "tests/load": {
    "arquivos": 1,
@@ -1047,8 +1047,8 @@
    "linhas": 291
   },
   "tests/scenarios": {
-   "arquivos": 54,
-   "linhas": 6156
+   "arquivos": 55,
+   "linhas": 6366
   },
   "tests/scripts": {
    "arquivos": 56,
@@ -1150,7 +1150,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2707
+   "linhas": 2711
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

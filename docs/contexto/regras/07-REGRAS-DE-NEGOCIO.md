@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1aaa665ed` · branch `main` · 2026-12-30 04:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `05db4a2595` · branch `main` · 2026-12-30 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| … +2128 linhas — lista completa em `context.json` | | |
+| … +2146 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -2203,6 +2203,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `estimated-delivery` | type=date, min=FORECAST_MIN, max=FORECAST_MAX | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
 | `payment-installment` | type=number, min=1, step=1, readOnly, readonly=true | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `payment-due-date` | type=date | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
+| `receipt-notes` | max | `src/components/sicoob/orders/OrderReceiptCard.tsx` |
+| `receipt-proof` | accept=image/jpeg,image/png,image/webp | `src/components/sicoob/orders/OrderReceiptCard.tsx` |
 | `login-email` | type=email | `src/pages/Auth.tsx` |
 | `new-password` | type=password | `src/pages/MeuPerfilPage.tsx` |
 | `confirm-password` | type=password | `src/pages/MeuPerfilPage.tsx` |
@@ -4375,6 +4377,22 @@ _nenhum item encontrado_
   ```
   if (!input.categoria) return 'Escolha a categoria da ocorrência.'; const descricao = input.descricao.trim(); if (descricao.length < 10) return 'Descreva a ocorrência com pelo menos 10 caracteres.'; if (descricao.length > 4000) return 'A descrição passa de 4000 caracteres.'; if (input.evidencias.length > 5) return 'Envie no máximo 5 evidências.'; const invalida = input.evidencias.find((url) => !/^https?:\/\//i.test(url)); if (invalida) return `Evidência inválida: ${invalida}`; return null;
   ```
+- **canReceiveInStatus(status: OrderStatus)** — `src/lib/sicoob/orderReceipt.ts`
+  ```
+  return RECEIPT_STATUSES.includes(status);
+  ```
+- **itemTotals(item: ReceiptOrderItem, lines: ReceiptLine[])** — `src/lib/sicoob/orderReceipt.ts`
+  ```
+  const totals = { received: 0, damaged: 0, missing: 0 }; for (const line of lines) { if (line.order_item_id !== item.id) continue; totals.received += line.received_quantity; totals.damaged += line.damaged_quantity; totals.missing += line.missing_quantity; } const accounted = totals.received + totals.damaged + totals.missing; return { ...totals, pending: Math.max(item.quantity - accounted, 0) };
+  ```
+- **validateReceiptNotes(lines: ReceiptPayloadLine[], notes: string)** — `src/lib/sicoob/orderReceipt.ts`
+  ```
+  const divergent = lines.some((line) => line.damaged > 0 || line.missing > 0); if (divergent && notes.trim().length < 10) { return 'Descreva a divergência com ao menos 10 caracteres.'; } return null;
+  ```
+- **validateReceiptProof(file: File | null)** — `src/lib/sicoob/orderReceipt.ts`
+  ```
+  if (!file) return 'Anexe o comprovante do recebimento.'; if (!PROOF_TYPES.includes(file.type)) return 'Envie o comprovante em JPEG, PNG ou WebP.'; if (file.size > PROOF_MAX_BYTES) return 'O comprovante deve ter no máximo 5 MB.'; return null;
+  ```
 - **shouldShow(userRoles: AppRole[])** — `src/lib/system/dev-gate/DevInfraGate.ts`
   ```
   if (!this.hasAccess(userRoles)) return false; const cacheKey = this.generateCacheKey(userRoles); const cachedResult = this.cache.get(cacheKey); if (cachedResult !== undefined) return cachedResult; const finalResult = this.evaluateProviders(); // Cache limitado para evitar crescimento infinito do Map se roles variarem muito (leak prevention) if (this.cache.size > 100) this.cache.clear(); this.cache.set(cacheKey, finalResult); return finalResult;
@@ -5570,7 +5588,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +415 linhas — lista completa em `context.json` | | |
+| … +423 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6333,7 +6351,7 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| … +1238 linhas — lista completa em `context.json` | |
+| … +1241 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6454,7 +6472,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9818 testes em 1145 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9836 testes em 1147 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6682,6 +6700,7 @@ _nenhum item encontrado_
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 11 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` | 11 | MagicUpFeedbackPanel · pede uma geração antes de aceitar comentário · mostra a falha de leitura como alerta, não como  · diz que não há comentário quando a consulta volta vazia … |
 | `tests/components/mockup/MockupTemplatesMenu.test.tsx` | 11 | aplicarTemplateNasAreas · troca só a geometria e preserva nome, logo e limites oficiais da área · mantém rotação e escala da área quando o template não traz esses valores · não cria nem apaga área quando o template tem quantidade diferente … |
+| `tests/components/sicoob/OrderReceiptCard.test.tsx` | 11 | OrderReceiptCard · mostra carregando e depois erro com nova tentativa · não oferece formulário antes do envio nem para quem não gerencia · manda o pedido consolidado para o lote … |
 | `tests/edge-functions/kit-quote-rota-atestado.test.ts` | 11 | rota do atesto de preço dentro de sicoob-kit-quote · o front chama a função que realmente hospeda o atesto · o handler do atesto é exportado, para poder ser servido dos dois lugares · o módulo importado pela hospedeira NÃO sobe servidor … |
 | `tests/hooks/intelligence-badges.test.ts` | 11 | buildBadgeResult · does not invent market badges or metrics when intelligence is absent · preserves catalog-controlled badges while omitting unavailable market intelligence · derives market badges and metrics from real intelligence and velocity … |
 | `tests/hooks/product-intelligence-real-data.test.tsx` | 11 | inteligência de produto baseada em dados reais · fonte vazia vira  · estado vazio oferece atualizar e refaz as três fontes · fonte caída sem cache vira erro com retry das três fontes, não zero nem vazio … |
@@ -6757,8 +6776,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
-| `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
-| … +845 linhas — lista completa em `context.json` | | |
+| … +847 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7273,4 +7291,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +706 linhas — lista completa em `context.json` | |
+| … +708 linhas — lista completa em `context.json` | |

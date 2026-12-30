@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 306,
+ "total": 308,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 210,
+  "lib": 211,
   "python": 3,
-  "services": 44,
+  "services": 45,
   "stores": 6,
   "utils": 37
  },
@@ -391,7 +391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 484,
+   "usado_por": 485,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -5657,6 +5657,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/sicoob/orderReceipt.ts",
+   "camada": "lib",
+   "exports": [
+    "EMPTY_DRAFT_LINE",
+    "ReceiptDraft",
+    "ReceiptDraftLine",
+    "ReceiptItemTotals",
+    "ReceiptLine",
+    "ReceiptOrderItem",
+    "ReceiptPayloadLine",
+    "buildReceiptLines",
+    "canReceiveInStatus",
+    "itemTotals",
+    "validateReceiptNotes",
+    "validateReceiptProof"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/sicoob",
+    "hooks/sicoob",
+    "services/sicoob"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/sicoob/ordersReport.ts",
    "camada": "lib",
    "exports": [
@@ -5848,12 +5884,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_modulos": [
     "components/admin",
     "hooks",
     "pages/sicoob",
-    "services/admin"
+    "services/admin",
+    "services/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7741,10 +7778,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/sicoob",
-    "hooks/orders"
+    "hooks/orders",
+    "hooks/sicoob"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -8003,6 +8041,38 @@
     "utils/sicoob"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/sicoob/orderReceiptService.ts",
+   "camada": "services",
+   "exports": [
+    "OrderReceipt",
+    "OrderReceiptData",
+    "sicoobOrderReceiptService"
+   ],
+   "export_default": null,
+   "linhas": 134,
+   "tabelas": [
+    "profiles",
+    "sicoob_order_items",
+    "sicoob_orders"
+   ],
+   "rpcs": [
+    "sicoob_record_order_receipt"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/sicoob",
+    "hooks/sicoob"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {
@@ -8332,7 +8402,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",

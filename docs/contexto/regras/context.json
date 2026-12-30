@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
+  "sha": "05db4a2595cb62b5ba839b2799838ea13359e345",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 04:06 UTC",
-  "files_total": 6348,
-  "code_files": 4773,
-  "code_lines": 696138
+  "generated_at": "2026-12-30 04:11 UTC",
+  "files_total": 6357,
+  "code_files": 4782,
+  "code_lines": 697730
  },
  "version": "1.3.2",
- "facts_hash": "c673eaa031bd8553",
+ "facts_hash": "b269e06869ae9d03",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -430,10 +430,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1909,
-   ".tsx": 1737,
-   ".sql": 881,
-   ".mjs": 192,
+   ".ts": 1913,
+   ".tsx": 1739,
+   ".sql": 883,
+   ".mjs": 193,
    ".py": 89,
    ".cjs": 10,
    ".js": 6
@@ -25225,6 +25225,137 @@
     ],
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
     "comment": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura.",
+    "origin": "migration"
+   },
+   "sicoob_order_receipts": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "order_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_orders(id) ON DELETE RESTRICT",
+      "fk": "sicoob_orders.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "idempotency_key",
+      "type": "uuid NOT NULL UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "document_id",
+      "type": "uuid NOT NULL UNIQUE REFERENCES public.sicoob_document_registry(id) ON DELETE RESTRICT",
+      "fk": "sicoob_document_registry.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "proof_path",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "notes",
+      "type": "text CHECK (notes IS NULL OR char_length(notes) <= 2000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "received_by",
+      "type": "uuid NOT NULL REFERENCES auth.users(id)",
+      "fk": "users.id",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "received_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+    "comment": "SIC-131: conferencia de recebimento de pedido avulso, com comprovante inspecionado.",
+    "origin": "migration"
+   },
+   "sicoob_order_receipt_items": {
+    "columns": [
+     {
+      "name": "receipt_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_order_receipts(id) ON DELETE RESTRICT",
+      "fk": "sicoob_order_receipts.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "order_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_orders(id) ON DELETE RESTRICT",
+      "fk": "sicoob_orders.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "order_item_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_order_items(id) ON DELETE RESTRICT",
+      "fk": "sicoob_order_items.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "received_quantity",
+      "type": "integer NOT NULL DEFAULT 0 CHECK (received_quantity >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "damaged_quantity",
+      "type": "integer NOT NULL DEFAULT 0 CHECK (damaged_quantity >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "missing_quantity",
+      "type": "integer NOT NULL DEFAULT 0 CHECK (missing_quantity >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "damaged_incident_id",
+      "type": "uuid REFERENCES public.sicoob_order_incidents(id) ON DELETE SET NULL",
+      "fk": "sicoob_order_incidents.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     },
+     {
+      "name": "missing_incident_id",
+      "type": "uuid REFERENCES public.sicoob_order_incidents(id) ON DELETE SET NULL",
+      "fk": "sicoob_order_incidents.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+     }
+    ],
+    "constraints": [
+     "PRIMARY KEY (receipt_id, order_item_id)",
+     "CHECK (received_quantity + damaged_quantity + missing_quantity > 0)"
+    ],
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+    "comment": "SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia.",
     "origin": "migration"
    },
    "t_ids": {
@@ -52944,6 +53075,54 @@
     "unique": false,
     "where": "WHERE is_active",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "sicoob_order_receipts_order_idx",
+    "table": "sicoob_order_receipts",
+    "columns": "order_id, received_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "sicoob_order_receipts_received_by_idx",
+    "table": "sicoob_order_receipts",
+    "columns": "received_by",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "sicoob_order_receipt_items_order_idx",
+    "table": "sicoob_order_receipt_items",
+    "columns": "order_id, order_item_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "sicoob_order_receipt_items_item_idx",
+    "table": "sicoob_order_receipt_items",
+    "columns": "order_item_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "sicoob_order_receipt_items_damaged_incident_idx",
+    "table": "sicoob_order_receipt_items",
+    "columns": "damaged_incident_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "sicoob_order_receipt_items_missing_incident_idx",
+    "table": "sicoob_order_receipt_items",
+    "columns": "missing_incident_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
    }
   ],
   "cron_jobs": [
@@ -53882,11 +54061,13 @@
    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+   "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+   "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -54193,7 +54374,9 @@
    "crm_deals": "enabled",
    "_backup_quotes_bitrix_legado_20261221": "enabled",
    "cron_dispatch_runs": "enabled",
-   "local_products": "enabled"
+   "local_products": "enabled",
+   "sicoob_order_receipts": "enabled",
+   "sicoob_order_receipt_items": "enabled"
   },
   "grants": [
    {
@@ -64173,6 +64356,70 @@
     "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_record_order_receipt",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_record_order_receipt",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -65507,7 +65754,9 @@
    "column:pa_budgets.verba_total": "Verba do PA na competencia. Zero e valido (PA sem verba no mes), desde que limite_alcada seja 0 ou NULL: check_limite_alcada_within_budget (limite_alcada <= verba_total) continua valendo e e proposital. O bloqueio de gasto e pa_budget_apply_state(), que compara o pedido com verba_planejada - reservada - comprometida - consumida; verba_planejada e espelho desta coluna (trg_sync_pa_budget_planejada). O CHECK nunca bloqueou gasto.",
    "column:cooperativa_budgets.verba_total": "Teto da cooperativa na competencia. Zero e valido, desde que limite_alcada seja 0 ou NULL (check_limite_alcada_within_budget segue em vigor). O teto e cobrado na distribuicao para os PAs (tg_cooperativa_budget_not_below_distributed), nao por este CHECK.",
    "table:cron_dispatch_runs": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
-   "table:local_products": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura."
+   "table:local_products": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura.",
+   "table:sicoob_order_receipts": "SIC-131: conferencia de recebimento de pedido avulso, com comprovante inspecionado.",
+   "table:sicoob_order_receipt_items": "SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -73786,7 +74035,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1493,
+  "components_count": 1495,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -74495,6 +74744,14 @@
    {
     "name": "useCooperativaActivePas",
     "file": "src/hooks/sicoob/useOrderItemDistribution.ts"
+   },
+   {
+    "name": "useOrderReceipt",
+    "file": "src/hooks/sicoob/useOrderReceipt.ts"
+   },
+   {
+    "name": "useRecordOrderReceipt",
+    "file": "src/hooks/sicoob/useOrderReceipt.ts"
    },
    {
     "name": "usePaDashboardStats",
@@ -76763,7 +77020,7 @@
   {
    "module": "scripts",
    "files": 209,
-   "lines": 48609,
+   "lines": 48613,
    "tables": [
     "a",
     "admin_audit_log",
@@ -76998,8 +77255,8 @@
   },
   {
    "module": "src/components",
-   "files": 1215,
-   "lines": 185478,
+   "files": 1216,
+   "lines": 185824,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77352,8 +77609,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 358,
-   "lines": 54656,
+   "files": 359,
+   "lines": 54771,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -77654,8 +77911,8 @@
   },
   {
    "module": "src/lib",
-   "files": 212,
-   "lines": 27703,
+   "files": 213,
+   "lines": 27825,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78102,8 +78359,8 @@
   },
   {
    "module": "src/services",
-   "files": 44,
-   "lines": 6849,
+   "files": 45,
+   "lines": 6983,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -78191,10 +78448,10 @@
     "managerStatsService.ts: GestorOrderSummary, GestorStats, getCooperativeDashboardStats, loadPurchasingOrders, loadManagerApprovalHistory",
     "orderDistributionService.ts: OrderItemDistributionBalance, OrderItemDestinationInput, OrderItemDestinationRow, orderDistributionService",
     "orderDossierService.ts: DossierSource, DOSSIER_SOURCE_LABELS, DossierEvent, OrderDossier, sourceList, loadOrderDossier",
+    "orderReceiptService.ts: OrderReceipt, OrderReceiptData, sicoobOrderReceiptService",
     "orderService.ts: sicoobOrderService",
     "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers",
-    "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias",
-    "reorderIdempotency.ts: beginReorderIntent, completeReorderIntent"
+    "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias"
    ],
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
@@ -78251,6 +78508,7 @@
     "src/services/sicoob/managerStatsService.ts",
     "src/services/sicoob/orderDistributionService.ts",
     "src/services/sicoob/orderDossierService.ts",
+    "src/services/sicoob/orderReceiptService.ts",
     "src/services/sicoob/orderService.ts",
     "src/services/sicoob/paBudgetCloseService.ts",
     "src/services/sicoob/pendenciasService.ts",
@@ -78812,8 +79070,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 762,
-   "lines": 76109,
+   "files": 763,
+   "lines": 76398,
    "tables": [
     "products"
    ],
@@ -78932,8 +79190,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 2,
-   "lines": 96,
+   "files": 3,
+   "lines": 144,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -78941,13 +79199,14 @@
    "imports_modules": [],
    "file_list": [
     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
-    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 1109,
-   "lines": 132855,
+   "files": 1112,
+   "lines": 133389,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80951,6 +81210,7 @@
      "src/services/sicoob/approvalService.ts",
      "src/services/sicoob/invitationEventsService.ts",
      "src/services/sicoob/orderDossierService.ts",
+     "src/services/sicoob/orderReceiptService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/userService.ts",
      "supabase/functions/crm-db-bridge/index.ts",
@@ -81614,6 +81874,7 @@
      "src/hooks/sicoob/useAIOrderPredictor.ts",
      "src/hooks/useRecommendationCriteria.ts",
      "src/pages/sicoob/reports/SicoobKpiPage.tsx",
+     "src/services/sicoob/orderReceiptService.ts",
      "src/services/sicoob/orderService.ts",
      "supabase/functions/sicoob-document-ingest/index.ts",
      "supabase/functions/sicoob-reorder/index.ts"
@@ -81649,6 +81910,7 @@
      "src/services/sicoob/campaignService.ts",
      "src/services/sicoob/managerStatsService.ts",
      "src/services/sicoob/orderDossierService.ts",
+     "src/services/sicoob/orderReceiptService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/statsService.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
@@ -84395,7 +84657,8 @@
     "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
     "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
     "tests/scenarios/quote-pa-alcada.scenario.mjs",
-    "tests/scenarios/sic054-aprovacao-singular.scenario.mjs"
+    "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
+    "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs"
    ],
    "SICOOB_TEST_EMAIL_CENTRAL": [
     "supabase/functions/sicoob-seed/index.ts"
@@ -85478,6 +85741,9 @@
    "sicoob_pa_slack_webhook": [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx"
    ],
+   "sicoob_record_order_receipt": [
+    "src/services/sicoob/orderReceiptService.ts"
+   ],
    "sicoob_register_incident_item_outcome": [
     "src/hooks/sicoob/useOrderIncidents.ts"
    ],
@@ -85966,6 +86232,10 @@
     "count": 4
    },
    {
+    "file": "src/services/sicoob/orderReceiptService.ts",
+    "count": 1
+   },
+   {
     "file": "supabase/functions/crm-db-bridge/index.ts",
     "count": 6
    },
@@ -86394,6 +86664,8 @@
    "sicoob_delivery_destinations",
    "sicoob_invitations",
    "sicoob_kit_quote_requests",
+   "sicoob_order_receipt_items",
+   "sicoob_order_receipts",
    "sicoob_quote_reorder_requests",
    "sicoob_reorder_requests",
    "singulares",
@@ -87617,6 +87889,16 @@
     "file": "src/components/sicoob/orders/OrderPaymentsTab.tsx",
     "field": "payment-due-date",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderReceiptCard.tsx",
+    "field": "receipt-notes",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderReceiptCard.tsx",
+    "field": "receipt-proof",
+    "rules": "accept=image/jpeg,image/png,image/webp"
    },
    {
     "file": "src/pages/Auth.tsx",
@@ -91899,6 +92181,14 @@
     "msg": ";\nimport { Badge } from "
    },
    {
+    "file": "src/components/sicoob/orders/OrderReceiptCard.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderReceiptCard.tsx",
+    "msg": ">\n      <p className="
+   },
+   {
     "file": "src/components/simulator/StockAlert.tsx",
     "msg": ";\nimport { Badge } from "
    },
@@ -93081,6 +93371,10 @@
    {
     "file": "src/hooks/sicoob/useOrderIncidents.ts",
     "msg": "Não foi possível mudar a ocorrência: "
+   },
+   {
+    "file": "src/hooks/sicoob/useOrderReceipt.ts",
+    "msg": "Não foi possível registrar a conferência."
    },
    {
     "file": "src/hooks/sicoob/useSicoobOrder.ts",
@@ -99669,6 +99963,14 @@
    {
     "file": "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
     "text": "// Prova a regra de SIC-054: a aprovação da Singular deixa de valer só no navegador."
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "text": "comprovante, tem de falhar e nao pode trocar o dono do arquivo."
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "text": "recusa acima nao pode ter trocado o dono do registro de documentos."
    },
    {
     "file": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
@@ -111356,6 +111658,96 @@
     "rule": "CONSTRAINT local_products_sku_key UNIQUE (sku)"
    },
    {
+    "table": "sicoob_order_receipts",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "order_id",
+    "rule": "obrigatório; FK → sicoob_orders.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "idempotency_key",
+    "rule": "obrigatório; único"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "document_id",
+    "rule": "obrigatório; único; FK → sicoob_document_registry.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "proof_path",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "notes",
+    "rule": "CHECK notes IS NULL OR char_length(notes) <= 2000"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "received_by",
+    "rule": "obrigatório; FK → users.id"
+   },
+   {
+    "table": "sicoob_order_receipts",
+    "column": "received_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "receipt_id",
+    "rule": "obrigatório; FK → sicoob_order_receipts.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "order_id",
+    "rule": "obrigatório; FK → sicoob_orders.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "order_item_id",
+    "rule": "obrigatório; FK → sicoob_order_items.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "received_quantity",
+    "rule": "default 0; CHECK received_quantity >= 0"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "damaged_quantity",
+    "rule": "default 0; CHECK damaged_quantity >= 0"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "missing_quantity",
+    "rule": "default 0; CHECK missing_quantity >= 0"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "damaged_incident_id",
+    "rule": "FK → sicoob_order_incidents.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "missing_incident_id",
+    "rule": "FK → sicoob_order_incidents.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "(tabela)",
+    "rule": "PRIMARY KEY (receipt_id, order_item_id)"
+   },
+   {
+    "table": "sicoob_order_receipt_items",
+    "column": "(tabela)",
+    "rule": "CHECK (received_quantity + damaged_quantity + missing_quantity > 0)"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -114183,6 +114575,11 @@
     "value": "30"
    },
    {
+    "file": "src/lib/sicoob/orderReceipt.ts",
+    "name": "PROOF_MAX_BYTES",
+    "value": "5"
+   },
+   {
     "file": "src/lib/sicoob/ordersReport.ts",
     "name": "ALL_CAMPAIGNS",
     "value": "'all'"
@@ -114521,6 +114918,11 @@
     "file": "src/services/sicoob/managerNotificationConfigService.ts",
     "name": "COLUNAS",
     "value": "\"email_enabled, slack_enabled, slack_webhook_url\""
+   },
+   {
+    "file": "src/services/sicoob/orderReceiptService.ts",
+    "name": "PROOF_BUCKET",
+    "value": "'sicoob-order-documents'"
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -115381,6 +115783,36 @@
     "file": "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
     "name": "SELLER_SEM_PA",
     "value": "\"33333333-3333-3333-3333-333333333333\""
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "FORA",
+    "value": "'99999999-9999-9999-9999-999999999999'"
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "ORDER",
+    "value": "'22222222-2222-2222-2222-222222222222'"
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "ITEM",
+    "value": "'33333333-3333-3333-3333-333333333333'"
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "DOC_1",
+    "value": "'44444444-4444-4444-4444-444444444444'"
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "DOC_2",
+    "value": "'55555555-5555-5555-5555-555555555555'"
+   },
+   {
+    "file": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+    "name": "DOC_3",
+    "value": "'88888888-0000-0000-0000-000000000003'"
    },
    {
     "file": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
@@ -131981,6 +132413,30 @@
     "name": "validateIncidentDraft",
     "params": "input: { categoria: IncidentCategory | ''; descricao: string; evidencias: string[]; }",
     "body": "if (!input.categoria) return 'Escolha a categoria da ocorrência.'; const descricao = input.descricao.trim(); if (descricao.length < 10) return 'Descreva a ocorrência com pelo menos 10 caracteres.'; if (descricao.length > 4000) return 'A descrição passa de 4000 caracteres.'; if (input.evidencias.length > 5) return 'Envie no máximo 5 evidências.'; const invalida = input.evidencias.find((url) => !/^https?:\\/\\//i.test(url)); if (invalida) return `Evidência inválida: ${invalida}`; return null;"
+   },
+   {
+    "file": "src/lib/sicoob/orderReceipt.ts",
+    "name": "canReceiveInStatus",
+    "params": "status: OrderStatus",
+    "body": "return RECEIPT_STATUSES.includes(status);"
+   },
+   {
+    "file": "src/lib/sicoob/orderReceipt.ts",
+    "name": "itemTotals",
+    "params": "item: ReceiptOrderItem, lines: ReceiptLine[]",
+    "body": "const totals = { received: 0, damaged: 0, missing: 0 }; for (const line of lines) { if (line.order_item_id !== item.id) continue; totals.received += line.received_quantity; totals.damaged += line.damaged_quantity; totals.missing += line.missing_quantity; } const accounted = totals.received + totals.damaged + totals.missing; return { ...totals, pending: Math.max(item.quantity - accounted, 0) };"
+   },
+   {
+    "file": "src/lib/sicoob/orderReceipt.ts",
+    "name": "validateReceiptNotes",
+    "params": "lines: ReceiptPayloadLine[], notes: string",
+    "body": "const divergent = lines.some((line) => line.damaged > 0 || line.missing > 0); if (divergent && notes.trim().length < 10) { return 'Descreva a divergência com ao menos 10 caracteres.'; } return null;"
+   },
+   {
+    "file": "src/lib/sicoob/orderReceipt.ts",
+    "name": "validateReceiptProof",
+    "params": "file: File | null",
+    "body": "if (!file) return 'Anexe o comprovante do recebimento.'; if (!PROOF_TYPES.includes(file.type)) return 'Envie o comprovante em JPEG, PNG ou WebP.'; if (file.size > PROOF_MAX_BYTES) return 'O comprovante deve ter no máximo 5 MB.'; return null;"
    },
    {
     "file": "src/lib/system/dev-gate/DevInfraGate.ts",
@@ -149379,6 +149835,50 @@
     "name": "não inventa decisão quando a consulta de arte falha"
    },
    {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "OrderReceiptCard"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "mostra carregando e depois erro com nova tentativa"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "não oferece formulário antes do envio nem para quem não gerencia"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "manda o pedido consolidado para o lote"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "não envia sem comprovante"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "envia o comprovante à quarentena e repete com a mesma chave após falha"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "some quando o banco ainda não tem a conferência"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "mantém o digitado e a chave quando a releitura falha depois do envio"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "limpa o formulário quando a releitura mostra que o envio foi gravado"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "reconhece o envio gravado mesmo depois de o formulário ter sido corrigido"
+   },
+   {
+    "file": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+    "name": "deixa apagar o digitado em item que outra conferência zerou"
+   },
+   {
     "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
     "name": "ScenarioComparePanel"
    },
@@ -165197,6 +165697,34 @@
    {
     "file": "tests/lib/sicoob/orderCostCenterAllocation.test.ts",
     "name": "nao divide por zero quando o pedido ainda nao tem total"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "conferência de recebimento (SIC-131)"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "soma o que já foi conferido e calcula o pendente"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "envia só os itens preenchidos"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "recusa %j"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "exige observação quando há divergência"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "valida o comprovante"
+   },
+   {
+    "file": "tests/lib/sicoob/orderReceipt.test.ts",
+    "name": "só libera depois do envio"
    },
    {
     "file": "tests/lib/sicoob/paBudgetAmounts.test.ts",
@@ -204004,6 +204532,20 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "sicoob_order_receipt_items": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "sicoob_order_receipts": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "sicoob_order_settlement_audit": {
     "rls": "não encontrado",
     "SELECT": [],
@@ -205041,6 +205583,7 @@
    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+   "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -205083,6 +205626,7 @@
    "tests/scenarios/pa-budget-autoridade.scenario.mjs",
    "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
    "tests/scenarios/relatorios-agendados-cron.mjs",
+   "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
    "tests/scenarios/sql/access-log-marketing-acl-fixture.sql",
    "tests/scenarios/sql/audit-controls-fixture.sql",
    "tests/scenarios/sql/favorite-reactions-rls-fixture.sql",
@@ -215577,6 +216121,70 @@
     "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sicoob_order_receipts",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sicoob_order_receipt_items",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_record_order_receipt",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_record_order_receipt",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -217133,6 +217741,8 @@
     "created_by",
     "updated_at"
    ],
+   "sicoob_order_receipts": [],
+   "sicoob_order_receipt_items": [],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -219160,6 +219770,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `sicoob_record_order_receipt` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/services/sicoob/orderReceiptService.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `tools_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -219296,6 +219913,13 @@
     "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/services/sicoob/managerNotificationConfigService.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/services/sicoob/orderReceiptService.ts"
     ]
    },
    {
@@ -219575,7 +220199,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "280/322 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
+   "280/324 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -224809,7 +225433,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2707,
+   "lines": 2711,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -248650,7 +249274,7 @@
   },
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": {
    "path": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-   "lines": 164,
+   "lines": 166,
    "exports": [
     "function OrderLogisticsTab"
    ],
@@ -248875,6 +249499,27 @@
      "field": "status",
      "value": "approved",
      "kind": "compara"
+    }
+   ]
+  },
+  "src/components/sicoob/orders/OrderReceiptCard.tsx": {
+   "path": "src/components/sicoob/orders/OrderReceiptCard.tsx",
+   "lines": 344,
+   "exports": [
+    "function OrderReceiptCard"
+   ],
+   "errors": [
+    " className=",
+    ">\n      <p className="
+   ],
+   "html_constraints": [
+    {
+     "field": "receipt-notes",
+     "rules": "max"
+    },
+    {
+     "field": "receipt-proof",
+     "rules": "accept=image/jpeg,image/png,image/webp"
     }
    ]
   },
@@ -262062,6 +262707,21 @@
     "useCooperativaActivePas"
    ]
   },
+  "src/hooks/sicoob/useOrderReceipt.ts": {
+   "path": "src/hooks/sicoob/useOrderReceipt.ts",
+   "lines": 115,
+   "exports": [
+    "function useOrderReceipt",
+    "function useRecordOrderReceipt"
+   ],
+   "errors": [
+    "Não foi possível registrar a conferência."
+   ],
+   "hooks": [
+    "useOrderReceipt",
+    "useRecordOrderReceipt"
+   ]
+  },
   "src/hooks/sicoob/usePaDashboardStats.ts": {
    "path": "src/hooks/sicoob/usePaDashboardStats.ts",
    "lines": 18,
@@ -269209,6 +269869,53 @@
    ],
    "temporal": [
     "return new Date(base.getTime() + INCIDENT_REOPEN_WINDOW_DAYS * 24 * 60 * 60 * 1000);"
+   ]
+  },
+  "src/lib/sicoob/orderReceipt.ts": {
+   "path": "src/lib/sicoob/orderReceipt.ts",
+   "lines": 122,
+   "exports": [
+    "interface ReceiptOrderItem",
+    "interface ReceiptLine",
+    "interface ReceiptDraftLine",
+    "type ReceiptDraft",
+    "interface ReceiptPayloadLine",
+    "interface ReceiptItemTotals",
+    "const EMPTY_DRAFT_LINE",
+    "function canReceiveInStatus",
+    "function itemTotals",
+    "function buildReceiptLines",
+    "function validateReceiptNotes",
+    "function validateReceiptProof"
+   ],
+   "params": [
+    {
+     "name": "PROOF_MAX_BYTES",
+     "value": "5"
+    }
+   ],
+   "doc": "Regras da conferência de recebimento do pedido avulso (SIC-131). Espelham a RPC `sicoob_record_order_receipt` para a tela não enviar o que o servidor vai recusar; a autoridade continua sendo o banco.",
+   "calc_fns": [
+    {
+     "name": "canReceiveInStatus",
+     "params": "status: OrderStatus",
+     "body": "return RECEIPT_STATUSES.includes(status);"
+    },
+    {
+     "name": "itemTotals",
+     "params": "item: ReceiptOrderItem, lines: ReceiptLine[]",
+     "body": "const totals = { received: 0, damaged: 0, missing: 0 }; for (const line of lines) { if (line.order_item_id !== item.id) continue; totals.received += line.received_quantity; totals.damaged += line.damaged_quantity; totals.missing += line.missing_quantity; } const accounted = totals.received + totals.damaged + totals.missing; return { ...totals, pending: Math.max(item.quantity - accounted, 0) };"
+    },
+    {
+     "name": "validateReceiptNotes",
+     "params": "lines: ReceiptPayloadLine[], notes: string",
+     "body": "const divergent = lines.some((line) => line.damaged > 0 || line.missing > 0); if (divergent && notes.trim().length < 10) { return 'Descreva a divergência com ao menos 10 caracteres.'; } return null;"
+    },
+    {
+     "name": "validateReceiptProof",
+     "params": "file: File | null",
+     "body": "if (!file) return 'Anexe o comprovante do recebimento.'; if (!PROOF_TYPES.includes(file.type)) return 'Envie o comprovante em JPEG, PNG ou WebP.'; if (file.size > PROOF_MAX_BYTES) return 'O comprovante deve ter no máximo 5 MB.'; return null;"
+    }
    ]
   },
   "src/lib/sicoob/ordersReport.ts": {
@@ -279315,6 +280022,56 @@
    "rule_comments": [
     "* Mesma regra das abas do pedido. `null` = não foi possível confirmar o perfil. */"
    ]
+  },
+  "src/services/sicoob/orderReceiptService.ts": {
+   "path": "src/services/sicoob/orderReceiptService.ts",
+   "lines": 134,
+   "exports": [
+    "interface OrderReceipt",
+    "interface OrderReceiptData",
+    "const sicoobOrderReceiptService"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_items",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
+    "sicoob_orders": [
+     "consolidation_id",
+     "id"
+    ],
+    "sicoob_order_items": [
+     "id",
+     "order_id",
+     "product_name",
+     "quantity"
+    ]
+   },
+   "dyn_from": 1,
+   "rpc": [
+    "sicoob_record_order_receipt"
+   ],
+   "params": [
+    {
+     "name": "PROOF_BUCKET",
+     "value": "'sicoob-order-documents'"
+    }
+   ],
+   "doc": "Conferência de recebimento do pedido avulso (SIC-131)."
   },
   "src/services/sicoob/orderService.ts": {
    "path": "src/services/sicoob/orderService.ts",
@@ -297773,6 +298530,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql": {
+   "path": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+   "lines": 289,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -297793,6 +298555,10 @@
    "temporal": [
     "v_janela interval := interval '1 hour';"
    ]
+  },
+  "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql": {
+   "path": "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
+   "lines": 48
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -303816,7 +304582,7 @@
   },
   "tests/components/sicoob/OrderOperationalTabs.test.tsx": {
    "path": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-   "lines": 206,
+   "lines": 216,
    "is_test": true,
    "tests": [
     "controles operacionais de pedidos",
@@ -303872,6 +304638,28 @@
     "aguarda a consulta antes de concluir que nenhuma arte é exigida",
     "libera pedido autorizado quando a consulta confirma que arte não é exigida",
     "não inventa decisão quando a consulta de arte falha"
+   ]
+  },
+  "tests/components/sicoob/OrderReceiptCard.test.tsx": {
+   "path": "tests/components/sicoob/OrderReceiptCard.test.tsx",
+   "lines": 243,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(",
+    "resposta perdida"
+   ],
+   "tests": [
+    "OrderReceiptCard",
+    "mostra carregando e depois erro com nova tentativa",
+    "não oferece formulário antes do envio nem para quem não gerencia",
+    "manda o pedido consolidado para o lote",
+    "não envia sem comprovante",
+    "envia o comprovante à quarentena e repete com a mesma chave após falha",
+    "some quando o banco ainda não tem a conferência",
+    "mantém o digitado e a chave quando a releitura falha depois do envio",
+    "limpa o formulário quando a releitura mostra que o envio foi gravado",
+    "reconhece o envio gravado mesmo depois de o formulário ter sido corrigido",
+    "deixa apagar o digitado em item que outra conferência zerou"
    ]
   },
   "tests/components/simulator/ScenarioComparePanel.test.tsx": {
@@ -312004,6 +312792,20 @@
     "nao divide por zero quando o pedido ainda nao tem total"
    ]
   },
+  "tests/lib/sicoob/orderReceipt.test.ts": {
+   "path": "tests/lib/sicoob/orderReceipt.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "conferência de recebimento (SIC-131)",
+    "soma o que já foi conferido e calcula o pendente",
+    "envia só os itens preenchidos",
+    "recusa %j",
+    "exige observação quando há divergência",
+    "valida o comprovante",
+    "só libera depois do envio"
+   ]
+  },
   "tests/lib/sicoob/paBudgetAmounts.test.ts": {
    "path": "tests/lib/sicoob/paBudgetAmounts.test.ts",
    "lines": 74,
@@ -314952,6 +315754,45 @@
     "// Prova a regra de SIC-054: a aprovação da Singular deixa de valer só no navegador."
    ],
    "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável o caso é pulado, para não exigir servidor de banco no runner padrão. Prova a regra de SIC-054: a aprovação da Singular deixa de valer só no navegador. O orçamento de Ponto de Atendimento (PA/PA …"
+  },
+  "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs": {
+   "path": "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
+   "lines": 210,
+   "env": [
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "FORA",
+     "value": "'99999999-9999-9999-9999-999999999999'"
+    },
+    {
+     "name": "ORDER",
+     "value": "'22222222-2222-2222-2222-222222222222'"
+    },
+    {
+     "name": "ITEM",
+     "value": "'33333333-3333-3333-3333-333333333333'"
+    },
+    {
+     "name": "DOC_1",
+     "value": "'44444444-4444-4444-4444-444444444444'"
+    },
+    {
+     "name": "DOC_2",
+     "value": "'55555555-5555-5555-5555-555555555555'"
+    },
+    {
+     "name": "DOC_3",
+     "value": "'88888888-0000-0000-0000-000000000003'"
+    }
+   ],
+   "rule_comments": [
+    "comprovante, tem de falhar e nao pode trocar o dono do arquivo.",
+    "recusa acima nao pode ter trocado o dono do registro de documentos."
+   ],
+   "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável o caso é pulado, para não exigir servidor de banco no runner padrão. Prova SIC-131: a conferência do pedido avulso grava recebido/avariado/faltante por item, abre ocorrência na divergência, não …",
+   "uses_service_role": true
   },
   "tests/scenarios/sicoob-order-read-delegation.scenario.mjs": {
    "path": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
@@ -318529,10 +319370,32 @@
   }
  },
  "git": {
-  "sha": "f1aaa665ed97762a521322bb2f4cd739ad8fc6d5",
+  "sha": "05db4a2595cb62b5ba839b2799838ea13359e345",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "05db4a2",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
+    "files": [
+     "docs/pendencias/SIC-131-recebimento-e-confer-ncia-de-pedido-avulso.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+     "src/components/sicoob/orders/OrderReceiptCard.tsx",
+     "src/hooks/sicoob/useOrderReceipt.ts",
+     "src/lib/sicoob/orderReceipt.ts",
+     "src/services/sicoob/orderReceiptService.ts",
+     "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
+     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+     "tests/components/sicoob/OrderReceiptCard.test.tsx",
+     "tests/lib/sicoob/orderReceipt.test.ts",
+     "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs"
+    ]
+   },
    {
     "sha": "f1aaa66",
     "date": "2026-12-30",
@@ -318963,29 +319826,20 @@
      "graphify-out/GRAPH_REPORT.md",
      "graphify-out/manifest.json"
     ]
-   },
-   {
-    "sha": "7bafb41",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha ADM-29/30/31/41 provando contra a main (#1230)",
-    "files": [
-     "docs/pendencias/ADM-29-fila-de-otimiza-o-executa-sem-otimizar-nada.md",
-     "docs/pendencias/ADM-30-consumo-e-cota-de-ia-n-o-cobre-todas-as-fun-es.md",
-     "docs/pendencias/ADM-31-workflows-ia-canvas-s-em-mem-ria.md",
-     "docs/pendencias/ADM-41-alertas-inteligentes-com-lista-fixa-e-rf-o.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    6
+    5
    ],
    [
     "package.json",
     3
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -319012,51 +319866,47 @@
     2
    ],
    [
-    "docs/ROUTES.md",
+    "docs/pendencias/SIC-131-recebimento-e-confer-ncia-de-pedido-avulso.md",
     1
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "scripts/db/apply-sicoob-migrations.mjs",
     1
    ],
    [
-    "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
+    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
     1
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "src/components/sicoob/orders/OrderReceiptCard.tsx",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/hooks/sicoob/useOrderReceipt.ts",
     1
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "src/lib/sicoob/orderReceipt.ts",
     1
    ],
    [
-    "src/pages/admin/AdminLgpdAcessoPage.tsx",
+    "src/services/sicoob/orderReceiptService.ts",
     1
    ],
    [
-    "src/routes/config/dev.ts",
+    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     1
    ],
    [
-    "src/services/crmDealsService.ts",
+    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
     1
    ],
    [
-    "src/services/lgpdAuditoriaService.ts",
+    "tests/components/sicoob/OrderOperationalTabs.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
+    "tests/components/sicoob/OrderReceiptCard.test.tsx",
     1
    ]
   ]

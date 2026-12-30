@@ -13700,6 +13700,7 @@
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
+    "useOrderReceipt",
     "usePaBudget",
     "useParams",
     "useProduct",
@@ -13707,6 +13708,9 @@
     "useProducts",
     "useQuery",
     "useQueryClient",
+    "useReceiptForm",
+    "useReceiptSender",
+    "useRecordOrderReceipt",
     "useRef",
     "useRegisterIncidentItemOutcome",
     "useRelatedProducts",
@@ -13749,10 +13753,12 @@
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
+    "useOrderReceipt",
     "usePaBudget",
     "useProduct",
     "useProductPrintAreasV2",
     "useProducts",
+    "useRecordOrderReceipt",
     "useRegisterIncidentItemOutcome",
     "useRelatedProducts",
     "useRevokeIncidentItemOutcome",
@@ -13836,6 +13842,7 @@
     "request_sicoob_order_approval",
     "sicoob_current_actor_approval_authority",
     "sicoob_open_order_incident",
+    "sicoob_record_order_receipt",
     "sicoob_register_incident_item_outcome",
     "sicoob_revoke_incident_item_outcome",
     "sicoob_transition_order_incident",
@@ -13861,7 +13868,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 165
   },
   {
    "protegida": true,
