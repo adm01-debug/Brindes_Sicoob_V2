@@ -61,8 +61,9 @@ BEGIN
   RETURN jsonb_build_object('janela', v_janela, 'jobs_com_falha', v_abertos);
 END;
 $function$;
-GRANT EXECUTE ON FUNCTION check_cron_jobs_failing() TO anon;
-GRANT EXECUTE ON FUNCTION check_rls_denials() TO anon;
+-- Desfazer nunca devolve acesso a visitante: a 20261226005800 faz
+-- REVOKE ALL ... FROM PUBLIC, anon, authenticated, entao a volta restaura
+-- apenas quem tinha o privilegio de fato (authenticated). O anon segue sem EXECUTE.
 GRANT EXECUTE ON FUNCTION check_cron_jobs_failing() TO authenticated;
 GRANT EXECUTE ON FUNCTION check_rls_denials() TO authenticated;
 COMMIT;
