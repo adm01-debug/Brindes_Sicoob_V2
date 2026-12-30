@@ -12,7 +12,7 @@ import uuid
 
 IMAGE = "public.ecr.aws/supabase/postgres:17.6.1.063"
 ROOT = Path(__file__).resolve().parents[2]
-MIGRATION = ROOT / "supabase/migrations/20261223120000_db10_numeracao_orcamento_atomica.sql"
+MIGRATION = ROOT / "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
 CONTAINER = "sicoob-db10-" + uuid.uuid4().hex[:10]
 
 
