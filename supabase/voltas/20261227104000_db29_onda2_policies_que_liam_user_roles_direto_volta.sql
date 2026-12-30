@@ -15,7 +15,6 @@ DROP POLICY IF EXISTS "sicoob_merged_a75d9d2c389f2daf_delete" ON public.pa_singu
 DROP POLICY IF EXISTS "sicoob_merged_accc35cdfa70dbbe_select" ON public.pontos_atendimento;
 DROP POLICY IF EXISTS "sicoob_merged_e5d15c576fbf5c18_insert" ON public.pontos_atendimento;
 DROP POLICY IF EXISTS "sicoob_merged_eaaa23730c71c651_update" ON public.pa_singularidades;
-DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='is_admin_strict' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'is_admin_strict', a); END LOOP; END $volta$;
 DROP FUNCTION IF EXISTS public.is_admin_strict(uuid) CASCADE;
 
 COMMIT;
