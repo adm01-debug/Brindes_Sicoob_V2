@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0a64963286f15137495a1bfcac78c0c6ec1798d0",
+  "sha": "071f34039d459e4df7ff119241b0c80a8f72da29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 16:13 UTC",
+  "generated_at": "2026-12-30 17:13 UTC",
   "files_total": 6357,
   "code_files": 4782,
   "code_lines": 697731
@@ -319338,10 +319338,19 @@
   }
  },
  "git": {
-  "sha": "0a64963286f15137495a1bfcac78c0c6ec1798d0",
+  "sha": "071f34039d459e4df7ff119241b0c80a8f72da29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "071f340",
+    "date": "2026-12-30",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): renova contrato da Data API [auto] (#1326)",
+    "files": [
+     "scripts/db/.inventory-cache.json"
+    ]
+   },
    {
     "sha": "0a64963",
     "date": "2026-12-30",
@@ -319714,69 +319723,6 @@
      "tests/pages/quotes-dashboard-margem.test.ts",
      "tests/utils/quote-calculations.test.ts"
     ]
-   },
-   {
-    "sha": "412c4ab",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: resgata 55 módulos órfãos de branches sem PR (#1296)",
-    "files": [
-     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-     "src/components/auth/PasskeyLogin.tsx",
-     "src/components/auth/QuickTestLogin.tsx",
-     "src/components/cart/MiniCart.tsx",
-     "src/components/categories/CategoryTreeNavigation.tsx",
-     "src/components/categories/CategoryTreeNavigator.tsx",
-     "src/components/common/GlassElements.tsx",
-     "src/components/common/StatusTimeline.tsx",
-     "src/components/dashboard/DraggableDashboard.tsx",
-     "src/components/effects/MiniConfetti.tsx",
-     "src/components/effects/SuccessCelebration.tsx",
-     "src/components/inventory/StockBadge.tsx",
-     "src/components/inventory/StockCategoryTreeSelect.tsx",
-     "src/components/layout/PanelComponents.tsx",
-     "src/components/loading/LoadingOverlay.tsx",
-     "src/components/loading/SkeletonShimmer.tsx",
-     "src/components/loading/index.ts",
-     "src/components/navigation/Breadcrumbs.tsx",
-     "src/components/navigation/DynamicBreadcrumbs.tsx",
-     "src/components/navigation/FlowProgressBar.tsx",
-     "src/components/novelties/NoveltiesSection.tsx",
-     "src/components/quotes/ClientPicker.tsx",
-     "src/components/quotes/ItemsListEditor.tsx",
-     "src/components/quotes/OneClickReorderQuote.tsx",
-     "src/components/quotes/QuoteCard.tsx",
-     "src/components/quotes/QuoteFilters.tsx",
-     "src/components/quotes/QuoteItemsList.tsx",
-     "src/components/quotes/QuoteMetricsDashboard.tsx",
-     "src/components/quotes/QuotePersonalizationSelector.tsx",
-     "src/components/quotes/QuoteTemplatePicker.tsx",
-     "src/components/search/voice/VoiceOverlaySections.tsx",
-     "src/components/sicoob/orders/OrderAuditTimeline.tsx",
-     "src/components/sicoob/orders/OrderHistoryDiff.tsx",
-     "src/components/simulator/NicheRecommendationBadge.tsx",
-     "src/components/ui/DataCard.tsx",
-     "src/components/ui/FocusTrap.tsx",
-     "src/components/ui/LoadingButton.tsx",
-     "src/components/ui/LoadingOverlay.tsx",
-     "src/components/ui/Sparkline.tsx",
-     "src/hooks/gravacao/useTecnicasGravacao.ts",
-     "src/hooks/useInfiniteScroll.ts",
-     "src/hooks/useProdutoPersonalizacao.ts",
-     "src/hooks/useProdutoRamoAtividade.ts",
-     "src/hooks/useRecentlyViewed.ts",
-     "src/lib/admin-export-utils.ts",
-     "src/lib/audit-logger.ts",
-     "src/lib/kit-builder/mock-data.ts",
-     "src/lib/navigation/filter-dev-only-items.ts",
-     "src/lib/print-area-grouping.ts",
-     "src/lib/storage-resilience.ts",
-     "src/utils/formatters.ts",
-     "src/utils/quote-data-mapper.ts",
-     "src/utils/quotePdfUtils.ts",
-     "tests/lib/filter-dev-only-items.test.ts",
-     "tests/lib/print-area-grouping.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -319801,16 +319747,16 @@
     2
    ],
    [
-    "src/components/auth/QuickTestLogin.tsx",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
     ".github/workflows/e2e.yml",
     2
+   ],
+   [
+    "scripts/db/.inventory-cache.json",
+    1
    ],
    [
     "supabase/migrations_manifest.json",

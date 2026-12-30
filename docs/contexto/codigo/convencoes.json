@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(inventario): renova contrato da Data API [auto] (#1326)",
    "chore(e125): manifesto de migrations remedido contra producao (#1332)",
    "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)",
    "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)",
-   "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)",
-   "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)"
+   "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
