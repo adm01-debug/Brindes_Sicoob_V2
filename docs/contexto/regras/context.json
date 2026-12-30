@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "dc523c893960c2cdd1eb073ca1ed582cc9fcbabe",
+  "sha": "0a64963286f15137495a1bfcac78c0c6ec1798d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 14:02 UTC",
+  "generated_at": "2026-12-30 16:13 UTC",
   "files_total": 6357,
   "code_files": 4782,
   "code_lines": 697731
@@ -319338,10 +319338,19 @@
   }
  },
  "git": {
-  "sha": "dc523c893960c2cdd1eb073ca1ed582cc9fcbabe",
+  "sha": "0a64963286f15137495a1bfcac78c0c6ec1798d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0a64963",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(e125): manifesto de migrations remedido contra producao (#1332)",
+    "files": [
+     "supabase/migrations_manifest.json"
+    ]
+   },
    {
     "sha": "dc523c8",
     "date": "2026-12-30",
@@ -319768,22 +319777,6 @@
      "tests/lib/filter-dev-only-items.test.ts",
      "tests/lib/print-area-grouping.test.ts"
     ]
-   },
-   {
-    "sha": "0e6d737",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(busca): sugestao do input mostra o produto real que casa com o termo (#1294)",
-    "files": [
-     "src/components/search/GlobalSearchIdleState.tsx",
-     "src/components/search/GlobalSearchPaletteView.tsx",
-     "src/components/search/SmartSearchInput.tsx",
-     "src/components/search/useGlobalSearch.ts",
-     "src/hooks/search/usePopularSearchItems.ts",
-     "tests/components/search/SmartSearchInput-produtos.test.tsx",
-     "tests/components/search/SmartSearchInput.test.tsx",
-     "tests/components/search/completarTermo.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -319812,16 +319805,16 @@
     2
    ],
    [
-    "src/components/search/GlobalSearchPaletteView.tsx",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
     ".github/workflows/e2e.yml",
     2
+   ],
+   [
+    "supabase/migrations_manifest.json",
+    1
    ],
    [
     ".github/workflows/despublicar-funcoes-inertes.yml",
