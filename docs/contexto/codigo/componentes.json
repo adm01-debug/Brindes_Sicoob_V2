@@ -1952,7 +1952,7 @@
     "DiscountManagementPanel"
    ],
    "export_default": null,
-   "linhas": 656,
+   "linhas": 658,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDiscountApproval",

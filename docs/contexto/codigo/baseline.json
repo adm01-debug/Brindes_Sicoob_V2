@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "529ac50225a1bdb1afbb12d60750d000580e0456",
+  "commit": "e44ecea473da46c8c7ac3d6eafa1af69700d45d3",
   "branch": "main",
-  "data_commit": "2026-12-29T20:37:37-03:00",
+  "data_commit": "2026-12-29T20:59:36-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e44ecea",
+    "data": "2026-12-29",
+    "assunto": "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)"
+   },
    {
     "sha": "529ac50",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "73a24ab",
     "data": "2026-12-28",
     "assunto": "chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)"
-   },
-   {
-    "sha": "1d99009",
-    "data": "2026-12-27",
-    "assunto": "chore(graph): regenera o grafo de código para a main atual (#1274)"
    }
   ],
   "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 384
+    "mudancas": 385
    },
    {
     "pasta": "src/components/products",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6336,
   "arquivos_codigo": 3941,
-  "linhas_codigo": 609855,
+  "linhas_codigo": 609857,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -840,7 +840,7 @@
   },
   "src/components": {
    "arquivos": 1215,
-   "linhas": 185474
+   "linhas": 185476
   },
   "src/constants": {
    "arquivos": 3,
