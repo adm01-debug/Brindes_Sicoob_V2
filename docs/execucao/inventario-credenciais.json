@@ -3,10 +3,10 @@
   "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
   "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
   "resumo": {
-    "total": 79,
+    "total": 77,
     "segredos": 31,
     "publicas": 16,
-    "configuracoes": 32
+    "configuracoes": 30
   },
   "pendencias": {
     "segredo_sem_prazo_de_rotacao": [],
@@ -504,7 +504,9 @@
       ],
       "consumidores": [
         "src/components/dev/BridgeMetricsOverlay.tsx",
+        "src/contexts/ReadonlyModeContext.tsx",
         "src/lib/diagnostics.ts",
+        "src/lib/readonly-mode.ts",
         "src/lib/sentry.ts",
         "src/main.tsx"
       ],
@@ -1015,18 +1017,6 @@
       "rotacao_dias": 180
     },
     {
-      "nome": "VITE_CRM_BRIDGE_URL",
-      "classe": "configuracao",
-      "ambientes": [
-        "supabase_edge"
-      ],
-      "consumidores": [
-        "supabase/functions/system-healthcheck"
-      ],
-      "declarada_em_exemplo": false,
-      "rotacao_dias": null
-    },
-    {
       "nome": "VITE_ENABLE_DEMO_PAGES",
       "classe": "publico",
       "ambientes": [
@@ -1037,18 +1027,6 @@
         "src/pages/sicoob/StorefrontDemoPage.tsx"
       ],
       "declarada_em_exemplo": true,
-      "rotacao_dias": null
-    },
-    {
-      "nome": "VITE_EXTERNAL_DB_URL",
-      "classe": "configuracao",
-      "ambientes": [
-        "supabase_edge"
-      ],
-      "consumidores": [
-        "supabase/functions/system-healthcheck"
-      ],
-      "declarada_em_exemplo": false,
       "rotacao_dias": null
     },
     {
