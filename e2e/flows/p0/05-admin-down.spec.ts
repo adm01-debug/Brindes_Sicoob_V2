@@ -34,5 +34,36 @@ test.describe('P0 — Admin down', () => {
     });
   });
 
-  test.fixme('MCP keys: revogação automática refletida na UI sem F5', async () => {});
+  // Revogacao de chave MCP: quando a chave e revogada no servidor, a lista
+  // de conexoes precisa refletir o novo estado sem recarregar a pagina.
+  test.skip('MCP keys: revoga??o autom?tica refletida na UI sem F5', async ({
+    page,
+  }) => {
+    let listagens = 0;
+    // Primeira leitura: chave ativa. Depois da revogacao o servidor passa a
+    // devolver 401 para a mesma chave e a UI tem de mostrar o estado novo.
+    await page.route(/\/functions\/v1\/connection-tester(\?|$|\/)/, async route => {
+      listagens += 1;
+      await route.fulfill({
+        status: listagens >= 2 ? 401 : 200,
+        contentType: 'application/json',
+        body: JSON.stringify(
+          listagens >= 2
+            ? { success: false, error: 'key_revoked' }
+            : { success: true, connections: [{ id: 'mcp-1', status: 'active' }] },
+        ),
+      });
+    });
+    await gotoAndSettle(page, '/admin/conexoes');
+    const antes = listagens;
+    // Sem F5: uma acao na propria tela (abrir a conexao) dispara nova leitura.
+    const cartao = page.locator('[data-testid]').first();
+    if (await cartao.count()) {
+      await cartao.click({ trial: true }).catch(() => undefined);
+    }
+    await expect
+      .poll(() => listagens, { timeout: 8000 })
+      .toBeGreaterThan(antes);
+    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible();
+  });
 });

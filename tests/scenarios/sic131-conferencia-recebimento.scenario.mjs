@@ -21,6 +21,7 @@ const ORDER = '22222222-2222-2222-2222-222222222222';
 const ITEM = '33333333-3333-3333-3333-333333333333';
 const DOC_1 = '44444444-4444-4444-4444-444444444444';
 const DOC_2 = '55555555-5555-5555-5555-555555555555';
+const DOC_3 = '88888888-0000-0000-0000-000000000003';
 // Alvos que as guardas da RPC precisam recusar, cada um com comprovante válido.
 const EM_PRODUCAO = {
   pedido: '66666666-0000-0000-0000-000000000001',
@@ -31,6 +32,11 @@ const CONSOLIDADO = {
   pedido: '77777777-0000-0000-0000-000000000001',
   item: '77777777-0000-0000-0000-000000000002',
   documento: '77777777-0000-0000-0000-000000000003',
+};
+const IRMAO = {
+  pedido: '88888888-0000-0000-0000-000000000001',
+  item: '88888888-0000-0000-0000-000000000002',
+  documento: '88888888-0000-0000-0000-000000000003',
 };
 
 async function preparar(client) {
@@ -80,6 +86,10 @@ async function preparar(client) {
     INSERT INTO public.sicoob_order_items VALUES
       ('${EM_PRODUCAO.item}', '${EM_PRODUCAO.pedido}', 'Caderno', 5),
       ('${CONSOLIDADO.item}', '${CONSOLIDADO.pedido}', 'Copo', 5);
+    INSERT INTO public.sicoob_orders VALUES ('${IRMAO.pedido}', 'in_transit', NULL);
+    INSERT INTO public.sicoob_order_items VALUES ('${IRMAO.item}', '${IRMAO.pedido}', 'Caneca branca', 10);
+    INSERT INTO public.sicoob_document_registry (id, order_id, purpose, final_path, status, uploaded_by) VALUES
+      ('${IRMAO.documento}', '${IRMAO.pedido}', 'delivery_proof', '${IRMAO.pedido}/delivery/e.png', 'clean', '${PA}');
     INSERT INTO public.sicoob_document_registry (id, order_id, purpose, final_path, status, uploaded_by) VALUES
       ('${EM_PRODUCAO.documento}', '${EM_PRODUCAO.pedido}', 'delivery_proof', '${EM_PRODUCAO.pedido}/delivery/c.png', 'clean', '${PA}'),
       ('${CONSOLIDADO.documento}', '${CONSOLIDADO.pedido}', 'delivery_proof', '${CONSOLIDADO.pedido}/delivery/d.png', 'clean', '${PA}');
@@ -140,8 +150,34 @@ test('SIC-131: conferência por item do pedido avulso', { skip: !databaseUrl }, 
     const outra = 'aaaaaaaa-0000-0000-0000-000000000002';
     await assert.rejects(conferir(client, PA, outra, DOC_1, { received: 1 }), { code: '23514' });
     await assert.rejects(conferir(client, PA, outra, DOC_2, { received: 2 }), { code: '23514' });
+
+    // O comprovante de um pedido nunca serve na conferencia de outro: o proprio
+    // SELECT exige order_id = p_order_id, entao a conferencia cruzada morre na
+    // guarda do arquivo, mesmo com o mesmo dono e a mesma chave de envio.
+    const cruzado = (pedido, chave, documento, itemId) =>
+      conferir(client, PA, chave, documento, { order_item_id: itemId, received: 1 }, null, pedido);
+    await assert.rejects(cruzado(ORDER, 'aaaaaaaa-0000-0000-0000-00000000c001', DOC_3, ITEM), {
+      code: '23514',
+      message: /ja utilizado/,
+    });
+    await assert.rejects(cruzado(IRMAO.pedido, 'aaaaaaaa-0000-0000-0000-00000000c002', DOC_1, IRMAO.item), {
+      code: '23514',
+      message: /ja utilizado/,
+    });
+    // Reenvio com chave nova para o mesmo arquivo do pedido: nao herda o
+    // comprovante, tem de falhar e nao pode trocar o dono do arquivo.
+    await assert.rejects(conferir(client, PA, 'aaaaaaaa-0000-0000-0000-00000000c900', DOC_3, { received: 1 }), {
+      code: '23514',
+    });
     await conferir(client, PA, outra, DOC_2, { received: 1 });
 
+    // O arquivo conferido continua ligado a primeira conferencia que o usou: a
+    // recusa acima nao pode ter trocado o dono do registro de documentos.
+    const dono = await client.query(
+      "SELECT linked_record_id::text AS id FROM public.sicoob_document_registry WHERE id = $1",
+      [DOC_1],
+    );
+    assert.equal(dono.rows[0].id, primeira.rows[0].id);
     const ocorrencias = await client.query(
       'SELECT categoria FROM public.sicoob_order_incidents WHERE order_item_id = $1 ORDER BY 1',
       [ITEM],

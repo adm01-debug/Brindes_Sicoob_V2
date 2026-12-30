@@ -115,6 +115,67 @@ export const sicoobApprovalService = {
     );
   },
 
+  /**
+   * Histórico de alçadas do gestor: pedidos já decididos, com o valor e o
+   * limite vigente NA ÉPOCA (`amount_at_request`/`threshold_at_request`, gravados
+   * no pedido). A RLS de `sicoob_approval_requests` já limita as linhas ao
+   * solicitante, ao aprovador e a quem pode ler o pedido — nenhum filtro de
+   * escopo é refeito aqui.
+   */
+  async listApprovalHistory(limit = 50) {
+    const { data, error } = await supabase
+      .from('sicoob_approval_requests')
+      .select(
+        `
+        id,
+        order_id,
+        requester_id,
+        approver_id,
+        status,
+        rejection_reason,
+        amount_at_request,
+        threshold_at_request,
+        created_at,
+        updated_at,
+        sicoob_orders (
+          id,
+          total_amount,
+          status,
+          created_by,
+          postos_atendimento (nome)
+        )
+      `,
+      )
+      .in('status', ['approved', 'rejected'])
+      .order('updated_at', { ascending: false })
+      .limit(limit);
+
+    if (error) throw error;
+
+    // Sem FK para profiles, o PostgREST não embute o nome de quem decidiu.
+    const actorIds = Array.from(
+      new Set(
+        (data ?? [])
+          .flatMap((r) => [r.approver_id, r.requester_id])
+          .filter((id): id is string => !!id),
+      ),
+    );
+    const profileMap = new Map<string, string | null>();
+    if (actorIds.length > 0) {
+      const { data: profiles } = await supabase
+        .from('profiles')
+        .select('user_id, full_name')
+        .in('user_id', actorIds);
+      for (const p of profiles ?? []) profileMap.set(p.user_id, p.full_name);
+    }
+
+    return (data ?? []).map((r) => ({
+      ...r,
+      approver_name: r.approver_id ? (profileMap.get(r.approver_id) ?? null) : null,
+      requester_name: r.requester_id ? (profileMap.get(r.requester_id) ?? null) : null,
+    }));
+  },
+
   async approveOrder(requestId: string, orderId: string) {
     const {
       data: { user },
