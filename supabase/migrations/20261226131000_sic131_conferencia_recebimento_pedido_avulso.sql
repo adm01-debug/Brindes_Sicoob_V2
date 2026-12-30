@@ -178,16 +178,51 @@ BEGIN
    WHERE id = p_document_id AND order_id = p_order_id AND uploaded_by = v_actor_id
      AND status = 'clean' AND purpose = 'delivery_proof'
    FOR UPDATE;
-  IF NOT FOUND OR v_document.linked_record_id IS NOT NULL THEN
+  -- O registro de documentos guarda o destino e o id do registro que usou o
+  -- arquivo. Um comprovante ja usado em OUTRO pedido nao serve aqui: sem esta
+  -- checagem, a conferencia do pedido B aceitaria o comprovante do pedido A.
+  IF FOUND AND v_document.linked_record_id IS NOT NULL
+     AND (v_document.linked_entity IS DISTINCT FROM 'order_receipt'
+          OR NOT EXISTS (
+            SELECT 1 FROM public.sicoob_order_receipts receipt
+             WHERE receipt.id = v_document.linked_record_id AND receipt.order_id = p_order_id
+          )) THEN
+    RAISE EXCEPTION USING ERRCODE = '23514',
+      MESSAGE = 'Comprovante sem inspecao limpa ou ja utilizado.';
+  END IF;
+  -- O reenvio da mesma conferencia ja voltou pela chave de envio; aqui so passa o
+  -- arquivo livre ou o que esta ligado ao proprio comprovante daquela chave.
+  IF FOUND AND v_document.linked_record_id IS NOT NULL
+     AND (
+       SELECT COALESCE(receipt.order_id, v_document.order_id) FROM public.sicoob_order_receipts receipt
+        WHERE receipt.id = v_document.linked_record_id
+     ) = p_order_id
+     AND NOT EXISTS (
+       SELECT 1 FROM public.sicoob_order_receipts receipt
+        WHERE receipt.id = v_document.linked_record_id
+          AND receipt.idempotency_key = p_idempotency_key
+     ) THEN
+    RAISE EXCEPTION USING ERRCODE = '23514',
+      MESSAGE = 'Comprovante sem inspecao limpa ou ja utilizado.';
+  END IF;
+  IF NOT FOUND THEN
     RAISE EXCEPTION USING ERRCODE = '23514', MESSAGE = 'Comprovante sem inspecao limpa ou ja utilizado.';
   END IF;
 
   INSERT INTO public.sicoob_order_receipts (id, order_id, idempotency_key, document_id, proof_path, notes, received_by)
   VALUES (v_receipt_id, p_order_id, p_idempotency_key, p_document_id, v_document.final_path, v_notes, v_actor_id);
 
+  -- A conferencia da conferencia: so marca o arquivo se ele continua livre. Se
+  -- dois pedidos tentarem o mesmo comprovante ao mesmo tempo, o segundo volta com
+  -- 23514 em vez de roubar o arquivo.
   UPDATE public.sicoob_document_registry
      SET linked_at = clock_timestamp(), linked_entity = 'order_receipt', linked_record_id = v_receipt_id
-   WHERE id = p_document_id;
+   WHERE id = p_document_id
+     AND (linked_record_id IS NULL OR linked_record_id = v_receipt_id);
+  IF NOT FOUND THEN
+    RAISE EXCEPTION USING ERRCODE = '23514',
+      MESSAGE = 'Comprovante ja usado: escolha um arquivo deste pedido ainda nao conferido.';
+  END IF;
 
   FOR v_line IN
     SELECT line.order_item_id,

@@ -1122,7 +1122,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
-    sha256: "5eeb5a4ff622c3e99eb23965461073ebb596acde118639c2a3bedc2cf5530566",
+    sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
