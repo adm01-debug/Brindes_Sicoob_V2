@@ -161,15 +161,20 @@ BEGIN
 
   -- Sem mudanca real nao entra linha na trilha: o botao pode ser reenviado
   -- quantas vezes o vendedor quiser sem encher o historico do orcamento.
+  -- A comparacao e contra v_existing (o negocio como estava ANTES do upsert).
+  -- Comparar com v_deal nao serve: ele e relido logo depois do INSERT ... ON
+  -- CONFLICT DO UPDATE, entao ja traz os valores novos e seria identico ao
+  -- snapshot em toda chamada, menos na criacao. Era o que acontecia: a trilha
+  -- ganhava uma unica linha e o teto de reenvio contava evento que nao existia.
   IF v_created
-     OR v_deal.title IS DISTINCT FROM v_snapshot ->> 'title'
-     OR v_deal.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
-     OR v_deal.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
-     OR v_deal.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
-     OR v_deal.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
-     OR v_deal.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
-     OR v_deal.products IS DISTINCT FROM v_snapshot -> 'products'
-     OR v_deal.freight IS DISTINCT FROM v_snapshot -> 'freight'
+     OR v_existing.title IS DISTINCT FROM v_snapshot ->> 'title'
+     OR v_existing.company_name IS DISTINCT FROM v_snapshot ->> 'company_name'
+     OR v_existing.value IS DISTINCT FROM (v_snapshot ->> 'value')::numeric
+     OR v_existing.seller_email IS DISTINCT FROM v_snapshot ->> 'seller_email'
+     OR v_existing.seller_user_id IS DISTINCT FROM (v_snapshot ->> 'seller_user_id')::uuid
+     OR v_existing.seller_color IS DISTINCT FROM v_snapshot ->> 'seller_color'
+     OR v_existing.products IS DISTINCT FROM v_snapshot -> 'products'
+     OR v_existing.freight IS DISTINCT FROM v_snapshot -> 'freight'
   THEN
     INSERT INTO public.quote_history (quote_id, user_id, action, description, metadata)
     VALUES (
