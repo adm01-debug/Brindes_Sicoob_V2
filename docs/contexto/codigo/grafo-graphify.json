@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
+ "commit_do_grafo": "389d259e59dc38bf9068e010af2bd49c69da71c4",
  "grafo_atual": true,
  "nos": 45856,
- "arestas": 78329,
- "comunidades_total": 3137,
+ "arestas": 78333,
+ "comunidades_total": 3139,
  "relacoes": {
   "calls": 12398,
   "cites": 11,
@@ -17,8 +17,8 @@
   "dynamic_import": 511,
   "extends": 2,
   "implements": 3,
-  "imports": 4649,
-  "imports_from": 14630,
+  "imports": 4652,
+  "imports_from": 14631,
   "indexes": 1253,
   "indirect_call": 546,
   "inherits": 61,
@@ -30,7 +30,7 @@
   "triggers": 541
  },
  "origem": {
-  "EXTRACTED": 75571,
+  "EXTRACTED": 75575,
   "INFERRED": 2758
  },
  "comunidades": [
@@ -585,23 +585,6 @@
   },
   {
    "id": 36,
-   "nome": "_factories.ts",
-   "nos": 108,
-   "callables": 26,
-   "arquivos": 67,
-   "exemplos_arquivos": [
-    "e2e/routes/README.md",
-    "e2e/routes/_catalog.ts",
-    "e2e/routes/_factories.ts",
-    "e2e/routes/_shared.ts",
-    "e2e/routes/admin/ai-usage.spec.ts",
-    "e2e/routes/admin/cadastros.spec.ts",
-    "e2e/routes/admin/conexoes.spec.ts",
-    "e2e/routes/admin/limites-desconto.spec.ts"
-   ]
-  },
-  {
-   "id": 37,
    "nome": "dependencies",
    "nos": 105,
    "callables": 0,
@@ -611,7 +594,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 37,
    "nome": "@testing-library/user-event",
    "nos": 105,
    "callables": 39,
@@ -628,7 +611,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 38,
    "nome": "@supabase/supabase-js",
    "nos": 104,
    "callables": 44,
@@ -645,7 +628,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 39,
    "nome": "SupabaseConnectionsTab.tsx",
    "nos": 103,
    "callables": 88,
@@ -662,7 +645,41 @@
    ]
   },
   {
+   "id": 40,
+   "nome": "gotoAndSettle",
+   "nos": 103,
+   "callables": 44,
+   "arquivos": 52,
+   "exemplos_arquivos": [
+    "e2e/admin-conexoes-credentials-active-products.spec.ts",
+    "e2e/auth.spec.ts",
+    "e2e/critical-flows/auth.spec.ts",
+    "e2e/critical-flows/catalog-navigation.spec.ts",
+    "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "e2e/editor-permissions.spec.ts",
+    "e2e/fixtures/selectors.ts",
+    "e2e/fixtures/test-base.ts"
+   ]
+  },
+  {
    "id": 41,
+   "nome": "_factories.ts",
+   "nos": 103,
+   "callables": 26,
+   "arquivos": 66,
+   "exemplos_arquivos": [
+    "e2e/routes/README.md",
+    "e2e/routes/_catalog.ts",
+    "e2e/routes/_factories.ts",
+    "e2e/routes/_shared.ts",
+    "e2e/routes/admin/ai-usage.spec.ts",
+    "e2e/routes/admin/cadastros.spec.ts",
+    "e2e/routes/admin/conexoes.spec.ts",
+    "e2e/routes/admin/limites-desconto.spec.ts"
+   ]
+  },
+  {
+   "id": 42,
    "nome": "pathlib",
    "nos": 102,
    "callables": 60,
@@ -679,7 +696,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 43,
    "nome": "Onda 3 — Integridade de dados e regras de negócio",
    "nos": 102,
    "callables": 14,
@@ -693,7 +710,7 @@
    ]
   },
   {
-   "id": 43,
+   "id": 44,
    "nome": "ref_node_crypto",
    "nos": 100,
    "callables": 53,
@@ -710,7 +727,7 @@
    ]
   },
   {
-   "id": 44,
+   "id": 45,
    "nome": "public.postos_atendimento",
    "nos": 97,
    "callables": 0,
@@ -720,7 +737,7 @@
    ]
   },
   {
-   "id": 45,
+   "id": 46,
    "nome": "webhook-dispatcher/index.ts",
    "nos": 95,
    "callables": 65,
@@ -737,7 +754,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 47,
    "nome": "connections-auto-test/index.ts",
    "nos": 91,
    "callables": 51,
@@ -754,7 +771,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 48,
    "nome": "ref_node_url",
    "nos": 87,
    "callables": 45,
@@ -771,7 +788,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "nome": "process-queue/index.ts",
    "nos": 86,
    "callables": 42,
@@ -788,7 +805,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
    "nome": "credentials.ts",
    "nos": 86,
    "callables": 43,
@@ -805,7 +822,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 51,
    "nome": "useExternalDatabase.ts",
    "nos": 85,
    "callables": 64,
@@ -821,7 +838,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 52,
    "nome": "public.profiles",
    "nos": 85,
    "callables": 0,
@@ -831,7 +848,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "nome": "rotina.mjs",
    "nos": 82,
    "callables": 18,
@@ -848,7 +865,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "nome": "public.orders",
    "nos": 82,
    "callables": 0,
@@ -858,7 +875,7 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "nome": "useDiscountApproval.ts",
    "nos": 81,
    "callables": 63,
@@ -875,7 +892,7 @@
    ]
   },
   {
-   "id": 55,
+   "id": 56,
    "nome": "gerar.mjs",
    "nos": 80,
    "callables": 12,
@@ -885,7 +902,7 @@
    ]
   },
   {
-   "id": 56,
+   "id": 57,
    "nome": "BulkImportDialog.tsx",
    "nos": 79,
    "callables": 61,
@@ -902,7 +919,7 @@
    ]
   },
   {
-   "id": 57,
+   "id": 58,
    "nome": "SharePreviewDialog.tsx",
    "nos": 79,
    "callables": 60,
@@ -919,7 +936,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "nome": "generate.py",
    "nos": 79,
    "callables": 67,
@@ -929,7 +946,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "nome": "14-favorites-remove-persistence.spec.ts",
    "nos": 78,
    "callables": 69,
@@ -946,7 +963,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "nome": "Verificação esperada de cada item do backlog",
    "nos": 77,
    "callables": 19,
@@ -963,7 +980,7 @@
    ]
   },
   {
-   "id": 61,
+   "id": 62,
    "nome": "test_snapshot.py",
    "nos": 76,
    "callables": 70,
@@ -974,7 +991,7 @@
    ]
   },
   {
-   "id": 62,
+   "id": 63,
    "nome": "🔐 Explicação das Policies (RLS)",
    "nos": 75,
    "callables": 0,
@@ -984,7 +1001,7 @@
    ]
   },
   {
-   "id": 63,
+   "id": 64,
    "nome": "wizard/index.ts",
    "nos": 75,
    "callables": 59,
@@ -1001,7 +1018,7 @@
    ]
   },
   {
-   "id": 64,
+   "id": 65,
    "nome": "render-hook-providers.tsx",
    "nos": 75,
    "callables": 16,
@@ -1015,23 +1032,6 @@
     "tests/hooks/_helpers/render-hook-providers.tsx",
     "tests/hooks/_helpers/smoke-template.ts",
     "tests/hooks/catalog-comparison-smoke.test.ts"
-   ]
-  },
-  {
-   "id": 65,
-   "nome": "test-base.ts",
-   "nos": 74,
-   "callables": 35,
-   "arquivos": 35,
-   "exemplos_arquivos": [
-    "e2e/auth.spec.ts",
-    "e2e/fixtures/selectors.ts",
-    "e2e/fixtures/test-base.ts",
-    "e2e/flows/01-auth.spec.ts",
-    "e2e/flows/02-navigation.spec.ts",
-    "e2e/flows/03-products.spec.ts",
-    "e2e/flows/04-quotes.spec.ts",
-    "e2e/flows/05-orders.spec.ts"
    ]
   },
   {
@@ -1068,23 +1068,6 @@
   },
   {
    "id": 68,
-   "nome": "gotoAndSettle",
-   "nos": 71,
-   "callables": 32,
-   "arquivos": 27,
-   "exemplos_arquivos": [
-    "docs/RECUPERACAO/itens.md",
-    "docs/RECUPERACAO/prs.md",
-    "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md",
-    "e2e/admin-verbas-audit.spec.ts",
-    "e2e/audit-validation.spec.ts",
-    "e2e/critical-flows/quote-to-order-journey.spec.ts",
-    "e2e/discount-approval.spec.ts",
-    "e2e/editor-permissions.spec.ts"
-   ]
-  },
-  {
-   "id": 69,
    "nome": "framer-motion",
    "nos": 71,
    "callables": 48,
@@ -1101,7 +1084,7 @@
    ]
   },
   {
-   "id": 70,
+   "id": 69,
    "nome": "scheduled-report-data.ts",
    "nos": 71,
    "callables": 50,
@@ -1118,7 +1101,7 @@
    ]
   },
   {
-   "id": 71,
+   "id": 70,
    "nome": "AdminTelemetriaPage.tsx",
    "nos": 70,
    "callables": 21,
@@ -1135,7 +1118,7 @@
    ]
   },
   {
-   "id": 72,
+   "id": 71,
    "nome": "sicoob-document-ingest/index.ts",
    "nos": 70,
    "callables": 39,
@@ -1152,7 +1135,7 @@
    ]
   },
   {
-   "id": 73,
+   "id": 72,
    "nome": "McpKeyDetailsDrawer.tsx",
    "nos": 70,
    "callables": 51,
@@ -1169,7 +1152,7 @@
    ]
   },
   {
-   "id": 74,
+   "id": 73,
    "nome": "simular-lacunas.mjs",
    "nos": 69,
    "callables": 40,
@@ -1186,7 +1169,7 @@
    ]
   },
   {
-   "id": 75,
+   "id": 74,
    "nome": "CatalogContent.tsx",
    "nos": 67,
    "callables": 57,
@@ -1203,7 +1186,7 @@
    ]
   },
   {
-   "id": 76,
+   "id": 75,
    "nome": "NoveltyProductGrid.tsx",
    "nos": 67,
    "callables": 62,
@@ -1214,7 +1197,7 @@
    ]
   },
   {
-   "id": 77,
+   "id": 76,
    "nome": "useSmartAlerts.ts",
    "nos": 66,
    "callables": 46,
@@ -1231,7 +1214,7 @@
    ]
   },
   {
-   "id": 78,
+   "id": 77,
    "nome": "Fase 2 — Dívida de tipos e lint (semanas 2–5, contínuo)",
    "nos": 65,
    "callables": 49,
@@ -1248,7 +1231,7 @@
    ]
   },
   {
-   "id": 79,
+   "id": 78,
    "nome": "Onda 8 — Higiene: código morto, CI, observabilidade",
    "nos": 65,
    "callables": 1,
@@ -1256,6 +1239,20 @@
    "exemplos_arquivos": [
     "docs/qa/04-PLANO.md",
     "tests/pages/FixedUsersSeedCard.test.tsx"
+   ]
+  },
+  {
+   "id": 79,
+   "nome": "package.json",
+   "nos": 65,
+   "callables": 1,
+   "arquivos": 5,
+   "exemplos_arquivos": [
+    "eslint.config.js",
+    "package.json",
+    "src/components/ui/input-otp.tsx",
+    "tailwind.config.ts",
+    "vite.config.ts"
    ]
   }
  ],
@@ -1531,7 +1528,7 @@
    "rotulo": "nav.ts",
    "arquivo": "e2e/helpers/nav.ts",
    "grau": 93,
-   "comunidade": "nav.ts"
+   "comunidade": "gotoAndSettle"
   },
   {
    "id": "docs_plano_melhorias_50_etapas_fase_2_dívida_de_tipos_e_lint_semanas_2_5_contínuo",
@@ -1629,7 +1626,7 @@
    "rotulo": "test-base.ts",
    "arquivo": "e2e/fixtures/test-base.ts",
    "grau": 80,
-   "comunidade": "test-base.ts"
+   "comunidade": "gotoAndSettle"
   },
   {
    "id": "supabase_functions_shared_edge_contracts",
@@ -1678,7 +1675,7 @@
    "rotulo": "test",
    "arquivo": "e2e/fixtures/test-base.ts",
    "grau": 70,
-   "comunidade": "test-base.ts"
+   "comunidade": "gotoAndSettle"
   }
  ],
  "mais_chamados": [
@@ -2487,28 +2484,28 @@
   "docs/RECUPERACAO/auditoria-descartes-2026-12-08.md": "quotePdfUtils.ts",
   "docs/RECUPERACAO/auditoria-stashes-e-worktrees-2026-12-17.md": "ref_node_crypto",
   "docs/RECUPERACAO/branches-locais-arquivadas-2026-12-08.md": "Branches locais arquivadas (2026-12-08)",
-  "docs/RECUPERACAO/branches.md": "SocialProof.tsx",
+  "docs/RECUPERACAO/branches.md": "useClientsComparison.ts",
   "docs/RECUPERACAO/capacidades.md": "useGlobalSearch.ts",
   "docs/RECUPERACAO/cobertura-refs.md": "useClientsComparison.ts",
   "docs/RECUPERACAO/db12-sic006-rotacao-evidencia-e-travas-legadas-2026-12-16.md": "AdminEvidenciaAprovacaoPage.tsx",
   "docs/RECUPERACAO/db25-realtime-quote-items-2026-12-16.md": ".src",
   "docs/RECUPERACAO/evidencias.md": "Evidências e refutações — anexo do ledger de recuperação",
   "docs/RECUPERACAO/handoff-sessao-261202.md": "bi-share-dossier/index.ts",
-  "docs/RECUPERACAO/itens.md": "SocialProof.tsx",
+  "docs/RECUPERACAO/itens.md": "helpers/auth.ts",
   "docs/RECUPERACAO/kit-builder.md": "useExpertChat.ts",
   "docs/RECUPERACAO/lote-arquivos-soltos.md": "useExternalDatabase.ts",
   "docs/RECUPERACAO/orfaos-refs-arquivadas.md": "Descartados com evidência",
   "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md": "PRs fechadas sem merge e branches remotas — triagem 2026-12-09",
-  "docs/RECUPERACAO/prs.md": "ref_node_assert",
-  "docs/RECUPERACAO/reauditoria.md": "SocialProof.tsx",
+  "docs/RECUPERACAO/prs.md": "helpers/auth.ts",
+  "docs/RECUPERACAO/reauditoria.md": "@tanstack/react-query",
   "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md": "test-restore.mjs",
   "docs/RECUPERACAO/testes-pr119.md": "RECUPERACAO/README.md",
   "docs/RECUPERACAO/varredura-branches-locais-2026-12-14.md": "useClientsComparison.ts",
   "docs/RECUPERACAO/veredito-11-prs-ci-docs-2026-12-18.md": "PR a PR",
   "docs/RECUPERACAO/veredito-41-prs-sem-registro-2026-12-18.md": "PR a PR",
   "docs/RECUPERACAO/veredito-arquivos-apagados-2026-12-18.md": "Veredito arquivo por arquivo",
-  "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md": "ref_node_assert",
-  "docs/RECUPERACAO/veredito-branches-sem-pr-2026-12-23.md": "`tmp/p1105` — o que voltou e o que ficou para trás",
+  "docs/RECUPERACAO/veredito-arquivos-de-prs-fechadas-2026-12-18.md": "helpers/auth.ts",
+  "docs/RECUPERACAO/veredito-branches-sem-pr-2026-12-23.md": "flows/p0/_mocks.ts",
   "docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md": "Estratégia para 5 migrations só no remoto",
   "docs/ROUTES.md": "🗺️ Mapa Automático de Rotas",
   "docs/RUNBOOK.md": "Rotação de credenciais — Brindes Sicoob V2",
@@ -3341,92 +3338,92 @@
   "docs/testing/CONTRACT_TESTS_PACT.md": "🤝 Testes de Contrato: Pact (Consumer-Driven Contracts)",
   "docs/testing/STRICT_REF_WARNING_GATE.md": "reduced-app-navigation.test.tsx",
   "e2e/README.md": "E2E (Playwright)",
-  "e2e/admin-conexoes-credentials-active-products.spec.ts": "nav.ts",
+  "e2e/admin-conexoes-credentials-active-products.spec.ts": "gotoAndSettle",
   "e2e/admin-conexoes-zone-collapse.spec.ts": "admin-conexoes-zone-collapse.spec.ts",
-  "e2e/admin-verbas-audit.spec.ts": "gotoAndSettle",
-  "e2e/audit-validation.spec.ts": "gotoAndSettle",
-  "e2e/auth.spec.ts": "test-base.ts",
-  "e2e/carrinho-320px-teclado.spec.ts": "nav.ts",
-  "e2e/cart-scroll-janela-baixa.spec.ts": "nav.ts",
-  "e2e/critical-flows/auth.spec.ts": "nav.ts",
-  "e2e/critical-flows/catalog-navigation.spec.ts": "nav.ts",
-  "e2e/critical-flows/order-lifecycle.spec.ts": "nav.ts",
+  "e2e/admin-verbas-audit.spec.ts": "@playwright/test",
+  "e2e/audit-validation.spec.ts": "helpers/auth.ts",
+  "e2e/auth.spec.ts": "gotoAndSettle",
+  "e2e/carrinho-320px-teclado.spec.ts": "@playwright/test",
+  "e2e/cart-scroll-janela-baixa.spec.ts": "@playwright/test",
+  "e2e/critical-flows/auth.spec.ts": "gotoAndSettle",
+  "e2e/critical-flows/catalog-navigation.spec.ts": "gotoAndSettle",
+  "e2e/critical-flows/order-lifecycle.spec.ts": "@playwright/test",
   "e2e/critical-flows/quote-to-order-journey.spec.ts": "gotoAndSettle",
-  "e2e/discount-approval.spec.ts": "gotoAndSettle",
+  "e2e/discount-approval.spec.ts": "@playwright/test",
   "e2e/editor-permissions.spec.ts": "gotoAndSettle",
-  "e2e/fixtures/auth.setup.ts": "gotoAndSettle",
-  "e2e/fixtures/permissions-matrix.ts": "gotoAndSettle",
-  "e2e/fixtures/selectors.ts": "test-base.ts",
-  "e2e/fixtures/test-base.ts": "test-base.ts",
+  "e2e/fixtures/auth.setup.ts": "helpers/auth.ts",
+  "e2e/fixtures/permissions-matrix.ts": "helpers/auth.ts",
+  "e2e/fixtures/selectors.ts": "gotoAndSettle",
+  "e2e/fixtures/test-base.ts": "gotoAndSettle",
   "e2e/fixtures/test-user.ts": "e2e-resources.ts",
-  "e2e/flows/01-auth.spec.ts": "test-base.ts",
-  "e2e/flows/02-navigation.spec.ts": "test-base.ts",
-  "e2e/flows/03-products.spec.ts": "test-base.ts",
-  "e2e/flows/04-quotes.spec.ts": "test-base.ts",
-  "e2e/flows/05-orders.spec.ts": "test-base.ts",
-  "e2e/flows/06-kit-builder.spec.ts": "test-base.ts",
-  "e2e/flows/07-collections.spec.ts": "test-base.ts",
+  "e2e/flows/01-auth.spec.ts": "gotoAndSettle",
+  "e2e/flows/02-navigation.spec.ts": "gotoAndSettle",
+  "e2e/flows/03-products.spec.ts": "gotoAndSettle",
+  "e2e/flows/04-quotes.spec.ts": "gotoAndSettle",
+  "e2e/flows/05-orders.spec.ts": "gotoAndSettle",
+  "e2e/flows/06-kit-builder.spec.ts": "gotoAndSettle",
+  "e2e/flows/07-collections.spec.ts": "gotoAndSettle",
   "e2e/flows/08-favorites.spec.ts": "14-favorites-remove-persistence.spec.ts",
-  "e2e/flows/09-favorite-from-detail.spec.ts": "test-base.ts",
-  "e2e/flows/09-simulator.spec.ts": "test-base.ts",
-  "e2e/flows/10-admin.spec.ts": "test-base.ts",
+  "e2e/flows/09-favorite-from-detail.spec.ts": "gotoAndSettle",
+  "e2e/flows/09-simulator.spec.ts": "gotoAndSettle",
+  "e2e/flows/10-admin.spec.ts": "gotoAndSettle",
   "e2e/flows/10-favorites-persistence-storage.spec.ts": "14-favorites-remove-persistence.spec.ts",
-  "e2e/flows/11-errors.spec.ts": "test-base.ts",
-  "e2e/flows/12-cart-checkout.spec.ts": "test-base.ts",
+  "e2e/flows/11-errors.spec.ts": "gotoAndSettle",
+  "e2e/flows/12-cart-checkout.spec.ts": "gotoAndSettle",
   "e2e/flows/13-favorites-empty-state.spec.ts": "14-favorites-remove-persistence.spec.ts",
   "e2e/flows/14-favorites-remove-persistence.spec.ts": "14-favorites-remove-persistence.spec.ts",
-  "e2e/flows/15-favorites-invalid-payload.spec.ts": "test-base.ts",
-  "e2e/flows/15-favorites-spa-navigation.spec.ts": "test-base.ts",
+  "e2e/flows/15-favorites-invalid-payload.spec.ts": "gotoAndSettle",
+  "e2e/flows/15-favorites-spa-navigation.spec.ts": "gotoAndSettle",
   "e2e/flows/16-favorites-storage-persistence.spec.ts": "14-favorites-remove-persistence.spec.ts",
   "e2e/flows/17-favorites-cookies-persistence.spec.ts": "14-favorites-remove-persistence.spec.ts",
   "e2e/flows/18-favorites-clear-reload-cycle.spec.ts": "14-favorites-remove-persistence.spec.ts",
   "e2e/flows/19-favorites-api-intercept.spec.ts": "14-favorites-remove-persistence.spec.ts",
   "e2e/flows/20-all-features-smoke.spec.ts": "22-header-sticky.spec.ts",
-  "e2e/flows/21-feature-matrix.spec.ts": "test-base.ts",
+  "e2e/flows/21-feature-matrix.spec.ts": "gotoAndSettle",
   "e2e/flows/22-header-sticky.spec.ts": "22-header-sticky.spec.ts",
-  "e2e/flows/23-scroll-to-top-button.spec.ts": "test-base.ts",
-  "e2e/flows/24-rbac-navigation.spec.ts": "test-base.ts",
-  "e2e/flows/25-global-search.spec.ts": "test-base.ts",
-  "e2e/flows/26-complete-flow.spec.ts": "test-base.ts",
+  "e2e/flows/23-scroll-to-top-button.spec.ts": "gotoAndSettle",
+  "e2e/flows/24-rbac-navigation.spec.ts": "gotoAndSettle",
+  "e2e/flows/25-global-search.spec.ts": "gotoAndSettle",
+  "e2e/flows/26-complete-flow.spec.ts": "gotoAndSettle",
   "e2e/flows/27-aprovacao-orcamento.spec.ts": "22-header-sticky.spec.ts",
-  "e2e/flows/cart-lifecycle.spec.ts": "gotoAndSettle",
-  "e2e/flows/p0/01-auth-recovery.spec.ts": "test-base.ts",
-  "e2e/flows/p0/02-catalog-degraded.spec.ts": "test-base.ts",
-  "e2e/flows/p0/03-quote-blocked.spec.ts": "test-base.ts",
-  "e2e/flows/p0/04-checkout-blocked.spec.ts": "test-base.ts",
-  "e2e/flows/p0/05-admin-down.spec.ts": "test-base.ts",
-  "e2e/flows/p0/06-auth-lifecycle.spec.ts": "test-base.ts",
-  "e2e/flows/p0/07-rls-enforcement.spec.ts": "gotoAndSettle",
-  "e2e/flows/p0/08-password-recovery.spec.ts": "test-base.ts",
+  "e2e/flows/cart-lifecycle.spec.ts": "helpers/auth.ts",
+  "e2e/flows/p0/01-auth-recovery.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/02-catalog-degraded.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/03-quote-blocked.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/04-checkout-blocked.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/05-admin-down.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/06-auth-lifecycle.spec.ts": "gotoAndSettle",
+  "e2e/flows/p0/07-rls-enforcement.spec.ts": "helpers/auth.ts",
+  "e2e/flows/p0/08-password-recovery.spec.ts": "gotoAndSettle",
   "e2e/flows/p0/README.md": "P0 E2E Flows",
-  "e2e/flows/p0/_mocks.ts": "test-base.ts",
-  "e2e/flows/pwa-resilience.spec.ts": "test-base.ts",
+  "e2e/flows/p0/_mocks.ts": "gotoAndSettle",
+  "e2e/flows/pwa-resilience.spec.ts": "gotoAndSettle",
   "e2e/global-setup.ts": "cleanup-client.ts",
   "e2e/global-teardown.ts": "cleanup-client.ts",
-  "e2e/helpers/auth.ts": "gotoAndSettle",
-  "e2e/helpers/cart-public-mock.ts": "nav.ts",
+  "e2e/helpers/auth.ts": "helpers/auth.ts",
+  "e2e/helpers/cart-public-mock.ts": "@playwright/test",
   "e2e/helpers/catalog-fixture.ts": "catalog-fixture.ts",
   "e2e/helpers/cleanup-client.ts": "cleanup-client.ts",
   "e2e/helpers/crm-company-fixture.ts": "crm-company-fixture.ts",
   "e2e/helpers/e2e-resources.ts": "e2e-resources.ts",
-  "e2e/helpers/evidence.ts": "test-base.ts",
+  "e2e/helpers/evidence.ts": "gotoAndSettle",
   "e2e/helpers/favorites.ts": "14-favorites-remove-persistence.spec.ts",
-  "e2e/helpers/forms.ts": "nav.ts",
-  "e2e/helpers/nav.ts": "nav.ts",
-  "e2e/helpers/user-credentials.ts": "gotoAndSettle",
+  "e2e/helpers/forms.ts": "@playwright/test",
+  "e2e/helpers/nav.ts": "gotoAndSettle",
+  "e2e/helpers/user-credentials.ts": "helpers/auth.ts",
   "e2e/helpers/waits.ts": "22-header-sticky.spec.ts",
-  "e2e/login.spec.ts": "22-header-sticky.spec.ts",
-  "e2e/matrix-automated.spec.ts": "gotoAndSettle",
-  "e2e/mockup-generate.spec.ts": "nav.ts",
-  "e2e/navigation.spec.ts": "nav.ts",
-  "e2e/onboarding-tour.spec.ts": "nav.ts",
+  "e2e/login.spec.ts": "gotoAndSettle",
+  "e2e/matrix-automated.spec.ts": "helpers/auth.ts",
+  "e2e/mockup-generate.spec.ts": "gotoAndSettle",
+  "e2e/navigation.spec.ts": "gotoAndSettle",
+  "e2e/onboarding-tour.spec.ts": "@playwright/test",
   "e2e/order-status-rbac.spec.ts": "gotoAndSettle",
-  "e2e/protected-routes.spec.ts": "nav.ts",
-  "e2e/pwa-resilience.spec.ts": "nav.ts",
-  "e2e/quote-approval.spec.ts": "nav.ts",
-  "e2e/quote-create.spec.ts": "nav.ts",
+  "e2e/protected-routes.spec.ts": "route",
+  "e2e/pwa-resilience.spec.ts": "gotoAndSettle",
+  "e2e/quote-approval.spec.ts": "gotoAndSettle",
+  "e2e/quote-create.spec.ts": "gotoAndSettle",
   "e2e/rbac-navigation.spec.ts": "gotoAndSettle",
-  "e2e/routes/README.md": "_factories.ts",
+  "e2e/routes/README.md": "Suíte E2E por rota",
   "e2e/routes/_catalog.ts": "22-header-sticky.spec.ts",
   "e2e/routes/_factories.ts": "_factories.ts",
   "e2e/routes/_shared.ts": "_factories.ts",
@@ -3483,9 +3480,9 @@
   "e2e/routes/public/dossie.spec.ts": "_factories.ts",
   "e2e/routes/public/kit-publico.spec.ts": "_factories.ts",
   "e2e/routes/public/lista-publica.spec.ts": "_factories.ts",
-  "e2e/routes/public/login.spec.ts": "test-base.ts",
+  "e2e/routes/public/login.spec.ts": "gotoAndSettle",
   "e2e/routes/public/quote-approval-journey.spec.ts": "e2e-resources.ts",
-  "e2e/routes/public/reset-password.spec.ts": "_factories.ts",
+  "e2e/routes/public/reset-password.spec.ts": "gotoAndSettle",
   "e2e/routes/quotes/dashboard.spec.ts": "_factories.ts",
   "e2e/routes/quotes/detail.spec.ts": "_factories.ts",
   "e2e/routes/quotes/editar.spec.ts": "_factories.ts",
@@ -3495,12 +3492,12 @@
   "e2e/routes/quotes/templates.spec.ts": "_factories.ts",
   "e2e/routes/quotes/view.spec.ts": "_factories.ts",
   "e2e/routes/sicoob/fluxos-por-papel.spec.ts": "gotoAndSettle",
-  "e2e/routes/sicoob/logistica-onda-a.spec.ts": "gotoAndSettle",
-  "e2e/routes/sicoob/order-rbac.spec.ts": "gotoAndSettle",
-  "e2e/routes/sicoob/orders-list.spec.ts": "gotoAndSettle",
+  "e2e/routes/sicoob/logistica-onda-a.spec.ts": "helpers/auth.ts",
+  "e2e/routes/sicoob/order-rbac.spec.ts": "helpers/auth.ts",
+  "e2e/routes/sicoob/orders-list.spec.ts": "helpers/auth.ts",
   "e2e/routes/sicoob/papeis.spec.ts": "gotoAndSettle",
   "e2e/routes/sicoob/vendas-access.spec.ts": "gotoAndSettle",
-  "e2e/search-stability.spec.ts": "nav.ts",
+  "e2e/search-stability.spec.ts": "@playwright/test",
   "e2e/validate-supabase-target.mjs": "ref_node_assert",
   "e2e/validate-supabase-target.test.mjs": "ref_node_assert",
   "eslint": "autofix/run.mjs",
@@ -3515,7 +3512,7 @@
   "package.json": "ref_lib",
   "pg": "ref_node_assert",
   "playwright.config.ts": "playwright.config.ts",
-  "playwright.pwa.config.ts": "nav.ts",
+  "playwright.pwa.config.ts": "@playwright/test",
   "postcss-load-config": "postcss.config.js",
   "postcss.config.js": "postcss.config.js",
   "prettier": "autofix/run.mjs",
@@ -3523,7 +3520,7 @@
   "public/sw.js": "sw.js",
   "react-router-dom": "ref_pages",
   "scripts/ai-context/README.md": "ai-context — contexto de código para agentes de IA",
-  "scripts/ai-context/cenarios.mjs": "cenarios.mjs",
+  "scripts/ai-context/cenarios.mjs": "route",
   "scripts/ai-context/gerar.mjs": "Validação do plano — sessão 2026-09-14",
   "scripts/ai-context/gerar.unit.mjs": "ref_node_child_process",
   "scripts/ai-context/lib/y": "cenarios.mjs",
@@ -3640,7 +3637,7 @@
   "scripts/maintenance/run.mjs": "maintenance/lib.mjs",
   "scripts/maintenance/run.sh": "run.sh script",
   "scripts/maintenance/typecheck.mjs": "maintenance/lib.mjs",
-  "scripts/md-to-pdf-stub.mjs": "ref_node_url",
+  "scripts/md-to-pdf-stub.mjs": "simular-conversao-pedido-sicoob.py",
   "scripts/migrate-edge-cors-allowlist.mjs": "ref_node_fs",
   "scripts/provision-webhook-dispatcher-secret.mjs": "ref_node_child_process",
   "scripts/qa/check-bundle-budget.mjs": "ref_node_fs",
@@ -5149,7 +5146,7 @@
   "src/hooks/useConsecutiveFailures.ts": "ref_hooks",
   "src/hooks/useContextualSuggestions.ts": "useContextualSuggestions.ts",
   "src/hooks/useCrmCompanies.ts": "useCrmCompanies.ts",
-  "src/hooks/useCrmDeals.ts": "`tmp/p1105` — o que voltou e o que ficou para trás",
+  "src/hooks/useCrmDeals.ts": "flows/p0/_mocks.ts",
   "src/hooks/useCurrentOrgId.ts": "ref_contexts",
   "src/hooks/useCurrentSection.ts": "react-router-dom",
   "src/hooks/useCustomKitPersistence.ts": "KitLibraryPage.tsx",
@@ -5776,7 +5773,7 @@
   "src/pages/trends/TrendsKpiCards.tsx": "TrendsPage.tsx",
   "src/pages/trends/is-demo-mode.ts": "ProductMatchPage.tsx",
   "src/pages/trends/trends-mock.ts": "trends-mock.ts",
-  "src/pages/trends/trends-projections.ts": "SocialProof.tsx",
+  "src/pages/trends/trends-projections.ts": "trends-projections.ts",
   "src/pages/trends/trends-queries.ts": "trends-queries.ts",
   "src/pages/trends/use-refetch-on-revision.ts": "TrendsPage.tsx",
   "src/routes/clientRoutes.ts": "Cada descarte derrubado, por extenso",
@@ -7278,8 +7275,8 @@
   "tests/contract/sicoob-sync.test.ts": "ref_lib",
   "tests/contracts/webhookDispatcherModes.test.ts": "webhook-dispatcher/index.ts",
   "tests/deploy/contrato-publicacao.test.ts": "check-edge-authorization.mjs",
-  "tests/e2e-nav-helper.test.ts": "gotoAndSettle",
-  "tests/e2e/auth-role-contract.test.ts": "gotoAndSettle",
+  "tests/e2e-nav-helper.test.ts": "@playwright/test",
+  "tests/e2e/auth-role-contract.test.ts": "helpers/auth.ts",
   "tests/e2e/catalog-price-freshness-badge.test.tsx": "catalog-price-freshness-badge.test.tsx",
   "tests/e2e/cleanup-name-filter-guard.test.ts": "cleanup-client.ts",
   "tests/e2e/cleanup-target-guard.test.ts": "cleanup-client.ts",
@@ -7287,7 +7284,7 @@
   "tests/e2e/orders-module.test.ts": "ref_types",
   "tests/e2e/search-experience.test.tsx": "react-router-dom",
   "tests/e2e/ui-components.test.tsx": "@testing-library/react",
-  "tests/e2e/user-credentials.test.ts": "gotoAndSettle",
+  "tests/e2e/user-credentials.test.ts": "helpers/auth.ts",
   "tests/edge-functions/assistant-context.test.ts": "withStructuredLogging",
   "tests/edge-functions/auth-integrity-check.test.ts": "ref_node_fs",
   "tests/edge-functions/authorize-jwt-structure.test.ts": "structured-logger.ts",
@@ -7337,7 +7334,7 @@
   "tests/edge-functions/trends-insights-pagination.test.ts": "withStructuredLogging",
   "tests/edge-functions/verify-email.test.ts": "structured-logger.ts",
   "tests/edge-functions/visual-search-rerank.test.ts": "authenticated",
-  "tests/edge-functions/voice-agent.test.ts": "nav.ts",
+  "tests/edge-functions/voice-agent.test.ts": "route",
   "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts": "Cada descarte derrubado, por extenso",
   "tests/edge-functions/webhook-inbound-assinatura.test.ts": "ref_node_fs",
   "tests/fixtures/personalization-payloads.ts": "render-hook-providers.tsx",

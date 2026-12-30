@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
+  "sha": "389d259e59dc38bf9068e010af2bd49c69da71c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 01:13 UTC",
+  "generated_at": "2026-12-30 02:31 UTC",
   "files_total": 6342,
   "code_files": 4767,
-  "code_lines": 695347
+  "code_lines": 695382
  },
  "version": "1.3.2",
- "facts_hash": "940b584b44e3754e",
+ "facts_hash": "3d584cfa6efdeb11",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -76432,7 +76432,7 @@
   {
    "module": "e2e",
    "files": 160,
-   "lines": 13171,
+   "lines": 13202,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -76581,7 +76581,7 @@
   {
    "module": "scripts",
    "files": 208,
-   "lines": 48507,
+   "lines": 48511,
    "tables": [
     "a",
     "admin_audit_log",
@@ -136363,6 +136363,14 @@
    {
     "file": "e2e/flows/p0/03-quote-blocked.spec.ts",
     "name": "P0 — Orçamento bloqueado"
+   },
+   {
+    "file": "e2e/flows/p0/03-quote-blocked.spec.ts",
+    "name": "sync_quote_to_crm 502: orçamento continua salvo e o erro é acionável"
+   },
+   {
+    "file": "e2e/flows/p0/03-quote-blocked.spec.ts",
+    "name": "crm-db-bridge 503: seletor de empresa cai pra lista local sem travar"
    },
    {
     "file": "e2e/flows/p0/04-checkout-blocked.spec.ts",
@@ -221373,14 +221381,17 @@
   },
   "e2e/flows/p0/03-quote-blocked.spec.ts": {
    "path": "e2e/flows/p0/03-quote-blocked.spec.ts",
-   "lines": 28,
+   "lines": 59,
    "is_test": true,
    "rule_comments": [
-    "Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.",
+    "* Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.",
+    "A falha do CRM não pode descartar o orçamento: a lista continua montada.",
     "VAR-159 — o seletor de empresa nao pode zerar quando o crm-db-bridge cai."
    ],
    "tests": [
-    "P0 — Orçamento bloqueado"
+    "P0 — Orçamento bloqueado",
+    "sync_quote_to_crm 502: orçamento continua salvo e o erro é acionável",
+    "crm-db-bridge 503: seletor de empresa cai pra lista local sem travar"
    ]
   },
   "e2e/flows/p0/04-checkout-blocked.spec.ts": {
@@ -222636,7 +222647,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "path": "scripts/check-critical-test-skip-budget.mjs",
-   "lines": 155,
+   "lines": 159,
    "exports": [
     "const roots",
     "const BASELINE_BY_FILE",
@@ -318034,10 +318045,20 @@
   }
  },
  "git": {
-  "sha": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
+  "sha": "389d259e59dc38bf9068e010af2bd49c69da71c4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "389d259",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
+    "files": [
+     "e2e/flows/p0/03-quote-blocked.spec.ts",
+     "scripts/check-critical-test-skip-budget.mjs"
+    ]
+   },
    {
     "sha": "c0738c2",
     "date": "2026-12-29",
@@ -318502,65 +318523,6 @@
      "tests/services/sicoob/orderService.revalidacao.test.ts",
      "tests/services/sicoobFulfillmentService.test.ts"
     ]
-   },
-   {
-    "sha": "dfde305",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "Contrato de entrada versionado v1/v2 em 28 edge functions, com erro 422 por campo (#1256)",
-    "files": [
-     ".edge-contract-baseline.json",
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json",
-     "supabase/functions/_shared/contract-envelope.ts",
-     "supabase/functions/_shared/contracts/_base.ts",
-     "supabase/functions/_shared/contracts/comunicacao.ts",
-     "supabase/functions/_shared/contracts/leitura-propria.ts",
-     "supabase/functions/_shared/contracts/operacao.ts",
-     "supabase/functions/_shared/contracts/relatorios-bi.ts",
-     "supabase/functions/_shared/contracts/seguranca.ts",
-     "supabase/functions/_shared/contracts/sicoob-aprovacoes.ts",
-     "supabase/functions/_shared/contracts/sicoob-pedidos.ts",
-     "supabase/functions/_shared/contracts/uploads.ts",
-     "supabase/functions/_shared/cors.ts",
-     "supabase/functions/_shared/edge-contracts.ts",
-     "supabase/functions/admin-audit-hook/index.ts",
-     "supabase/functions/auth-integrity-check/index.ts",
-     "supabase/functions/bi-copilot/index.ts",
-     "supabase/functions/bi-share-dossier/index.ts",
-     "supabase/functions/block-ip-temporarily/index.ts",
-     "supabase/functions/e2e-cleanup/index.ts",
-     "supabase/functions/force-global-logout/index.ts",
-     "supabase/functions/get-app-logs/index.ts",
-     "supabase/functions/github-fix-config/index.ts",
-     "supabase/functions/kit-ai-builder/index.ts",
-     "supabase/functions/monthly-health-report/index.ts",
-     "supabase/functions/ownership-audit/index.ts",
-     "supabase/functions/ownership-repair/index.ts",
-     "supabase/functions/process-scheduled-reports/index.ts",
-     "supabase/functions/quote-approval/index.ts",
-     "supabase/functions/quote-price-attestation/handler.ts",
-     "supabase/functions/secure-upload/index.ts",
-     "supabase/functions/send-newsletter/index.ts",
-     "supabase/functions/send-transactional-email/index.ts",
-     "supabase/functions/sicoob-approval-notifications/index.ts",
-     "supabase/functions/sicoob-approval-reconciliation/index.ts",
-     "supabase/functions/sicoob-artwork-register/index.ts",
-     "supabase/functions/sicoob-document-ingest/index.ts",
-     "supabase/functions/sicoob-reorder/index.ts",
-     "supabase/functions/sicoob-seed-qa/index.ts",
-     "supabase/functions/step-up-verify/index.ts",
-     "supabase/functions/webauthn/index.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "tests/contract/_contract-cases.ts",
-     "tests/contract/edge-contract-coverage.test.ts",
-     "tests/contract/edge-contract-envelope.test.ts",
-     "tests/scenarios/_modulos-edge.mjs",
-     "tests/scenarios/edge-aprovacao-publica.mjs",
-     "tests/scenarios/email-transacional-legado.mjs",
-     "tests/scenarios/notificacoes-aprovacao.mjs",
-     "tests/scenarios/operacoes-internas-seguras.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -318593,16 +318555,12 @@
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
-    2
+    "e2e/flows/p0/03-quote-blocked.spec.ts",
+    1
    ],
    [
-    "graphify-out/manifest.json",
-    2
-   ],
-   [
-    "supabase/functions/sicoob-reorder/index.ts",
-    2
+    "scripts/check-critical-test-skip-budget.mjs",
+    1
    ],
    [
     "scripts/qa/simular-plc35-alertas-operacionais.py",
@@ -318642,6 +318600,10 @@
    ],
    [
     "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/security/inventario-credenciais.mjs",
     1
    ]
   ]

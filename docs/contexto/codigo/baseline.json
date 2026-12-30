@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
+  "commit": "389d259e59dc38bf9068e010af2bd49c69da71c4",
   "branch": "main",
-  "data_commit": "2026-12-29T21:45:28-03:00",
+  "data_commit": "2026-12-30T01:45:01Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "389d259",
+    "data": "2026-12-30",
+    "assunto": "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)"
+   },
    {
     "sha": "c0738c2",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "b8d9b83",
     "data": "2026-12-29",
     "assunto": "feat(produto): recomenda produtos pela tag real e usa as tags na IA (#1291)"
-   },
-   {
-    "sha": "1f504b7",
-    "data": "2026-12-28",
-    "assunto": "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 37
+    "mudancas": 36
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
     "mudancas": 5
    },
    {
-    "arquivo": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6338,
   "arquivos_codigo": 3941,
-  "linhas_codigo": 609900,
+  "linhas_codigo": 609935,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "e2e/flows": {
    "arquivos": 41,
-   "linhas": 5553
+   "linhas": 5584
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -528,7 +528,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 155
+   "linhas": 159
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,

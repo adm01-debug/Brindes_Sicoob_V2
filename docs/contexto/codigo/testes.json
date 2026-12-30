@@ -415,9 +415,9 @@
   {
    "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
    "tipo": "e2e",
-   "linhas": 28,
+   "linhas": 59,
    "testa": [],
-   "casos": 0
+   "casos": 2
   },
   {
    "arquivo": "e2e/flows/p0/04-checkout-blocked.spec.ts",

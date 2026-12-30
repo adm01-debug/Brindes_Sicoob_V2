@@ -189,7 +189,7 @@
   {
    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
    "descricao": "* check-critical-test-skip-budget.mjs",
-   "linhas": 155,
+   "linhas": 159,
    "env": [
     "CI"
    ],

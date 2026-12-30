@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9` (2026-12-29T21:45:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `389d259e59dc38bf9068e010af2bd49c69da71c4` (2026-12-30T01:45:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6338 |
 | arquivos_codigo | 3941 |
-| linhas_codigo | 609900 |
+| linhas_codigo | 609935 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -542,13 +542,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45856 nós · 78329 arestas · 3137 comunidades · grafo do commit `c0738c23`
+- 45856 nós · 78333 arestas · 3139 comunidades · grafo do commit `389d259e`
 - comunidades maiores: schema-baseline.sql (496), ref_lib (403), @testing-library/react (400), ref_hooks (369), ref_components (329), react (305), ref_node_fs (295), withStructuredLogging (280), structured-logger.ts (268), react-router-dom (260), ref_pages (231), ref_node_assert (200)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (37)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (36)
 - scripts/db/apply-sicoob-migrations.mjs (33)
 - scripts/automation.config.json (25)
 - docs/pendencias/_ordem.md (21)
@@ -798,6 +798,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `389d259` test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)
 - 2026-12-29 `c0738c2` fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)
 - 2026-12-29 `e44ecea` fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)
 - 2026-12-29 `529ac50` fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)
@@ -812,7 +813,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `eca8d02` docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)
 - 2026-12-29 `9c16dee` fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)
 - 2026-12-29 `3ce0e0b` chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)
-- 2026-12-29 `ef2afa5` docs(pendencias): fecha ADM-53 provando contra a main (#1231)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
