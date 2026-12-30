@@ -5,7 +5,7 @@
 BEGIN;
 
 DROP POLICY IF EXISTS "error_monitor_runs_select_telemetry" ON public.error_monitor_runs;
-DROP INDEX IF EXISTS public.idx_error_monitor_runs_ran_at;
+DROP INDEX IF EXISTS public.idx_error_monitor_runs_ran_at CASCADE;
 DROP TABLE IF EXISTS public.error_monitor_runs CASCADE;
 
 COMMIT;
