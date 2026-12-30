@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e44ecea473da46c8c7ac3d6eafa1af69700d45d3` (2026-12-29T20:59:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9` (2026-12-29T21:45:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3649), Markdown (1045), SQL (876), JSON (302), JavaScript (207), Python (88), YAML (33), CSS (7)
+- linguagens: TypeScript (3649), Markdown (1045), SQL (878), JSON (302), JavaScript (207), Python (88), YAML (33), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6336 |
+| arquivos_total | 6338 |
 | arquivos_codigo | 3941 |
-| linhas_codigo | 609857 |
+| linhas_codigo | 609900 |
 | rotas | 171 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 447 |
 | edge_functions | 113 |
 | tabelas | 323 |
-| migrations | 760 |
+| migrations | 761 |
 | cron_jobs | 59 |
 | testes | 1387 |
 | workflows | 24 |
@@ -542,8 +542,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45845 nós · 78320 arestas · 3083 comunidades · grafo do commit `e44ecea4`
-- comunidades maiores: ref_lib (1122), ref_components (542), schema-baseline.sql (496), @tanstack/react-query (361), ref_node_fs (327), structured-logger.ts (306), react (286), Verificação esperada de cada item do backlog (257), ref_pages (246), ref_integrations (236), react-router-dom (235), framer-motion (225)
+- 45856 nós · 78329 arestas · 3137 comunidades · grafo do commit `c0738c23`
+- comunidades maiores: schema-baseline.sql (496), ref_lib (403), @testing-library/react (400), ref_hooks (369), ref_components (329), react (305), ref_node_fs (295), withStructuredLogging (280), structured-logger.ts (268), react-router-dom (260), ref_pages (231), ref_node_assert (200)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -798,6 +798,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-29 `c0738c2` fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)
 - 2026-12-29 `e44ecea` fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)
 - 2026-12-29 `529ac50` fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)
 - 2026-12-29 `a7a5f1c` feat(busca): escolher o tipo de resultado na busca global (#1292)
@@ -812,7 +813,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `9c16dee` fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)
 - 2026-12-29 `3ce0e0b` chore(ci): composite action tira a duplicacao de setup-node no e2e (QA-39 item 4) (#1188)
 - 2026-12-29 `ef2afa5` docs(pendencias): fecha ADM-53 provando contra a main (#1231)
-- 2026-12-29 `1bbfd18` fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

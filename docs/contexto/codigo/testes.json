@@ -1511,7 +1511,7 @@
   {
    "arquivo": "scripts/qa/simular-plc35-alertas-operacionais.py",
    "tipo": "qa",
-   "linhas": 177,
+   "linhas": 220,
    "testa": [],
    "casos": 0
   },

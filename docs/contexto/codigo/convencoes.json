@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
    "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)",
    "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)",
    "feat(busca): escolher o tipo de resultado na busca global (#1292)",
-   "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)",
-   "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)"
+   "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

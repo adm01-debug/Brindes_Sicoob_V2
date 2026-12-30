@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e44ecea473da46c8c7ac3d6eafa1af69700d45d3",
+  "commit": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
   "branch": "main",
-  "data_commit": "2026-12-29T20:59:36-03:00",
+  "data_commit": "2026-12-29T21:45:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0738c2",
+    "data": "2026-12-29",
+    "assunto": "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)"
+   },
    {
     "sha": "e44ecea",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "1f504b7",
     "data": "2026-12-28",
     "assunto": "docs(pendencias): fecha FE-007/FE-081/EDG-46/EDG-47 e corrige FE-030 (#1233)"
-   },
-   {
-    "sha": "73a24ab",
-    "data": "2026-12-28",
-    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 8 updates (#1284)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 108
+    "mudancas": 106
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6336,
+  "arquivos_total": 6338,
   "arquivos_codigo": 3941,
-  "linhas_codigo": 609857,
+  "linhas_codigo": 609900,
   "rotas": 171,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 447,
   "edge_functions": 113,
   "tabelas": 323,
-  "migrations": 760,
+  "migrations": 761,
   "cron_jobs": 59,
   "testes": 1387,
   "workflows": 24,
@@ -740,7 +740,7 @@
   },
   "scripts/qa": {
    "arquivos": 60,
-   "linhas": 13540
+   "linhas": 13583
   },
   "scripts/regras_negocio": {
    "arquivos": 3,

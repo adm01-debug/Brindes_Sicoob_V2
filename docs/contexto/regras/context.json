@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e44ecea473da46c8c7ac3d6eafa1af69700d45d3",
+  "sha": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 00:05 UTC",
-  "files_total": 6340,
-  "code_files": 4765,
-  "code_lines": 695158
+  "generated_at": "2026-12-30 01:13 UTC",
+  "files_total": 6342,
+  "code_files": 4767,
+  "code_lines": 695347
  },
  "version": "1.3.2",
- "facts_hash": "1e2313c8add096c7",
+ "facts_hash": "940b584b44e3754e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -432,7 +432,7 @@
   "languages": {
    ".ts": 1908,
    ".tsx": 1736,
-   ".sql": 876,
+   ".sql": 878,
    ".mjs": 192,
    ".py": 88,
    ".cjs": 10,
@@ -46779,7 +46779,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_job text; v_falhas bigint; v_ultimo timestamptz; v_msg text; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '1 hour'; BEGIN FOR v_job, v_falhas, v_ultimo, v_msg IN SELECT d.jobname, count(*), max(d.start_time), max(d.return_message) FROM cron.job_run_details d WHERE d.start_time > now() - v_janela AND d.status = 'failed' GROUP BY d.jobname HAVING count(*) >= 2 LOOP v_abertos := v_abertos || jsonb_build_object( 'job', v_job, 'falhas', v_falhas, 'ultima', v_ultimo ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'cron_job_failing:' || v_job AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public …",
@@ -53813,9 +53813,11 @@
    "supabase/migrations/20261223235600_verba_total_uma_regra_por_coluna.sql",
    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+   "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
+   "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64012,6 +64014,70 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    }
   ],
   "raises": [
@@ -76515,7 +76581,7 @@
   {
    "module": "scripts",
    "files": 208,
-   "lines": 48464,
+   "lines": 48507,
    "tables": [
     "a",
     "admin_audit_log",
@@ -78562,8 +78628,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 760,
-   "lines": 75893,
+   "files": 761,
+   "lines": 75969,
    "tables": [
     "products"
    ],
@@ -78678,6 +78744,19 @@
    "imports_modules": [],
    "file_list": [
     "supabase/tests/sicoob_isolamento_cooperativas.sql"
+   ]
+  },
+  {
+   "module": "supabase/volta",
+   "files": 1,
+   "lines": 70,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    ]
   },
   {
@@ -134544,6 +134623,14 @@
    {
     "file": "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
     "line": "WHERE requested_at > clock_timestamp() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    "line": "AND n.created_at > now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+    "line": "v_janela interval := interval '1 hour';"
    },
    {
     "file": "tests/scenarios/a05-delegacao-leitura-pedido.scenario.mjs",
@@ -193771,7 +193858,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_job text; v_falhas bigint; v_ultimo timestamptz; v_msg text; v_abertos jsonb := '[]'::jsonb; v_janela interval := interval '1 hour'; BEGIN FOR v_job, v_falhas, v_ultimo, v_msg IN SELECT d.jobname, count(*), max(d.start_time), max(d.return_message) FROM cron.job_run_details d WHERE d.start_time > now() - v_janela AND d.status = 'failed' GROUP BY d.jobname HAVING count(*) >= 2 LOOP v_abertos := v_abertos || jsonb_build_object( 'job', v_job, 'falhas', v_falhas, 'ultima', v_ultimo ); IF EXISTS ( SELECT 1 FROM public.workspace_notifications n WHERE n.metadata ->> 'incident_key' = 'cron_job_failing:' || v_job AND n.created_at > now() - v_janela ) THEN CONTINUE; END IF; INSERT INTO public …",
@@ -204654,6 +204741,7 @@
    "supabase/migrations/20261223235500_sic080_recompra_herda_arte_aprovada.sql",
    "supabase/migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql",
    "supabase/migrations/20261224190000_cria_tabela_local_products.sql",
+   "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -215100,6 +215188,70 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_jobs_failing",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_rls_denials",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
    }
   ],
   "guards": [
@@ -225834,17 +225986,29 @@
   },
   "scripts/qa/simular-plc35-alertas-operacionais.py": {
    "path": "scripts/qa/simular-plc35-alertas-operacionais.py",
-   "lines": 177,
+   "lines": 220,
    "exports": [
     "def command",
     "def sql",
     "def main"
    ],
+   "rule_comments": [
+    "5. Nao repete dentro de 24 h; passado o prazo, avisa de novo."
+   ],
    "doc": "!/usr/bin/env python3",
    "temporal": [
-    "('sicoob-rls-denial-health', now() - interval '20 minutes', 'failed', 'boom'),",
-    "('sicoob-rls-denial-health', now() - interval '5 minutes', 'failed', 'boom'),",
-    "('sicoob-webhook-health', now() - interval '5 minutes', 'succeeded', NULL);"
+    "(1, 'failed', 'erro antigo', now() - interval '65 minutes'),",
+    "(1, 'failed', 'erro novo', now() - interval '5 minutes'),",
+    "(2, 'failed', 'boom', now() - interval '1 hour'),",
+    "(2, 'failed', 'boom', now() - interval '25 hours'),",
+    "(3, 'failed', 'boom', now() - interval '2 hours'),",
+    "(3, 'failed', 'boom', now() - interval '3 hours'),",
+    "(3, 'succeeded', NULL, now() - interval '1 hour'),",
+    "(4, 'failed', 'boom', now() - interval '1 hour'),",
+    "(4, 'succeeded', NULL, now() - interval '2 hours'),",
+    "(5, 'failed', 'boom', now() - interval '1 hour');",
+    "(5, 'failed', 'boom', now() - interval '2 hours'),",
+    "UPDATE public.workspace_notifications SET created_at = now() - interval '25 hours'"
    ],
    "uses_service_role": true
   },
@@ -297118,6 +297282,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql": {
+   "path": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+   "lines": 76,
+   "temporal": [
+    "AND n.created_at > now() - interval '24 hours'"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -297127,6 +297299,13 @@
    "path": "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "lines": 147,
    "is_test": true
+  },
+  "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql": {
+   "path": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+   "lines": 70,
+   "temporal": [
+    "v_janela interval := interval '1 hour';"
+   ]
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -317855,10 +318034,21 @@
   }
  },
  "git": {
-  "sha": "e44ecea473da46c8c7ac3d6eafa1af69700d45d3",
+  "sha": "c0738c2300d9b03cf71c7fd56f603a9e82bd8bd9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c0738c2",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
+    "files": [
+     "scripts/qa/simular-plc35-alertas-operacionais.py",
+     "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
+    ]
+   },
    {
     "sha": "e44ecea",
     "date": "2026-12-29",
@@ -318371,27 +318561,6 @@
      "tests/scenarios/notificacoes-aprovacao.mjs",
      "tests/scenarios/operacoes-internas-seguras.mjs"
     ]
-   },
-   {
-    "sha": "e3e2561",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(garimpo): devolve os 7 arquivos com função sem substituto apagados pela #1246 (#1271)",
-    "files": [
-     "docs/garimpo/apagados-pr-1246.md",
-     "src/components/admin/products/BulkImportDialog.tsx",
-     "src/components/admin/products/bulk-import/StepComplete.tsx",
-     "src/components/admin/products/bulk-import/StepMapping.tsx",
-     "src/components/admin/products/bulk-import/StepPreview.tsx",
-     "src/components/admin/products/bulk-import/StepUpload.tsx",
-     "src/components/admin/products/bulk-import/types.ts",
-     "src/components/filters/SavedFilters.tsx",
-     "src/components/personalization/TechniqueSelector.tsx",
-     "src/components/products/RelatedProducts.tsx",
-     "src/components/search/GlobalSearch.tsx",
-     "src/components/search/SmartSuggestions.tsx",
-     "src/pages/GestorApprovalsPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -318436,6 +318605,18 @@
     2
    ],
    [
+    "scripts/qa/simular-plc35-alertas-operacionais.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
+    1
+   ],
+   [
     "src/components/admin/DiscountManagementPanel.tsx",
     1
    ],
@@ -318461,18 +318642,6 @@
    ],
    [
     "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/security/inventario-credenciais.mjs",
-    1
-   ],
-   [
-    "tests/scripts/inventario-credenciais.test.ts",
-    1
-   ],
-   [
-    "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx",
     1
    ]
   ]
