@@ -79,7 +79,8 @@ $function$;
 COMMENT ON FUNCTION public.check_query_denials() IS
 'PLC-35: alerta admin quando o PostgREST recusa a mesma tabela 10+ vezes em 15 min por RLS/permissao e a RPC log_rls_denial nao registrou nada.';
 
-REVOKE ALL ON FUNCTION public.check_query_denials() FROM PUBLIC;
+-- PUBLIC sozinho nao basta: o Supabase da EXECUTE a anon e authenticated por padrao.
+REVOKE ALL ON FUNCTION public.check_query_denials() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.check_query_denials() TO service_role;
 
 DO $$
