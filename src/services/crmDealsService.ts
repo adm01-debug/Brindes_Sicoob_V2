@@ -3,6 +3,7 @@
  * A criação automática a partir do orçamento passa pela RPC `sync_quote_to_crm`.
  */
 import { supabase } from '@/integrations/supabase/client';
+import { CAMPOS_PESSOAIS, registrarAcessoDadoPessoal } from '@/services/lgpdAuditoriaService';
 
 export const CRM_DEALS_QUERY_KEY = ['crm-deals'] as const;
 
@@ -75,7 +76,15 @@ export async function listCrmDeals(pageSize = CRM_DEALS_PAGE_SIZE): Promise<CrmD
     if (error) throw new Error(error.message);
     const page = (data ?? []) as unknown as CrmDeal[];
     deals.push(...page);
-    if (page.length < size) return deals;
+    if (page.length < size) {
+      // DB-26: a lista carrega nome da empresa, e-mail do vendedor e comentarios
+      // livres — dado pessoal. O acesso fica registrado mesmo quando a lista vem vazia.
+      await registrarAcessoDadoPessoal({
+        recurso: 'crm_deals',
+        campos: [...CAMPOS_PESSOAIS.crm_deals],
+      });
+      return deals;
+    }
   }
 }
 
