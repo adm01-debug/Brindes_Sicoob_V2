@@ -158,7 +158,7 @@ BEGIN
 
   UPDATE public.sicoob_approval_requests
      SET status = 'rejected',
-         decision_note = COALESCE(decision_note, 'Reaberto por revisao aprovada do pedido (PLB-39).')
+         rejection_reason = COALESCE(rejection_reason, 'Reaberto por revisao aprovada do pedido (PLB-39).')
    WHERE order_id = p_order_id
      AND status = 'pending';
 

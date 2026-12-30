@@ -81,10 +81,12 @@ GRANT SELECT ON public.support_tickets TO authenticated;
 GRANT SELECT ON public.support_ticket_events TO authenticated;
 
 -- O cooperado ve os proprios chamados; supervisor/admin ve todos.
+DROP POLICY IF EXISTS "support_tickets_le_proprios_ou_admin" ON public.support_tickets;
 CREATE POLICY "support_tickets_le_proprios_ou_admin"
   ON public.support_tickets FOR SELECT TO authenticated
   USING (aberto_por = auth.uid() OR public.is_supervisor_or_above());
 
+DROP POLICY IF EXISTS "support_ticket_events_le" ON public.support_ticket_events;
 CREATE POLICY "support_ticket_events_le"
   ON public.support_ticket_events FOR SELECT TO authenticated
   USING (

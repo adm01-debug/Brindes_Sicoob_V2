@@ -174,7 +174,7 @@ BEGIN
   SELECT c.status INTO v_status
   FROM public.sicoob_campaigns c
   WHERE c.id = p_campaign_id
-    AND public.user_can_access_cooperativa(c.cooperative_id);
+    AND public.user_can_access_cooperativa(c.cooperativa_id);
 
   IF v_status IS NULL THEN
     RAISE EXCEPTION 'campanha inexistente ou sem acesso' USING ERRCODE = '42501';

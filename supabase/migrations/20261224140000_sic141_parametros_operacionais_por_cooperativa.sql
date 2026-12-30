@@ -105,12 +105,9 @@ BEGIN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Sessao obrigatoria para alterar parametros.';
   END IF;
 
-  IF NOT EXISTS (
-    SELECT 1 FROM public.profiles
-    WHERE p.id = v_uid
-      AND p.deleted_at IS NULL
-      AND p.role_id IN (SELECT r.id FROM public.roles r WHERE r.name IN ('admin', 'manager'))
-  ) AND NOT public.user_can_access_cooperativa(p_cooperativa_id) THEN
+  IF NOT (public.has_role(v_uid, 'admin'::public.app_role)
+          OR public.has_role(v_uid, 'manager'::public.app_role))
+     AND NOT public.user_can_access_cooperativa(p_cooperativa_id) THEN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuario sem permissao para alterar parametros desta cooperativa.';
   END IF;
 

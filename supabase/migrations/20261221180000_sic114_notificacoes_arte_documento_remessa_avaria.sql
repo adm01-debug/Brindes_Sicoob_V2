@@ -28,11 +28,12 @@ CREATE OR REPLACE FUNCTION public.notify_internal_event(
 RETURNS INT
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
   v_caller UUID := auth.uid();
   v_total INT := 0;
+  v_papeis public.app_role[];
 BEGIN
   IF v_caller IS NULL THEN
     RAISE EXCEPTION 'notify_internal_event: sessao obrigatoria';
@@ -42,14 +43,19 @@ BEGIN
     RAISE EXCEPTION 'notify_internal_event: titulo e mensagem sao obrigatorios';
   END IF;
 
-  -- Um destinatario por papel pedido; DISTINCT evita linha duplicada quando o
-  -- usuario tem dois papeis.
+  -- A autoridade de papel neste banco e `user_roles` (enum `app_role`):
+  -- `public.roles` nao existe e `profiles` nao tem `role_id`. Papel
+  -- desconhecido e ignorado em vez de derrubar a chamada.
+  SELECT COALESCE(array_agg(DISTINCT r::public.app_role), ARRAY[]::public.app_role[])
+    INTO v_papeis
+    FROM unnest(p_roles) AS r
+   WHERE r IN (SELECT unnest(enum_range(NULL::public.app_role))::text);
   WITH destinatarios AS (
-    SELECT DISTINCT p.id AS user_id
-    FROM public.profiles p
-    JOIN public.roles r ON r.id = p.role_id
-    WHERE r.name = ANY (p_roles)
-      AND p.id <> v_caller
+    SELECT DISTINCT ur.user_id
+    FROM public.user_roles ur
+    JOIN public.profiles p ON p.user_id = ur.user_id
+    WHERE ur.role = ANY (v_papeis)
+      AND ur.user_id <> v_caller
       AND p.deleted_at IS NULL
   ), inseridos AS (
     INSERT INTO public.notifications (

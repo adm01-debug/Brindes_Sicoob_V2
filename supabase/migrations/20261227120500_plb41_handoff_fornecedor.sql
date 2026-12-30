@@ -182,7 +182,7 @@ RETURNS text
 LANGUAGE sql
 IMMUTABLE
 AS $function$
-  SELECT encode(digest(
+  SELECT encode(extensions.digest(
     convert_to(
       jsonb_build_object(
         'quote_id', p_quote_id,
@@ -241,7 +241,7 @@ BEGIN
   END IF;
 
   SELECT * INTO v_quote FROM public.quotes
-   WHERE sicoob_order_id = p_order_id AND is_latest_version
+   WHERE id = v_order.source_quote_id AND is_latest_version
    ORDER BY version DESC LIMIT 1;
   IF NOT FOUND THEN
     RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'O pedido não tem versão comercial vinculada.';
