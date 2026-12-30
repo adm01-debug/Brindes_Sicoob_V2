@@ -5,6 +5,6 @@
 BEGIN;
 
 DROP INDEX IF EXISTS public.uq_quotes_quote_number_nao_vazio CASCADE;
-DROP FUNCTION IF EXISTS public.generate_quote_number() CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.generate_quote_number()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.generate_quote_number() RESTRICT'; END IF; END $volta$;
 
 COMMIT;

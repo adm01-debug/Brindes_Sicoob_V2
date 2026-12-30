@@ -9,7 +9,7 @@ DROP POLICY IF EXISTS "sicoob_catalogo_cooperativa_write" ON public.sicoob_catal
 DROP TRIGGER IF EXISTS "sicoob_catalogo_cooperativa_updated_at" ON public.sicoob_catalogo_cooperativa;
 DROP INDEX IF EXISTS public.sicoob_catalogo_cooperativa_produto_idx CASCADE;
 DROP INDEX IF EXISTS public.sicoob_catalogo_cooperativa_bloqueados_idx CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_catalogo_efetivo(uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_catalogo_efetivo(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_catalogo_efetivo(uuid) RESTRICT'; END IF; END $volta$;
 DROP TABLE IF EXISTS public.sicoob_catalogo_cooperativa CASCADE;
 
 COMMIT;

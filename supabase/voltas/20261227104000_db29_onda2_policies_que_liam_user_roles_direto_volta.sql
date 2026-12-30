@@ -15,6 +15,6 @@ DROP POLICY IF EXISTS "sicoob_merged_a75d9d2c389f2daf_delete" ON public.pa_singu
 DROP POLICY IF EXISTS "sicoob_merged_accc35cdfa70dbbe_select" ON public.pontos_atendimento;
 DROP POLICY IF EXISTS "sicoob_merged_e5d15c576fbf5c18_insert" ON public.pontos_atendimento;
 DROP POLICY IF EXISTS "sicoob_merged_eaaa23730c71c651_update" ON public.pa_singularidades;
-DROP FUNCTION IF EXISTS public.is_admin_strict(uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.is_admin_strict(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.is_admin_strict(uuid) RESTRICT'; END IF; END $volta$;
 
 COMMIT;
