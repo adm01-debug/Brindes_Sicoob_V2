@@ -49,7 +49,10 @@ describe('rules/rotina — limpeza de worktrees', () => {
     const registro = join(tmp, 'registro');
     writeFileSync(registro, meu + '\n');
 
-    const removidos = limparRegistrados({ registro, tmp, git });
+    // limparRegistrados roda `git worktree prune`; sob o pre-push o ambiente
+    // herdado reaponta para o repositorio real (ver GIT_ENV_KEYS_TO_STRIP).
+    const gitIsolado = (a: string[]) => sh(repo, ...a);
+    const removidos = limparRegistrados({ registro, tmp, git: gitIsolado });
 
     expect(removidos).toEqual([meu]);
     expect(existsSync(meu)).toBe(false);
