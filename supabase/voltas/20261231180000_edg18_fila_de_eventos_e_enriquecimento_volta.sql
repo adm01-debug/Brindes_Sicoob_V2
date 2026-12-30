@@ -13,7 +13,6 @@ DROP INDEX IF EXISTS public.idx_outbound_event_queue_pronta CASCADE;
 DROP INDEX IF EXISTS public.idx_outbound_event_queue_origem CASCADE;
 DROP INDEX IF EXISTS public.uq_outbound_event_queue_dedupe CASCADE;
 DROP INDEX IF EXISTS public.idx_sicoob_order_enrichments_order CASCADE;
-DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='enqueue_outbound_event' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'enqueue_outbound_event', a); END LOOP; END $volta$;
 DROP FUNCTION IF EXISTS public.enqueue_outbound_event(text,jsonb,text,uuid,integer) CASCADE;
 DROP FUNCTION IF EXISTS public.claim_outbound_events(integer,integer) CASCADE;
 DROP FUNCTION IF EXISTS public.finish_outbound_event(uuid,boolean,integer,text) CASCADE;
