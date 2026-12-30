@@ -162,7 +162,9 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
-  v_conf public.sicoob_conferir_caixa_do_kit%ROWTYPE;
+  -- A funcao devolve TABLE, que nao e relacao: %ROWTYPE procuraria uma tabela
+  -- com esse nome e a migration quebrava ao aplicar. RECORD funciona.
+  v_conf record;
   v_quote public.quotes;
 BEGIN
   SELECT * INTO v_conf FROM public.sicoob_conferir_caixa_do_kit(p_box, p_items);
