@@ -5,7 +5,7 @@
 BEGIN;
 
 DROP POLICY IF EXISTS "notification_event_catalog_leitura" ON public.notification_event_catalog;
-DROP FUNCTION IF EXISTS public.notify_internal_event(text,text,text,text,int,text[],text,text,text,uuid,text[]) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.notify_internal_event(text,text,text,text,int,text[],text,text,text,uuid,text[])') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.notify_internal_event(text,text,text,text,int,text[],text,text,text,uuid,text[]) RESTRICT'; END IF; END $volta$;
 DROP TABLE IF EXISTS public.notification_event_catalog CASCADE;
 
 COMMIT;

@@ -5,7 +5,7 @@
 BEGIN;
 
 DROP TRIGGER IF EXISTS "sync_profiles_is_active" ON public.profiles;
-DROP FUNCTION IF EXISTS public.listar_orcamentos_excluidos(integer) CASCADE;
-DROP FUNCTION IF EXISTS public.restaurar_orcamento_excluido(uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.listar_orcamentos_excluidos(integer)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.listar_orcamentos_excluidos(integer) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.restaurar_orcamento_excluido(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.restaurar_orcamento_excluido(uuid) RESTRICT'; END IF; END $volta$;
 
 COMMIT;
