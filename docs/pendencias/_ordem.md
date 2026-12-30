@@ -185,10 +185,10 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 179 | ADM-09 | P2 | RESOLVIDA | `sicoob_budget_audit` em `BudgetAuditCard` (GestorAuditPage.tsx:204); `v_full_scope_grants` em `FullScopeGrantsPanel` (AdminSegurancaChavesPage.tsx:67) |
 | 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
 | 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
-| 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
+| 182 | ADM-13 | P2 | RESOLVIDA | As 5 rotas que faltavam entraram na matriz e `tests/sicoob/rbac-routes-integrity.test.ts` reprova rota sem linha |
 | 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
 | 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
-| 185 | ADM-21 | P2 | ORFA | Central de segurança da própria conta inacessível para usuários comuns |
+| 185 | ADM-21 | P2 | RESOLVIDA | `MinhaSegurancaPage` roteada em `/seguranca` sob `ProtectedRoute` (App.tsx:126); 2FA, sessões, IPs e passkeys para usuário comum |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
 | 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
@@ -200,7 +200,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
 | 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
-| 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
+| 197 | ADM-51 | P2 | RESOLVIDA | `src/lib/ai-error-copy.ts` traduz 402/429 (incluindo o `context` escondido pelo SDK) e lista as áreas que falharam no lote |
 | 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | NAO_INICIADA | 35 migrations ativas sem ledger cujo efeito não existe no banco |
 | 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
@@ -405,7 +405,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 399 | PLC-06 | P3 | RESOLVIDO | Drift Edge Functions publicado x repositório: job agendado ligado — resolvido |
 | 400 | PLC-07 | P2 | PARCIAL | Custo e eficiência da esteira em runners hospedados |
 | 401 | PLC-08 | P2 | PARCIAL | Defeitos residuais nos workflows e cobertura de performance só em `/login` |
-| 402 | PLC-10 | P2 | NAO_INICIADA | Alertas de falha de CI e de "commit sem PR" |
+| 402 | PLC-10 | P2 | EM_REVISAO | Alerta de falha de CI em main: issue automática por workflow, fecha sozinha no verde (aguarda liberação: workflow) |
 | 403 | PLC-15 | P2 | PARCIAL | Cobertura de testes medida só em 9 arquivos |
 | 404 | PLC-19 | P2 | PARCIAL | Drift de `types.ts` e inventário vivo do banco fora do CI |
 | 405 | PLC-25 | P2 | NAO_INICIADA | Schema baseline versionado, tag e documento de baseline |
@@ -509,7 +509,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
 | 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
-| 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
+| 506 | ADM-53 | P3 | RESOLVIDA | `magic_up_comments`/`magic_up_reactions`/`magic_up_public_shares` com RLS, `MagicUpFeedbackPanel`+`MagicUpShareButton` montados em MagicUpResultPanel.tsx:234,237, 434 testes passando |
 | 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | PARCIAL | 4 das 12 tabelas sao funcionais (scheduled_reports, rate_limits, feature_flags, analytics_events); 8 orfas aguardam decisao de arquivamento |

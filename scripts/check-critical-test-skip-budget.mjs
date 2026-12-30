@@ -57,7 +57,11 @@ export const BASELINE_BY_FILE = {
   //     (rollback após dedução de estoque; dupla submissão/idempotência) e 05
   //     de 3 para 4 (revogação de MCP key refletida sem F5). Nada regrediu: a
   //     dívida já existia e só agora é contada. Escrever esses corpos é outra PR.
-  "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
+  // 29/12/2026: o caso `sync_quote_to_crm 502` continua so a assercao; o caso do
+  //     `crm-db-bridge 503` (VAR-159) foi implementado e segue skip porque
+  //     `/orcamentos` para na guarda de sessao no gate sem backend. Dois cenarios,
+  //     dois skips justificados.
+  "e2e/flows/p0/03-quote-blocked.spec.ts": 2,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
   "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
