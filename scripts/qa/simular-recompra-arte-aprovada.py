@@ -245,6 +245,7 @@ try:
     for name, override in {
         'cores': [dict(base, colors_count=4)],
         'largura': [dict(base, width_cm=9)],
+        'altura': [dict(base, height_cm=7)],
         'tecnica': [dict(base, technique_id='silk')],
         'sem_dimensoes': [dict(base, width_cm=None, height_cm=None)],
         'gravacao_removida': [],
