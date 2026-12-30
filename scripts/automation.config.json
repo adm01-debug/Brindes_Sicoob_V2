@@ -3348,8 +3348,187 @@
         "manual"
       ],
       "reason": "Chamado pelo job gitleaks de .github/workflows/security.yml via 'npm run security:credenciais:conferir'; o dispatcher nao executa esta operacao. Le somente fonte versionada (workflows, edges, src, *.example) e nunca abre arquivo de valor."
-    }
-  ],
+    },
+    {
+      "id": "check-migration-safety",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migration-safety.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migration-safety.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Garante que migration nova nao mexe em objeto de producao fora das regras (ordem, tipo, volta). Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-readonly-mode",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-readonly-mode.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-readonly-mode.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Confere o modo somente-leitura do painel admin (flag, banner e bloqueio de escrita). Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-single-write-path",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-single-write-path.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-single-write-path.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Garante um unico caminho de escrita por entidade, sem atalho paralelo ao servico. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-sql-dialect",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-sql-dialect.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-sql-dialect.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Recusa SQL que o Postgres de producao nao aceita (dialeto errado entre supabase-js, CLI e edge). Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-test-layout",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-test-layout.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-test-layout.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Confere onde cada teste pode morar (tests/ por tipo, sem teste solto em src/). Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-test-quarantine",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-test-quarantine.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-test-quarantine.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Impede teste em quarentena de ficar esquecido: exige motivo, prazo e ficha. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-vercel-deployment-gate",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-vercel-deployment-gate.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-vercel-deployment-gate.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Barra deploy na Vercel sem a configuracao de gate esperada. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-workflow-alertas",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-workflow-alertas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-workflow-alertas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Garante que todo workflow que pode falhar de madrugada avise alguem. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "check-workflow-supply-chain",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-workflow-supply-chain.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-workflow-supply-chain.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Prende as actions a SHA fixo e recusa origem duvidosa nos workflows. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "falha-rotina",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/falha-rotina.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/falha-rotina.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Rotina que transforma falha de workflow em aviso acionavel (usada pelo notificar-falha). Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "sicoob-storage-gc",
+      "kind": "legacy",
+      "files": [
+        "scripts/sicoob/storage-gc.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/sicoob/storage-gc.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Coleta os orfaos do storage Sicoob com dry-run antes de qualquer remocao. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "validate-commit-msg",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-commit-msg.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-commit-msg.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Valida a mensagem de commit (tipo, escopo, PT-BR) no hook commit-msg. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
+    }],
   "ci": [
     {
       "file": ".github/workflows/automation-local.yml",
