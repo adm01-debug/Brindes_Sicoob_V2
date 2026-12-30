@@ -1960,17 +1960,31 @@
     {
       "id": "legacy-lgpd-resumo-acesso-acl",
       "kind": "legacy",
-      "files": ["scripts/qa/simular-lgpd-resumo-acesso-acl.py"],
-      "manual": ["python3", "scripts/qa/simular-lgpd-resumo-acesso-acl.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/qa/simular-lgpd-resumo-acesso-acl.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-lgpd-resumo-acesso-acl.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Ensaio em Docker descartavel; o runner do CI nao tem Docker. Rodar a mao pelo comando manual."
     },
     {
       "id": "legacy-8e6a5191171a0b63",
       "kind": "legacy",
-      "files": ["scripts/qa/simular-recompra-arte-aprovada.py"],
-      "manual": ["python3", "scripts/qa/simular-recompra-arte-aprovada.py"],
-      "triggers": ["manual"],
+      "files": [
+        "scripts/qa/simular-recompra-arte-aprovada.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-recompra-arte-aprovada.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
@@ -3335,12 +3349,6 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
-      "id": "legacy-qa-plc35-consulta-negada",
-      "kind": "legacy",
-      "files": ["scripts/qa/simular-plc35-consulta-negada.py"],
-      "manual": ["python3", "scripts/qa/simular-plc35-consulta-negada.py"],
-      "triggers": ["manual"],
-      "reason": "Simulador PLC-35: prova em PostgreSQL descartavel que consulta negada nao vaza dado. Resgatado sem registro no dispatcher; roda manualmente contra o container isolado (scripts/qa/postgres_ready.py).",
       "id": "legacy-inventario-credenciais",
       "kind": "legacy",
       "files": [
@@ -3353,7 +3361,23 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Chamado pelo job gitleaks de .github/workflows/security.yml via 'npm run security:credenciais:conferir'; o dispatcher nao executa esta operacao. Le somente fonte versionada (workflows, edges, src, *.example) e nunca abre arquivo de valor."    }
+      "reason": "Chamado pelo job gitleaks de .github/workflows/security.yml via 'npm run security:credenciais:conferir'; o dispatcher nao executa esta operacao. Le somente fonte versionada (workflows, edges, src, *.example) e nunca abre arquivo de valor."
+    },
+    {
+      "id": "legacy-qa-simular-plc35-consulta-negada",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-plc35-consulta-negada.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-plc35-consulta-negada.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    }
   ],
   "ci": [
     {
