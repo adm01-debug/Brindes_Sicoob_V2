@@ -1044,6 +1044,14 @@
       "reason": "Legado mantido no fluxo existente; exercita o teto de alcada superior em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-lgpd-resumo-acesso-acl",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-lgpd-resumo-acesso-acl.py"],
+      "manual": ["python3", "scripts/qa/simular-lgpd-resumo-acesso-acl.py"],
+      "triggers": ["manual"],
+      "reason": "Ensaio em Docker descartavel; o runner do CI nao tem Docker. Rodar a mao pelo comando manual."
+    },
+    {
       "id": "legacy-8e6a5191171a0b63",
       "kind": "legacy",
       "files": ["scripts/qa/simular-recompra-arte-aprovada.py"],
