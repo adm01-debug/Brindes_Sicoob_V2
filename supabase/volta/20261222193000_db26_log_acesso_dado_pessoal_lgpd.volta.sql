@@ -1,5 +1,8 @@
 -- Desfazer de 20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql.
--- Copiado do rascunho do conferente; o rascunho devolveu o original (SIM).
+-- Copiado do rascunho do conferente, com uma correcao: o rascunho devolvia a
+-- visitante sem login (anon) permissao de INSERT/SELECT/UPDATE/DELETE na trilha
+-- de dado pessoal. O desfazer nao pode reabrir acesso a visitante; as linhas de
+-- anon foram retiradas e so 'authenticated' recupera o que tinha.
 \set ON_ERROR_STOP on
 BEGIN;
 -- RASCUNHO gerado por conferir-entrega.py a partir da estrutura real. Leia, complete o que estiver em FALTA e rode a conferencia de novo.
@@ -14,12 +17,9 @@ ALTER TABLE IF EXISTS sensitive_access_logs DROP CONSTRAINT IF EXISTS "sensitive
 DROP INDEX IF EXISTS public."idx_sensitive_access_logs_access_time";
 DROP INDEX IF EXISTS public."idx_sensitive_access_logs_table_time";
 DROP INDEX IF EXISTS public."idx_sensitive_access_logs_user_time";
-GRANT DELETE ON sensitive_access_logs TO anon;
-GRANT INSERT ON sensitive_access_logs TO anon;
-GRANT SELECT ON sensitive_access_logs TO anon;
-GRANT UPDATE ON sensitive_access_logs TO anon;
 GRANT DELETE ON sensitive_access_logs TO authenticated;
 GRANT INSERT ON sensitive_access_logs TO authenticated;
 GRANT UPDATE ON sensitive_access_logs TO authenticated;
+GRANT SELECT ON sensitive_access_logs TO authenticated;
 COMMIT;
 COMMIT;
