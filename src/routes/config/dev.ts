@@ -23,6 +23,10 @@ export const devRoutes = [
     path: "/admin/seguranca-acesso", 
     component: lazyWithRetry(() => import("@/pages/admin/AdminSegurancaAcessoPage")) 
   }),
+  defineRoute({
+    path: "/admin/lgpd-acesso",
+    component: lazyWithRetry(() => import("@/pages/admin/AdminLgpdAcessoPage")),
+  }),
   defineRoute({ 
     path: "/admin/conexoes", 
     component: lazyWithRetry(() => import("@/pages/admin/AdminConexoesPage")) 
