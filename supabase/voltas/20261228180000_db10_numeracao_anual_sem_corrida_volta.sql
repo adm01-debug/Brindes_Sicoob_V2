@@ -4,6 +4,6 @@
 
 BEGIN;
 
-DROP INDEX IF EXISTS public.uq_quotes_quote_number_nao_vazio CASCADE;
+DO $volta$ BEGIN IF to_regclass('public.uq_quotes_quote_number_nao_vazio') IS NOT NULL THEN DROP INDEX public.uq_quotes_quote_number_nao_vazio; END IF; END $volta$;
 
 COMMIT;
