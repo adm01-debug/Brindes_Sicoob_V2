@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Package, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -26,18 +27,33 @@ interface QuoteConvertToOrderProps {
   hideTrigger?: boolean;
 }
 
+/**
+ * QA-13: a conversao e P0 checkout. Enquanto a requisicao esta no ar o botao
+ * fica desabilitado e cliques repetidos caem no mesmo mutate pendente — o
+ * TanStack Query nao dispara a segunda chamada.
+ */
 function useOrderConversion(quoteId: string, onConverted?: () => void) {
   const { currentOrg } = useOrganization();
   const navigate = useNavigate();
   const { mutate: convert, isPending } = useConvertQuoteToOrder();
-  const convertQuote = () => convert({ quoteId, organizationId: currentOrg?.id || null }, {
+  // QA-13: `disabled` so vale depois do re-render; dois cliques no mesmo tick
+  // passariam. A trava precisa ser sincrona.
+  const enviandoRef = useRef(false);
+  const convertQuote = () => {
+    if (enviandoRef.current) return;
+    enviandoRef.current = true;
+    convert({ quoteId, organizationId: currentOrg?.id || null }, {
+    onError: () => {
+      enviandoRef.current = false;
+    },
     onSuccess: (order) => {
       navigate(`/sicoob/pedidos/${order.id}`);
       onConverted?.();
       // O servidor resolve destinatário, número e link do pedido pela referência.
       void sendTransactionalEmail({ event_type: "order_created", order_id: order.id });
     },
-  });
+    });
+  };
   return { convertQuote, isPending };
 }
 
@@ -49,7 +65,7 @@ export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpen
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       {!hideTrigger && <AlertDialogTrigger asChild>
-        <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isConverting}>
+        <Button className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground" disabled={isConverting} data-testid="quote-convert-open">
           <Package className="h-4 w-4" />
           {isConverting ? "Convertendo..." : "Converter em Pedido"}
         </Button>
@@ -72,6 +88,7 @@ export function QuoteConvertToOrder({ quoteId, status, onConverted, open, onOpen
             onClick={handleConvert}
             className="bg-primary hover:bg-primary/90"
             disabled={isConverting}
+            data-testid="quote-convert-confirm"
           >
             {isConverting ? "Convertendo..." : "Confirmar Conversão"}
           </AlertDialogAction>

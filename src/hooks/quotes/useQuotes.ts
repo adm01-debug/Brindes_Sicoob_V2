@@ -17,6 +17,8 @@ import { invokeExternalDb } from "@/lib/external-db";
 import { useRBAC } from "@/hooks/useRBAC";
 import { sendTransactionalEmail } from "@/hooks/useTransactionalEmail";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
+import { enqueueQuoteOutbox, isNetworkFailure } from "@/lib/quoteOutbox";
+import { useQuoteOutboxRetry } from "./useQuoteOutboxRetry";
 
 const quotesLogger = createClientLogger("quotes.realtime");
 const SINGULAR_DECISIONS: Quote["status"][] = ["approved_singular", "rejected_singular"];
@@ -91,12 +93,31 @@ export function useQuotes() {
       return newQuote;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
+      // QA-29: sem conexao o orcamento nao pode sumir. Guarda na caixa de
+      // saida com a mesma chave de idempotencia e avisa o vendedor.
+      if (user && isNetworkFailure(err)) {
+        enqueueQuoteOutbox({ quote, items, userId: user.id, orgId, idempotencyKey });
+        toast.warning("Sem conexao: orcamento guardado para envio automatico", {
+          description: "Assim que a internet voltar ele e enviado sozinho.",
+        });
+        return null;
+      }
       toast.error("Erro ao criar orçamento", { description: msg });
       return null;
     } finally {
       setIsLoading(false);
     }
   };
+
+  // QA-29: reenvia o que ficou parado sem conexao ao voltar a rede.
+  useQuoteOutboxRetry({
+    enabled: Boolean(user),
+    userId: user?.id,
+    orgId,
+    onCreated: () => {
+      void fetchQuotes();
+    },
+  });
 
   const updateQuote = async (
     quoteId: string,

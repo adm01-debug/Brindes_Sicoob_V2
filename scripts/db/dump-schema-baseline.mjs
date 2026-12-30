@@ -31,13 +31,23 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import process from "node:process";
-import { URL } from "node:url";
+import { URL, pathToFileURL } from "node:url";
 
 const BASELINE_FILE = "supabase/schema-baseline.sql";
 const SCHEMAS = ["public"];
 // pg_dump >= 16 emite \restrict/\unrestrict com token aleatorio por execucao.
 // Sem remover, o arquivo muda a cada dump e o --check nunca estabiliza.
 const RESTRICT_LINE = /^\\(?:un)?restrict\b/;
+// Dados de referencia (PLC-25): so tabelas de catalogo, nunca dado pessoal.
+export const REFERENCE_FILE = "supabase/reference_data.sql";
+export const REFERENCE_TABLES = [
+  "sicoob_centrais",
+  "sicoob_temas",
+  "permissions",
+  "role_permissions",
+  "notification_templates",
+  "category_icons",
+];
 // O cabecalho carrega a versao do servidor e a do pg_dump instalado. Duas maquinas
 // com clientes diferentes gerariam arquivos diferentes sem mudanca de schema, entao
 // as duas linhas ficam fora do baseline.
@@ -184,6 +194,42 @@ function firstDifference(a, b) {
   return null;
 }
 
+const CABECALHO_REFERENCIA = `-- PLC-25: dados de referencia do schema public.
+-- Gerado por scripts/db/dump-schema-baseline.mjs. NAO edite a mao.
+--
+-- Tabelas: ${REFERENCE_TABLES.join(", ")}.
+-- Restrito de proposito: nenhuma tabela com dado pessoal entra aqui.
+-- Referencia e conferencia, nao migration aplicavel: \`--check\` compara este
+-- arquivo com a producao e falha se divergir.`;
+
+const INSERT_REFERENCIA = /^INSERT INTO public\.([a-z0-9_]+)\b/;
+
+/**
+ * Converte o dump das tabelas de referencia num arquivo estavel: linhas
+ * ordenadas por tabela e por conteudo, token aleatorio \restrict removido e
+ * cabecalho de versao fora. Reordenar o dump deixa o arquivo igual, senao o
+ * --check nunca estabiliza.
+ */
+export function normalizarDadosDeReferencia(dump) {
+  const porTabela = new Map(REFERENCE_TABLES.map((t) => [t, []]));
+  for (const linha of String(dump ?? "").split("\n")) {
+    const crua = linha.trim();
+    if (RESTRICT_LINE.test(crua)) continue;
+    if (/^--.*(Dumped by|Dumped from|restrict)/i.test(crua)) continue;
+    const achado = INSERT_REFERENCIA.exec(crua);
+    if (!achado) continue;
+    if (!porTabela.has(achado[1])) continue;
+    porTabela.get(achado[1]).push(crua.endsWith(";") ? crua : `${crua};`);
+  }
+  const partes = [CABECALHO_REFERENCIA];
+  for (const tabela of REFERENCE_TABLES) {
+    const linhas = porTabela.get(tabela).sort();
+    partes.push(`-- ${tabela}: ${linhas.length} linha(s)`);
+    partes.push(...linhas);
+  }
+  return `${partes.join("\n")}\n`;
+}
+
 function main() {
   const url = process.env.SUPABASE_DB_URL;
   if (!url) {
@@ -226,4 +272,5 @@ function main() {
   );
 }
 
-main();
+// Os testes importam este modulo: so roda quando chamado direto.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
