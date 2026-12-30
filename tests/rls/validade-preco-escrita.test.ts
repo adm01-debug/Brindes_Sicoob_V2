@@ -11,17 +11,22 @@ const sql = readFileSync(FILE, 'utf8');
 const code = sql.replace(/^\s*--.*$/gm, '');
 
 describe('RLS de escrita da validade de preço', () => {
-  it.each(['insert', 'update', 'delete'])('policy de %s usa o helper semântico', (op) => {
+  it.each(['insert', 'update'])('policy de %s usa o helper semântico', (op) => {
     const policy = code.slice(code.indexOf(`CREATE POLICY "pfo_${op}_supervisor"`)).split(';')[0];
     expect(policy).toContain('public.is_supervisor_or_above((SELECT auth.uid()))');
     expect(policy).toMatch(/TO authenticated/);
   });
 
-  it('remove as policies só-admin e não cria brecha', () => {
-    for (const op of ['insert', 'update', 'delete']) {
+  it('remove as policies so-admin de insercao e edicao', () => {
+    for (const op of ['insert', 'update']) {
       expect(code).toContain(`DROP POLICY IF EXISTS "Admins can ${op} freshness overrides"`);
     }
     expect(code).not.toMatch(/has_role|USING \(true\)|FOR SELECT|TO anon|BEGIN|COMMIT/);
+  });
+
+  it('nao libera exclusao para ninguem', () => {
+    // Regra do dono: nada se apaga. A policy de DELETE existente fica intocada.
+    expect(code).not.toMatch(/FOR DELETE|pfo_delete_supervisor|Admins can delete/);
   });
 
   it('está na allowlist com o sha do arquivo', () => {

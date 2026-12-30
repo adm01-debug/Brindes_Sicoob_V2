@@ -1122,7 +1122,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261226160000_validade_preco_escrita_supervisor.sql",
-    sha256: "cf3698afc5cfae5d9fb847f4a9808e5a28db0bb2a8e6694829db8c1cb1088e14",
+    sha256: "a4c40e738dcc95ef5701ea2d17a42a3c1560194f2dda5eab6a6eb9889c9c870b",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
