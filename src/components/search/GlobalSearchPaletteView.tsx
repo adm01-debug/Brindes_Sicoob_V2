@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -288,16 +288,104 @@ function SearchResultText({ result, query }: { result: SearchResult; query: stri
   );
 }
 
-function SearchResults({ search }: { search: GlobalSearchState }) {
+function SearchResultTypes({
+  search,
+  activeType,
+  onSelectType,
+}: {
+  search: GlobalSearchState;
+  activeType: string | null;
+  onSelectType: (type: string | null) => void;
+}) {
+  const entries = Object.entries(search.groupedResults).filter(([type, items]) => typeConfig[type] && items.length > 0);
+  // Somente um tipo de resultado: escolher tipo nao muda nada, entao o seletor nao aparece.
+  if (search.isSearching || entries.length < 2) return null;
+  const total = entries.reduce((sum, [, items]) => sum + items.length, 0);
+  return (
+    <div
+      className="mx-2 mb-1 flex flex-wrap items-center gap-1.5 px-2 pt-3"
+      data-testid="global-search-tipos"
+      role="group"
+      aria-label="Filtrar por tipo de resultado"
+    >
+      <TypeChip label="Todos" count={total} active={activeType === null} onClick={() => onSelectType(null)} />
+      {entries.map(([type, items]) => (
+        <TypeChip
+          key={type}
+          label={`${typeConfig[type]?.label ?? type}s`}
+          count={items.length}
+          active={activeType === type}
+          onClick={() => onSelectType(activeType === type ? null : type)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function TypeChip({
+  label,
+  count,
+  active,
+  onClick,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        event.preventDefault();
+        onClick();
+      }}
+      aria-pressed={active}
+      data-testid="global-search-tipo"
+      className={cn(
+        'rounded-full border px-2.5 py-1 text-xs transition-colors',
+        active
+          ? 'border-primary/40 bg-primary/15 text-primary'
+          : 'border-border text-muted-foreground hover:border-primary/30 hover:text-foreground',
+      )}
+    >
+      {label}
+      <span className="ml-1 text-[10px] opacity-70">{count}</span>
+    </button>
+  );
+}
+
+/**
+ * O cmdk calcula a visibilidade dos itens quando o grupo monta; trocar o tipo
+ * com o mesmo grupo montado deixaria os itens antigos escondidos. A chave
+ * remonta a lista a cada tipo escolhido.
+ */
+function ResultsKeyedByType({ activeType, children }: { activeType: string | null; children: ReactNode }) {
+  return <div key={activeType ?? 'todos'}>{children}</div>;
+}
+
+function SearchResults({ search, activeType }: { search: GlobalSearchState; activeType: string | null }) {
   if (search.isSearching) return null;
+  const allGroups = Object.entries(search.groupedResults);
+  const groups = activeType ? allGroups.filter(([type]) => type === activeType) : allGroups;
+  if (activeType && groups.length === 0) {
+    return (
+      <p className="px-6 py-4 text-sm text-muted-foreground" data-testid="global-search-tipo-vazio">
+        Nada em {typeConfig[activeType]?.label ?? activeType} para esta busca.
+      </p>
+    );
+  }
   return (
     <>
-      {Object.entries(search.groupedResults).map(([type, items]) => {
+      {groups.map(([type, items]) => {
         const config = typeConfig[type];
         if (!config) return null;
         return (
+          // O cmdk esconde o grupo quando um item da lista anterior nao casa com o
+          // termo atual; `forceMount` mantem visivel a lista ja filtrada por tipo.
           <CommandGroup
             key={type}
+            forceMount
             heading={`${config.label}s`}
             className="duration-300 animate-in fade-in-0 slide-in-from-bottom-2 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:pt-4"
           >
@@ -423,6 +511,11 @@ function SearchDialog({
   search: GlobalSearchState;
   onVisualSearchResults: VisualSearchHandler;
 }) {
+  const [activeType, setActiveType] = useState<string | null>(null);
+  // Nova consulta: o filtro escolhido antes nao vale mais.
+  useEffect(() => {
+    setActiveType(null);
+  }, [search.query]);
   return (
     <CommandDialog open={search.open} onOpenChange={search.setOpen}>
       <div className="relative">
@@ -441,9 +534,12 @@ function SearchDialog({
       <CommandList data-testid="global-search-results" className="scrollbar-thin max-h-[520px] px-1 [background-color:hsl(var(--command-surface))]">
         <AiProcessingBanner visible={search.isAIProcessing} />
         <IntentBanner search={search} />
+        <SearchResultTypes search={search} activeType={activeType} onSelectType={setActiveType} />
         <SearchLoading search={search} />
         <EmptyAndShortQuery search={search} />
-        <SearchResults search={search} />
+        <ResultsKeyedByType activeType={activeType}>
+          <SearchResults search={search} activeType={activeType} />
+        </ResultsKeyedByType>
         <TypingSuggestions search={search} />
         <IdleState search={search} />
       </CommandList>
