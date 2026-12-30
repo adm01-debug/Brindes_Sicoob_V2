@@ -4,7 +4,7 @@
 
 BEGIN;
 
-DROP INDEX IF EXISTS public.uq_quotes_quote_number_nao_vazio;
+DROP INDEX IF EXISTS public.uq_quotes_quote_number_nao_vazio CASCADE;
 DROP FUNCTION IF EXISTS public.generate_quote_number() CASCADE;
 
 COMMIT;

@@ -9,8 +9,8 @@ DROP POLICY IF EXISTS "sicoob_central_members_insert" ON public.sicoob_central_m
 DROP POLICY IF EXISTS "sicoob_central_members_update" ON public.sicoob_central_members;
 DROP POLICY IF EXISTS "sicoob_central_members_delete" ON public.sicoob_central_members;
 DROP TRIGGER IF EXISTS "sicoob_central_members_touch" ON public.sicoob_central_members;
-DROP INDEX IF EXISTS public.uq_sicoob_central_members_ativo;
-DROP INDEX IF EXISTS public.sicoob_central_members_user_idx;
+DROP INDEX IF EXISTS public.uq_sicoob_central_members_ativo CASCADE;
+DROP INDEX IF EXISTS public.sicoob_central_members_user_idx CASCADE;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sicoob_central_ids_of' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'sicoob_central_ids_of', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sicoob_current_actor_is_central' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'sicoob_current_actor_is_central', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sicoob_actor_manages_central' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'sicoob_actor_manages_central', a); END LOOP; END $volta$;

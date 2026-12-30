@@ -10,9 +10,9 @@ DROP POLICY IF EXISTS "decisao e revogacao por quem tem autoridade" ON public.si
 DROP TRIGGER IF EXISTS "trg_sicoob_policy_exceptions_touch" ON public.sicoob_policy_exceptions;
 DROP TRIGGER IF EXISTS "trg_sicoob_policy_exceptions_segregacao" ON public.sicoob_policy_exceptions;
 DROP TRIGGER IF EXISTS "trg_plb36_recalcular_aprovacoes" ON public.sicoob_policy_exceptions;
-DROP INDEX IF EXISTS public.idx_sicoob_policy_exceptions_lookup;
-DROP INDEX IF EXISTS public.idx_sicoob_policy_exceptions_escopo;
-DROP INDEX IF EXISTS public.uq_sicoob_policy_exceptions_viva;
+DROP INDEX IF EXISTS public.idx_sicoob_policy_exceptions_lookup CASCADE;
+DROP INDEX IF EXISTS public.idx_sicoob_policy_exceptions_escopo CASCADE;
+DROP INDEX IF EXISTS public.uq_sicoob_policy_exceptions_viva CASCADE;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='plb36_expirar_excecoes' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'plb36_expirar_excecoes', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='plb36_regra_afeta_excecao' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'plb36_regra_afeta_excecao', a); END LOOP; END $volta$;
 DO $volta$ DECLARE a text; BEGIN FOR a IN SELECT pg_get_function_identity_arguments(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='plb36_solicitar_excecao' LOOP EXECUTE format('REVOKE ALL ON FUNCTION public.%I(%s) FROM authenticated', 'plb36_solicitar_excecao', a); END LOOP; END $volta$;

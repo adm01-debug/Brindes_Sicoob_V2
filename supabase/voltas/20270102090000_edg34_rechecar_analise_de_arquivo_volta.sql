@@ -4,7 +4,7 @@
 
 BEGIN;
 
-DROP INDEX IF EXISTS public.idx_file_scan_logs_analise_pendente;
+DROP INDEX IF EXISTS public.idx_file_scan_logs_analise_pendente CASCADE;
 DROP FUNCTION IF EXISTS public.dispatch_recheck_file_scans() CASCADE;
 
 COMMIT;
