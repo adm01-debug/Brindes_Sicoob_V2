@@ -76,8 +76,9 @@ BEGIN
   VALUES (p_trigger, p_triggered_by, v_blocos, jsonb_array_length(v_blocos))
   RETURNING r.id, r.ran_at INTO v_run_id, v_ran_at;
 
-  DELETE FROM public.qa_block_monitor_runs
-   WHERE ran_at < now() - interval '30 days';
+  -- Regra do dono: nada e apagado. A tabela de execucoes do monitor cresce com
+  -- uma linha por rodada (a cada 15 min) e e a trilha de auditoria do alerta;
+  -- expurgo, se algum dia houver, sera decisao explicita e separada.
 
   IF v_avisar THEN
     -- Texto so com a contagem, nunca dado de cliente. O link vai apenas para
