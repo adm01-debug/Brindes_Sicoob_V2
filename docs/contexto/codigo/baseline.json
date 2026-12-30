@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05db4a2595cb62b5ba839b2799838ea13359e345",
+  "commit": "80cc7ca9467b6c44b6ad8ae6424003c6a0c428e7",
   "branch": "main",
-  "data_commit": "2026-12-30T04:06:12Z",
+  "data_commit": "2026-12-30T10:35:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "80cc7ca",
+    "data": "2026-12-30",
+    "assunto": "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)"
+   },
    {
     "sha": "05db4a2",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "a40c751",
     "data": "2026-12-29",
     "assunto": "fix(orcamentos): item sem custo grava custo desconhecido em vez de 70% do preco (#1300)"
-   },
-   {
-    "sha": "412c4ab",
-    "data": "2026-12-29",
-    "assunto": "feat: resgata 55 módulos órfãos de branches sem PR (#1296)"
    }
   ],
-  "arquivos_mudados_7d": 486,
+  "arquivos_mudados_7d": 440,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
@@ -256,6 +256,10 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/e2e.yml",
@@ -276,10 +280,6 @@
    {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 5
    },
    {
     "arquivo": "docs/ROUTES.md",

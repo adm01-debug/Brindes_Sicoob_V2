@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `05db4a2595cb62b5ba839b2799838ea13359e345` (2026-12-30T04:06:12Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `80cc7ca9467b6c44b6ad8ae6424003c6a0c428e7` (2026-12-30T10:35:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -543,14 +543,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 45977 nós · 78513 arestas · 3095 comunidades · grafo do commit `05db4a25`
+- 45977 nós · 78513 arestas · 3095 comunidades · grafo do commit `80cc7ca9`
 - comunidades maiores: ref_lib (792), schema-baseline.sql (496), react (438), lucide-react (356), ref_components (342), ref_node_fs (335), structured-logger.ts (319), @tanstack/react-query (298), ref_integrations (283), ref_pages (242), react-router-dom (234), ref_contexts (233)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (36)
-- scripts/db/apply-sicoob-migrations.mjs (33)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (35)
+- scripts/db/apply-sicoob-migrations.mjs (32)
 - scripts/automation.config.json (26)
 - docs/pendencias/_ordem.md (21)
 - package.json (14)
@@ -559,8 +559,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (11)
 - src/pages/QuoteViewPage.tsx (11)
 - docs/RECUPERACAO/README.md (10)
-- src/integrations/supabase/types.ts (10)
 - .github/workflows/ci.yml (9)
+- src/integrations/supabase/types.ts (9)
 - src/components/layout/SidebarReorganized.tsx (8)
 - src/pages/QuoteBuilderPage.tsx (8)
 - supabase/functions/_shared/edge-authz-manifest.ts (7)
@@ -799,6 +799,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-30 `80cc7ca` fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)
 - 2026-12-30 `05db4a2` fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)
 - 2026-12-30 `f1aaa66` fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)
 - 2026-12-30 `389d259` test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)
@@ -813,7 +814,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `c037ba5` docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)
 - 2026-12-29 `3867b55` feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)
 - 2026-12-29 `63e5678` feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)
-- 2026-12-29 `eca8d02` docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

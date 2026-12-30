@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)",
    "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
    "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
    "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
-   "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
-   "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)"
+   "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

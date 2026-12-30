@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "05db4a2595cb62b5ba839b2799838ea13359e345",
+  "sha": "80cc7ca9467b6c44b6ad8ae6424003c6a0c428e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 04:11 UTC",
+  "generated_at": "2026-12-30 11:16 UTC",
   "files_total": 6357,
   "code_files": 4782,
   "code_lines": 697730
@@ -319370,10 +319370,19 @@
   }
  },
  "git": {
-  "sha": "05db4a2595cb62b5ba839b2799838ea13359e345",
+  "sha": "80cc7ca9467b6c44b6ad8ae6424003c6a0c428e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "80cc7ca",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml"
+    ]
+   },
    {
     "sha": "05db4a2",
     "date": "2026-12-30",
@@ -319816,16 +319825,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "1d99009",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(graph): regenera o grafo de código para a main atual (#1274)",
-    "files": [
-     "graphify-out/GRAPH_REPORT.md",
-     "graphify-out/manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -319866,6 +319865,10 @@
     2
    ],
    [
+    ".github/workflows/deploy-sicoob-functions.yml",
+    1
+   ],
+   [
     "docs/pendencias/SIC-131-recebimento-e-confer-ncia-de-pedido-avulso.md",
     1
    ],
@@ -319903,10 +319906,6 @@
    ],
    [
     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderReceiptCard.test.tsx",
     1
    ]
   ]
