@@ -117,7 +117,7 @@ CREATE POLICY "propostas da propria unidade" ON public.sicoob_supplier_proposals
       WHERE q.id = sicoob_supplier_proposals.quote_id
         AND (
           public.has_role(auth.uid(), 'admin'::public.app_role)
-          OR q.user_id = auth.uid()
+          OR q.seller_id = auth.uid()
           OR (
             sicoob_supplier_proposals.cooperativa_id IS NOT NULL
             AND sicoob_supplier_proposals.cooperativa_id = public.current_user_cooperativa_id()
@@ -131,7 +131,7 @@ CREATE POLICY "propostas da propria unidade" ON public.sicoob_supplier_proposals
       WHERE q.id = sicoob_supplier_proposals.quote_id
         AND (
           public.has_role(auth.uid(), 'admin'::public.app_role)
-          OR q.user_id = auth.uid()
+          OR q.seller_id = auth.uid()
           OR (
             sicoob_supplier_proposals.cooperativa_id IS NOT NULL
             AND sicoob_supplier_proposals.cooperativa_id = public.current_user_cooperativa_id()
