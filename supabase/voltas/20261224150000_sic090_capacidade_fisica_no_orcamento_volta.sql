@@ -10,7 +10,7 @@ DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='quotes' AND column_name='kit_conferencia_fisica') THEN ALTER TABLE public.quotes DROP COLUMN kit_conferencia_fisica CASCADE; END IF; END $volta$;
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='quotes' AND column_name='kit_conferencia_motivo') THEN ALTER TABLE public.quotes DROP COLUMN kit_conferencia_motivo CASCADE; END IF; END $volta$;
 DROP INDEX IF EXISTS public.quotes_kit_revisao_tecnica_idx CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_conferir_caixa_do_kit(jsonb,jsonb) CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_registrar_conferencia_fisica_do_kit(uuid,jsonb,jsonb) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_conferir_caixa_do_kit(jsonb,jsonb)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_conferir_caixa_do_kit(jsonb,jsonb) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_registrar_conferencia_fisica_do_kit(uuid,jsonb,jsonb)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_registrar_conferencia_fisica_do_kit(uuid,jsonb,jsonb) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

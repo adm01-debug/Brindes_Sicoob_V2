@@ -5,6 +5,6 @@
 BEGIN;
 
 DROP POLICY IF EXISTS "sicoob_merged_4bb6533070d1ac18_select" ON public.telemetry_events;
-DROP FUNCTION IF EXISTS public.can_read_telemetry(uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.can_read_telemetry(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.can_read_telemetry(uuid) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

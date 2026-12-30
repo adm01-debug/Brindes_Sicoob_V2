@@ -13,9 +13,9 @@ DROP INDEX IF EXISTS public.idx_sicoob_supplier_proposals_quote CASCADE;
 DROP INDEX IF EXISTS public.idx_sicoob_supplier_proposals_cooperativa CASCADE;
 DROP INDEX IF EXISTS public.uq_sicoob_single_supplier_exceptions_ativa CASCADE;
 DROP INDEX IF EXISTS public.idx_sicoob_single_supplier_exceptions_quote CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_proposal_total(integer,numeric,numeric,numeric) CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_quote_competition_status(uuid) CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_supplier_proposals_audit() CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_proposal_total(integer,numeric,numeric,numeric)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_proposal_total(integer,numeric,numeric,numeric) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_quote_competition_status(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_quote_competition_status(uuid) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_supplier_proposals_audit()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_supplier_proposals_audit() RESTRICT'; END IF; END $volta$;
 DROP TABLE IF EXISTS public.sicoob_supplier_proposals CASCADE;
 DROP TABLE IF EXISTS public.sicoob_single_supplier_exceptions CASCADE;
 

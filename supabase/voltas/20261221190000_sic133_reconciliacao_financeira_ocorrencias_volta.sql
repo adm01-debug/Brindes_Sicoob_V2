@@ -4,6 +4,6 @@
 
 BEGIN;
 
-DROP FUNCTION IF EXISTS public.sicoob_incident_reconciliation(timestamptz,timestamptz) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_incident_reconciliation(timestamptz,timestamptz)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_incident_reconciliation(timestamptz,timestamptz) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

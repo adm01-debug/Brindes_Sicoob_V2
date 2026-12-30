@@ -10,8 +10,8 @@ DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='crm_deals' AND column_name='last_event_at') THEN ALTER TABLE public.crm_deals DROP COLUMN last_event_at CASCADE; END IF; END $volta$;
 DROP INDEX IF EXISTS public.uq_crm_deals_origem_externa CASCADE;
 DROP INDEX IF EXISTS public.idx_crm_deal_events_deal CASCADE;
-DROP FUNCTION IF EXISTS public.crm_valor_do_evento(jsonb,text[]) CASCADE;
-DROP FUNCTION IF EXISTS public.apply_crm_deal_event(text,text,jsonb,uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.crm_valor_do_evento(jsonb,text[])') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.crm_valor_do_evento(jsonb,text[]) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.apply_crm_deal_event(text,text,jsonb,uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.apply_crm_deal_event(text,text,jsonb,uuid) RESTRICT'; END IF; END $volta$;
 DROP TABLE IF EXISTS public.crm_deal_events CASCADE;
 
 COMMIT;

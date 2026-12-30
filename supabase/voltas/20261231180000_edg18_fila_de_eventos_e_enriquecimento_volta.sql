@@ -13,12 +13,12 @@ DROP INDEX IF EXISTS public.idx_outbound_event_queue_pronta CASCADE;
 DROP INDEX IF EXISTS public.idx_outbound_event_queue_origem CASCADE;
 DROP INDEX IF EXISTS public.uq_outbound_event_queue_dedupe CASCADE;
 DROP INDEX IF EXISTS public.idx_sicoob_order_enrichments_order CASCADE;
-DROP FUNCTION IF EXISTS public.enqueue_outbound_event(text,jsonb,text,uuid,integer) CASCADE;
-DROP FUNCTION IF EXISTS public.claim_outbound_events(integer,integer) CASCADE;
-DROP FUNCTION IF EXISTS public.finish_outbound_event(uuid,boolean,integer,text) CASCADE;
-DROP FUNCTION IF EXISTS public.enrich_sicoob_order(uuid,text,jsonb,text) CASCADE;
-DROP FUNCTION IF EXISTS public.enqueue_sicoob_order_event() CASCADE;
-DROP FUNCTION IF EXISTS public.dispatch_outbound_event_worker() CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.enqueue_outbound_event(text,jsonb,text,uuid,integer)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.enqueue_outbound_event(text,jsonb,text,uuid,integer) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.claim_outbound_events(integer,integer)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.claim_outbound_events(integer,integer) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.finish_outbound_event(uuid,boolean,integer,text)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.finish_outbound_event(uuid,boolean,integer,text) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.enrich_sicoob_order(uuid,text,jsonb,text)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.enrich_sicoob_order(uuid,text,jsonb,text) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.enqueue_sicoob_order_event()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.enqueue_sicoob_order_event() RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.dispatch_outbound_event_worker()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.dispatch_outbound_event_worker() RESTRICT'; END IF; END $volta$;
 DROP TABLE IF EXISTS public.outbound_event_queue CASCADE;
 DROP TABLE IF EXISTS public.sicoob_order_enrichments CASCADE;
 

@@ -4,6 +4,6 @@
 
 BEGIN;
 
-DROP FUNCTION IF EXISTS public.purge_expired_rows(text,interval,integer) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.purge_expired_rows(text,interval,integer)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.purge_expired_rows(text,interval,integer) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

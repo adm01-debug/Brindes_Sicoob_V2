@@ -4,7 +4,7 @@
 
 BEGIN;
 
-DROP FUNCTION IF EXISTS public.sicoob_campaign_distribution_closing(uuid) CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_campaign_closing_summary(uuid) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_campaign_distribution_closing(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_campaign_distribution_closing(uuid) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_campaign_closing_summary(uuid)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_campaign_closing_summary(uuid) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

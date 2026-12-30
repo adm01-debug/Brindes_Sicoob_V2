@@ -4,6 +4,6 @@
 
 BEGIN;
 
-DROP FUNCTION IF EXISTS public.support_request_technical_analysis(text,text,text[],text) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.support_request_technical_analysis(text,text,text[],text)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.support_request_technical_analysis(text,text,text[],text) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

@@ -10,8 +10,8 @@ DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='sicoob_order_incidents' AND column_name='alerta_prazo_em') THEN ALTER TABLE public.sicoob_order_incidents DROP COLUMN alerta_prazo_em CASCADE; END IF; END $volta$;
 DROP INDEX IF EXISTS public.sicoob_order_incidents_responsavel_idx CASCADE;
 DROP INDEX IF EXISTS public.sicoob_order_incidents_prazo_idx CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_order_incident_prazo_before_write() CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_assign_order_incident(uuid,uuid,timestamptz) CASCADE;
-DROP FUNCTION IF EXISTS public.sicoob_order_incidents_em_atraso(integer) CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_order_incident_prazo_before_write()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_order_incident_prazo_before_write() RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_assign_order_incident(uuid,uuid,timestamptz)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_assign_order_incident(uuid,uuid,timestamptz) RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.sicoob_order_incidents_em_atraso(integer)') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.sicoob_order_incidents_em_atraso(integer) RESTRICT'; END IF; END $volta$;
 
 COMMIT;

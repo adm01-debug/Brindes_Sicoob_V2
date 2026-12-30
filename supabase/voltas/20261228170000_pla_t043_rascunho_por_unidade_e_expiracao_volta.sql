@@ -11,7 +11,7 @@ DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table
 DO $volta$ BEGIN IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='public' AND table_name='simulator_wizard_drafts' AND column_name='expires_at') THEN ALTER TABLE public.simulator_wizard_drafts DROP COLUMN expires_at CASCADE; END IF; END $volta$;
 DROP INDEX IF EXISTS public.idx_simulator_wizard_drafts_ator_unidade CASCADE;
 DROP INDEX IF EXISTS public.idx_simulator_wizard_drafts_expiracao CASCADE;
-DROP FUNCTION IF EXISTS public.renew_simulator_wizard_draft() CASCADE;
-DROP FUNCTION IF EXISTS public.purge_expired_simulator_wizard_drafts() CASCADE;
+DO $volta$ BEGIN IF to_regprocedure('public.renew_simulator_wizard_draft()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.renew_simulator_wizard_draft() RESTRICT'; END IF; END $volta$;
+DO $volta$ BEGIN IF to_regprocedure('public.purge_expired_simulator_wizard_drafts()') IS NOT NULL THEN EXECUTE 'DROP FUNCTION public.purge_expired_simulator_wizard_drafts() RESTRICT'; END IF; END $volta$;
 
 COMMIT;
