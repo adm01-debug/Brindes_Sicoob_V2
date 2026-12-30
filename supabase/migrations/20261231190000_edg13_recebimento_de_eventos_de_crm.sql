@@ -179,13 +179,13 @@ BEGIN
      WHERE d.id = v_deal_id;
 
     IF v_titulo IS NOT NULL AND v_titulo IS DISTINCT FROM v_deal.title THEN
-      v_alterados := v_alterados || 'title';
+      v_alterados := v_alterados || ARRAY['title'];
     END IF;
     IF v_empresa IS NOT NULL AND v_empresa IS DISTINCT FROM v_deal.company_name THEN
-      v_alterados := v_alterados || 'company_name';
+      v_alterados := v_alterados || ARRAY['company_name'];
     END IF;
     IF v_comentario IS NOT NULL AND v_comentario IS DISTINCT FROM v_deal.comments THEN
-      v_alterados := v_alterados || 'comments';
+      v_alterados := v_alterados || ARRAY['comments'];
     END IF;
 
     IF cardinality(v_alterados) = 0 THEN

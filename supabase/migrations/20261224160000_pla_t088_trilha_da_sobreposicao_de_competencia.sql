@@ -76,23 +76,25 @@ BEGIN
       ELSE 'pa_budget.competencia_fechada'
     END;
 
-    INSERT INTO public.admin_audit_log (user_id, action, entity_type, entity_id, old_data, new_data)
+    INSERT INTO public.admin_audit_log (user_id, action, resource_type, resource_id, details)
     VALUES (
       auth.uid(),
       v_acao,
       'PA_BUDGET',
       v_budget.id::text,
       jsonb_build_object(
-        'pa_id', p_pa_id,
-        'ano', p_ano,
-        'mes', p_mes,
-        'fechada_em', v_budget.fechada_em
-      ),
-      jsonb_build_object(
+        'antes', jsonb_build_object(
+          'pa_id', p_pa_id,
+          'ano', p_ano,
+          'mes', p_mes,
+          'fechada_em', v_budget.fechada_em
+        ),
+        'depois', jsonb_build_object(
         'fechar', p_fechar,
         'ignorar_divergencias', p_ignorar_divergencias,
         'motivo', NULLIF(btrim(COALESCE(p_motivo, '')), ''),
         'bloqueios_ignorados', CASE WHEN p_ignorar_divergencias THEN v_bloqueios_json ELSE '[]'::jsonb END
+        )
       )
     );
 
