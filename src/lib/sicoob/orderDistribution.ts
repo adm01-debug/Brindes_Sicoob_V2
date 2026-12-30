@@ -281,35 +281,39 @@ export interface DistributionDestinationPayload {
   restrictions: string | null;
 }
 
+/** Congela o endereco que o vendedor viu: mudar o cadastro depois nao altera o pedido. */
+function congelarEndereco(pa: DistributionPreviewPa | undefined): Record<string, string> {
+  if (!pa) return {};
+  const snapshot: Record<string, string> = {};
+  if (pa.codigo) snapshot.codigo = pa.codigo;
+  if (pa.endereco) snapshot.endereco = pa.endereco;
+  if (pa.cidade) snapshot.cidade = pa.cidade;
+  if (pa.uf) snapshot.uf = pa.uf;
+  return snapshot;
+}
+
+function rascunhoPreenchido(row: DistributionDraftRow): boolean {
+  return Boolean(row.pa_id) && Boolean(row.order_item_id) && row.quantity > 0;
+}
+
 /**
- * Converte o rascunho da tela no que vai para o banco. O endereco do PA e
- * congelado aqui: se o cadastro mudar amanha, o pedido continua com o
- * endereco que o vendedor viu na hora de distribuir.
+ * Converte o rascunho da tela no que vai para o banco. Linha em branco ou
+ * abandonada fica de fora: o que nao foi preenchido nao vira destino.
  */
 export function rowsToDestinationPayload(
   rows: DistributionDraftRow[],
   pas: DistributionPreviewPa[],
 ): DistributionDestinationPayload[] {
   const paPorId = new Map(pas.map(pa => [pa.id, pa]));
-  const payload: DistributionDestinationPayload[] = [];
-  for (const row of rows) {
-    if (!row.pa_id || !row.order_item_id || !(row.quantity > 0)) continue;
+  return rows.filter(rascunhoPreenchido).map(row => {
     const pa = paPorId.get(row.pa_id);
-    const snapshot: Record<string, string> = {};
-    if (pa) {
-      if (pa.codigo) snapshot.codigo = pa.codigo;
-      if (pa.endereco) snapshot.endereco = pa.endereco;
-      if (pa.cidade) snapshot.cidade = pa.cidade;
-      if (pa.uf) snapshot.uf = pa.uf;
-    }
-    payload.push({
+    return {
       order_item_id: row.order_item_id,
       quantity: row.quantity,
       destination_name: pa?.nome ?? 'Destino sem nome',
-      address_snapshot: snapshot,
+      address_snapshot: congelarEndereco(pa),
       required_date: row.required_date || null,
       restrictions: row.restrictions?.trim() || null,
-    });
-  }
-  return payload;
+    };
+  });
 }
