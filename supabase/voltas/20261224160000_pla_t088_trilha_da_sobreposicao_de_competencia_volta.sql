@@ -1,0 +1,9 @@
+-- volta de 20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql
+
+\set ON_ERROR_STOP on
+
+BEGIN;
+
+DROP FUNCTION IF EXISTS public.pa_budget_close_competence(uuid,int,int,boolean,boolean,text) CASCADE;
+
+COMMIT;
