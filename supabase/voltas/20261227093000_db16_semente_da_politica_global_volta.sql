@@ -5,6 +5,6 @@
 BEGIN;
 
 SELECT 1;
--- esta migration nao cria objeto de banco: so dado ou remocao.
+-- esta migration nao cria objeto de banco: so dado ou remocao de objeto.
 
 COMMIT;
