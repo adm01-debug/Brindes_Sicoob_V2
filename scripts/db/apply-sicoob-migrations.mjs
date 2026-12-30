@@ -1123,6 +1123,9 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226160000_validade_preco_escrita_supervisor.sql",
     sha256: "a4c40e738dcc95ef5701ea2d17a42a3c1560194f2dda5eab6a6eb9889c9c870b",
+  },{
+    file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
+    sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
