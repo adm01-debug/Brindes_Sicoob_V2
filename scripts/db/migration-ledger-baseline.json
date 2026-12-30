@@ -1,17 +1,18 @@
 {
   "schema_version": 1,
   "project_ref": "cfmzkthhgliqelozlmwu",
-  "captured_at": "2026-12-13",
-  "ledger_count": 270,
-  "local_count": 767,
-  "finding_count": 476,
+  "captured_at": "2026-12-29",
+  "ledger_count": 309,
+  "local_count": 810,
+  "finding_count": 480,
   "status_counts": {
     "nome_divergente": 9,
     "conteudo_nao_verificado": 20,
-    "local_sem_ledger": 447
+    "local_sem_ledger": 451
   },
-  "policy": "Fotografia revisada do passivo histórico; não autoriza replay nem reparo artificial do ledger.",
+  "policy": "Fotografia revisada do passivo historico; nao autoriza replay nem reparo artificial do ledger. Registra como legado o passivo conhecido de 2026-12-29 (451 versoes fora do ledger, 48 arquivadas) depois da auditoria docs/auditoria/migrations-fora-do-banco-2026-12-29.md, que confirmou nao haver tela da main dependendo de objeto ausente.",
   "fingerprints": {
+    "20260102": "a30b52b9b97ef76366710ddb6cd027b5c711a152c76897311af39fb2490fcbf5",
     "20251220181321": "9ab0087b62f0a1e6167137b82a3f950c20be68a78e78e6ef66d44be314010417",
     "20260911143000": "e6b26736674831fd6186fdaffe2d0a72729ea3a00e2545ff38cc6c609a88030e",
     "20260912090000": "2a37c7fb847e483ed8ecd5e135cde9533e5e589035d2d09dfe40d37bb4174e65",
@@ -87,7 +88,6 @@
     "20251231121324": "6097790e7fd429db4183e9b918171a71f625ea6880fd28776795150789719c07",
     "20251231124614": "319285a28eefdb98398c01dc202102df503f07e4ded91e53df615f114368271f",
     "20251231130817": "df9d8d09f2e750d2e93c3e10faada3e979e428dbe2de1c8637c757bea6a5e65f",
-    "20260102": "a30b52b9b97ef76366710ddb6cd027b5c711a152c76897311af39fb2490fcbf5",
     "20260107141013": "bd79fa8c2432fc3ca4f38dce169b204ff4040a8a04a7941f224c52bfe21b0ff1",
     "20260107141630": "bfc529bd6ed945ae58edb60f3a14a73470162994ab8cfbb27400b7596606288a",
     "20260108014732": "c5bea505d5a8d1c5ac8b1d5a54ae5a584a07adf47e315a6e9f5345979c57831c",
@@ -487,6 +487,10 @@
     "20260522200433": "00a3ef09d6428bd7238284b227a42a6f6c0aad103a0d5d06b1e81b97a67e0782",
     "20260529192614": "bf55729823cc4d0da5edae7cde4e5d7af35fe252d22ea40a9787290aaedb6fc0",
     "20260529193319": "1c367628191587da0c848cf16e98faadfcbe354e6ac64dc93279d01e4290dcce",
-    "20261213040000": "6d28bf1227eddf2e0861ae16df75d6304993c0bd0d9269f21e2178aa51131bdc"
+    "20261218240000": "f4ff952817b64f498e961863ef21ae57ea1f885451859b99eadd84d07a558b57",
+    "20261218250000": "d792b76880f53d2b7141f2596548676a53a49e1bc304b493af87db9e4a24a580",
+    "20261218260000": "71fa46c2f1c48e2ecfa138320e19d4bace8ae318a6ad620ad48244636b2ef91a",
+    "20261222203000": "c2c14b488b65019738d800edceb5804c77627096ea63aff832434773ed5ff781",
+    "20261222210000": "c1a2460bd2ff69cd48c4a807dda6b83e0ff137b04fda6c038dcbfb0b20023c60"
   }
 }
