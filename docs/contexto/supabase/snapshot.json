@@ -61803,14 +61803,18 @@
           "code": [
             {
               "file": "scripts/qa/simular-plc35-alertas-operacionais.py",
-              "hits": 2
+              "hits": 4
             },
             {
               "file": "supabase/migrations/20261216230000_plc35_alertas_operacionais.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "87:sicoob-cron-job-health"
           ],

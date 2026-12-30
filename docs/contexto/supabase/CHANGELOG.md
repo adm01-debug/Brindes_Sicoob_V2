@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 01:35 UTC
+
+- **functions** alterado (1): `public.check_cron_jobs_failing()`
+
 ## 2026-12-29 10:20 UTC
 
 - **functions** alterado (1): `public.copy_group_personalization_to_product(p_membership_id uuid)`
