@@ -75,9 +75,8 @@ SET search_path = pg_catalog, public
 AS $function$
   SELECT p_actor_id IS NOT NULL AND EXISTS (
     SELECT 1
-      FROM public.quotes q
-      JOIN public.sicoob_orders o ON o.id = q.sicoob_order_id
-     WHERE q.id = p_quote_id
+      FROM public.sicoob_orders o
+     WHERE o.source_quote_id = p_quote_id
        AND public.sicoob_actor_can_manage_fulfillment(p_actor_id, o.id)
   );
 $function$;
