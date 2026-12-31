@@ -54,9 +54,9 @@ function hardeningChecks(status: HardeningStatus | null): CheckItem[] {
         : "Nenhum fator MFA verificado em admin/dev",
     },
     {
-      label: "Limpeza automática diária",
-      ok: status.cleanup_job_active,
-      detail: status.cleanup_job_active ? "cleanup-security-logs ativo" : "Job de cron não está ativo",
+      label: "Trilha de auditoria preservada",
+      ok: !status.cleanup_job_active,
+      detail: status.cleanup_job_active ? "cleanup-security-logs ativo: apaga registro antigo" : "Nenhuma rotina apaga a trilha",
     },
   ];
 }
