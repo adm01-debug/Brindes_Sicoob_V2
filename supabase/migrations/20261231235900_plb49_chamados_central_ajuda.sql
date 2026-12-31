@@ -124,6 +124,14 @@ BEGIN
 END;
 $function$;
 
+-- Esta migration muda o retorno de duas funcoes que a 20261224120000 criou
+-- com outra assinatura (`support_tickets` em vez de `jsonb`, e `reply` com 2
+-- parametros em vez de 3). `CREATE OR REPLACE` recusa trocar tipo de retorno,
+-- entao solta a versao antiga antes. Por assinatura: se nunca existiu, o DROP
+-- nao faz nada e o CREATE segue normalmente.
+DROP FUNCTION IF EXISTS public.support_open_ticket(text,text,text,text,text,text);
+DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text);
+
 CREATE OR REPLACE FUNCTION public.support_open_ticket(
   p_assunto text,
   p_categoria text,
