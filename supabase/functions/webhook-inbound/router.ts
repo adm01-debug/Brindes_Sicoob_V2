@@ -10,6 +10,8 @@
 
 export const MAX_EVENT_TYPE_LENGTH = 100;
 
+const FONTES_DE_CRM = new Set(["bitrix", "bitrix24", "crm"]);
+
 export interface InboundRouteInput {
   /** `inbound_webhook_endpoints.source_system` do endpoint que recebeu. */
   sourceSystem: string | null | undefined;
@@ -46,6 +48,13 @@ export function normalizeIdentifier(raw: string | null | undefined): string {
  *   deve receber corpo ilegivel como se fosse dado;
  * - caso contrario o evento segue como `inbound.<source>.<event>`.
  */
+/** EDG-13: identifica se o evento veio de um CRM (Bitrix24) e nao do Sicoob. */
+export function ehFonteDeCrm(raw: string | null | undefined): boolean {
+  const fonte = normalizeIdentifier(raw);
+  if (!fonte) return false;
+  return FONTES_DE_CRM.has(fonte);
+}
+
 export function routeInboundEvent(input: InboundRouteInput): InboundRouteDecision {
   const source = normalizeIdentifier(input.sourceSystem);
   if (source === "") {
