@@ -8,6 +8,20 @@ DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text);
 DROP FUNCTION IF EXISTS public.support_open_ticket(text,text,text,text,text,text);
 DROP TRIGGER IF EXISTS support_tickets_before_write ON public.support_tickets;
 DROP FUNCTION IF EXISTS public.support_ticket_before_write();
-DROP TABLE IF EXISTS public.support_ticket_events;
-DROP TABLE IF EXISTS public.support_tickets;
+DO $g$
+BEGIN
+  IF to_regclass('public.support_ticket_events') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.support_ticket_events) THEN
+      RAISE EXCEPTION 'desfazer recusado: support_ticket_events tem dado';
+    END IF;
+    DROP TABLE public.support_ticket_events;
+  END IF;
+  IF to_regclass('public.support_tickets') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.support_tickets) THEN
+      RAISE EXCEPTION 'desfazer recusado: support_tickets tem dado';
+    END IF;
+    DROP TABLE public.support_tickets;
+  END IF;
+END
+$g$;
 COMMIT;

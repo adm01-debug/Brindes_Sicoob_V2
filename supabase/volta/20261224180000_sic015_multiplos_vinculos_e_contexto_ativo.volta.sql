@@ -1,5 +1,7 @@
 -- Desfaz 20261224180000 (multiplos vinculos e contexto ativo).
 -- current_user_* voltam a ler so profiles, o que era o comportamento de antes.
+-- user_active_unit/user_unit_links tambem sao tocadas pela 20261231235950; aqui a
+-- remocao e condicional, sempre conferindo antes que nao ha vinculo gravado.
 \set ON_ERROR_STOP on
 BEGIN;
 CREATE OR REPLACE FUNCTION public.current_user_cooperativa_id()
@@ -19,8 +21,20 @@ AS $$
    LIMIT 1;
 $$;
 DROP FUNCTION IF EXISTS public.switch_active_unit(uuid,uuid);
-DO $g$ BEGIN IF to_regclass('public.user_active_unit') IS NOT NULL AND EXISTS (SELECT 1 FROM public.user_active_unit) THEN RAISE EXCEPTION 'desfazer recusado: user_active_unit tem dado'; END IF; END $g$;
-DROP TABLE IF EXISTS public.user_active_unit;
-DO $g$ BEGIN IF to_regclass('public.user_unit_links') IS NOT NULL AND EXISTS (SELECT 1 FROM public.user_unit_links) THEN RAISE EXCEPTION 'desfazer recusado: user_unit_links tem dado'; END IF; END $g$;
-DROP TABLE IF EXISTS public.user_unit_links;
+DO $g$
+BEGIN
+  IF to_regclass('public.user_active_unit') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.user_active_unit) THEN
+      RAISE EXCEPTION 'desfazer recusado: user_active_unit tem dado';
+    END IF;
+    DROP TABLE public.user_active_unit;
+  END IF;
+  IF to_regclass('public.user_unit_links') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.user_unit_links) THEN
+      RAISE EXCEPTION 'desfazer recusado: user_unit_links tem dado';
+    END IF;
+    DROP TABLE public.user_unit_links;
+  END IF;
+END
+$g$;
 COMMIT;
