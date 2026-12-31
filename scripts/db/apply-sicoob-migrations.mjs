@@ -1163,7 +1163,7 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
-{ file: "supabase/migrations/20261231230000_edg26_remove_cron_da_edge_redundante.sql", sha256: "8ae3fdea0941fb378c59bf8f70b215b0709577727736428903d9f3a9e85e2543" },
+{ file: "supabase/migrations/20261231230000_edg26_remove_cron_da_edge_redundante.sql", sha256: "3d58ad8506c4414ca866a8475b23adfa38091e55bdeddd4cb98e5983a2c1e086" },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
