@@ -72,6 +72,10 @@ CREATE TRIGGER support_tickets_before_write
   BEFORE INSERT OR UPDATE ON public.support_tickets
   FOR EACH ROW EXECUTE FUNCTION public.support_ticket_before_write();
 
+-- Funcao de gatilho: nunca e chamada direto. Sem isto ela nasce executavel por
+-- PUBLIC (logo por anon), porque o Postgres concede EXECUTE a PUBLIC por padrao.
+REVOKE ALL ON FUNCTION public.support_ticket_before_write() FROM PUBLIC, anon, authenticated;
+
 ALTER TABLE public.support_tickets ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.support_ticket_events ENABLE ROW LEVEL SECURITY;
 

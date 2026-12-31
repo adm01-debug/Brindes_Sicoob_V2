@@ -133,7 +133,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = ''
 AS $function$
   SELECT coalesce(
     (SELECT u.cooperativa_id FROM public.user_active_unit u
@@ -152,7 +152,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = ''
 AS $function$
   SELECT coalesce(
     (SELECT u.pa_id FROM public.user_active_unit u
