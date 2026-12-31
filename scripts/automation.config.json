@@ -3457,23 +3457,6 @@
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
     },
     {
-      "id": "legacy-4bf9cf3a74dae5a8",
-      "kind": "legacy",
-      "files": [
-        "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx"
-      ],
-      "manual": [
-        "node",
-        "scripts/automation.mjs",
-        "doctor",
-        "--static"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
-    },
-    {
       "id": "legacy-c9a935beaeb87bfc",
       "kind": "legacy",
       "files": [
@@ -3617,81 +3600,6 @@
         "manual"
       ],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação. Arquivo TypeScript de apoio: a invocação manual verifica somente o inventário; execução operacional usa o chamador original e seu runtime."
-    },
-    {
-      "id": "legacy-qa-catalogo-eventos-notificacao",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-catalogo-eventos-notificacao.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-catalogo-eventos-notificacao.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
-    },
-    {
-      "id": "legacy-qa-numeracao-anual",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-numeracao-anual.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-numeracao-anual.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
-    },
-    {
-      "id": "legacy-qa-rascunho-por-unidade",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-rascunho-por-unidade.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-rascunho-por-unidade.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
-    },
-    {
-      "id": "legacy-qa-vendas-reais-sicoob",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-vendas-reais-sicoob.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-vendas-reais-sicoob.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
-    },
-    {
-      "id": "legacy-qa-versionamento-kits",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-versionamento-kits.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-versionamento-kits.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
     }
   ],
   "ci": [
