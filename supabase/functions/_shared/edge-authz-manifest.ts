@@ -122,6 +122,8 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "monthly-health-report": { category: "service", rationale: "Relatório mensal protegido por segredo interno dedicado", enforcedBy: "custom" },
   "process-batch-export": { category: "service", rationale: "Processamento de exportações protegido por segredo interno dedicado", enforcedBy: "custom" },
   "send-scheduled-reports": { category: "service", rationale: "pg_cron (scheduled-reports-worker, */10) — envio em lote dos relatórios vencidos" },
+  "recheck-file-scans": { category: "service", rationale: "EDG-34 — pg_cron recheck-file-scans reverifica o scan antivirus do upload pendente; requireInternalService antes do service_role", enforcedBy: "custom" },
+  "outbound-event-worker": { category: "service", rationale: "EDG-18 — pg_cron drena outbound_event_queue para o webhook-dispatcher; requireInternalService(INTERNAL_FUNCTION_SECRET) antes do service_role", enforcedBy: "custom" },
   "dispatch-notification-queue": { category: "service", rationale: "pg_cron — despacha Não Perturbe e resumo diário", enforcedBy: "custom" },
   "send-digest": { category: "service", rationale: "pg_cron — digest semanal" },
   "quote-followup-reminders": { category: "service", rationale: "pg_cron — followup orçamentos" },
