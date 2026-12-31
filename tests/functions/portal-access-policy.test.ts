@@ -14,7 +14,6 @@ import { describe, expect, it } from 'vitest';
 import {
   canAccessCrmRequest,
   canReadCrm,
-  canWriteCrm,
   isQuoteDirectoryRequest,
 } from '../../supabase/functions/_shared/portal-access-policy';
 
@@ -24,7 +23,7 @@ const SUPERVISOR = ['supervisor'];
 const DEV = ['dev'];
 const UUID = '11111111-1111-4111-8111-111111111111';
 
-describe('papéis de leitura e escrita do CRM', () => {
+describe('papéis de leitura do CRM', () => {
   it('não dá leitura genérica a vendedor nem a agente', () => {
     expect(canReadCrm(VENDEDOR)).toBe(false);
     expect(canReadCrm(AGENTE)).toBe(false);
@@ -32,11 +31,10 @@ describe('papéis de leitura e escrita do CRM', () => {
     expect(canReadCrm(DEV)).toBe(true);
   });
 
-  it('restringe escrita a dev e admin', () => {
-    expect(canWriteCrm(VENDEDOR)).toBe(false);
-    expect(canWriteCrm(SUPERVISOR)).toBe(false);
-    expect(canWriteCrm(DEV)).toBe(true);
-    expect(canWriteCrm(['admin'])).toBe(true);
+  it.each(['insert', 'update', 'delete', 'upsert'])('nega %s no CRM para todos os papéis', (operation) => {
+    for (const papel of [VENDEDOR, AGENTE, SUPERVISOR, DEV, ['admin'], ['manager']]) {
+      expect(canAccessCrmRequest(papel, { operation, table: 'companies' })).toBe(false);
+    }
   });
 
   it('nega tudo para quem não tem papel', () => {
