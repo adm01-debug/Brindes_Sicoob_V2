@@ -9,7 +9,7 @@ import { PageSEO } from "@/components/seo/PageSEO";
 
 export default function DropboxBrowserPage() {
   const {
-    entries, isLoading, isConnected, currentPath,
+    entries, isLoading, isConnected, isRestricted, currentPath, rootPath,
     checkConnection, listFiles, navigateToFolder, navigateUp,
   } = useDropboxFiles();
 
@@ -26,16 +26,18 @@ export default function DropboxBrowserPage() {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
-  const pathParts = currentPath ? currentPath.split("/").filter(Boolean) : [];
+  const pathParts = currentPath.slice(rootPath.length).split("/").filter(Boolean);
 
   if (isConnected === false) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-4 p-6">
       <PageSEO title="Navegador de Arquivos" description="Navegue e gerencie arquivos do Dropbox integrado." path="/dropbox" noIndex />
         <CloudOff className="h-16 w-16 text-muted-foreground" />
-        <h2 data-testid="page-title-dropbox" className="font-display text-xl font-semibold text-foreground">Dropbox não conectado</h2>
+        <h2 data-testid="page-title-dropbox" className="font-display text-xl font-semibold text-foreground">{isRestricted ? "Acesso restrito" : "Dropbox não conectado"}</h2>
         <p className="text-muted-foreground text-center max-w-md">
-          Configure o token de acesso do Dropbox nas variáveis de ambiente para usar esta integração.
+          {isRestricted
+            ? "Os arquivos do Dropbox são exclusivos da equipe interna."
+            : "Falta configurar no servidor o acesso ao Dropbox ou a pasta liberada para navegação."}
         </p>
       </div>
     );
@@ -75,7 +77,7 @@ export default function DropboxBrowserPage() {
                   variant="ghost"
                   size="sm"
                   className="h-7 px-2"
-                  onClick={() => listFiles("/" + pathParts.slice(0, i + 1).join("/"))}
+                  onClick={() => listFiles(`${rootPath}/${pathParts.slice(0, i + 1).join("/")}`)}
                 >
                   {part}
                 </Button>

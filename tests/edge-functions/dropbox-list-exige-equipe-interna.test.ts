@@ -70,6 +70,14 @@ describe('dropbox-list', () => {
     expect(await (await pedir({ action: 'check' })).json()).toEqual({ connected: false });
     expect(fetchWithBreaker).not.toHaveBeenCalled();
   });
+
+  it('informa a pasta listada: vazio na raiz, caminho completo abaixo dela', async () => {
+    authorize.mockResolvedValue({ ok: true });
+    segredos.DROPBOX_ROOT_PATH = '/Artes/';
+    fetchWithBreaker.mockImplementation(async () => Response.json({ entries: [], cursor: 'c', has_more: false }));
+    expect(await (await pedir({ action: 'list' })).json()).toMatchObject({ path: '', root: '/Artes' });
+    expect(await (await pedir({ action: 'list', path: '/artes/2026' })).json()).toMatchObject({ path: '/artes/2026', root: '/Artes' });
+  });
 });
 
 describe('resolverPasta', () => {

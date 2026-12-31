@@ -69,7 +69,8 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
       );
     }
 
-    const pasta = resolverPasta(rootPath, path);
+    const raiz = rootPath.trim().replace(/\/+$/, "");
+    const pasta = resolverPasta(raiz, path);
     if (!pasta) {
       return new Response(
         JSON.stringify({ error: "Pasta não autorizada", entries: [] }),
@@ -143,6 +144,10 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     return new Response(
       JSON.stringify({
         entries: entriesWithThumbnails,
+        // Caminho de fato listado: vazio quando é a pasta liberada, para a tela
+        // não oferecer níveis acima dela.
+        path: pasta.toLowerCase() === raiz.toLowerCase() ? "" : pasta,
+        root: raiz,
         cursor: data.cursor,
         has_more: data.has_more,
       }),

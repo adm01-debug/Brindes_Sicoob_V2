@@ -6,11 +6,13 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+PARCIAL em 31/12/2026: a função exige sessão com papel `supervisor` ou `dev` antes de ler a credencial e só
+lista a pasta de `DROPBOX_ROOT_PATH` (`supabase/functions/dropbox-list/pasta-autorizada.ts`). Sem a pasta
+definida, não lista nada; por decisão do dono, nenhuma está liberada por enquanto.
 
 ## O que falta (auditoria)
 
-app Dropbox com refresh token, restrição de pasta e autenticação.
+app Dropbox com refresh token (a credencial é externa) e a definição da pasta pelo dono.
 
 ## Camadas afetadas
 
@@ -34,4 +36,4 @@ app Dropbox com refresh token, restrição de pasta e autenticação.
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL: autenticação e restrição de pasta prontas; renovação do token e pasta dependem do dono.

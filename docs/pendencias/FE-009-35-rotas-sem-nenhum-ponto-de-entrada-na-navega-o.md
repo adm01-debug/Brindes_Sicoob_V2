@@ -29,7 +29,8 @@ foi aplicada.
 `/dropbox` (`src/routes/config/products.ts:78`, componente `DropboxBrowserPage`, integração documentada
 em `docs/agentes/servicos.md:90`) era a única sem nenhuma entrada: zero menção em sidebar, spotlight,
 `route-matrix.ts` ou qualquer `navigate()`/`Link` em `src/`. Corrigido: entrada "Dropbox" adicionada ao
-grupo "Ferramentas" do menu (`SidebarReorganized.tsx`, ícone `Cloud`).
+grupo "Ferramentas" do menu (`SidebarReorganized.tsx`, ícone `Cloud`). Desde 31/12/2026 ela aparece só para
+`supervisor` e `dev`, o mesmo papel que a função `dropbox-list` exige.
 
 ## O que falta (auditoria)
 

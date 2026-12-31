@@ -94,7 +94,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "webauthn": { category: "authenticated", rationale: "Emite desafio e verifica assinatura da passkey do próprio usuário (userId vem do JWT; desafio de uso ?nico no servidor)" },
   "detect-new-device": { category: "authenticated", rationale: "Registra o dispositivo do próprio usuário (userId do corpo = JWT)", gatewayVerifyJwt: false },
   "bi-share-dossier": { category: "public", rationale: "Dossiê compartilhado por token" },
-  "dropbox-list": { category: "public", rationale: "Listagem pública de arquivos curados" },
+  "dropbox-list": { category: "supervisor", rationale: "Navega a pasta do Dropbox liberada em DROPBOX_ROOT_PATH; a conta guarda arquivos de vários clientes, então só a equipe interna" },
   "quote-approval": {
     category: "public",
     rationale: "Aprovação/assinatura de orçamento pelo cliente via token público (quote_approval_tokens) + rate limit",

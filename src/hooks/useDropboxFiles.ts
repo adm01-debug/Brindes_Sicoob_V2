@@ -5,6 +5,7 @@
 import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { interpretarErroDeFuncao } from "@/lib/edge-function-error";
 
 export interface DropboxEntry {
   ".tag": "file" | "folder";
@@ -18,11 +19,21 @@ export interface DropboxEntry {
   thumbnail_url?: string;
 }
 
+/** O servidor prende a navegação à pasta liberada e devolve onde ela parou. */
+function lerListagem(
+  data: { entries?: DropboxEntry[]; path?: string; root?: string } | null,
+  pedido: string,
+) {
+  return { entries: data?.entries ?? [], path: data?.path ?? pedido, root: data?.root ?? "" };
+}
+
 export function useDropboxFiles() {
   const [entries, setEntries] = useState<DropboxEntry[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
+  const [isRestricted, setIsRestricted] = useState(false);
   const [currentPath, setCurrentPath] = useState("");
+  const [rootPath, setRootPath] = useState("");
 
   const checkConnection = useCallback(async () => {
     try {
@@ -32,7 +43,9 @@ export function useDropboxFiles() {
       if (error) throw error;
       setIsConnected(data?.connected || false);
       return data?.connected || false;
-    } catch {
+    } catch (err) {
+      const { status } = await interpretarErroDeFuncao(err, "");
+      setIsRestricted(status === 401 || status === 403);
       setIsConnected(false);
       return false;
     }
@@ -45,12 +58,14 @@ export function useDropboxFiles() {
         body: { path, action: "list" },
       });
       if (error) throw error;
-      setEntries(data?.entries || []);
-      setCurrentPath(path);
-      return data?.entries || [];
+      const listagem = lerListagem(data, path);
+      setEntries(listagem.entries);
+      setCurrentPath(listagem.path);
+      setRootPath(listagem.root);
+      return listagem.entries;
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro ao listar arquivos";
-      toast.error("Erro Dropbox", { description: msg });
+      const { mensagem } = await interpretarErroDeFuncao(err, "Erro ao listar arquivos");
+      toast.error("Erro Dropbox", { description: mensagem });
       return [];
     } finally {
       setIsLoading(false);
@@ -71,7 +86,9 @@ export function useDropboxFiles() {
     entries,
     isLoading,
     isConnected,
+    isRestricted,
     currentPath,
+    rootPath,
     checkConnection,
     listFiles,
     navigateToFolder,
