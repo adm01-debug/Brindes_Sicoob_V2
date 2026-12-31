@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3658)",
-   "Markdown (1045)",
+   "TypeScript (3657)",
+   "Markdown (1051)",
    "SQL (886)",
    "JSON (302)",
-   "JavaScript (208)",
+   "JavaScript (224)",
    "Python (89)",
-   "YAML (33)",
+   "YAML (38)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -205,6 +205,7 @@
   ".github/CODEOWNERS",
   ".github/PULL_REQUEST_TEMPLATE.md",
   ".github/dependabot.yml",
+  ".husky/commit-msg",
   ".husky/pre-commit",
   ".husky/pre-push",
   ".prettierrc",
@@ -361,6 +362,40 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/carga-semanal.yml",
+   "nome": "Teste de carga semanal (QA-27)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 5 * * 0"
+   ],
+   "branches": [],
+   "jobs": [
+    "carga",
+    "notificar-falha"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/load-test.mjs"
+   ],
+   "npm_scripts": [
+    "test:load"
+   ],
+   "secrets": [
+    "VITE_SUPABASE_ANON_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/ci.yml",
    "nome": "Qualidade contínua",
    "gatilhos": [
@@ -454,12 +489,14 @@
     "main"
    ],
    "jobs": [
-    "analyze"
+    "analyze",
+    "notificar-falha"
    ],
    "permissoes": [
     "contents: read",
     "security-events: write",
-    "actions: read"
+    "actions: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/check-codeql-sarif.mjs"
@@ -494,10 +531,12 @@
     "codigo",
     "banco",
     "regras",
-    "publicar"
+    "publicar",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/ai-context/gerar.mjs",
@@ -529,10 +568,12 @@
    ],
    "branches": [],
    "jobs": [
-    "performance-audit"
+    "performance-audit",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/db-performance-audit.mjs",
@@ -697,10 +738,12 @@
    ],
    "branches": [],
    "jobs": [
-    "drift-check"
+    "drift-check",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/check-edge-functions-health.mjs",
@@ -732,10 +775,12 @@
    ],
    "branches": [],
    "jobs": [
-    "gerar"
+    "gerar",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/inventario/gerar-banco.mjs",
@@ -767,10 +812,12 @@
    ],
    "branches": [],
    "jobs": [
-    "renovar"
+    "renovar",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/db/atualizar-inventario-api.mjs",
@@ -830,10 +877,12 @@
    ],
    "branches": [],
    "jobs": [
-    "drift-check"
+    "drift-check",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/db/audit-core-rls.mjs",
@@ -843,6 +892,31 @@
    "secrets": [
     "SUPABASE_ACCESS_TOKEN"
    ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/notificar-falha.yml",
+   "nome": "Notificar falha da rotina",
+   "gatilhos": [
+    "workflow_call"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "notificar"
+   ],
+   "permissoes": [
+    "contents: read",
+    "issues: write"
+   ],
+   "scripts_usados": [
+    "scripts/ci/falha-rotina.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [],
    "actions": [
     "actions/checkout",
     "actions/setup-node"
@@ -891,6 +965,45 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/probe-call.yml",
+   "nome": "probe call",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "chamar",
+    "dummy"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/probe-reusable.yml",
+   "nome": "probe reusable",
+   "gatilhos": [
+    "workflow_call"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "notificar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/prova-de-restore.yml",
    "nome": "Prova de restauração (PLC-27)",
    "gatilhos": [
@@ -928,10 +1041,12 @@
    ],
    "branches": [],
    "jobs": [
-    "drift-check"
+    "drift-check",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/db/dump-schema-baseline.mjs"
@@ -943,6 +1058,35 @@
    "actions": [
     "actions/checkout",
     "actions/setup-node"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/scorecard.yml",
+   "nome": "OpenSSF Scorecard",
+   "gatilhos": [
+    "branch_protection_rule",
+    "push",
+    "schedule"
+   ],
+   "crons": [
+    "25 5 * * 1"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "analysis",
+    "notificar-falha"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": [
+    "actions/checkout",
+    "actions/upload-artifact",
+    "github/codeql-action/upload-sarif",
+    "ossf/scorecard-action"
    ]
   },
   {
@@ -961,10 +1105,12 @@
    ],
    "jobs": [
     "compliance-audit",
-    "seller-quote-rls-test"
+    "seller-quote-rls-test",
+    "notificar-falha"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "issues: write"
    ],
    "scripts_usados": [
     "scripts/audit-export.mjs",
@@ -1009,12 +1155,14 @@
    ],
    "jobs": [
     "npm-audit",
-    "gitleaks"
+    "gitleaks",
+    "notificar-falha"
    ],
    "permissoes": [
     "contents: read",
     "pull-requests: read",
-    "security-events: write"
+    "security-events: write",
+    "issues: write"
    ],
    "scripts_usados": [],
    "npm_scripts": [
@@ -1102,6 +1250,12 @@
   }
  ],
  "hooks_git": [
+  {
+   "arquivo": ".husky/commit-msg",
+   "comandos": [
+    "node scripts/validate-commit-msg.mjs \"$1\""
+   ]
+  },
   {
    "arquivo": ".husky/pre-commit",
    "comandos": [
@@ -1544,6 +1698,10 @@
    "arquivos_md": 16
   },
   {
+   "pasta": "docs/RUNBOOKS",
+   "arquivos_md": 12
+  },
+  {
    "pasta": "docs/adr",
    "arquivos_md": 11
   },
@@ -1554,10 +1712,6 @@
   {
    "pasta": "docs/agentes",
    "arquivos_md": 7
-  },
-  {
-   "pasta": "docs/RUNBOOKS",
-   "arquivos_md": 6
   },
   {
    "pasta": "docs/qa",
@@ -1825,12 +1979,12 @@
     "arquivos": 5
    },
    {
-    "host": "qa-sicoob-123.supabase.co",
+    "host": "brindes-sicoob-v2.vercel.app",
     "arquivos": 5
    },
    {
-    "host": "brindes-sicoob-v2.vercel.app",
-    "arquivos": 4
+    "host": "qa-sicoob-123.supabase.co",
+    "arquivos": 5
    },
    {
     "host": "crm.exemplo.com",

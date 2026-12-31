@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
+  "commit": "ae57ba1eb1911903b09d6aa5f525d0c22f20b68e",
   "branch": "main",
-  "data_commit": "2026-12-30T22:53:45Z",
+  "data_commit": "2026-12-31T00:23:05Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae57ba1",
+    "data": "2026-12-31",
+    "assunto": "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)"
+   },
+   {
+    "sha": "dfb188c",
+    "data": "2026-12-30",
+    "assunto": "fix: monitor de erros nao apaga a trilha de execucoes (#1318)"
+   },
+   {
+    "sha": "3127cc9",
+    "data": "2026-12-30",
+    "assunto": "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)"
+   },
    {
     "sha": "12c1fcb",
     "data": "2026-12-30",
@@ -116,24 +131,9 @@
     "sha": "c037ba5",
     "data": "2026-12-29",
     "assunto": "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)"
-   },
-   {
-    "sha": "3867b55",
-    "data": "2026-12-29",
-    "assunto": "feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)"
-   },
-   {
-    "sha": "63e5678",
-    "data": "2026-12-29",
-    "assunto": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)"
-   },
-   {
-    "sha": "eca8d02",
-    "data": "2026-12-29",
-    "assunto": "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)"
    }
   ],
-  "arquivos_mudados_7d": 419,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -258,10 +258,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/quotes/quoteHelpers.ts",
     "mudancas": 6
    },
@@ -272,6 +268,10 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/codeql.yml",
+    "mudancas": 5
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 281
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 15
    },
    {
     "autor": "github-actions[bot]",
@@ -314,14 +314,14 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6357,
-  "arquivos_codigo": 3952,
-  "linhas_codigo": 611783,
+  "arquivos_total": 6384,
+  "arquivos_codigo": 3967,
+  "linhas_codigo": 613802,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 139,
-  "modulos": 151,
+  "modulos": 150,
   "componentes": 1271,
   "hooks": 448,
   "edge_functions": 113,
@@ -329,9 +329,9 @@
   "migrations": 764,
   "cron_jobs": 59,
   "testes": 1392,
-  "workflows": 24,
-  "scripts": 137,
-  "docs_md": 1045
+  "workflows": 29,
+  "scripts": 152,
+  "docs_md": 1051
  },
  "por_pasta": {
   "docs/execucao": {
@@ -339,8 +339,8 @@
    "linhas": 1734
   },
   "docs/historico": {
-   "arquivos": 18,
-   "linhas": 2119
+   "arquivos": 17,
+   "linhas": 2032
   },
   "docs/plano-implementacao": {
    "arquivos": 5,
@@ -558,6 +558,10 @@
    "arquivos": 1,
    "linhas": 143
   },
+  "scripts/check-migration-safety.mjs": {
+   "arquivos": 1,
+   "linhas": 198
+  },
   "scripts/check-npm-audit.mjs": {
    "arquivos": 1,
    "linhas": 63
@@ -565,6 +569,10 @@
   "scripts/check-price-freshness-coverage.mjs": {
    "arquivos": 1,
    "linhas": 142
+  },
+  "scripts/check-readonly-mode.mjs": {
+   "arquivos": 1,
+   "linhas": 117
   },
   "scripts/check-route-error-element.mjs": {
    "arquivos": 1,
@@ -594,21 +602,49 @@
    "arquivos": 1,
    "linhas": 80
   },
+  "scripts/check-single-write-path.mjs": {
+   "arquivos": 1,
+   "linhas": 171
+  },
   "scripts/check-smoke-tags.mjs": {
    "arquivos": 1,
    "linhas": 175
   },
+  "scripts/check-sql-dialect.mjs": {
+   "arquivos": 1,
+   "linhas": 325
+  },
+  "scripts/check-test-layout.mjs": {
+   "arquivos": 1,
+   "linhas": 62
+  },
+  "scripts/check-test-quarantine.mjs": {
+   "arquivos": 1,
+   "linhas": 183
+  },
   "scripts/check-typecheck-baseline.mjs": {
    "arquivos": 1,
    "linhas": 113
+  },
+  "scripts/check-vercel-deployment-gate.mjs": {
+   "arquivos": 1,
+   "linhas": 98
+  },
+  "scripts/check-workflow-alertas.mjs": {
+   "arquivos": 1,
+   "linhas": 77
+  },
+  "scripts/check-workflow-supply-chain.mjs": {
+   "arquivos": 1,
+   "linhas": 153
   },
   "scripts/check_tables.js": {
    "arquivos": 1,
    "linhas": 68
   },
   "scripts/ci": {
-   "arquivos": 8,
-   "linhas": 884
+   "arquivos": 9,
+   "linhas": 984
   },
   "scripts/ci-health-snapshot.mjs": {
    "arquivos": 1,
@@ -645,6 +681,10 @@
   "scripts/deploy": {
    "arquivos": 4,
    "linhas": 280
+  },
+  "scripts/docs": {
+   "arquivos": 1,
+   "linhas": 157
   },
   "scripts/e2e-cleanup.mjs": {
    "arquivos": 1,
@@ -739,16 +779,16 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 61,
-   "linhas": 13681
+   "arquivos": 62,
+   "linhas": 13733
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
    "linhas": 2612
   },
   "scripts/release": {
-   "arquivos": 4,
-   "linhas": 332
+   "arquivos": 5,
+   "linhas": 435
   },
   "scripts/rules": {
    "arquivos": 10,
@@ -769,6 +809,10 @@
   "scripts/seed-qa.mjs": {
    "arquivos": 1,
    "linhas": 71
+  },
+  "scripts/sicoob": {
+   "arquivos": 2,
+   "linhas": 186
   },
   "scripts/simulate-webhooks.mjs": {
    "arquivos": 1,
@@ -810,6 +854,10 @@
    "arquivos": 1,
    "linhas": 225
   },
+  "scripts/validate-commit-msg.mjs": {
+   "arquivos": 1,
+   "linhas": 49
+  },
   "scripts/validate-docs-consistency.mjs": {
    "arquivos": 1,
    "linhas": 96
@@ -839,8 +887,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1216,
-   "linhas": 185829
+   "arquivos": 1214,
+   "linhas": 185618
   },
   "src/constants": {
    "arquivos": 3,
@@ -863,8 +911,8 @@
    "linhas": 14456
   },
   "src/lib": {
-   "arquivos": 213,
-   "linhas": 27825
+   "arquivos": 211,
+   "linhas": 27412
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -889,10 +937,6 @@
   "src/test": {
    "arquivos": 1,
    "linhas": 56
-  },
-  "src/tests": {
-   "arquivos": 3,
-   "linhas": 394
   },
   "src/types": {
    "arquivos": 26,
@@ -943,8 +987,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 278,
-   "linhas": 41134
+   "arquivos": 280,
+   "linhas": 41345
   },
   "tests/constants": {
    "arquivos": 1,
@@ -990,9 +1034,13 @@
    "arquivos": 2,
    "linhas": 316
   },
+  "tests/historico": {
+   "arquivos": 1,
+   "linhas": 87
+  },
   "tests/hooks": {
-   "arquivos": 221,
-   "linhas": 24071
+   "arquivos": 223,
+   "linhas": 24453
   },
   "tests/integration": {
    "arquivos": 4,
@@ -1003,8 +1051,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 138,
-   "linhas": 13940
+   "arquivos": 140,
+   "linhas": 14353
   },
   "tests/load": {
    "arquivos": 1,
@@ -1247,7 +1295,7 @@
  ],
  "qualidade": {
   "any": 485,
-  "console_log": 545,
+  "console_log": 582,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,

@@ -10,13 +10,13 @@
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
-  "qa": 68,
-  "unit": 1134
+  "qa": 69,
+  "unit": 1133
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1086
+   "arquivos": 1093
   },
   {
    "padrao": "e2e/",
@@ -24,30 +24,14 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 77
+   "arquivos": 78
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 66
-  },
-  {
-   "padrao": "co-localizado (__tests__)",
-   "arquivos": 2
+   "arquivos": 60
   }
  ],
  "arquivos": [
-  {
-   "arquivo": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-   "tipo": "unit",
-   "linhas": 87,
-   "testa": [
-    "src/hooks/useKitAutoSave.ts",
-    "src/hooks/useKitStockValidation.ts",
-    "src/lib/kit-builder/index.ts",
-    "src/stores/useRecentlyViewedStore.ts"
-   ],
-   "casos": 3
-  },
   {
    "arquivo": "e2e/admin-conexoes-credentials-active-products.spec.ts",
    "tipo": "e2e",
@@ -1250,6 +1234,13 @@
    "casos": 1
   },
   {
+   "arquivo": "scripts/qa/check-mcp-scopes-coverage.mjs",
+   "tipo": "qa",
+   "linhas": 52,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "scripts/qa/check-realtime-coverage.mjs",
    "tipo": "qa",
    "linhas": 144,
@@ -1693,49 +1684,6 @@
    "casos": 0
   },
   {
-   "arquivo": "src/components/products/__tests__/ProductGridLoading.test.tsx",
-   "tipo": "unit",
-   "linhas": 108,
-   "testa": [
-    "src/components/catalog/CatalogContent.tsx",
-    "src/components/products/ProductCardSkeleton.tsx"
-   ],
-   "casos": 2
-  },
-  {
-   "arquivo": "src/components/products/__tests__/ProductGridStability.test.tsx",
-   "tipo": "unit",
-   "linhas": 103,
-   "testa": [
-    "src/components/products/ProductGrid.tsx",
-    "src/components/ui/tooltip.tsx",
-    "src/contexts/AuthContext.tsx",
-    "src/contexts/CollectionsContext.tsx",
-    "src/contexts/ProductsContext.tsx",
-    "src/contexts/SellerCartContext.tsx",
-    "src/hooks/useProducts.ts"
-   ],
-   "casos": 3
-  },
-  {
-   "arquivo": "src/lib/sentry.test.ts",
-   "tipo": "unit",
-   "linhas": 74,
-   "testa": [
-    "src/lib/sentry.ts"
-   ],
-   "casos": 1
-  },
-  {
-   "arquivo": "src/lib/sentryPrivacidade.test.ts",
-   "tipo": "unit",
-   "linhas": 339,
-   "testa": [
-    "src/lib/sentryPrivacidade.ts"
-   ],
-   "casos": 23
-  },
-  {
    "arquivo": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
    "tipo": "qa",
    "linhas": 141,
@@ -1799,39 +1747,6 @@
    "linhas": 56,
    "testa": [],
    "casos": 0
-  },
-  {
-   "arquivo": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-   "tipo": "unit",
-   "linhas": 142,
-   "testa": [
-    "src/contexts/AuthContext.tsx",
-    "src/hooks/useAllowedIPs.ts",
-    "src/integrations/supabase/client.ts",
-    "src/lib/visitorInfo.ts"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-   "tipo": "unit",
-   "linhas": 195,
-   "testa": [
-    "src/contexts/AuthContext.tsx",
-    "src/hooks/useGeoBlocking.ts",
-    "src/integrations/supabase/client.ts",
-    "src/lib/visitorInfo.ts"
-   ],
-   "casos": 5
-  },
-  {
-   "arquivo": "src/tests/hooks/useFavorites.test.ts",
-   "tipo": "unit",
-   "linhas": 57,
-   "testa": [
-    "src/hooks/useFavorites.ts"
-   ],
-   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/ai-usage-stream.test.ts",
@@ -4457,6 +4372,31 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/components/products/ProductGridLoading.test.tsx",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "src/components/catalog/CatalogContent.tsx",
+    "src/components/products/ProductCardSkeleton.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/components/products/ProductGridStability.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/components/products/ProductGrid.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/contexts/AuthContext.tsx",
+    "src/contexts/CollectionsContext.tsx",
+    "src/contexts/ProductsContext.tsx",
+    "src/contexts/SellerCartContext.tsx",
+    "src/hooks/useProducts.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/products/ProductSparkline.labels.test.tsx",
    "tipo": "unit",
    "linhas": 133,
@@ -5929,6 +5869,18 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useKitAutoSave.ts",
+    "src/hooks/useKitStockValidation.ts",
+    "src/lib/kit-builder/index.ts",
+    "src/stores/useRecentlyViewedStore.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/hooks/_helpers/mock-supabase-builder.ts",
    "tipo": "unit",
    "linhas": 72,
@@ -6109,6 +6061,30 @@
     "src/hooks/useComparisonSync.ts"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [
+    "src/contexts/AuthContext.tsx",
+    "src/hooks/useAllowedIPs.ts",
+    "src/integrations/supabase/client.ts",
+    "src/lib/visitorInfo.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+   "tipo": "unit",
+   "linhas": 195,
+   "testa": [
+    "src/contexts/AuthContext.tsx",
+    "src/hooks/useGeoBlocking.ts",
+    "src/integrations/supabase/client.ts",
+    "src/lib/visitorInfo.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
@@ -7027,11 +7003,11 @@
   {
    "arquivo": "tests/hooks/useFavorites.test.ts",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 130,
    "testa": [
     "src/hooks/useFavorites.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "tests/hooks/useFavoritesUrlIntent.test.tsx",
@@ -9090,6 +9066,24 @@
     "src/components/admin/connections/secretValidators.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/lib/sentry.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/lib/sentry.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "tests/lib/sentryPrivacidade.test.ts",
+   "tipo": "unit",
+   "linhas": 339,
+   "testa": [
+    "src/lib/sentryPrivacidade.ts"
+   ],
+   "casos": 23
   },
   {
    "arquivo": "tests/lib/sicoob-navigation-policy.test.ts",
@@ -12719,7 +12713,7 @@
   "src/hooks/useExternalVariantStock.ts": 2,
   "src/hooks/useFavoriteLists.ts": 2,
   "src/hooks/useFavoriteQuickAdd.ts": 1,
-  "src/hooks/useFavorites.ts": 2,
+  "src/hooks/useFavorites.ts": 1,
   "src/hooks/useFavoritesUrlIntent.ts": 1,
   "src/hooks/useFreightTable.ts": 2,
   "src/hooks/useGeoBlocking.ts": 1,

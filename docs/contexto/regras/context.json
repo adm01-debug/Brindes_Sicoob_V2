@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
+  "sha": "ae57ba1eb1911903b09d6aa5f525d0c22f20b68e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-30 23:05 UTC",
-  "files_total": 6361,
-  "code_files": 4786,
-  "code_lines": 698037
+  "generated_at": "2026-12-31 00:29 UTC",
+  "files_total": 6388,
+  "code_files": 4801,
+  "code_lines": 700056
  },
  "version": "1.3.2",
- "facts_hash": "08fc36c3b50b6782",
+ "facts_hash": "cb89e530de56edac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -276,6 +276,14 @@
     ]
    },
    {
+    "file": ".github/workflows/carga-semanal.yml",
+    "name": "Teste de carga semanal (QA-27)",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/ci.yml",
     "name": "Qualidade contínua",
     "triggers": [
@@ -379,12 +387,29 @@
     ]
    },
    {
+    "file": ".github/workflows/notificar-falha.yml",
+    "name": "Notificar falha da rotina",
+    "triggers": []
+   },
+   {
     "file": ".github/workflows/pipeline-entrega.yml",
     "name": "Pipeline de entrega",
     "triggers": [
      "pull_request",
      "workflow_dispatch"
     ]
+   },
+   {
+    "file": ".github/workflows/probe-call.yml",
+    "name": "probe call",
+    "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/probe-reusable.yml",
+    "name": "probe reusable",
+    "triggers": []
    },
    {
     "file": ".github/workflows/prova-de-restore.yml",
@@ -399,6 +424,14 @@
     "triggers": [
      "schedule",
      "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/scorecard.yml",
+    "name": "OpenSSF Scorecard",
+    "triggers": [
+     "push",
+     "schedule"
     ]
    },
    {
@@ -430,10 +463,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1914,
+   ".ts": 1913,
    ".tsx": 1739,
    ".sql": 886,
-   ".mjs": 193,
+   ".mjs": 209,
    ".py": 89,
    ".cjs": 10,
    ".js": 6
@@ -74031,6 +74064,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "0 5 * * 0",
+    "file": ".github/workflows/carga-semanal.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "0 9 * * 1",
     "file": ".github/workflows/codeql.yml"
    },
@@ -74073,6 +74111,11 @@
     "kind": "GitHub Actions cron",
     "detail": "17 7 * * 2",
     "file": ".github/workflows/schema-baseline-drift.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "25 5 * * 1",
+    "file": ".github/workflows/scorecard.yml"
    },
    {
     "kind": "GitHub Actions cron",
@@ -76769,8 +76812,8 @@
   },
   {
    "module": "docs",
-   "files": 74,
-   "lines": 9491,
+   "files": 73,
+   "lines": 9404,
    "tables": [
     "copilot_contacts",
     "copilot_conversations",
@@ -76817,7 +76860,6 @@
     "comparar-tipos.cjs: Compara o contrato TypeScript do snapshot com os metadados reais da API."
    ],
    "deps": [
-    "@tanstack/react-query",
     "@testing-library/react",
     "child_process",
     "fs",
@@ -76839,8 +76881,7 @@
     "src/components",
     "src/hooks",
     "src/lib",
-    "src/services",
-    "src/stores"
+    "src/services"
    ],
    "file_list": [
     "docs/db/reversoes/20261223235600_verba_total_uma_regra_por_coluna_down.sql",
@@ -76889,7 +76930,6 @@
     "docs/historico/scripts-revisao/gerar-revisao-2026-09-27.py",
     "docs/historico/scripts-revisao/lacunas-20260927.cenarios.tsx",
     "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
-    "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
     "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
     "docs/historico/scripts-revisao/simular-lacunas-orcamento-20260928.py",
     "docs/historico/scripts-revisao/simular-lacunas.mjs",
@@ -77070,8 +77110,8 @@
   },
   {
    "module": "scripts",
-   "files": 209,
-   "lines": 48615,
+   "files": 225,
+   "lines": 50646,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77100,8 +77140,15 @@
     "check-codeql-sarif.mjs: inspectSarif, summaryMarkdown",
     "check-critical-test-skip-budget.mjs: roots, BASELINE_BY_FILE, testFile, skipPattern, findSkips, files",
     "check-edge-published-source.mjs: PROJETO_OFICIAL, lerEszip, simbolosDeExecucao, literaisEntreAspas, ehPseudoModulo, resolverNoRepo",
+    "check-migration-safety.mjs: analisarMigration",
+    "check-readonly-mode.mjs: verificar",
     "check-seller-scope.mjs: TABLES, stripComments, maskStrings, statementBounds, analyzeSource, walk",
+    "check-single-write-path.mjs: WORKFLOWS_AUTORIZADOS, analisar",
     "check-smoke-tags.mjs: analyzeSmokeSpec",
+    "check-sql-dialect.mjs: analisarDialeto",
+    "check-vercel-deployment-gate.mjs: PREFIXOS_OBRIGATORIOS, auditarVercel",
+    "check-workflow-alertas.mjs: auditar",
+    "check-workflow-supply-chain.mjs: auditarWorkflow",
     "db-performance-audit.lib.mjs: TABLES_TO_EXPLAIN, RPC_ERROR_PREFIX, EXPLAIN_OPTIONS, QUERIES_TO_EXPLAIN, inspectPlanOutput",
     "deno-test.mjs: classificar",
     "e2e-target.mjs: validateE2ETarget",
@@ -77111,11 +77158,13 @@
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "healthcheck.mjs: runHealthcheck",
     "validate-audit-links.mjs: extractLinks, resolveTargets",
+    "validate-commit-msg.mjs: TIPOS, validarCommit",
     "gerar.unit.mjs: AppRoutes, useContacts, R",
     "colors-map.mjs: FAMILIES, hasHardcodedColor, mapClass, convertColors",
     "steps.mjs: STEPS",
     "check-edge-allowlist-coverage.mjs: CAMINHO_BASELINE, listarFuncoes, detectarInvocadas, medirFuro, lerBaseline, comparar",
     "edge-published-drift-gate.mjs: SEVERIDADE, severidadeDe, classificar, montarResumo",
+    "falha-rotina.mjs: chaveDeFalha, corpoDaIssue, tituloDaIssue",
     "verify-supabase-functions-published.mjs: requiredFunctions, verifyPublishedFunctions",
     "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, approvalWorkerMonitorBody, validateLedger, buildManagementApiBatch, sanitizeContractChain",
     "atualizar-inventario-api.mjs: CACHE_PATH, idadeEmDias, mudancasRelevantes",
@@ -77124,16 +77173,7 @@
     "check-migration-ledger-drift.mjs: normalizedSql, collectLocalMigrations, compareLedger, formatLedgerError, comparePendingBaseline",
     "check-runtime-refs.mjs: assertInventoryFresh, analyzeSource",
     "classify-migration-backlog.mjs: stripSqlComments, analyzeMigrationSql, classifyBacklog, renderMarkdownSummary",
-    "classify-migrations-manifest.mjs: SUPERADAS_CURADAS, APLICADAS_POR_FORA_CURADAS, semCorpoNemLiteral, objetosDeclarados, conflitosComProducao, rotular",
-    "dr-claims.lib.mjs: CLAIM_STATUS, DR_CLAIMS, classifyArchive, classifyVersioning, classifyReplication, evaluateClaims",
-    "import-api-inventory.mjs: buildApiInventory",
-    "supabase-sql-client.mjs: createManagementSqlClient, assertConnectionTargetsProject, createSupabaseSqlClient",
-    "contrato-publicacao.mjs: parseFunctionConfig, funcoesAusentes, divergenciasDeVerifyJwt, semDeclaracao, preVooDoDeploy, avaliarSondas",
-    "preflight-publicacao.mjs: funcoesSemVerificarJwt, medirPreVoo",
-    "publicar-funcoes.mjs: argumento, publicarFuncoes, conferirAntesDepois",
-    "sonda-pos-deploy.mjs: sondar",
-    "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, STATUS_FALHA, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo",
-    "gerar-rotas.mjs: MAX_SALTOS_FEATURE, resolverImport, extrairImports, extrairChamadas, fechoDaTela, lerGruposDeRotas"
+    "classify-migrations-manifest.mjs: SUPERADAS_CURADAS, APLICADAS_POR_FORA_CURADAS, semCorpoNemLiteral, objetosDeclarados, conflitosComProducao, rotular"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -77201,8 +77241,10 @@
     "scripts/check-edge-structured-logging.mjs",
     "scripts/check-eslint-baseline.mjs",
     "scripts/check-migration-immutability.mjs",
+    "scripts/check-migration-safety.mjs",
     "scripts/check-npm-audit.mjs",
     "scripts/check-price-freshness-coverage.mjs",
+    "scripts/check-readonly-mode.mjs",
     "scripts/check-route-error-element.mjs",
     "scripts/check-route-ref-usage.mjs",
     "scripts/check-search-imports.mjs",
@@ -77210,8 +77252,15 @@
     "scripts/check-security-definer-acl.mjs",
     "scripts/check-seller-scope.mjs",
     "scripts/check-sicoob-hardcoded-colors.mjs",
+    "scripts/check-single-write-path.mjs",
     "scripts/check-smoke-tags.mjs",
+    "scripts/check-sql-dialect.mjs",
+    "scripts/check-test-layout.mjs",
+    "scripts/check-test-quarantine.mjs",
     "scripts/check-typecheck-baseline.mjs",
+    "scripts/check-vercel-deployment-gate.mjs",
+    "scripts/check-workflow-alertas.mjs",
+    "scripts/check-workflow-supply-chain.mjs",
     "scripts/check_tables.js",
     "scripts/ci-health-snapshot.mjs",
     "scripts/compare-edge-functions.mjs",
@@ -77251,20 +77300,11 @@
     "scripts/tscheck-files.mjs",
     "scripts/typecheck-edge-functions.mjs",
     "scripts/validate-audit-links.mjs",
+    "scripts/validate-commit-msg.mjs",
     "scripts/validate-docs-consistency.mjs",
     "scripts/validate-e2e-target.mjs",
     "scripts/validate-lovable-sync-target.mjs",
-    "scripts/validate-wcag-colors.mjs",
-    "scripts/verify-csp-producao.mjs",
-    "scripts/ai-context/cenarios.mjs",
-    "scripts/ai-context/gerar.mjs",
-    "scripts/ai-context/gerar.unit.mjs",
-    "scripts/auditoria-orfaos/confirma.cjs",
-    "scripts/auditoria-orfaos/rotas.cjs",
-    "scripts/auditoria-orfaos/scan.cjs",
-    "scripts/autofix/colors-map.mjs",
-    "scripts/autofix/run.mjs",
-    "scripts/autofix/steps.mjs"
+    "scripts/validate-wcag-colors.mjs"
    ]
   },
   {
@@ -77306,8 +77346,8 @@
   },
   {
    "module": "src/components",
-   "files": 1216,
-   "lines": 185829,
+   "files": 1214,
+   "lines": 185618,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77962,8 +78002,8 @@
   },
   {
    "module": "src/lib",
-   "files": 213,
-   "lines": 27825,
+   "files": 211,
+   "lines": 27412,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78040,7 +78080,6 @@
     "sonner",
     "tailwind-merge",
     "uuid",
-    "vitest",
     "web-vitals",
     "zod"
    ],
@@ -78117,9 +78156,7 @@
     "src/lib/routePrefetch.ts",
     "src/lib/router-utils.ts",
     "src/lib/sensitive-masking.ts",
-    "src/lib/sentry.test.ts",
     "src/lib/sentry.ts",
-    "src/lib/sentryPrivacidade.test.ts",
     "src/lib/sentryPrivacidade.ts",
     "src/lib/sicoob-status-config.ts",
     "src/lib/stock-chart-utils.ts",
@@ -78133,7 +78170,9 @@
     "src/lib/theme-presets.ts",
     "src/lib/trending-score.ts",
     "src/lib/trends-export.ts",
-    "src/lib/usage-telemetry.ts"
+    "src/lib/usage-telemetry.ts",
+    "src/lib/utils.ts",
+    "src/lib/uxMetrics.ts"
    ]
   },
   {
@@ -78617,29 +78656,6 @@
    "imports_modules": [],
    "file_list": [
     "src/test/setup.ts"
-   ]
-  },
-  {
-   "module": "src/tests",
-   "files": 3,
-   "lines": 394,
-   "tables": [],
-   "exports": [],
-   "docs": [],
-   "deps": [
-    "@testing-library/react",
-    "vitest"
-   ],
-   "imports_modules": [
-    "src/contexts",
-    "src/hooks",
-    "src/integrations",
-    "src/lib"
-   ],
-   "file_list": [
-    "src/tests/hooks/useFavorites.test.ts",
-    "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "src/tests/hooks/infrastructure/useGeoBlocking.test.ts"
    ]
   },
   {
@@ -79257,8 +79273,8 @@
   },
   {
    "module": "tests",
-   "files": 1113,
-   "lines": 133456,
+   "files": 1120,
+   "lines": 134549,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84204,6 +84220,9 @@
    "DEBUG": [
     "scripts/lib/cli.mjs"
    ],
+   "DETALHE_ARQUIVO": [
+    "scripts/ci/falha-rotina.mjs"
+   ],
    "DEV": [
     "src/App.tsx",
     "src/components/common/ErrorBoundary.tsx",
@@ -84435,6 +84454,7 @@
    ],
    "GH_TOKEN": [
     "scripts/ci/escopo-codigo.mjs",
+    "scripts/ci/falha-rotina.mjs",
     "scripts/validate-lovable-sync-target.mjs"
    ],
    "GITHUB_ACTIONS": [
@@ -84465,7 +84485,8 @@
     "scripts/db/apply-sicoob-migrations.mjs"
    ],
    "GITHUB_REPOSITORY": [
-    "scripts/ci/escopo-codigo.mjs"
+    "scripts/ci/escopo-codigo.mjs",
+    "scripts/ci/falha-rotina.mjs"
    ],
    "GITHUB_SHA": [
     "tests/scripts/manifesto-ambientes.test.ts"
@@ -84558,11 +84579,16 @@
     "scripts/maintenance/maintenance.unit.mjs"
    ],
    "MIGRATION_BASE_REF": [
-    "scripts/check-migration-immutability.mjs"
+    "scripts/check-migration-immutability.mjs",
+    "scripts/check-migration-safety.mjs",
+    "scripts/check-sql-dialect.mjs"
    ],
    "MODE": [
     "src/lib/sentry.ts",
     "src/pages/SystemStatusPage.tsx"
+   ],
+   "MOTIVO": [
+    "scripts/ci/falha-rotina.mjs"
    ],
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs",
@@ -84662,6 +84688,9 @@
    "RUN_REMOTE_RLS_TESTS": [
     "tests/rls/e2e-cleanup-rate-limit.test.ts"
    ],
+   "RUN_URL": [
+    "scripts/ci/falha-rotina.mjs"
+   ],
    "SCRIPT_ONLY": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -84670,6 +84699,9 @@
    ],
    "SEGREDO": [
     "tests/scenarios/edge-observabilidade.mjs"
+   ],
+   "SHA": [
+    "scripts/ci/falha-rotina.mjs"
    ],
    "SICOOB_APPROVAL_WORKER_SECRET": [
     "supabase/functions/sicoob-approval-notifications/index.ts"
@@ -84840,6 +84872,8 @@
     "scripts/generate-audit-dossier.mjs",
     "scripts/generate-enterprise-report.mjs",
     "scripts/scan-rls-security.mjs",
+    "scripts/sicoob/storage-gc.mjs",
+    "scripts/sicoob/storage-recovery-drill.mjs",
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/authorize.ts",
@@ -84930,6 +84964,8 @@
     "scripts/check-security-definer-acl.mjs",
     "scripts/deploy/sonda-pos-deploy.mjs",
     "scripts/healthcheck.mjs",
+    "scripts/sicoob/storage-gc.mjs",
+    "scripts/sicoob/storage-recovery-drill.mjs",
     "supabase/functions/_shared/ai-usage.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/authorize.ts",
@@ -85160,6 +85196,9 @@
    ],
    "WEBHOOK_HMAC_SECRET": [
     "scripts/simulate-webhooks.mjs"
+   ],
+   "WORKFLOW_NAME": [
+    "scripts/ci/falha-rotina.mjs"
    ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
@@ -85580,6 +85619,9 @@
    ],
    "list_sicoob_approval_delegate_candidates": [
     "src/services/sicoob/approvalDelegationService.ts"
+   ],
+   "list_sicoob_attachment_retention_sample": [
+    "scripts/sicoob/storage-recovery-drill.mjs"
    ],
    "list_sicoob_pending_artworks_for_brand_actor": [
     "src/services/sicoob/brandCompetenceService.ts"
@@ -86189,6 +86231,9 @@
     "scripts/ci/escopo-codigo.mjs",
     "supabase/functions/github-credentials-test/index.ts"
    ],
+   "https://api.github.com${caminho}": [
+    "scripts/ci/falha-rotina.mjs"
+   ],
    "https://api.pwnedpasswords.com": [
     "src/hooks/usePasswordBreachCheck.tsx"
    ],
@@ -86227,6 +86272,10 @@
    {
     "file": "scripts/regras_negocio/generate.py",
     "count": 2
+   },
+   {
+    "file": "scripts/sicoob/storage-gc.mjs",
+    "count": 1
    },
    {
     "file": "src/components/admin/connections/WebhooksTab.tsx",
@@ -89677,6 +89726,10 @@
     "msg": "${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)}"
    },
    {
+    "file": "scripts/ci/falha-rotina.mjs",
+    "msg": "${init?.method || "
+   },
+   {
     "file": "scripts/ci/verify-supabase-functions-published.mjs",
     "msg": "Publicação não confirmada para ${slug}: status atual ${current.status ?? "
    },
@@ -90219,6 +90272,18 @@
    {
     "file": "scripts/release/gerar-manifesto-ambientes.mjs",
     "msg": "verify-supabase-functions-published.mjs sem requiredFunctions"
+   },
+   {
+    "file": "scripts/sicoob/storage-gc.mjs",
+    "msg": "${bucket}: ${error.message}"
+   },
+   {
+    "file": "scripts/sicoob/storage-gc.mjs",
+    "msg": "${retencao.registry}: ${error.message}"
+   },
+   {
+    "file": "scripts/sicoob/storage-recovery-drill.mjs",
+    "msg": "amostra: ${error.message}"
    },
    {
     "file": "scripts/supabase_snapshot/test_snapshot.py",
@@ -136091,22 +136156,6 @@
   ],
   "tests": [
    {
-    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "Regressões das lacunas S07–S09, com dependências simuladas"
-   },
-   {
-    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S07: agrega duas linhas antes de comparar com o estoque da variante"
-   },
-   {
-    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S08: update com zero linhas afetadas é tratado como falha"
-   },
-   {
-    "file": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-    "name": "S09: reset de logout limpa o escopo, memória e armazenamento"
-   },
-   {
     "file": "e2e/admin-conexoes-credentials-active-products.spec.ts",
     "name": "Admin Conexões — credenciais preenchidas → cards ativos + produtos reais (E2E)"
    },
@@ -137501,234 +137550,6 @@
    {
     "file": "e2e/routes/sicoob/vendas-access.spec.ts",
     "name": "Non-vendedor role accessing /sicoob/vendas shows Forbidden page and back button works"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridLoading.test.tsx",
-    "name": "ProductGrid Loading Visuals"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridLoading.test.tsx",
-    "name": "ProductGridSkeleton renders the correct number of skeleton cards"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridLoading.test.tsx",
-    "name": "CatalogContent shows skeleton when shouldShowCatalogSkeleton is true"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridStability.test.tsx",
-    "name": "ProductGrid Stability and Skeletons"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridStability.test.tsx",
-    "name": "ProductGrid shows skeletons when isLoading is true"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridStability.test.tsx",
-    "name": "ProductGrid remains stable while transitioning from loading to loaded"
-   },
-   {
-    "file": "src/components/products/__tests__/ProductGridStability.test.tsx",
-    "name": "ProductGrid handles empty search results with grace"
-   },
-   {
-    "file": "src/lib/sentry.test.ts",
-    "name": "Sentry: o que sai do navegador"
-   },
-   {
-    "file": "src/lib/sentry.test.ts",
-    "name": "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "mascararTexto"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "troca e-mail, CPF, telefone e token por marcadores"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "bateria de cenários: dado de pessoa nunca passa"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "600 CPFs em 3 formatos e 4 frases"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "telefones de todos os DDDs em 7 formatos"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "vários dados na mesma frase"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "bateria de cenários: texto técnico fica intacto"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "${intactos.length} frases sem dado de pessoa não mudam"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "mascararValor"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "percorre objetos e listas"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "não entra em laço com referência circular"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "semQueryString"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "tira o filtro da chamada ao banco, onde vai nome de pessoa"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "limparSpan"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "criarTetoPorSessao"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "limparEvento e limparTrilha"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "nada de pessoa sobra no evento inteiro"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "link público e span do SDK 8"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "a chave de acesso no caminho não sai"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "limpa description e data"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "itens conferidos um a um"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "registro do Postgres, arquivo do Storage, query e fragmento em texto"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "campos secretos pelo nome"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "objeto lançado como erro leva só código e mensagem"
-   },
-   {
-    "file": "src/lib/sentryPrivacidade.test.ts",
-    "name": "span e clique sem rótulo nem dado do usuário"
-   },
-   {
-    "file": "src/tests/hooks/useFavorites.test.ts",
-    "name": "useFavorites"
-   },
-   {
-    "file": "src/tests/hooks/useFavorites.test.ts",
-    "name": "descarta um payload inválido sem quebrar o estado da página"
-   },
-   {
-    "file": "src/tests/hooks/useFavorites.test.ts",
-    "name": "mantém itens válidos do armazenamento local"
-   },
-   {
-    "file": "src/tests/hooks/useFavorites.test.ts",
-    "name": "preserva os favoritos válidos quando a lista contém itens corrompidos"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "name": "useAllowedIPs"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "name": "should fetch allowed IPs on mount"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "name": "should add a new IP correctly"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "name": "should remove an IP correctly"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-    "name": "should correctly identify if an IP is allowed"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "useGeoBlocking"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "marca falha (sem país) quando a edge get-visitor-info não responde"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "should fetch countries and settings on mount"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "should add a country correctly"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "should toggle blocking enabled status"
-   },
-   {
-    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-    "name": "should correctly identify if a country is allowed"
    },
    {
     "file": "supabase/functions/_shared/ai-usage-stream.test.ts",
@@ -148227,6 +148048,34 @@
     "name": "renders with empty images array"
    },
    {
+    "file": "tests/components/products/ProductGridLoading.test.tsx",
+    "name": "ProductGrid Loading Visuals"
+   },
+   {
+    "file": "tests/components/products/ProductGridLoading.test.tsx",
+    "name": "ProductGridSkeleton renders the correct number of skeleton cards"
+   },
+   {
+    "file": "tests/components/products/ProductGridLoading.test.tsx",
+    "name": "CatalogContent shows skeleton when shouldShowCatalogSkeleton is true"
+   },
+   {
+    "file": "tests/components/products/ProductGridStability.test.tsx",
+    "name": "ProductGrid Stability and Skeletons"
+   },
+   {
+    "file": "tests/components/products/ProductGridStability.test.tsx",
+    "name": "ProductGrid shows skeletons when isLoading is true"
+   },
+   {
+    "file": "tests/components/products/ProductGridStability.test.tsx",
+    "name": "ProductGrid remains stable while transitioning from loading to loaded"
+   },
+   {
+    "file": "tests/components/products/ProductGridStability.test.tsx",
+    "name": "ProductGrid handles empty search results with grace"
+   },
+   {
     "file": "tests/components/products/ProductSparkline.labels.test.tsx",
     "name": "ProductSparkline — origem dos dados"
    },
@@ -153159,6 +153008,22 @@
     "name": "envia o e-mail com o remetente resolvido pela variável de ambiente"
    },
    {
+    "file": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "Regressões das lacunas S07–S09, com dependências simuladas"
+   },
+   {
+    "file": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S07: agrega duas linhas antes de comparar com o estoque da variante"
+   },
+   {
+    "file": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S08: update com zero linhas afetadas é tratado como falha"
+   },
+   {
+    "file": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+    "name": "S09: reset de logout limpa o escopo, memória e armazenamento"
+   },
+   {
     "file": "tests/hooks/bi-demo-boundary.test.tsx",
     "name": "fronteira entre dado real e modo de demonstração do BI"
    },
@@ -155285,6 +155150,18 @@
    {
     "file": "tests/hooks/useFavorites.test.ts",
     "name": "loads from localStorage on init"
+   },
+   {
+    "file": "tests/hooks/useFavorites.test.ts",
+    "name": "descarta um payload inválido sem quebrar o estado da página"
+   },
+   {
+    "file": "tests/hooks/useFavorites.test.ts",
+    "name": "mantém itens válidos do armazenamento local"
+   },
+   {
+    "file": "tests/hooks/useFavorites.test.ts",
+    "name": "preserva os favoritos válidos quando a lista contém itens corrompidos"
    },
    {
     "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
@@ -158877,6 +158754,50 @@
    {
     "file": "tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx",
     "name": "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+    "name": "useAllowedIPs"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+    "name": "should fetch allowed IPs on mount"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+    "name": "should add a new IP correctly"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+    "name": "should remove an IP correctly"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+    "name": "should correctly identify if an IP is allowed"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "useGeoBlocking"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "marca falha (sem país) quando a edge get-visitor-info não responde"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "should fetch countries and settings on mount"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "should add a country correctly"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "should toggle blocking enabled status"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "should correctly identify if a country is allowed"
    },
    {
     "file": "tests/hooks/infrastructure/useSecurityLevels.test.ts",
@@ -163729,6 +163650,146 @@
    {
     "file": "tests/lib/secret-validators.test.ts",
     "name": "validador específico ainda funciona quando valor passa do mínimo de 4"
+   },
+   {
+    "file": "tests/lib/sentry.test.ts",
+    "name": "Sentry: o que sai do navegador"
+   },
+   {
+    "file": "tests/lib/sentry.test.ts",
+    "name": "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "mascararTexto"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "troca e-mail, CPF, telefone e token por marcadores"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: dado de pessoa nunca passa"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "600 CPFs em 3 formatos e 4 frases"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "telefones de todos os DDDs em 7 formatos"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "vários dados na mesma frase"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: texto técnico fica intacto"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "${intactos.length} frases sem dado de pessoa não mudam"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "mascararValor"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "percorre objetos e listas"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "não entra em laço com referência circular"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "semQueryString"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "tira o filtro da chamada ao banco, onde vai nome de pessoa"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "limparSpan"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "criarTetoPorSessao"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "limparEvento e limparTrilha"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "nada de pessoa sobra no evento inteiro"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "link público e span do SDK 8"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "a chave de acesso no caminho não sai"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "limpa description e data"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "itens conferidos um a um"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "registro do Postgres, arquivo do Storage, query e fragmento em texto"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "campos secretos pelo nome"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "objeto lançado como erro leva só código e mensagem"
+   },
+   {
+    "file": "tests/lib/sentryPrivacidade.test.ts",
+    "name": "span e clique sem rótulo nem dado do usuário"
    },
    {
     "file": "tests/lib/sicoob-navigation-policy.test.ts",
@@ -205317,6 +205378,7 @@
    "scripts/check-edge-authorization.mjs",
    "scripts/check-secrets-inventory.mjs",
    "scripts/check-security-definer-acl.mjs",
+   "scripts/check-single-write-path.mjs",
    "scripts/db-performance-audit.mjs",
    "scripts/db/apply-sicoob-migrations.mjs",
    "scripts/db/check-live-api-inventory.mjs",
@@ -205325,6 +205387,7 @@
    "scripts/db/run-sicoob-scenarios.mjs",
    "scripts/db/test-restore.mjs",
    "scripts/deno-test.mjs",
+   "scripts/docs/gerar-dicionario-de-dados.mjs",
    "scripts/e2e-cleanup.mjs",
    "scripts/e2e-target.mjs",
    "scripts/enterprise-dossier-builder.mjs",
@@ -205369,6 +205432,8 @@
    "scripts/scan-rls-security.mjs",
    "scripts/security/inventario-credenciais.mjs",
    "scripts/seed-qa.mjs",
+   "scripts/sicoob/storage-gc.mjs",
+   "scripts/sicoob/storage-recovery-drill.mjs",
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/test-rls-compliance.mjs",
    "scripts/test-rls.mjs",
@@ -219874,6 +219939,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `list_sicoob_attachment_retention_sample` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/sicoob/storage-recovery-drill.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `log_view` chamada mas não definida nas migrations/types",
     "where": [
      "tests/scripts/check-seller-scope.test.ts"
@@ -219948,6 +220020,13 @@
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "scripts/regras_negocio/generate.py"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "scripts/sicoob/storage-gc.mjs"
     ]
    },
    {
@@ -220804,18 +220883,6 @@
    "path": "docs/historico/scripts-revisao/lacunas-20260928.cenarios.tsx",
    "lines": 124,
    "doc": "Sondas de auditoria: passar reproduz uma limitação, não aprova o comportamento."
-  },
-  "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx": {
-   "path": "docs/historico/scripts-revisao/pendencias-2026-09-12.cenarios.test.tsx",
-   "lines": 87,
-   "is_test": true,
-   "doc": "Regressões dirigidas para as lacunas S07–S09 encontradas na auditoria.",
-   "tests": [
-    "Regressões das lacunas S07–S09, com dependências simuladas",
-    "S07: agrega duas linhas antes de comparar com o estoque da variante",
-    "S08: update com zero linhas afetadas é tratado como falha",
-    "S09: reset de logout limpa o escopo, memória e armazenamento"
-   ]
   },
   "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx": {
    "path": "docs/historico/scripts-revisao/rascunhos-20260924.cenarios.tsx",
@@ -223992,6 +224059,28 @@
     "* Excecao: mover um arquivo intacto (100% de similaridade, sem edicao) para"
    ]
   },
+  "scripts/check-migration-safety.mjs": {
+   "path": "scripts/check-migration-safety.mjs",
+   "lines": 198,
+   "exports": [
+    "function analisarMigration"
+   ],
+   "env": [
+    "MIGRATION_BASE_REF"
+   ],
+   "params": [
+    {
+     "name": "MIGRATIONS_DIR",
+     "value": "'supabase/migrations'"
+    }
+   ],
+   "rule_comments": [
+    "(origin/main). Migration já mesclada é imutável por outra regra — não faz",
+    "@returns {{rule: string, line: number, snippet: string}[]}",
+    "Só roda como CLI; importado por teste, expõe apenas `analisarMigration`."
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/check-npm-audit.mjs": {
    "path": "scripts/check-npm-audit.mjs",
    "lines": 63,
@@ -224014,6 +224103,18 @@
     "* ✓ src/utils/price-freshness.ts 100%/100%/100%/100%",
     "* ✗ src/components/products/PriceFreshnessBadge.tsx 88%/72%/90%/88% ← regressão"
    ]
+  },
+  "scripts/check-readonly-mode.mjs": {
+   "path": "scripts/check-readonly-mode.mjs",
+   "lines": 117,
+   "exports": [
+    "function verificar"
+   ],
+   "rule_comments": [
+    "* DOC-35 — o modo leitura não pode ser decorativo nem acidental.",
+    "2) o arquivo de manutenção não pode viver no repositório"
+   ],
+   "doc": "!/usr/bin/env node"
   },
   "scripts/check-route-error-element.mjs": {
    "path": "scripts/check-route-error-element.mjs",
@@ -224112,6 +224213,26 @@
     }
    ]
   },
+  "scripts/check-single-write-path.mjs": {
+   "path": "scripts/check-single-write-path.mjs",
+   "lines": 171,
+   "exports": [
+    "const WORKFLOWS_AUTORIZADOS",
+    "function analisar"
+   ],
+   "transition_maps": [
+    {
+     "name": "WORKFLOWS_AUTORIZADOS",
+     "body": "'apply-sicoob-migrations.yml': 'aplicação com workflow_dispatch + confirmação digitada + environment construction',"
+    },
+    {
+     "name": "workflows",
+     "body": ""
+    }
+   ],
+   "doc": "!/usr/bin/env node",
+   "uses_service_role": true
+  },
   "scripts/check-smoke-tags.mjs": {
    "path": "scripts/check-smoke-tags.mjs",
    "lines": 175,
@@ -224123,6 +224244,54 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/check-sql-dialect.mjs": {
+   "path": "scripts/check-sql-dialect.mjs",
+   "lines": 325,
+   "exports": [
+    "function analisarDialeto"
+   ],
+   "env": [
+    "MIGRATION_BASE_REF"
+   ],
+   "params": [
+    {
+     "name": "MIGRATIONS_DIR",
+     "value": "'supabase/migrations'"
+    }
+   ],
+   "rule_comments": [
+    "Migration mesclada e imutavel por outra regra, e ja rodou.",
+    "(regra de IF/END IF removida: ver nota no fim de analisarDialeto)",
+    "@returns {{rule: string, line: number, snippet: string}[]}",
+    "Devolve '' se o bloco nunca fecha — a regra 1 ja reporta esse caso.",
+    "blocos que nunca fecharam tambem entram: a regra 6 precisa do corpo deles para contar o IF",
+    "2. comentario de bloco que nunca fecha: o mascarador consome ate o fim do arquivo e a regra 4 nao ve nada",
+    "755 migrations que rodaram em producao — uma regra que acusa 10 delas nao serve para bloquear PR.",
+    "que ja rodaram em producao acusam alguma coisa, a regra esta errada, nao o SQL."
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-test-layout.mjs": {
+   "path": "scripts/check-test-layout.mjs",
+   "lines": 62,
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-test-quarantine.mjs": {
+   "path": "scripts/check-test-quarantine.mjs",
+   "lines": 183,
+   "rule_comments": [
+    "O contrato aqui e: todo skip de quarentena precisa de DONO e PRAZO, registrado em",
+    "`tests/QUARANTENA.md`, e o prazo e vigiado. Vencido, o build quebra - o teste volta",
+    "1. marcador no codigo  -> `// quarantena: <motivo> | dono: <quem> | prazo: AAAA-MM-DD`",
+    "2. linha no registro   -> tabela de `tests/QUARANTENA.md` com o mesmo arquivo, dono e prazo",
+    "registro sem o skip no codigo, ou prazo vencido.",
+    "quarentena:\\s*(?<motivo>.+?)\\s*\\|\\s*dono:\\s*(?<dono>[^|]+?)\\s*\\|\\s*prazo:\\s*(?<prazo>\\d{4}-\\d{2}-\\d{2})/i;",
+    "* Skips de quarentena achados no codigo: `{arquivo, linha, motivo, dono, prazo}`. */",
+    "quarantena: <motivo> | dono: <quem> | prazo: AAAA-MM-DD` acima da linha',",
+    "quarantena: <motivo> | dono: <quem> | prazo: AAAA-MM-DD');"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/check-typecheck-baseline.mjs": {
    "path": "scripts/check-typecheck-baseline.mjs",
    "lines": 113,
@@ -224131,6 +224300,44 @@
    ],
    "rule_comments": [
     "- Arquivos que melhoraram apenas geram aviso pedindo o update do"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-vercel-deployment-gate.mjs": {
+   "path": "scripts/check-vercel-deployment-gate.mjs",
+   "lines": 98,
+   "exports": [
+    "const PREFIXOS_OBRIGATORIOS",
+    "function auditarVercel"
+   ],
+   "doc": "!/usr/bin/env node QA-40 — gate do Vercel: nenhuma branch de agente pode gerar deploy. `vercel.json` → `git.deploymentEnabled` é a única alavanca versionada que impede a Vercel de construir uma branch. Sem ela, cada push de agente abre uma prévia e consome cota de build — e, pior, uma prévia pode se …"
+  },
+  "scripts/check-workflow-alertas.mjs": {
+   "path": "scripts/check-workflow-alertas.mjs",
+   "lines": 77,
+   "exports": [
+    "function auditar"
+   ],
+   "rule_comments": [
+    "* Regra: workflow com `schedule:` no gatilho tem de ter um job que use"
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/check-workflow-supply-chain.mjs": {
+   "path": "scripts/check-workflow-supply-chain.mjs",
+   "lines": 153,
+   "exports": [
+    "function auditarWorkflow"
+   ],
+   "params": [
+    {
+     "name": "DIR",
+     "value": "'.github/workflows'"
+    }
+   ],
+   "rule_comments": [
+    "3. permissao-escrita-ampla   `permissions: write-all` é proibido.",
+    "@returns {{rule: string, line: number, snippet: string}[]}"
    ],
    "doc": "!/usr/bin/env node"
   },
@@ -224888,6 +225095,22 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/validate-commit-msg.mjs": {
+   "path": "scripts/validate-commit-msg.mjs",
+   "lines": 49,
+   "exports": [
+    "const TIPOS",
+    "function validarCommit"
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "validarCommit",
+     "params": "mensagem, { isentos = ISENTOS } = {}",
+     "body": "const linhas = mensagem .split('\\n') .map((l) => l.trim()) .filter((l) => l.length > 0 && !l.startsWith('#')); if (linhas.length === 0) return { ok: false, motivo: 'mensagem de commit vazia' }; const assunto = linhas[0]; if (isentos.some((re) => re.test(assunto))) return { ok: true, isento: true }; if (REGRA.test(assunto)) return { ok: true }; return { ok: false, motivo: `assunto fora da convenção: \"${assunto}\"\\n` + `use <tipo>(<escopo>): <assunto> com tipo em: ${TIPOS.join(', ')}`, };"
+    }
+   ]
+  },
   "scripts/validate-docs-consistency.mjs": {
    "path": "scripts/validate-docs-consistency.mjs",
    "lines": 96,
@@ -225549,6 +225772,37 @@
    ],
    "doc": "Classifica a mudança de uma PR: toca código ou só documentação? Os workflows caros usam `codigo=false` para devolver o check obrigatório em segundos. Os que medem a tela (E2E, Lighthouse, bundle, warnings do React) usam `interface=false`: PR que só mexe em banco, Edge Function ou script do banco não …"
   },
+  "scripts/ci/falha-rotina.mjs": {
+   "path": "scripts/ci/falha-rotina.mjs",
+   "lines": 100,
+   "exports": [
+    "function chaveDeFalha",
+    "function corpoDaIssue",
+    "function tituloDaIssue"
+   ],
+   "external_urls": [
+    "https://api.github.com${caminho}"
+   ],
+   "env": [
+    "DETALHE_ARQUIVO",
+    "GH_TOKEN",
+    "GITHUB_REPOSITORY",
+    "MOTIVO",
+    "RUN_URL",
+    "SHA",
+    "WORKFLOW_NAME"
+   ],
+   "errors": [
+    "${init?.method || "
+   ],
+   "params": [
+    {
+     "name": "MARCA",
+     "value": "'<!-- falha-rotina:'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
    "lines": 239,
@@ -226059,6 +226313,27 @@
    ],
    "doc": "Sonda pós-deploy (QA-40): prova que o endpoint publicado responde. `supabase functions deploy` terminando com código 0 diz que o código subiu, não que a rota responde. Esta sonda chama as funções públicas do contrato de liveness (sem JWT, sem credencial) e falha quando o HTTP não é 200 ou o corpo nã …"
   },
+  "scripts/docs/gerar-dicionario-de-dados.mjs": {
+   "path": "scripts/docs/gerar-dicionario-de-dados.mjs",
+   "lines": 157,
+   "exports": [
+    "function extrairTabelas",
+    "function extrairPolicies",
+    "function gerar"
+   ],
+   "rule_comments": [
+    "*RLS:** ${n} policy(ies).` : \"**RLS:** sem policy — acessível apenas por service_role.\");"
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "sql",
+     "body": "const tabelas = extrairTabelas(sql); const policies = extrairPolicies(sql); const totalPolicies = [...policies.values()].reduce((a, b) => a + b, 0); const linhas = []; linhas.push(\"# Dicionário de dados (gerado do schema)\"); linhas.push(\"\"); linhas.push(\"> **Arquivo gerado.** Não edite à mão: rode `node scripts/docs/gerar-dicionario-de-dados.mjs`.\"); linhas.push(\"> Fonte: `supabase/schema-baseline.sql` (schema-only, extraído do banco oficial por\"); linhas.push(\"> `scripts/db/dump-schema-baseline …"
+    }
+   ],
+   "uses_service_role": true
+  },
   "scripts/inventario/banco.sql": {
    "path": "scripts/inventario/banco.sql",
    "lines": 197,
@@ -226508,6 +226783,14 @@
     }
    ],
    "doc": "!/usr/bin/env node W027 (PLC-08): a checagem do artefato de producao vivia inline no `.github/workflows/ci.yml` e so podia ser executada depois de um build completo dentro do runner. Como script, roda tambem na maquina do desenvolvedor sobre um `dist/` que ja exista (`node scripts/qa/check-dist-clea …"
+  },
+  "scripts/qa/check-mcp-scopes-coverage.mjs": {
+   "path": "scripts/qa/check-mcp-scopes-coverage.mjs",
+   "lines": 52,
+   "doc": "!/usr/bin/env node",
+   "side_effects": [
+    ".add('ping'"
+   ]
   },
   "scripts/qa/check-realtime-coverage.mjs": {
    "path": "scripts/qa/check-realtime-coverage.mjs",
@@ -227790,6 +228073,18 @@
    ],
    "doc": "PLA-T001 / PLA-T097: manifesto único de referência e ambientes. O que está decidido sobre este sistema vive espalhado — publicador em `docs/DEPLOYMENT.md`, projeto canônico em `supabase/config.toml`, catálogo somente leitura em `scripts/e2e-target.mjs`, allowlist de edges em `scripts/ci/verify-supab …"
   },
+  "scripts/release/verificar-deploy-sha.mjs": {
+   "path": "scripts/release/verificar-deploy-sha.mjs",
+   "lines": 103,
+   "exports": [
+    "function argumento",
+    "function compararSha"
+   ],
+   "doc": "PLA-T039 — o deploy do frontend fica amarrado ao SHA, e o que está no ar e conferivel sozinho. O que ja existia: `scripts/release/build-version.mjs` grava o SHA do commit em `version.json` e em `<meta name=\"build-sha\">`, e `gerar-manifesto-ambientes.mjs --conferir` compara o manifesto com o checkout …",
+   "temporal": [
+    "timeout: 5000,"
+   ]
+  },
   "scripts/rules/diff.mjs": {
    "path": "scripts/rules/diff.mjs",
    "lines": 42,
@@ -227921,6 +228216,45 @@
     "que sai do repositorio pode ficar sem prazo."
    ],
    "doc": "!/usr/bin/env node PLA-T007 — inventario de credenciais e configuracao publica por ambiente e consumidor. Le apenas fonte versionada (workflows, edges, src, .env.*.example). Nunca abre .env.local nem qualquer arquivo de valor: o que este inventario garante e \"quem consome o que\", nao \"quanto vale\". …",
+   "uses_service_role": true
+  },
+  "scripts/sicoob/storage-gc.mjs": {
+   "path": "scripts/sicoob/storage-gc.mjs",
+   "lines": 101,
+   "dyn_from": 1,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "${bucket}: ${error.message}",
+    "${retencao.registry}: ${error.message}"
+   ],
+   "rule_comments": [
+    "há um teto (`--limite`, padrão 200 objetos): uma regra errada apagando mil",
+    "node scripts/sicoob/storage-gc.mjs --executar     # apaga (até --limite)",
+    "node scripts/sicoob/storage-gc.mjs --executar --limite 50"
+   ],
+   "doc": "!/usr/bin/env node",
+   "uses_service_role": true
+  },
+  "scripts/sicoob/storage-recovery-drill.mjs": {
+   "path": "scripts/sicoob/storage-recovery-drill.mjs",
+   "lines": 85,
+   "rpc": [
+    "list_sicoob_attachment_retention_sample"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "amostra: ${error.message}"
+   ],
+   "rule_comments": [
+    "node scripts/sicoob/storage-recovery-drill.mjs --limite 50"
+   ],
+   "doc": "!/usr/bin/env node",
    "uses_service_role": true
   },
   "scripts/supabase_snapshot/snapshot.py": {
@@ -245226,27 +245560,6 @@
    "doc": "Business logic hook for StockHistoryChart. Extracts data fetching and derived insights from the external catalog.",
    "hooks": [
     "useStockChartData"
-   ]
-  },
-  "src/components/products/__tests__/ProductGridLoading.test.tsx": {
-   "path": "src/components/products/__tests__/ProductGridLoading.test.tsx",
-   "lines": 108,
-   "is_test": true,
-   "tests": [
-    "ProductGrid Loading Visuals",
-    "ProductGridSkeleton renders the correct number of skeleton cards",
-    "CatalogContent shows skeleton when shouldShowCatalogSkeleton is true"
-   ]
-  },
-  "src/components/products/__tests__/ProductGridStability.test.tsx": {
-   "path": "src/components/products/__tests__/ProductGridStability.test.tsx",
-   "lines": 103,
-   "is_test": true,
-   "tests": [
-    "ProductGrid Stability and Skeletons",
-    "ProductGrid shows skeletons when isLoading is true",
-    "ProductGrid remains stable while transitioning from loading to loaded",
-    "ProductGrid handles empty search results with grace"
    ]
   },
   "src/components/products/customization/ConfigurationPanel.tsx": {
@@ -265613,15 +265926,6 @@
    "doc": "Defensive client-side masking system. Prevents sensitive credentials (Supabase URLs, anon keys, tokens) from appearing in the UI panels, protecting developer information during demonstrations or previews. Improvement: refined patterns for broader coverage of authentication tokens and stricter idempo …",
    "uses_service_role": true
   },
-  "src/lib/sentry.test.ts": {
-   "path": "src/lib/sentry.test.ts",
-   "lines": 74,
-   "is_test": true,
-   "tests": [
-    "Sentry: o que sai do navegador",
-    "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
-   ]
-  },
   "src/lib/sentry.ts": {
    "path": "src/lib/sentry.ts",
    "lines": 150,
@@ -265656,46 +265960,6 @@
    "temporal": [
     ".requestIdleCallback(trigger, { timeout: 3000 });",
     "setTimeout(trigger, 3000);"
-   ]
-  },
-  "src/lib/sentryPrivacidade.test.ts": {
-   "path": "src/lib/sentryPrivacidade.test.ts",
-   "lines": 339,
-   "is_test": true,
-   "tests": [
-    "mascararTexto",
-    "troca e-mail, CPF, telefone e token por marcadores",
-    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
-    "bateria de cenários: dado de pessoa nunca passa",
-    "600 CPFs em 3 formatos e 4 frases",
-    "telefones de todos os DDDs em 7 formatos",
-    "120 e-mails com nomes, pontos, sinais e domínios variados",
-    "vários dados na mesma frase",
-    "bateria de cenários: texto técnico fica intacto",
-    "${intactos.length} frases sem dado de pessoa não mudam",
-    "mascararValor",
-    "percorre objetos e listas",
-    "corta o que está fundo demais em vez de deixar sair sem máscara",
-    "não entra em laço com referência circular",
-    "semQueryString",
-    "tira o filtro da chamada ao banco, onde vai nome de pessoa",
-    "limparSpan",
-    "tira a query do nome e dos atributos de endereço e descarta os de query",
-    "criarTetoPorSessao",
-    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
-    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
-    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
-    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480",
-    "limparEvento e limparTrilha",
-    "nada de pessoa sobra no evento inteiro",
-    "link público e span do SDK 8",
-    "a chave de acesso no caminho não sai",
-    "limpa description e data",
-    "itens conferidos um a um",
-    "registro do Postgres, arquivo do Storage, query e fragmento em texto",
-    "campos secretos pelo nome",
-    "objeto lançado como erro leva só código e mensagem",
-    "span e clique sem rótulo nem dado do usuário"
    ]
   },
   "src/lib/sentryPrivacidade.ts": {
@@ -280779,48 +281043,6 @@
    "path": "src/test/setup.ts",
    "lines": 56,
    "is_test": true
-  },
-  "src/tests/hooks/useFavorites.test.ts": {
-   "path": "src/tests/hooks/useFavorites.test.ts",
-   "lines": 57,
-   "is_test": true,
-   "params": [
-    {
-     "name": "ADDED_AT",
-     "value": "'2026-10-06T12:00:00.000Z'"
-    }
-   ],
-   "tests": [
-    "useFavorites",
-    "descarta um payload inválido sem quebrar o estado da página",
-    "mantém itens válidos do armazenamento local",
-    "preserva os favoritos válidos quando a lista contém itens corrompidos"
-   ]
-  },
-  "src/tests/hooks/infrastructure/useAllowedIPs.test.ts": {
-   "path": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-   "lines": 142,
-   "is_test": true,
-   "tests": [
-    "useAllowedIPs",
-    "should fetch allowed IPs on mount",
-    "should add a new IP correctly",
-    "should remove an IP correctly",
-    "should correctly identify if an IP is allowed"
-   ]
-  },
-  "src/tests/hooks/infrastructure/useGeoBlocking.test.ts": {
-   "path": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-   "lines": 195,
-   "is_test": true,
-   "tests": [
-    "useGeoBlocking",
-    "marca falha (sem país) quando a edge get-visitor-info não responde",
-    "should fetch countries and settings on mount",
-    "should add a country correctly",
-    "should toggle blocking enabled status",
-    "should correctly identify if a country is allowed"
-   ]
   },
   "src/types/advancedFilters.ts": {
    "path": "src/types/advancedFilters.ts",
@@ -303937,6 +304159,27 @@
     "renders with empty images array"
    ]
   },
+  "tests/components/products/ProductGridLoading.test.tsx": {
+   "path": "tests/components/products/ProductGridLoading.test.tsx",
+   "lines": 108,
+   "is_test": true,
+   "tests": [
+    "ProductGrid Loading Visuals",
+    "ProductGridSkeleton renders the correct number of skeleton cards",
+    "CatalogContent shows skeleton when shouldShowCatalogSkeleton is true"
+   ]
+  },
+  "tests/components/products/ProductGridStability.test.tsx": {
+   "path": "tests/components/products/ProductGridStability.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "tests": [
+    "ProductGrid Stability and Skeletons",
+    "ProductGrid shows skeletons when isLoading is true",
+    "ProductGrid remains stable while transitioning from loading to loaded",
+    "ProductGrid handles empty search results with grace"
+   ]
+  },
   "tests/components/products/ProductSparkline.labels.test.tsx": {
    "path": "tests/components/products/ProductSparkline.labels.test.tsx",
    "lines": 133,
@@ -306536,6 +306779,18 @@
     }
    ]
   },
+  "tests/historico/pendencias-2026-09-12.cenarios.test.tsx": {
+   "path": "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+   "lines": 87,
+   "is_test": true,
+   "doc": "Regressões dirigidas para as lacunas S07–S09 encontradas na auditoria.",
+   "tests": [
+    "Regressões das lacunas S07–S09, com dependências simuladas",
+    "S07: agrega duas linhas antes de comparar com o estoque da variante",
+    "S08: update com zero linhas afetadas é tratado como falha",
+    "S09: reset de logout limpa o escopo, memória e armazenamento"
+   ]
+  },
   "tests/hooks/bi-demo-boundary.test.tsx": {
    "path": "tests/hooks/bi-demo-boundary.test.tsx",
    "lines": 96,
@@ -307745,8 +308000,14 @@
   },
   "tests/hooks/useFavorites.test.ts": {
    "path": "tests/hooks/useFavorites.test.ts",
-   "lines": 85,
+   "lines": 130,
    "is_test": true,
+   "params": [
+    {
+     "name": "ADDED_AT",
+     "value": "'2026-10-06T12:00:00.000Z'"
+    }
+   ],
    "tests": [
     "useFavorites",
     "initializes with empty favorites",
@@ -307756,7 +308017,10 @@
     "toggles a favorite",
     "clears all favorites",
     "persists to localStorage",
-    "loads from localStorage on init"
+    "loads from localStorage on init",
+    "descarta um payload inválido sem quebrar o estado da página",
+    "mantém itens válidos do armazenamento local",
+    "preserva os favoritos válidos quando a lista contém itens corrompidos"
    ]
   },
   "tests/hooks/useFavoritesUrlIntent.test.tsx": {
@@ -309790,6 +310054,31 @@
     "modo demo (isMock) nunca grava notificacao",
     "pico real elegivel grava workspace_notification com payload correto",
     "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   ]
+  },
+  "tests/hooks/infrastructure/useAllowedIPs.test.ts": {
+   "path": "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+   "lines": 142,
+   "is_test": true,
+   "tests": [
+    "useAllowedIPs",
+    "should fetch allowed IPs on mount",
+    "should add a new IP correctly",
+    "should remove an IP correctly",
+    "should correctly identify if an IP is allowed"
+   ]
+  },
+  "tests/hooks/infrastructure/useGeoBlocking.test.ts": {
+   "path": "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+   "lines": 195,
+   "is_test": true,
+   "tests": [
+    "useGeoBlocking",
+    "marca falha (sem país) quando a edge get-visitor-info não responde",
+    "should fetch countries and settings on mount",
+    "should add a country correctly",
+    "should toggle blocking enabled status",
+    "should correctly identify if a country is allowed"
    ]
   },
   "tests/hooks/infrastructure/useSecurityLevels.test.ts": {
@@ -312050,6 +312339,55 @@
     "aceita 4 chars genéricos via DEFAULT_RULE",
     "guarda de 4 chars vence sobre validador específico (N8N_API_KEY exige mais) — mensagem de sufixo",
     "validador específico ainda funciona quando valor passa do mínimo de 4"
+   ]
+  },
+  "tests/lib/sentry.test.ts": {
+   "path": "tests/lib/sentry.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "Sentry: o que sai do navegador",
+    "envia o erro e o desempenho sem dado de pessoa e sem gravação de tela"
+   ]
+  },
+  "tests/lib/sentryPrivacidade.test.ts": {
+   "path": "tests/lib/sentryPrivacidade.test.ts",
+   "lines": 339,
+   "is_test": true,
+   "tests": [
+    "mascararTexto",
+    "troca e-mail, CPF, telefone e token por marcadores",
+    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
+    "bateria de cenários: dado de pessoa nunca passa",
+    "600 CPFs em 3 formatos e 4 frases",
+    "telefones de todos os DDDs em 7 formatos",
+    "120 e-mails com nomes, pontos, sinais e domínios variados",
+    "vários dados na mesma frase",
+    "bateria de cenários: texto técnico fica intacto",
+    "${intactos.length} frases sem dado de pessoa não mudam",
+    "mascararValor",
+    "percorre objetos e listas",
+    "corta o que está fundo demais em vez de deixar sair sem máscara",
+    "não entra em laço com referência circular",
+    "semQueryString",
+    "tira o filtro da chamada ao banco, onde vai nome de pessoa",
+    "limparSpan",
+    "tira a query do nome e dos atributos de endereço e descarta os de query",
+    "criarTetoPorSessao",
+    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
+    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
+    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
+    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480",
+    "limparEvento e limparTrilha",
+    "nada de pessoa sobra no evento inteiro",
+    "link público e span do SDK 8",
+    "a chave de acesso no caminho não sai",
+    "limpa description e data",
+    "itens conferidos um a um",
+    "registro do Postgres, arquivo do Storage, query e fragmento em texto",
+    "campos secretos pelo nome",
+    "objeto lançado como erro leva só código e mensagem",
+    "span e clique sem rótulo nem dado do usuário"
    ]
   },
   "tests/lib/sicoob-navigation-policy.test.ts": {
@@ -319533,10 +319871,84 @@
   }
  },
  "git": {
-  "sha": "12c1fcb595e27dde29f0f007498768e8527b6fa5",
+  "sha": "ae57ba1eb1911903b09d6aa5f525d0c22f20b68e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ae57ba1",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)",
+    "files": [
+     ".github/workflows/carga-semanal.yml",
+     ".github/workflows/codeql.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/db-performance-audit.yml",
+     ".github/workflows/edge-published-drift.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/inventario-runtime-semanal.yml",
+     ".github/workflows/migration-ledger-drift.yml",
+     ".github/workflows/notificar-falha.yml",
+     ".github/workflows/probe-call.yml",
+     ".github/workflows/probe-reusable.yml",
+     ".github/workflows/schema-baseline-drift.yml",
+     ".github/workflows/scorecard.yml",
+     ".github/workflows/security-compliance.yml",
+     ".github/workflows/security.yml",
+     ".husky/commit-msg",
+     "docs/RUNBOOKS/CI_VERMELHA.md",
+     "docs/RUNBOOKS/CRON_FALHANDO.md",
+     "docs/RUNBOOKS/ENTREGA.md",
+     "docs/RUNBOOKS/PARTITION_MAINTENANCE.md",
+     "docs/RUNBOOKS/RESTORE_PITR.md",
+     "docs/RUNBOOKS/STORAGE_GC.md",
+     "docs/execucao/inventario-credenciais.json",
+     "scripts/automation.config.json",
+     "scripts/check-migration-safety.mjs",
+     "scripts/check-readonly-mode.mjs",
+     "scripts/check-single-write-path.mjs",
+     "scripts/check-sql-dialect.mjs",
+     "scripts/check-test-layout.mjs",
+     "scripts/check-test-quarantine.mjs",
+     "scripts/check-vercel-deployment-gate.mjs",
+     "scripts/check-workflow-alertas.mjs",
+     "scripts/check-workflow-supply-chain.mjs",
+     "scripts/ci/falha-rotina.mjs",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/docs/gerar-dicionario-de-dados.mjs",
+     "scripts/qa/check-mcp-scopes-coverage.mjs",
+     "scripts/release/verificar-deploy-sha.mjs",
+     "scripts/sicoob/storage-gc.mjs",
+     "scripts/sicoob/storage-recovery-drill.mjs",
+     "scripts/validate-commit-msg.mjs",
+     "src/tests/hooks/useFavorites.test.ts",
+     "tests/components/products/ProductGridLoading.test.tsx",
+     "tests/components/products/ProductGridStability.test.tsx",
+     "tests/historico/pendencias-2026-09-12.cenarios.test.tsx",
+     "tests/hooks/infrastructure/useAllowedIPs.test.ts",
+     "tests/hooks/infrastructure/useGeoBlocking.test.ts",
+     "tests/hooks/useFavorites.test.ts",
+     "tests/lib/sentry.test.ts",
+     "tests/lib/sentryPrivacidade.test.ts"
+    ]
+   },
+   {
+    "sha": "dfb188c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: monitor de erros nao apaga a trilha de execucoes (#1318)",
+    "files": []
+   },
+   {
+    "sha": "3127cc9",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "12c1fcb",
     "date": "2026-12-30",
@@ -319850,53 +320262,31 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "ef2afa5",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha ADM-53 provando contra a main (#1231)",
-    "files": [
-     "docs/pendencias/ADM-53-colabora-o-no-magic-up-coment-rios-link-p-blico-.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "1bbfd18",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(qa19): shard E2E vazio passa a falhar em vez de verde (#1185)",
-    "files": [
-     ".github/workflows/e2e.yml"
-    ]
-   },
-   {
-    "sha": "c610315",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ci): resgata o alerta de falha na main, a suite E2E noturna e o install composite (#1305)",
-    "files": [
-     ".github/actions/setup-node-deps/action.yml",
-     ".github/workflows/alerta-falha-main.yml",
-     ".github/workflows/e2e.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    4
+    5
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "package-lock.json",
+    3
    ],
    [
     "package.json",
     3
    ],
    [
-    "docs/pendencias/_ordem.md",
-    3
+    ".github/workflows/security.yml",
+    2
    ],
    [
-    "package-lock.json",
+    "docs/execucao/inventario-credenciais.json",
     2
    ],
    [
@@ -319916,51 +320306,43 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ],
    [
-    ".github/workflows/e2e.yml",
+    "docs/pendencias/_ordem.md",
     2
    ],
    [
-    "AGENTS.md",
+    ".github/workflows/carga-semanal.yml",
     1
    ],
    [
-    "docs/db/reversoes/20261226134300_edg43_monitor_unico_de_erros_down.sql",
+    ".github/workflows/codeql.yml",
     1
    ],
    [
-    "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md",
+    ".github/workflows/db-performance-audit.yml",
     1
    ],
    [
-    "docs/pendencias/EDG-43-monitores-de-erro-sem-execu-o-e-sem-substituto.md",
+    ".github/workflows/edge-published-drift.yml",
     1
    ],
    [
-    "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
+    ".github/workflows/inventario-estado-semanal.yml",
     1
    ],
    [
-    "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
+    ".github/workflows/inventario-runtime-semanal.yml",
     1
    ],
    [
-    "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/AdminTelemetriaPage.tsx",
+    ".github/workflows/migration-ledger-drift.yml",
     1
    ]
   ]

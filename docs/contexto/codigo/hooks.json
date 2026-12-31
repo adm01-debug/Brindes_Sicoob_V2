@@ -6630,7 +6630,7 @@
    "canais_realtime": [],
    "usado_por": 0,
    "usado_por_arquivos": [],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useFavoritesGlobalShortcuts.ts",

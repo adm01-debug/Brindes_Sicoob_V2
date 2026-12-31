@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `12c1fcb595` · branch `main` · 2026-12-30 23:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae57ba1eb1` · branch `main` · 2026-12-31 00:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 454 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 458 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -334,6 +334,7 @@
 - `scripts/check-edge-authorization.mjs`
 - `scripts/check-secrets-inventory.mjs`
 - `scripts/check-security-definer-acl.mjs`
+- `scripts/check-single-write-path.mjs`
 - `scripts/db-performance-audit.mjs`
 - `scripts/db/apply-sicoob-migrations.mjs`
 - `scripts/db/check-live-api-inventory.mjs`
@@ -342,6 +343,7 @@
 - `scripts/db/run-sicoob-scenarios.mjs`
 - `scripts/db/test-restore.mjs`
 - `scripts/deno-test.mjs`
+- `scripts/docs/gerar-dicionario-de-dados.mjs`
 - `scripts/e2e-cleanup.mjs`
 - `scripts/e2e-target.mjs`
 - `scripts/enterprise-dossier-builder.mjs`
@@ -386,6 +388,8 @@
 - `scripts/scan-rls-security.mjs`
 - `scripts/security/inventario-credenciais.mjs`
 - `scripts/seed-qa.mjs`
+- `scripts/sicoob/storage-gc.mjs`
+- `scripts/sicoob/storage-recovery-drill.mjs`
 - `scripts/supabase_snapshot/snapshot.py`
 - `scripts/test-rls-compliance.mjs`
 - `scripts/test-rls.mjs`
@@ -468,11 +472,7 @@
 - `supabase/functions/pre-login-ip-check/index.ts`
 - `supabase/functions/process-batch-export/index.ts`
 - `supabase/functions/process-queue/index.ts`
-- `supabase/functions/process-scheduled-reports/index.ts`
-- `supabase/functions/process-scheduled-reports/manual-send.ts`
-- `supabase/functions/qa-block-monitor/index.ts`
-- `supabase/functions/quote-approval/index.ts`
-- … +304 (lista completa em `context.json`)
+- … +308 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

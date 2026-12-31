@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `12c1fcb595` · branch `main` · 2026-12-30 23:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae57ba1eb1` · branch `main` · 2026-12-31 00:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -510,6 +510,7 @@
 | rpc | RPC `get_upcoming_commemorative_dates` chamada mas não definida nas migrations/types | `supabase/functions/commemorative-dates/index.ts` |
 | rpc | RPC `get_variants_for_commemorative_date` chamada mas não definida nas migrations/types | `supabase/functions/commemorative-dates/index.ts` |
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `list_sicoob_attachment_retention_sample` chamada mas não definida nas migrations/types | `scripts/sicoob/storage-recovery-drill.mjs` |
 | rpc | RPC `log_view` chamada mas não definida nas migrations/types | `tests/scripts/check-seller-scope.test.ts` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/db/check-runtime-refs.mjs`<br>`scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
@@ -521,6 +522,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/db/check-runtime-refs.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/sicoob/storage-gc.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admin/connections/WebhooksTab.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admin/products/kit-components/api.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/mockup/ArtFileUpload.tsx` |

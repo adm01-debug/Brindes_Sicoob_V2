@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `12c1fcb595` · branch `main` · 2026-12-30 23:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae57ba1eb1` · branch `main` · 2026-12-31 00:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6127,6 +6127,7 @@ _nenhum item encontrado_
 | Seletor  | `scripts/validate-wcag-colors.mjs` |
 | Token --${name} não encontrado no bloco de src/index.css | `scripts/validate-wcag-colors.mjs` |
 | ${msg}: esperado ${JSON.stringify(b)} obtido ${JSON.stringify(a)} | `scripts/ai-context/cenarios.mjs` |
+| ${init?.method \|\|  | `scripts/ci/falha-rotina.mjs` |
 | Publicação não confirmada para ${slug}: status atual ${current.status ??  | `scripts/ci/verify-supabase-functions-published.mjs` |
 | Publicação não confirmada para ${slug}: versão atual ${currentVersion ??  | `scripts/ci/verify-supabase-functions-published.mjs` |
 | Resposta ${label} deve conter exatamente uma entrada para ${slug}; encontradas: ${matches.length}. | `scripts/ci/verify-supabase-functions-published.mjs` |
@@ -6263,6 +6264,9 @@ _nenhum item encontrado_
 | scripts/e2e-target.mjs sem FORBIDDEN_PROJECT_IDS | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | supabase/config.toml sem project_id | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | verify-supabase-functions-published.mjs sem requiredFunctions | `scripts/release/gerar-manifesto-ambientes.mjs` |
+| ${bucket}: ${error.message} | `scripts/sicoob/storage-gc.mjs` |
+| ${retencao.registry}: ${error.message} | `scripts/sicoob/storage-gc.mjs` |
+| amostra: ${error.message} | `scripts/sicoob/storage-recovery-drill.mjs` |
 | O teste offline não permite consultas ao banco | `scripts/supabase_snapshot/test_snapshot.py` |
 | banco indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
 | catálogo indisponível na fixture | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -6347,11 +6351,7 @@ _nenhum item encontrado_
 | Falha na auditoria: ${(error as Error).message} | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
 | Falha ao emitir chave | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
 | Não foi possível emitir a chave | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
-| Falha ao executar sync: ${error.message} | `src/components/admin/connections/LastSyncRunPanel.tsx` |
-| Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
-| Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
-| Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
-| … +1241 linhas — lista completa em `context.json` | |
+| … +1245 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6472,7 +6472,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9843 testes em 1148 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9842 testes em 1147 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6500,7 +6500,7 @@ _nenhum item encontrado_
 | `tests/scripts/audit-scripts.test.ts` | 39 | inventário de evidências de auditoria · todo item  · reprova arquivo inexistente e trecho ausente, e não confere item a implementar · leitura da RPC check_tables_rls … |
 | `tests/hooks/useKitAutoSave.test.tsx` | 36 | useKitAutoSave · nao rebaixa para rascunho o kit que o montador considera valido · grava a identidade escolhida no primeiro autosave de um kit novo · não confirma salvamento quando o Supabase retorna erro e permite nova tentativa … |
 | `tests/lib/date-utils.test.ts` | 35 | date-utils · formatDate · formats ISO string with default pattern · formats Date object … |
-| `src/lib/sentryPrivacidade.test.ts` | 33 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
+| `tests/lib/sentryPrivacidade.test.ts` | 33 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `tests/scripts/classify-migrations-manifest.test.ts` | 32 | extração de objetos: parser, não texto · ignora o que está em comentário · não confunde a palavra  · enxerga objeto qualificado por schema e as sete classes … |
 | `tests/ai-usage.test.ts` | 31 | AI Usage - Cost Estimation · calculates Gemini 2.5 Flash cost correctly · calculates Gemini 3 Flash Preview cost correctly · calculates GPT-5 cost correctly … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
@@ -6677,6 +6677,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/cors-por-requisicao.test.ts` | 12 | $nome: cabeçalho de CORS por requisição · não tem mais  · não reatribui a variável compartilhada · declara os cabeçalhos com  … |
 | `tests/edge-functions/sicoob-kit-quote-catalog.test.ts` | 12 | catálogo servidor da conversão de kit · exige contagem exata para impedir validação sobre resposta truncada · usa nome, SKU e preço vigentes da variante · agrega duas linhas da mesma variante antes de validar o saldo … |
 | `tests/hooks/quoteHelpers.priceConfirmed.test.ts` | 12 | quoteHelpers — persistência do price_confirmed_at (save) · inclui price_confirmed_at no payload quando o vendedor confirmou · envia null quando o vendedor ainda NÃO confirmou · normaliza undefined → null (defensivo contra serialização) … |
+| `tests/hooks/useFavorites.test.ts` | 12 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
 | `tests/hooks/useNotificationHub.test.tsx` | 12 | canais · lê só id, name, provider_name e is_active: config nunca vai ao navegador · propaga o erro de leitura · desligar o e-mail faz upsert por name com o provedor do catálogo … |
 | `tests/lib/cloud-status.test.ts` | 12 | cloud-status · returns healthy when all 3 signals pass with low latency · treats a protected REST root (401) as reachable · treats a REST 5xx as unreachable … |
 | `tests/lib/error-kind-inference.test.ts` | 12 | inferErrorKind · retorna null para sucesso · respeita errorKind já gravado pelo backend (passa direto) · classifica timeout via mensagem … |
@@ -6775,8 +6776,7 @@ _nenhum item encontrado_
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
-| `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
-| … +848 linhas — lista completa em `context.json` | | |
+| … +847 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 137,
+ "total": 152,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -299,6 +299,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-migration-safety.mjs",
+   "descricao": "* check-migration-safety",
+   "linhas": 198,
+   "env": [
+    "MIGRATION_BASE_REF"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-npm-audit.mjs",
    "descricao": null,
    "linhas": 63,
@@ -319,6 +330,15 @@
    "npm_scripts": [
     "test:price-freshness"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-readonly-mode.mjs",
+   "descricao": "* DOC-35 — o modo leitura não pode ser decorativo nem acidental.",
+   "linhas": 117,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },
@@ -407,6 +427,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-single-write-path.mjs",
+   "descricao": "* PLC-28 — caminho único de escrita no banco.",
+   "linhas": 171,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-smoke-tags.mjs",
    "descricao": "* check-smoke-tags — Garante que todo `test(...)` em",
    "linhas": 175,
@@ -422,6 +451,35 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-sql-dialect.mjs",
+   "descricao": "* check-sql-dialect",
+   "linhas": 325,
+   "env": [
+    "MIGRATION_BASE_REF"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-test-layout.mjs",
+   "descricao": "* PLC-16: vigia do diretorio unico de teste.",
+   "linhas": 62,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-test-quarantine.mjs",
+   "descricao": "* PLC-17: policia da quarentena de testes instaveis.",
+   "linhas": 183,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-typecheck-baseline.mjs",
    "descricao": "* check-typecheck-baseline",
    "linhas": 113,
@@ -432,6 +490,33 @@
     "typecheck:baseline",
     "typecheck:baseline:update"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-vercel-deployment-gate.mjs",
+   "descricao": "QA-40 — gate do Vercel: nenhuma branch de agente pode gerar deploy. `vercel.json` → `git.deploymentEnabled` é a única alavanca versionada que",
+   "linhas": 98,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-workflow-alertas.mjs",
+   "descricao": "* PLC-10: toda rotina agendada precisa avisar quando quebra.",
+   "linhas": 77,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-workflow-supply-chain.mjs",
+   "descricao": "* check-workflow-supply-chain",
+   "linhas": 153,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },
@@ -515,6 +600,25 @@
     "e2e.yml",
     "lighthouse.yml",
     "sicoob-ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/falha-rotina.mjs",
+   "descricao": "* QA-43 — transforma falha de CI/rotina agendada em issue rastreavel.",
+   "linhas": 100,
+   "env": [
+    "DETALHE_ARQUIVO",
+    "GH_TOKEN",
+    "GITHUB_REPOSITORY",
+    "MOTIVO",
+    "RUN_URL",
+    "SHA",
+    "WORKFLOW_NAME"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "notificar-falha.yml"
    ],
    "orfao": false
   },
@@ -845,6 +949,15 @@
    "workflows": [
     "pipeline-entrega.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/docs/gerar-dicionario-de-dados.mjs",
+   "descricao": "* Gera `docs/DATA_DICTIONARY_GERADO.md` a partir de `supabase/schema-baseline.sql`.",
+   "linhas": 157,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -1204,7 +1317,9 @@
    "npm_scripts": [
     "test:load"
    ],
-   "workflows": [],
+   "workflows": [
+    "carga-semanal.yml"
+   ],
    "orfao": false
   },
   {
@@ -1337,6 +1452,15 @@
     "release:manifesto",
     "release:manifesto:conferir"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/release/verificar-deploy-sha.mjs",
+   "descricao": "PLA-T039 — o deploy do frontend fica amarrado ao SHA, e o que está no ar e conferivel sozinho.",
+   "linhas": 103,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   },
@@ -1494,6 +1618,30 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/sicoob/storage-gc.mjs",
+   "descricao": "* SIC-101 — varredura de órfãos e expirados nos buckets Sicoob.",
+   "linhas": 101,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/sicoob/storage-recovery-drill.mjs",
+   "descricao": "* PLA-T076 — ensaio de recuperacao do acervo Sicoob.",
+   "linhas": 85,
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/simulate-webhooks.mjs",
    "descricao": "* Webhook Simulation and Fuzzing Script",
    "linhas": 107,
@@ -1624,6 +1772,15 @@
    "workflows": [
     "security-compliance.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/validate-commit-msg.mjs",
+   "descricao": "* PLC-13 — Convenção de commits.",
+   "linhas": 49,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
