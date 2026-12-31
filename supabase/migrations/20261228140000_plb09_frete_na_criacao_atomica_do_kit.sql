@@ -13,7 +13,6 @@
 -- escrita. A assinatura de 6 argumentos nao muda: a edge continua chamando a
 -- mesma RPC. A URL segue funcionando para o caminho antigo (redundancia).
 
-BEGIN;
 
 CREATE OR REPLACE FUNCTION public.create_sicoob_kit_quote(
   p_kit jsonb,
@@ -316,4 +315,3 @@ $$;
 REVOKE ALL ON FUNCTION public.create_sicoob_kit_quote(jsonb, jsonb, jsonb, text, uuid, text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.create_sicoob_kit_quote(jsonb, jsonb, jsonb, text, uuid, text) TO service_role;
 
-COMMIT;
