@@ -2073,8 +2073,8 @@ async function validateContract(client, targets) {
   }
 }
 
-export function buildManagementApiBatch(targets, before) {
-  const currentRows = targets
+export function buildManagementApiBatch(worklist, before) {
+  const currentRows = worklist
     .filter((target) => before.has(target.version))
     .map((target) => {
       const row = before.get(target.version);
@@ -2083,9 +2083,9 @@ export function buildManagementApiBatch(targets, before) {
     // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist não está em ordem de
     // versão, e array jsonb compara por posição — fora de ordem a guarda cancelava todo lote.
     .sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
-  const versions = targets.map((target) => dollarQuote(target.version, "version")).join(", ");
+  const versions = worklist.map((target) => dollarQuote(target.version, "version")).join(", ");
   const expectedState = dollarQuote(JSON.stringify(currentRows), "expected_state");
-  const pending = targets.filter((target) => !before.has(target.version));
+  const pending = worklist.filter((target) => !before.has(target.version));
   const migrations = pending.map((target) => `
 ${target.sql}
 INSERT INTO supabase_migrations.schema_migrations(version, statements, name)
@@ -2094,12 +2094,12 @@ VALUES (
   ARRAY[${dollarQuote(target.sql, "ledger_sql")}]::text[],
   ${dollarQuote(target.name, "ledger_name")}
 );`).join("\n");
-  const idempotencyMigration = latestDefiner(targets, "save_quote_atomic_idempotent");
-  const statusMigration = latestDefiner(targets, "bulk_update_quote_status_atomic");
-  const notificationMigration = latestDefiner(targets, "notify_singular_quote_submission");
-  const identityMigration = latestDefiner(targets, "save_quote_atomic");
-  const transitionMigration = latestDefiner(targets, "assert_quote_transition");
-  const quoteScopeMigration = latestDefiner(targets, "can_manage_quote_scope");
+  const idempotencyMigration = latestDefiner(worklist, "save_quote_atomic_idempotent");
+  const statusMigration = latestDefiner(worklist, "bulk_update_quote_status_atomic");
+  const notificationMigration = latestDefiner(worklist, "notify_singular_quote_submission");
+  const identityMigration = latestDefiner(worklist, "save_quote_atomic");
+  const transitionMigration = latestDefiner(worklist, "assert_quote_transition");
+  const quoteScopeMigration = latestDefiner(worklist, "can_manage_quote_scope");
   if (!idempotencyMigration || !statusMigration || !notificationMigration || !identityMigration
       || !transitionMigration || !quoteScopeMigration) {
     throw new Error("Allowlist incompleta para montar a validação transacional.");
@@ -2128,7 +2128,7 @@ VALUES (
     extractFunctionBody(quoteScopeMigration.sql, "can_manage_quote_scope"),
     "quote_scope_body",
   );
-  const notificationGuard = targets.some((target) => target.version === "20261125100000") ? `
+  const notificationGuard = worklist.some((target) => target.version === "20261125100000") ? `
 DO $sicoob_notification_guard$
 BEGIN
   IF NOT EXISTS (
@@ -2721,10 +2721,10 @@ async function main() {
     validateLedger(targets, before);
     const pendingAll = targets.filter((target) => !before.has(target.version));
     let pending = pendingAll;
-    let scope = targets;
+    let worklist = targets;
     if (onlyVersion) {
       pending = selectSingleTarget(targets, before, onlyVersion);
-      scope = applicationScope(targets, before, pending);
+      worklist = applicationScope(targets, before, pending);
     }
     console.log(JSON.stringify({
       project_ref: PROJECT_REF,
@@ -2745,7 +2745,7 @@ async function main() {
 
     if (client.transport === "management-api") {
       if (pending.length) {
-        const batch = buildManagementApiBatch(scope, before);
+        const batch = buildManagementApiBatch(worklist, before);
         const clauses = extractContractGuardClauses(batch);
         try {
           await client.query(batch);
@@ -2780,7 +2780,7 @@ async function main() {
         }
         const prepared = await readApplied(client, targets);
         validateLedger(targets, prepared);
-        await validateContract(client, scope);
+        await validateContract(client, worklist);
         await client.query("COMMIT");
       } catch (error) {
         await client.query("ROLLBACK");
@@ -2790,9 +2790,9 @@ async function main() {
 
     const after = await readApplied(client, targets);
     validateLedger(targets, after);
-    const missing = scope.filter((target) => !after.has(target.version));
+    const missing = worklist.filter((target) => !after.has(target.version));
     if (missing.length) throw new Error(`Ledger não registrou: ${missing.map((item) => item.version).join(", ")}`);
-    await validateContract(client, scope);
+    await validateContract(client, worklist);
     console.log("Aplicação allowlisted concluída; contrato remoto validado.");
   } finally {
     await client.end();
