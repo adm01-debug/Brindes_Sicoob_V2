@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from "react";
+import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import { type FilterPreset, useFilterPresets } from "./FilterPresets";
 import { type FilterState, defaultFilters } from "./FilterPanel";
 import { Button } from "@/components/ui/button";
@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import {
   Bookmark, Plus, MoreHorizontal, Pencil, Trash2, Check, Loader2,
-  Copy, RefreshCw, SlidersHorizontal, Sparkles, X,
+  Copy, RefreshCw, SlidersHorizontal, Sparkles, Star, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +34,22 @@ interface PresetsBarProps {
   currentFilters: FilterState;
   onApplyPreset: (filters: FilterState, presetId?: string) => void;
   activePresetId?: string;
+}
+
+/** Selo do cartao: "padrao" quando e o default, contagem de filtros quando nao. */
+function PresetStatusMark({ isDefault, isActive, count, color }: {
+  readonly isDefault: boolean; readonly isActive: boolean; readonly count: number; readonly color: string;
+}) {
+  if (isDefault) return <Star className="h-3 w-3 text-primary shrink-0" aria-label="Preset padrão" />;
+  if (isActive || count === 0) return null;
+  return (
+    <span
+      className="text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0"
+      style={{ backgroundColor: color + "20", color }}
+    >
+      {count}
+    </span>
+  );
 }
 
 function PresetCountBadge({ count }: { readonly count: number }) {
@@ -56,7 +72,7 @@ function isSaveDisabled(isSaving: boolean, name: string) {
 
 export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
   function PresetsBar({ currentFilters, onApplyPreset, activePresetId }, ref) {
-    const { presets, isLoading, savePreset, updatePreset, deletePreset } = useFilterPresets();
+    const { presets, isLoading, savePreset, updatePreset, deletePreset, setDefault, getDefaultPreset } = useFilterPresets();
 
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isEditOpen, setIsEditOpen] = useState(false);
@@ -125,6 +141,24 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
       onApplyPreset(defaultFilters, undefined);
       toast.info("Preset desativado");
     }, [onApplyPreset]);
+
+    const handleSetDefault = useCallback(async (preset: FilterPreset) => {
+      await setDefault(preset.id);
+      toast.success(`Preset "${preset.name}" agora abre por padrão`);
+    }, [setDefault]);
+
+    // Aplica o preset padrão uma única vez ao abrir a tela, quando o usuário
+    // ainda não escolheu nada. Sem isto `is_default` era gravado e nunca lido.
+    const defaultAppliedRef = useRef(false);
+    useEffect(() => {
+      if (defaultAppliedRef.current || isLoading || activePresetId) return;
+      if (JSON.stringify(currentFilters) !== JSON.stringify(defaultFilters)) return;
+      const padrao = getDefaultPreset();
+      if (!padrao) return;
+      defaultAppliedRef.current = true;
+      onApplyPreset(padrao.filters, padrao.id);
+      toast.info(`Preset padrão "${padrao.name}" aplicado`);
+    }, [isLoading, activePresetId, currentFilters, getDefaultPreset, onApplyPreset]);
 
     const handleDuplicatePreset = useCallback(async (preset: FilterPreset) => {
       setIsSaving(true);
@@ -236,7 +270,7 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                 <div className="space-y-1 max-h-60 overflow-y-auto scrollbar-thin">
                   {presets.map((preset) => {
                     const filterCount = countFilters(preset.filters);
-                    const presetColor = preset.color || PRESET_COLORS[0];
+                    const presetColor = preset.color || PRESET_COLORS[0] || "#003641";
                     const isActive = activePresetId === preset.id;
                     const summary = summarizeFilters(preset.filters);
 
@@ -278,15 +312,7 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                             </div>
                             {/* Active check */}
                             {isActive && <Check className="h-3.5 w-3.5 text-primary shrink-0" />}
-                            {/* Filter count badge */}
-                            {!isActive && filterCount > 0 && (
-                              <span
-                                className="text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0"
-                                style={{ backgroundColor: presetColor + "20", color: presetColor }}
-                              >
-                                {filterCount}
-                              </span>
-                            )}
+                            <PresetStatusMark isDefault={preset.is_default} isActive={isActive} count={filterCount} color={presetColor} />
                             {/* Actions menu */}
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -307,6 +333,9 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => handleDuplicatePreset(preset)}>
                                   <Copy className="h-3.5 w-3.5 mr-2" />Duplicar
+                                </DropdownMenuItem>
+                                <DropdownMenuItem onClick={() => handleSetDefault(preset)} disabled={preset.is_default}>
+                                  <Star className="h-3.5 w-3.5 mr-2" />{preset.is_default ? "É o padrão" : "Tornar padrão"}
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem onClick={() => openDeleteDialog(preset)} className="text-destructive focus:text-destructive">
