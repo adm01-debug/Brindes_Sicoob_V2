@@ -47,8 +47,8 @@ BEGIN
   WITH destinatarios AS (
     SELECT DISTINCT p.id AS user_id
     FROM public.profiles p
-    JOIN public.roles r ON r.id = p.role_id
-    WHERE r.name = ANY (p_roles)
+    JOIN public.user_roles r ON r.user_id = p.id
+    WHERE r.role = ANY (p_roles)
       AND p.id <> v_caller
       AND p.deleted_at IS NULL
   ), inseridos AS (
