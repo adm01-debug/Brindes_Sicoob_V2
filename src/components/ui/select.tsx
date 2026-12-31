@@ -17,7 +17,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm",
+      "flex h-10 [@media(pointer:coarse)]:min-h-11 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm",
       "ring-offset-background placeholder:text-muted-foreground",
       // Focus states melhorados (consistente com Input)
       "focus:outline-none focus:ring-4 focus:ring-primary/20 focus:border-primary",

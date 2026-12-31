@@ -21,7 +21,7 @@ interface QuickAddToQuoteProps {
   variant?: "icon" | "button" | "badge";
   labelOverride?: string;
   iconOverride?: "cart" | "plus";
-  buttonSize?: "default" | "sm" | "lg" | "xl" | "icon";
+  buttonSize?: "default" | "sm" | "lg" | "icon";
   triggerTestId?: string;
 }
 

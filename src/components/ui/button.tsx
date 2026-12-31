@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Haptics } from "@/utils/haptics";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 touch-manipulation active:scale-[0.97] focus-within:ring-2",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 touch-manipulation active:scale-[0.97] focus-within:ring-2 min-h-8 [@media(pointer:coarse)]:min-h-11",
   {
     variants: {
       variant: {
@@ -24,11 +24,12 @@ const buttonVariants = cva(
         success: "bg-success text-success-foreground hover:bg-success/90 shadow-sm hover:shadow-md active:translate-y-[1px]",
       },
       size: {
-        default: "h-10 px-4 py-2 min-h-[44px]",
-        sm: "h-9 rounded-md px-3 min-h-[36px]",
-        lg: "h-12 rounded-md px-8 min-h-[48px] text-base",
-        xl: "h-14 rounded-lg px-10 min-h-[56px] text-lg font-semibold",
-        icon: "h-11 w-11 min-h-[44px] min-w-[44px]",
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3",
+        xs: "h-8 px-2 text-xs",
+        lg: "h-12 rounded-md px-8 text-base",
+        icon: "h-10 w-10 min-w-8 [@media(pointer:coarse)]:min-w-11",
+        "icon-sm": "h-8 w-8 min-w-8 [@media(pointer:coarse)]:min-w-11",
       },
     },
     defaultVariants: {

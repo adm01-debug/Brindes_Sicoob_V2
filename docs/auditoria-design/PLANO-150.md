@@ -1210,7 +1210,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E080, 
 * Aceite: `rg -o 'min-[hw]-\[(36|44|48|56)px\]' src/components/ui/button.tsx | wc -l` → 0 (hoje 6); e, a 1366 px com mouse, botão padrão, Input e SelectTrigger medem 40 px (hoje 44/40/40); com pointer: coarse, os três medem 44 px; e `npx vitest run tests/e2e/ui-components.test.tsx tests/components/magic-up-onda5.test.tsx` passa
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E083 — Trocar as alturas escritas à mão nos botões por size="xs" e size="icon-sm"
 
