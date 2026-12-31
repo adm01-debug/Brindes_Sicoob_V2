@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
+  "commit": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
   "branch": "main",
-  "data_commit": "2026-12-31T12:43:29Z",
+  "data_commit": "2026-12-31T14:04:40Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f3ba179",
+    "data": "2026-12-31",
+    "assunto": "chore(graphify): regenera o índice de código na main de 31/12/2026 (#1355)"
+   },
    {
     "sha": "a12761e",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "80cc7ca",
     "data": "2026-12-30",
     "assunto": "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)"
-   },
-   {
-    "sha": "05db4a2",
-    "data": "2026-12-30",
-    "assunto": "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)"
    }
   ],
   "arquivos_mudados_7d": 463,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "src/components/quotes",

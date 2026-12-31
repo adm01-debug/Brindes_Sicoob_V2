@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
+  "sha": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 14:46 UTC",
+  "generated_at": "2026-12-31 16:58 UTC",
   "files_total": 6396,
   "code_files": 4808,
   "code_lines": 701799
@@ -320051,10 +320051,20 @@
   }
  },
  "git": {
-  "sha": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
+  "sha": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f3ba179",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(graphify): regenera o índice de código na main de 31/12/2026 (#1355)",
+    "files": [
+     "graphify-out/GRAPH_REPORT.md",
+     "graphify-out/manifest.json"
+    ]
+   },
    {
     "sha": "a12761e",
     "date": "2026-12-31",
@@ -320415,24 +320425,6 @@
     "files": [
      "src/components/admin/DiscountManagementPanel.tsx"
     ]
-   },
-   {
-    "sha": "529ac50",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)",
-    "files": [
-     ".env.production.example",
-     ".github/workflows/security.yml",
-     ".gitleaks.toml",
-     "docs/execucao/inventario-credenciais.json",
-     "docs/pendencias/PLA-T007-invent-rio-de-credenciais-e-configura-o-p-blica.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/security/inventario-credenciais.mjs",
-     "src/components/auth/QuickTestLogin.tsx",
-     "tests/scripts/inventario-credenciais.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -320446,7 +320438,7 @@
    ],
    [
     "scripts/automation.config.json",
-    4
+    3
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -320461,19 +320453,7 @@
     2
    ],
    [
-    ".github/workflows/security.yml",
-    2
-   ],
-   [
-    "docs/execucao/inventario-credenciais.json",
-    2
-   ],
-   [
     "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
     2
    ],
    [
@@ -320481,12 +320461,16 @@
     2
    ],
    [
-    ".gitleaks.toml",
+    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     2
    ],
    [
-    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
-    2
+    "graphify-out/GRAPH_REPORT.md",
+    1
+   ],
+   [
+    "graphify-out/manifest.json",
+    1
    ],
    [
     ".github/workflows/e2e.yml",
@@ -320514,6 +320498,14 @@
    ],
    [
     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    1
+   ],
+   [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/qa/simular-numeracao-orcamento.py",
     1
    ]
   ]

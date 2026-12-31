@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a12761effcfdcfb53fb63152f7df9dd32cde6904` (2026-12-31T12:43:29Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f3ba179c3681f15d5d1bbc7932f1c5379202d90c` (2026-12-31T14:04:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -544,7 +544,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 46225 nós · 78821 arestas · 3154 comunidades · grafo do commit `a12761ef`
+- 46225 nós · 78821 arestas · 3154 comunidades · grafo do commit `f3ba179c`
 - comunidades maiores: ref_integrations (708), ref_hooks (659), ref_components (632), schema-baseline.sql (496), ref_lib (485), ref_node_fs (318), structured-logger.ts (310), react (289), react-router-dom (257), withStructuredLogging (247), ref_pages (246), date-fns (220)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -806,6 +806,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `f3ba179` chore(graphify): regenera o índice de código na main de 31/12/2026 (#1355)
 - 2026-12-31 `a12761e` docs(auditoria): revisa vereditos e prova das branches ativas de 31/12/2026 (#1354)
 - 2026-12-31 `1325d9a` docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)
 - 2026-12-31 `a62509d` infra(qa39): rodada E2E noturna e orcamento de minutos documentado (#1184)
@@ -820,7 +821,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `ae57ba1` fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)
 - 2026-12-30 `dfb188c` fix: monitor de erros nao apaga a trilha de execucoes (#1318)
 - 2026-12-30 `3127cc9` chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)
-- 2026-12-30 `12c1fcb` chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
