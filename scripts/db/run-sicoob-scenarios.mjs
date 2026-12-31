@@ -33,7 +33,10 @@ if (!url) {
   process.exit(await rodarNodeTest([`${DIR}/*.mjs`]));
 }
 
-const arquivos = (await readdir(DIR)).filter((nome) => nome.endsWith(".scenario.mjs")).sort();
+const nomes = (await readdir(DIR)).filter((nome) => nome.endsWith(".mjs")).sort();
+const arquivos = nomes.filter((nome) => nome.endsWith(".scenario.mjs"));
+// Contratos estaticos: nao usam banco. Ficavam fora desta lista e nunca rodavam na CI.
+const semBanco = nomes.filter((nome) => !nome.endsWith(".scenario.mjs") && !nome.startsWith("_"));
 
 function urlDoBanco(base, banco) {
   const u = new URL(base);
@@ -81,6 +84,9 @@ async function garantirPapeisDoCluster() {
 await limparAnteriores();
 await garantirPapeisDoCluster();
 
+const { SICOOB_TEST_DATABASE_URL: _banco, ...ambienteSemBanco } = process.env;
+const contratosFalharam = (await rodarNodeTest(semBanco.map((nome) => resolve(DIR, nome)), ambienteSemBanco)) !== 0;
+
 let falhas = 0;
 let indice = 0;
 
@@ -115,4 +121,5 @@ async function trabalhar() {
 await Promise.all(Array.from({ length: Math.min(PARALELISMO, arquivos.length) }, trabalhar));
 
 console.log(`\nCenários: ${arquivos.length} arquivo(s), ${falhas} com falha.`);
-process.exit(falhas === 0 ? 0 : 1);
+console.log(`Contratos sem banco: ${semBanco.length} arquivo(s), ${contratosFalharam ? "com falha" : "sem falha"}.`);
+process.exit(falhas === 0 && !contratosFalharam ? 0 : 1);
