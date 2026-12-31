@@ -12,6 +12,15 @@ import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.t
 import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { summarizePayload } from "../_shared/audit-log.ts";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import {
+  branchAceitaEscrita,
+  codificarConteudo,
+  decodificarConteudo,
+  leituraPermitida,
+  resumirEntradas,
+  validarCaminho,
+  validarRepositorio,
+} from "./codigo.ts";
 
 type ValidateMcpKeyRow = {
   key_id: string;
@@ -351,6 +360,113 @@ defineTool<{ limit?: number }>(
   },
 );
 
+// ----------------------------------------------------------------------------
+// Catalogo (banco externo via external-db-bridge)
+// ----------------------------------------------------------------------------
+// O catalogo nao vive neste banco: a leitura tem de passar pelo bridge, que
+// guarda a credencial do banco externo e aplica a politica de tabela publica.
+// `supabase.from("products")` aqui devolveria vazio para sempre.
+
+type RespostaBridge = {
+  success?: boolean;
+  error?: string;
+  data?: unknown;
+  records?: unknown[];
+  total?: number;
+};
+
+async function consultarCatalogo(body: Record<string, unknown>): Promise<RespostaBridge> {
+  const { data, error } = await supabase.functions.invoke("external-db-bridge", { body });
+  if (error) throw new Error(error.message);
+  const resposta = (await castRpcResult<RespostaBridge>(data)) ?? {};
+  if (resposta.success === false) throw new Error(resposta.error || "Falha ao consultar o catalogo");
+  return resposta;
+}
+
+function linhasDoCatalogo(envelope: RespostaBridge): unknown[] {
+  return envelope.records ?? (Array.isArray(envelope.data) ? envelope.data : []);
+}
+
+defineTool<{ search: string; limit?: number }>(
+  "search_products",
+  { scope: "products:read", mode: "read" },
+  "Busca produtos do catalogo pelo nome.",
+  {
+    type: "object",
+    properties: {
+      search: { type: "string" },
+      limit: { type: "number", default: 20 },
+    },
+    required: ["search"],
+  },
+  async ({ search, limit }) => {
+    const termo = String(search ?? "").trim();
+    if (!termo) throw new Error("Informe o termo de busca");
+    const lim = Math.min(Math.max(Number(limit ?? 20), 1), 50);
+    const envelope = await consultarCatalogo({
+      table: "products",
+      operation: "select",
+      filters: { name: `ilike.%${escapeIlikeSearchTerm(termo)}%` },
+      limit: lim,
+      orderBy: { column: "name", ascending: true },
+      countMode: "none",
+    });
+    return { content: [{ type: "text", text: JSON.stringify(linhasDoCatalogo(envelope), null, 2) }] };
+  },
+);
+
+defineTool<{ product_id: string }>(
+  "get_product",
+  { scope: "products:read", mode: "read" },
+  "Detalha um produto do catalogo pelo id.",
+  {
+    type: "object",
+    properties: { product_id: { type: "string" } },
+    required: ["product_id"],
+  },
+  async ({ product_id }) => {
+    const id = String(product_id ?? "").trim();
+    if (!id) throw new Error("Informe product_id");
+    const envelope = await consultarCatalogo({
+      table: "products",
+      operation: "select",
+      filters: { id },
+      limit: 1,
+      countMode: "none",
+    });
+    const [produto] = linhasDoCatalogo(envelope);
+    if (!produto) throw new Error(`Produto ${id} nao encontrado`);
+    return { content: [{ type: "text", text: JSON.stringify(produto, null, 2) }] };
+  },
+);
+
+defineTool<{ product_id: string; limit?: number }>(
+  "get_variants",
+  { scope: "products:read", mode: "read" },
+  "Lista as variacoes de um produto (cores, tamanhos, SKUs).",
+  {
+    type: "object",
+    properties: {
+      product_id: { type: "string" },
+      limit: { type: "number", default: 100 },
+    },
+    required: ["product_id"],
+  },
+  async ({ product_id, limit }) => {
+    const id = String(product_id ?? "").trim();
+    if (!id) throw new Error("Informe product_id");
+    const lim = Math.min(Math.max(Number(limit ?? 100), 1), 200);
+    const envelope = await consultarCatalogo({
+      table: "product_variants",
+      operation: "select",
+      filters: { product_id: id },
+      limit: lim,
+      countMode: "none",
+    });
+    return { content: [{ type: "text", text: JSON.stringify(linhasDoCatalogo(envelope), null, 2) }] };
+  },
+);
+
 // ────────────────────────────────────────────────────────────────────────────
 // PING (no scope)
 // ────────────────────────────────────────────────────────────────────────────
@@ -502,5 +618,165 @@ app.all("/*", async (c) => {
     currentCtx = null;
   }
 });
+
+// ????????????????????????????????????????????????????????????????????????????
+// CODE tools (GitHub) ? escopos `code:read` / `code:write`
+//
+// Os validadores de `codigo.ts` existiam sem consumidor: os escopos `code:*`
+// j? eram oferecidos na emiss?o de chaves e a UI prometia `list_repo_files`,
+// `read_repo_file` e `write_repo_file`, mas nenhuma tool respondia por eles.
+// ????????????????????????????????????????????????????????????????????????????
+
+const GITHUB_API = "https://api.github.com";
+
+function repoConfigurado(): { ok: true; repositorio: string } | { ok: false; motivo: string } {
+  const alvo = validarRepositorio(Deno.env.get("GITHUB_REPO"));
+  if (!alvo.ok) return { ok: false, motivo: "GITHUB_REPO n?o configurado nesta inst?ncia." };
+  return alvo;
+}
+
+async function githubFetch(caminho: string, init: RequestInit = {}): Promise<Response> {
+  const token = Deno.env.get("GITHUB_TOKEN");
+  if (!token) throw new Error("GITHUB_TOKEN n?o configurado.");
+  return await fetch(`${GITHUB_API}${caminho}`, {
+    ...init,
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${token}`,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(init.headers as Record<string, string> | undefined ?? {}),
+    },
+  });
+}
+
+function textoJson(valor: unknown): ToolResult {
+  return { content: [{ type: "text", text: JSON.stringify(valor, null, 2) }] };
+}
+
+defineTool<{ caminho?: string; branch?: string }>(
+  "list_repo_files",
+  { scope: "code:read", mode: "read" },
+  "Lista arquivos e pastas de um diret?rio do reposit?rio (raiz quando omisso).",
+  {
+    type: "object",
+    properties: {
+      caminho: { type: "string", description: "Diret?rio relativo ? raiz (opcional)" },
+      branch: { type: "string", description: "Branch a consultar (padr?o: a padr?o do repo)" },
+    },
+  },
+  async ({ caminho, branch }) => {
+    const repo = repoConfigurado();
+    if (!repo.ok) throw new Error(repo.motivo);
+    let pasta = "";
+    if (caminho) {
+      const alvo = validarCaminho(caminho);
+      if (!alvo.ok) throw new Error(alvo.motivo);
+      pasta = alvo.caminho;
+    }
+    const qs = branch ? `?ref=${encodeURIComponent(branch)}` : "";
+    const resposta = await githubFetch(
+      `/repos/${repo.repositorio}/contents/${pasta}${qs}`,
+    );
+    if (!resposta.ok) throw new Error(`GitHub ${resposta.status} ao listar "${pasta || "/"}".`);
+    const dados = await resposta.json();
+    if (!Array.isArray(dados)) throw new Error(`"${pasta}" ? um arquivo, n?o um diret?rio.`);
+    return textoJson(resumirEntradas(dados));
+  },
+);
+
+defineTool<{ caminho: string; branch?: string }>(
+  "read_repo_file",
+  { scope: "code:read", mode: "read" },
+  "L? o conte?do de um arquivo do reposit?rio (limite de 200 KB).",
+  {
+    type: "object",
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo ? raiz do reposit?rio" },
+      branch: { type: "string", description: "Branch a consultar (opcional)" },
+    },
+    required: ["caminho"],
+  },
+  async ({ caminho, branch }) => {
+    const repo = repoConfigurado();
+    if (!repo.ok) throw new Error(repo.motivo);
+    const alvo = validarCaminho(caminho);
+    if (!alvo.ok) throw new Error(alvo.motivo);
+    const qs = branch ? `?ref=${encodeURIComponent(branch)}` : "";
+    const resposta = await githubFetch(`/repos/${repo.repositorio}/contents/${alvo.caminho}${qs}`);
+    if (!resposta.ok) throw new Error(`GitHub ${resposta.status} ao ler "${alvo.caminho}".`);
+    const dados = await resposta.json();
+    if (Array.isArray(dados)) throw new Error(`"${alvo.caminho}" ? um diret?rio.`);
+    if (!leituraPermitida(dados.size)) {
+      throw new Error(`Arquivo com ${dados.size} bytes passa do limite de leitura.`);
+    }
+    return textoJson({
+      caminho: alvo.caminho,
+      sha: dados.sha,
+      tamanho: dados.size,
+      conteudo: decodificarConteudo(dados.content),
+    });
+  },
+);
+
+defineTool<{ caminho: string; conteudo: string; branch?: string; mensagem?: string }>(
+  "write_repo_file",
+  { scope: "code:write", mode: "write" },
+  "Grava um arquivo numa branch de trabalho. Nunca em main/master: abra PR.",
+  {
+    type: "object",
+    properties: {
+      caminho: { type: "string", description: "Caminho relativo ? raiz do reposit?rio" },
+      conteudo: { type: "string", description: "Conte?do completo do arquivo (texto)" },
+      branch: {
+        type: "string",
+        description: "Branch de trabalho alvo (main e master s?o recusadas)",
+      },
+      mensagem: { type: "string", description: "Mensagem do commit (opcional)" },
+    },
+    required: ["caminho", "conteudo", "branch"],
+  },
+  async ({ caminho, conteudo, branch, mensagem }) => {
+    const repo = repoConfigurado();
+    if (!repo.ok) throw new Error(repo.motivo);
+    const alvo = validarCaminho(caminho);
+    if (!alvo.ok) throw new Error(alvo.motivo);
+    const destino = branchAceitaEscrita(branch, "");
+    if (!destino.ok) throw new Error(destino.motivo);
+
+    // O SHA ? obrigat?rio para atualizar arquivo existente (409 sem ele).
+    const atual = await githubFetch(
+      `/repos/${repo.repositorio}/contents/${alvo.caminho}?ref=${encodeURIComponent(destino.branch)}`,
+    );
+    const existente = atual.ok ? await atual.json() : null;
+    if (!atual.ok && atual.status !== 404) {
+      throw new Error(`GitHub ${atual.status} ao consultar "${alvo.caminho}".`);
+    }
+    if (existente && Array.isArray(existente)) throw new Error(`"${alvo.caminho}" ? um diret?rio.`);
+
+    const corpo: Record<string, unknown> = {
+      message: mensagem?.trim() || `chore: atualiza ${alvo.caminho}`,
+      content: codificarConteudo(conteudo),
+      branch: destino.branch,
+    };
+    if (existente?.sha) corpo.sha = existente.sha;
+
+    const resposta = await githubFetch(`/repos/${repo.repositorio}/contents/${alvo.caminho}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(corpo),
+    });
+    if (!resposta.ok) {
+      const detalhe = await resposta.text().catch(() => "");
+      throw new Error(`GitHub ${resposta.status} ao gravar "${alvo.caminho}": ${detalhe.slice(0, 200)}`);
+    }
+    const dados = await resposta.json();
+    return textoJson({
+      caminho: alvo.caminho,
+      branch: destino.branch,
+      commit: dados.commit?.sha ?? null,
+      html_url: dados.commit?.html_url ?? null,
+    });
+  },
+);
 
 Deno.serve(withStructuredLogging("mcp-server", app.fetch));

@@ -10,7 +10,10 @@ export type PrivateStorageBucket =
 // Mantém o mesmo contrato temporal já usado pelos anexos de arte. A assinatura
 // evita exposição pública; registros duráveis ainda devem manter o caminho para
 // permitir renovação sem ampliar indefinidamente o prazo do bearer token.
-export const PRIVATE_STORAGE_URL_TTL_SECONDS = 60 * 60 * 24 * 7;
+// PLA-T076: uma semana era prazo de token vazado, nao de conveniencia. A URL
+// assinada e um bearer token em texto na barra de endereco; o cache abaixo ja
+// renova sozinho antes de vencer, entao 1 hora nao custa nada ao usuario.
+export const PRIVATE_STORAGE_URL_TTL_SECONDS = 60 * 60;
 
 const PRIVATE_STORAGE_SCHEME = 'supabase-storage:';
 const PRIVATE_STORAGE_BUCKETS: readonly PrivateStorageBucket[] = [

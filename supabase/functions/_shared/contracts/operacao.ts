@@ -162,7 +162,21 @@ const GITHUB_FIX_FIELDS_V2: readonly ContractFieldSpec[] = [
   { name: "action", kind: "enum", required: false, values: ["check", "open_pr"] },
 ];
 
+// ========== outbound-event-worker ==========
+// Chamado pelo agendador interno com `{ limit? }`. O handler lê `Number(body.limit)`
+// com fallback para 50 e teto de 200 (supabase/functions/outbound-event-worker/index.ts:36-40),
+// então valor de outro tipo hoje vira o padrão em silêncio: a v2 passa a recusar.
+const OUTBOUND_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "int", required: false, min: 1, max: 200 },
+];
+
 export const CONTRATOS: Record<string, Record<ContractVersion, ContractSpec>> = {
+  "outbound-event-worker": versionar(
+    "outbound-event-worker",
+    OUTBOUND_FIELDS,
+    OUTBOUND_FIELDS,
+    "Chamado pelo agendador interno; `limit` limita o lote reivindicado.",
+  ),
   "e2e-cleanup": versionar(
     "e2e-cleanup",
     E2E_CLEANUP_FIELDS_V1,
@@ -212,6 +226,8 @@ export const LEGADAS: Record<string, LegacyMessages> = {
   // "acao_invalida" é o texto que ela já devolve para corpo com ação inválida
   // (index.ts:33) — o único erro de corpo que existe hoje nessa função.
   "github-fix-config": legadaUnica("acao_invalida"),
+  // Nunca recusou corpo inválido (`req.json().catch(() => ({}))`, index.ts:36).
+  "outbound-event-worker": legadaUnica("Invalid body"),
   // ownership-repair fica DE FORA de propósito: não existe texto genérico a
   // honrar. Os erros de hoje são de autorização ("forbidden",
   // "role_lookup_failed") ou repassam a mensagem do Postgres/da exceção

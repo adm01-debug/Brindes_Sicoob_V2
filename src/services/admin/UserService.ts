@@ -86,7 +86,30 @@ export class UserService {
     });
   }
 
-  static async updateRole(userId: string, newRole: AppRole) {
+  /**
+   * DB-31: o papel Dev nunca e trocado por UPDATE direto em `user_roles` ? a edge
+   * `manage-users` consome o token de step-up (senha + OTP) antes de gravar, e o
+   * banco so aceita a promocao/rebaixamento com o token emitido pelo `step-up-verify`.
+   */
+  static async updateRole(
+    userId: string,
+    newRole: AppRole,
+    stepUp?: { flow: "promote_dev" | "demote_dev"; token: string; reason: string },
+  ) {
+    if (stepUp) {
+      const { data, error } = await supabase.functions.invoke("manage-users", {
+        body: {
+          action: stepUp.flow,
+          user_id: userId,
+          step_up_token: stepUp.token,
+          reason: stepUp.reason,
+        },
+      });
+      if (error) throw error;
+      const payload = data as { success?: boolean; error?: string; message?: string } | null;
+      if (payload?.error) throw new Error(payload.message ?? payload.error);
+      return;
+    }
     const { error } = await supabase.from("user_roles").update({ role: toDatabaseRole(newRole) }).eq("user_id", userId);
     if (error) throw error;
   }

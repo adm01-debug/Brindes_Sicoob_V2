@@ -5,6 +5,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
+import { acquireAiQuota, logAiUsage, QuotaExceededError } from '../_shared/ai-usage.ts';
 
 const VALID_VOICE_IDS = [
   '5lrBPYY4YvMbKHTo8kvZ', // Chosen voice (default)
@@ -15,6 +16,10 @@ const VALID_VOICE_IDS = [
   'JBFqnCBsd6RMkjVDRZzb', // George
   'TX3LPaxmHKxFdv7VOQHJ', // Liam
 ];
+
+// Modelo fixo do contrato com a ElevenLabs (`model_id` abaixo): entra na reserva
+// e no registro de `ai_usage_logs` como identificador do provedor.
+const TTS_MODEL = 'eleven_multilingual_v2';
 
 const TtsRequestSchema = z.object({
   text: z.string().min(1, 'text cannot be empty').max(5000, 'text too long (max 5000 chars)'),
@@ -71,6 +76,21 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
 
     const { text, voiceId } = parsed.data;
 
+    // ADM-30: reserva ANTES de gastar. A ElevenLabs cobra por caractere e a
+    // fun??o n?o tinha limite de m?s: sem reserva, uma conta estourada s? seria
+    // descoberta na fatura.
+    const quota = await acquireAiQuota(userId, 'elevenlabs-tts', TTS_MODEL);
+    if (!quota.allowed) {
+      return new Response(
+        JSON.stringify({
+          error: new QuotaExceededError(quota).message,
+          reason: quota.reason ?? 'quota_exceeded',
+        }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+    const inicioSintese = Date.now();
+
     // Use chosen voice by default
     // If voiceId provided but not in allowlist, still use it (custom voices)
     const selectedVoiceId = voiceId || '5lrBPYY4YvMbKHTo8kvZ';
@@ -86,7 +106,7 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
         },
         body: JSON.stringify({
           text,
-          model_id: 'eleven_multilingual_v2',
+          model_id: TTS_MODEL,
           voice_settings: {
             stability: 0.5,
             similarity_boost: 0.75,
@@ -100,6 +120,16 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
     if (!response.ok) {
       const errorText = await response.text();
       console.error('ElevenLabs TTS error:', response.status, errorText);
+      await logAiUsage({
+        userId,
+        functionName: 'elevenlabs-tts',
+        model: TTS_MODEL,
+        input_chars: text.length,
+        durationMs: Date.now() - inicioSintese,
+        status: 'error',
+        errorMessage: `elevenlabs_${response.status}`,
+        metadata: { log_id: quota.log_id, voice_id: selectedVoiceId },
+      });
 
       if (response.status === 429) {
         return new Response(
@@ -116,6 +146,17 @@ Deno.serve(withStructuredLogging("elevenlabs-tts", async (req) => {
 
     // Return raw binary audio for best performance
     const audioBuffer = await response.arrayBuffer();
+
+    // Consumo real: a ElevenLabs cobra por caractere enviado, n?o por token.
+    await logAiUsage({
+      userId,
+      functionName: 'elevenlabs-tts',
+      model: TTS_MODEL,
+      input_chars: text.length,
+      durationMs: Date.now() - inicioSintese,
+      status: 'success',
+      metadata: { log_id: quota.log_id, voice_id: selectedVoiceId, bytes: audioBuffer.byteLength },
+    });
 
     return new Response(audioBuffer, {
       headers: {

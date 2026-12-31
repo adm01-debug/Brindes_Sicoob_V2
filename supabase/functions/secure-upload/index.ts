@@ -18,6 +18,36 @@ function privateStorageReference(bucket: string, path: string): string {
   return `supabase-storage://${bucket}/${encodedPath}`;
 }
 
+/**
+ * EDG-34: submete o arquivo ao VirusTotal quando o hash ? desconhecido.
+ *
+ * Pe?a de arte ? sempre arquivo novo, ent?o o 404 era o caminho MAIS comum e
+ * liberava o upload sem an?lise nenhuma. A submiss?o devolve o `analysis_id`,
+ * que fica registrado no `file_scan_logs` e permite auditar o veredito depois.
+ */
+export async function submeterParaAnalise(
+  vtApiKey: string,
+  fileBuffer: ArrayBuffer,
+  fileName: string,
+  mimeType: string,
+): Promise<{ analysis_id: string } | { error: string }> {
+  const form = new FormData();
+  form.append("file", new Blob([fileBuffer], { type: mimeType }), fileName);
+  const resposta = await fetch("https://www.virustotal.com/api/v3/files", {
+    method: "POST",
+    headers: { "x-apikey": vtApiKey },
+    body: form,
+  });
+  if (!resposta.ok) {
+    await resposta.body?.cancel().catch(() => {});
+    return { error: `virustotal ${resposta.status}` };
+  }
+  const dados = await resposta.json().catch(() => null) as { data?: { id?: string } } | null;
+  const analysisId = dados?.data?.id;
+  if (!analysisId) return { error: "resposta ilegivel do virustotal" };
+  return { analysis_id: analysisId };
+}
+
 // Buckets que aceitam upload verificado. Qualquer outro valor vindo do cliente
 // cai em `personalization-images`, para que o formData não escolha destino.
 const VERIFIED_UPLOAD_BUCKETS = ["personalization-images", "mockup-art-files"] as const;
@@ -116,6 +146,26 @@ Deno.serve(async (req) => {
     let targetPrefix = "verified";
     const vtApiKey = Deno.env.get("VIRUSTOTAL_API_KEY");
 
+    // EDG-34: sem scanner n?o h? upload. Antes o bloco inteiro era pulado e o
+    // arquivo ia para `verified` sem uma ?nica checagem.
+    if (!vtApiKey) {
+      log.error("security_check_unavailable", { user_id: auth.userId });
+      await supabaseAdmin.from("file_scan_logs").insert({
+        ...auditData,
+        status_code: 403,
+        scan_result: { ...scanDetails, error: true, reason: "security_check_unavailable" },
+      });
+      return log.respond(
+        new Response(
+          JSON.stringify({
+            error: "upload recusado: varredura de seguran?a indispon?vel",
+            request_id: requestId,
+          }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        ),
+      );
+    }
+
     if (vtApiKey) {
       try {
         const controller = new AbortController();
@@ -141,8 +191,19 @@ Deno.serve(async (req) => {
             scanDetails.reason = "Arquivo limpo (base VirusTotal)";
           }
         } else if (vtRes.status === 404) {
-          scanDetails.reason =
-            "Arquivo novo no VirusTotal (análise pendente). Permitido upload inicial.";
+          // Hash desconhecido: submete para an?lise e segue como pendente. O
+          // bin?rio ? novo por defini??o, ent?o bloquear aqui pararia toda pe?a
+          // de arte; o contrato ? recusar o que tem veredito ruim e deixar
+          // rastro (`analysis_id`) do que ainda vai ser analisado.
+          const submissao = await submeterParaAnalise(vtApiKey, fileBuffer, file.name, file.type);
+          scanDetails = {
+            ...scanDetails,
+            analise_pendente: true,
+            ...("analysis_id" in submissao
+              ? { analysis_id: submissao.analysis_id }
+              : { erro_submissao: submissao.error }),
+          };
+          scanDetails.reason = "Arquivo novo no VirusTotal: submetido para an?lise";
         } else {
           throw new Error(`Falha na API de segurança (Status: ${vtRes.status})`);
         }

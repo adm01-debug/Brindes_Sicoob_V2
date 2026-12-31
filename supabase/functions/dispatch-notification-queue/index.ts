@@ -61,6 +61,11 @@ Deno.serve(async (req: Request) => {
     resendKey: Deno.env.get("RESEND_API_KEY"),
     zappUrl: Deno.env.get("ZAPP_MENSAGENS_URL"),
     zappSecret: Deno.env.get("ZAPP_MENSAGENS_SECRET"),
+    sms: {
+      accountSid: Deno.env.get("TWILIO_ACCOUNT_SID"),
+      authToken: Deno.env.get("TWILIO_AUTH_TOKEN"),
+      from: Deno.env.get("TWILIO_SMS_FROM"),
+    },
     canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
@@ -87,7 +92,7 @@ Deno.serve(async (req: Request) => {
     buscarPreferencias: async (userId) => {
       const { data } = await supabase
         .from("notification_preferences")
-        .select("email_enabled, push_enabled, whatsapp_enabled, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
+        .select("email_enabled, push_enabled, whatsapp_enabled, sms_enabled, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
         .eq("user_id", userId)
         .maybeSingle();
       return (data ?? null) as NotificationPreferences | null;

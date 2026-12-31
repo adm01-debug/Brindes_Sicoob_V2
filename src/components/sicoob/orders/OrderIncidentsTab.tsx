@@ -30,6 +30,7 @@ import { askConfirm } from '@/stores/useConfirmDialogStore';
 import type { SicoobOrderItem } from '@/types/sicoob/orders';
 
 import { OrderIncidentActionDialog, OrderIncidentDialog } from './OrderIncidentDialog';
+import { OrderIncidentAssignment } from './OrderIncidentAssignment';
 
 const STATUS_VARIANT: Record<IncidentStatus, 'warning' | 'success' | 'destructive' | 'secondary' | 'outline'> = {
   aberta: 'warning',
@@ -131,6 +132,14 @@ function IncidentCard({
             <span key={row} className="sm:col-span-2">{row}</span>
           ))}
         </div>
+
+        <OrderIncidentAssignment
+          incidentId={incident.id}
+          responsavelId={incident.responsavel_id}
+          prazoEm={incident.prazo_em}
+          status={incident.status}
+          categoria={incident.categoria}
+        />
 
         {evidencias.length > 0 && (
           <div className="flex flex-wrap gap-2">

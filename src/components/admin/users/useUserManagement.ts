@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { type UserWithRole, type AppRole } from "@/types/users";
 import { UserService } from "@/services/admin/UserService";
 import { getErrorMessage } from "@/components/admin/utils/errors";
+import { useDevChallenge } from "@/contexts/DevChallengeContext";
 
 function hasRequiredCredentials(form: { email: string; password: string }): boolean {
   return Boolean(form.email && form.password);
@@ -21,9 +22,12 @@ function isDuplicateUserMessage(message: string): boolean {
 }
 
 export function useUserManagement() {
+  const { challenge } = useDevChallenge();
   const [users, setUsers] = useState<UserWithRole[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [updatingUserId, setUpdatingUserId] = useState<string | null>(null);
+  /** Alteração de papel Dev em andamento: abre o diálogo de justificativa. */
+  const [devChange, setDevChange] = useState<{ userId: string; flow: "promote_dev" | "demote_dev" } | null>(null);
 
   const fetchUsers = useCallback(async () => {
     setIsLoading(true);
@@ -39,19 +43,54 @@ export function useUserManagement() {
   }, []);
 
   const handleRoleChange = async (userId: string, newRole: AppRole) => {
+    const atual = users.find((u) => u.user_id === userId)?.role;
+
+    // DB-31: papel Dev só muda pelo fluxo dedicado (justificativa + senha + segundo
+    // fator). Aqui só abrimos o diálogo; a confirmação passa por confirmDevChange.
+    if (newRole === "dev" || atual === "dev") {
+      setDevChange({ userId, flow: newRole === "dev" ? "promote_dev" : "demote_dev" });
+      return;
+    }
+
     setUpdatingUserId(userId);
     try {
       await UserService.updateRole(userId, newRole);
       setUsers((prev) => prev.map((u) => (u.user_id === userId ? { ...u, role: newRole } : u)));
       
-      const label =
-        newRole === "dev" ? "Dev"
-        : newRole === "supervisor" ? "Supervisor"
-        : "Agente";
+      const label = newRole === "supervisor" ? "Supervisor" : "Agente";
       toast.success(`Usuário alterado para ${label}`);
     } catch (error) {
       console.error("Error updating role:", error);
       toast.error("Erro ao atualizar permissão");
+    } finally {
+      setUpdatingUserId(null);
+    }
+  };
+
+  /**
+   * Confirma a mudança de papel Dev: pede a justificativa ao diálogo, abre o
+   * step-up (senha + segundo fator) e só então chama o fluxo dedicado.
+   */
+  const confirmDevChange = async (userId: string, reason: string) => {
+    if (!devChange) return;
+    const { flow } = devChange;
+    const label =
+      flow === "promote_dev"
+        ? "Promover usuário a Dev (acesso total ao ecossistema)"
+        : "Rebaixar Dev para supervisor";
+    const token = await challenge({ action: flow, actionLabel: label, targetRef: userId });
+    if (!token) throw new Error("Confirmação dupla não concluída: nenhuma alteração foi aplicada");
+
+    setUpdatingUserId(userId);
+    try {
+      await UserService.updateRole(userId, flow === "promote_dev" ? "dev" : "supervisor", {
+        flow,
+        token,
+        reason,
+      });
+      const novoPapel: AppRole = flow === "promote_dev" ? "dev" : "supervisor";
+      setUsers((prev) => prev.map((u) => (u.user_id === userId ? { ...u, role: novoPapel } : u)));
+      toast.success(flow === "promote_dev" ? "Usuário promovido a Dev" : "Usuário rebaixado de Dev");
     } finally {
       setUpdatingUserId(null);
     }
@@ -153,6 +192,9 @@ export function useUserManagement() {
     updatingUserId,
     fetchUsers,
     handleRoleChange,
+    confirmDevChange,
+    devChange,
+    setDevChange,
     handleCreateUser,
     handleDeleteUser,
     handleSaveEdit,

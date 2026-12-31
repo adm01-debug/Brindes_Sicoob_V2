@@ -9,6 +9,7 @@
 | `/admin/sicoob/notificacoes` | `@/pages/admin/sicoob/SicoobApprovalReconciliationPage` |
 | `/admin/notificacoes` | `@/pages/admin/AdminNotificacoesPage` |
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
+| `/admin/frete` | `@/pages/admin/AdminFretePage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
 | `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |
 | `/admin/cadastros/produtos/:id` | `@/pages/admin/AdminProductFormPage` |
@@ -21,6 +22,7 @@
 | `/admin/estrutura-legada` | `@/pages/admin/AdminEstruturaLegadaPage` |
 | `/admin/evidencia-aceite` | `@/pages/admin/AdminEvidenciaAprovacaoPage` |
 | `/admin/cooperativas` | `@/pages/admin/AdminCooperativasPage` |
+| `/admin/parametros-cooperativa` | `@/pages/admin/AdminParametrosCooperativaPage` |
 | `/admin/cms` | `@/pages/admin/AdminCMSPage` |
 | `/admin/newsletter` | `@/pages/admin/AdminNewsletterPage` |
 | `/admin/campanhas` | `@/pages/admin/AdminCampanhasPage` |
@@ -40,6 +42,11 @@
 | `/admin/qa/run/:id` | `@/pages/admin/qa/QARunDetailPage` |
 | `/admin/auditoria/enterprise` | `@/pages/admin/AuditEnterprisePage` |
 | `/dev/challenge-examples` | `@/pages/admin/DevChallengeExamplesPage` |
+| `/admin/lixeira` | `@/pages/admin/AdminLixeiraPage` |
+| `/admin/divida-tecnica` | `@/pages/admin/AdminDividaTecnicaPage` |
+| `/admin/catalogo-cooperativa` | `@/pages/admin/AdminCatalogoCooperativaPage` |
+| `/admin/remanejamento-verba` | `@/pages/admin/AdminRemanejamentoVerbaPage` |
+| `/admin/carteira-vendedor` | `@/pages/admin/AdminCarteiraVendedorPage` |
 
 ## 📂 Seção: DEV
 | Rota | Componente |
@@ -116,6 +123,8 @@
 | `/public/comparativo/:token` | `@/pages/PublicComparisonPage` |
 | `/public/dossie/:token` | `@/pages/PublicDossierPage` |
 | `/public/favoritos/:token` | `@/pages/PublicFavoriteListPage` |
+| `/blog` | `@/pages/BlogPage` |
+| `/blog/:slug` | `@/pages/BlogPostPage` |
 
 ## 📂 Seção: QUOTES
 | Rota | Componente |
@@ -157,6 +166,10 @@
 | `/vendedor/dashboard` | `@/pages/sicoob/vendedor/SellerDashboardPage` |
 | `/relatorios/sicoob` | `@/pages/sicoob/reports/SicoobReportsPage` |
 | `/kpis/sicoob` | `@/pages/sicoob/reports/SicoobKpiPage` |
+| `/gestor/compras/revisoes` | `@/pages/sicoob/admin/OrderRevisionQueuePage` |
+| `/gestor/compras/fornecedores` | `@/pages/sicoob/admin/SupplierHandoffQueuePage` |
+| `/gestor/ocorrencias` | `@/pages/sicoob/GestorIncidentsPage` |
+| `/central/painel` | `@/pages/sicoob/CentralPanelPage` |
 
 ## 📂 Seção: SICOOB
 | Rota | Componente |

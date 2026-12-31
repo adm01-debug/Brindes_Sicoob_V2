@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { type OrderItem, type OrderRow } from "@/types/orders";
 import { ORDER_STATUS_LABELS, ORDER_STATUS_COLORS, FULFILLMENT_LABELS, FULFILLMENT_COLORS } from "@/constants/orders";
 import { exportToPDF } from "@/utils/orderExportUtils";
+import { SaveOrderAsTemplateDialog } from "@/components/orders/SaveOrderAsTemplateDialog";
 
 interface OrderDetailHeaderProps {
   order: OrderRow;
@@ -50,6 +51,11 @@ export function OrderDetailHeader({ order, items }: OrderDetailHeaderProps) {
         <Button variant="outline" size="sm" className="gap-2" onClick={() => exportOrderItems(order, items)}>
           <Download className="h-4 w-4" /> PDF
         </Button>
+        <SaveOrderAsTemplateDialog
+          orderId={order.id}
+          nomeSugerido={`Pedido #${order.order_number}`}
+          disabled={items.length === 0}
+        />
       </div>
     </div>
   );

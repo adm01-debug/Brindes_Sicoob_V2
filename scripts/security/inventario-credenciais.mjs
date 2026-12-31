@@ -62,6 +62,12 @@ const ROTACAO_DIAS = [
   [/_TOKEN$/, 90],
   [/PRIVATE_KEY$/, 180],
   [/_PAT$/, 90],
+  // Segredos resgatados das funcoes mcp-server e dispatch-notification-queue.
+  // GITHUB_REPO guarda token de escrita no repositorio; os dois da Twilio dão
+  // acesso a envio de SMS e cobranca na conta.
+  [/^GITHUB_REPO$/, 90],
+  [/^TWILIO_ACCOUNT_SID$/, 180],
+  [/^TWILIO_SMS_FROM$/, 180],
 ];
 
 function diasDeRotacao(nome) {

@@ -21,6 +21,12 @@ regexTarget = "match"
 regexes = ['''tok-e2e-[a-z0-9-]+''']
 
 [[allowlists]]
+description = "Chave de cache do react-query dos hooks Sicoob (PLB-39, PLB-41, PLB-42, PLA-T076): nome de chave, nao credencial"
+paths = ['''^src/hooks/sicoob/(useAttachmentRetention|useOrderRevision|useProductionBatch|useSupplierHandoff)\.ts$''']
+regexTarget = "line"
+regexes = ['''^\s*const [A-Z_]*KEY = ['"][a-z0-9-]+['"];\s*$''']
+
+[[allowlists]]
 description = "Senha de teste do QuickTestLogin: o arquivo inteiro e REMOVIDO nesta branch (vem do commit que o criou, nao do codigo atual). A allowlist existe so para o scan do historico nao travar a remocao; depois do merge a entrada fica inofensiva porque o caminho nao existe mais"
 paths = ['''^src/components/auth/QuickTestLogin\.tsx$''']
 

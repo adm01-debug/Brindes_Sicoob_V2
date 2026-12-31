@@ -16,5 +16,14 @@ export {
   AnimatedContainer,
 } from './LayoutComponents';
 
+// Panels
+export {
+  SidePanel,
+  CollapsibleSidebar,
+  ResizablePanelGroup,
+  ExpandablePanel,
+} from './PanelComponents';
+
 // Feedback
 export * from './SkeletonLoaders';
+

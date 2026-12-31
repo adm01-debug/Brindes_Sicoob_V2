@@ -32,21 +32,22 @@ export const FULL_SCOPE_DEFAULT_TTL_DAYS = 90;
 export const SCOPE_DESCRIPTIONS: Record<McpScope, { label: string; tools: string[]; severity: "low" | "medium" | "high" | "critical" }> = {
   "quotes:read": {
     label: "Leitura de orçamentos",
-    tools: ["list_quotes", "get_quote", "get_quote_items"],
+    tools: ["list_quotes", "get_quote"],
     severity: "low",
   },
   "orders:read": {
     label: "Leitura de pedidos",
-    tools: ["list_orders", "get_order"],
+    tools: ["list_recent_orders"],
     severity: "low",
   },
   "crm:read": {
     label: "Leitura de CRM",
-    tools: ["search_companies", "get_company", "get_contacts"],
+    tools: ["list_companies"],
     severity: "medium",
   },
   "products:read": {
-    label: "Leitura de catálogo",
+    // Leitura passa pelo external-db-bridge: o catalogo mora no banco externo.
+    label: "Leitura de cat?logo (produtos e varia??es)",
     tools: ["search_products", "get_product", "get_variants"],
     severity: "low",
   },

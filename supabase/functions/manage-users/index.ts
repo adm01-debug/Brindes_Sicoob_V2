@@ -295,6 +295,64 @@ Deno.serve(withStructuredLogging("manage-users", async (req) => {
       return jsonRes(corsHeaders, { success: true });
     }
 
+    // DB-31: promocao e rebaixamento do papel Dev so passam por aqui, com o token
+    // consumido do `step-up-verify` (senha + OTP por e-mail). O UPDATE direto em
+    // `user_roles` fica bloqueado pelo trigger para este papel.
+    if (payload.action === 'promote_dev' || payload.action === 'demote_dev') {
+      if (!callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+      if (payload.user_id === caller.id) {
+        return jsonRes(corsHeaders, { error: 'Voc? n?o pode alterar seu pr?prio papel' }, 400);
+      }
+      const stepUpToken = typeof payload.step_up_token === 'string' ? payload.step_up_token : '';
+      const reason = typeof payload.reason === 'string' ? payload.reason.trim() : '';
+      if (!stepUpToken) {
+        return jsonRes(corsHeaders, { error: 'step_up_required', message: 'Confirma??o dupla obrigat?ria' }, 403);
+      }
+      if (reason.length < 8) {
+        return jsonRes(corsHeaders, { error: 'motivo_obrigatorio', message: 'Descreva o motivo da mudan?a (8+ caracteres)' }, 400);
+      }
+
+      const { data: tokenOk, error: tokenErr } = await castRpcResult<{
+        data: boolean | null;
+        error: { message: string } | null;
+      }>(callerClient.rpc('consume_step_up_token', {
+        _token: stepUpToken,
+        _expected_action: payload.action,
+        _expected_target: payload.user_id,
+      }));
+      if (tokenErr) {
+        return jsonRes(corsHeaders, { error: tokenErr.message }, 500);
+      }
+      if (tokenOk !== true) {
+        return jsonRes(corsHeaders, { error: 'step_up_invalid', message: 'Verifica??o dupla expirou' }, 403);
+      }
+
+      const { role: previousRole, error: targetErr } = await targetRoleOf(payload.user_id);
+      if (targetErr) {
+        return jsonRes(corsHeaders, { error: targetErr.message }, 500);
+      }
+      const newRole = payload.action === 'promote_dev' ? 'dev' : 'supervisor';
+      if (previousRole === newRole) {
+        return jsonRes(corsHeaders, { error: 'Usu?rio j? possui esse papel' }, 400);
+      }
+
+      const { error: roleErr } = await supabaseAdmin
+        .from('user_roles')
+        .upsert({ user_id: payload.user_id, role: newRole }, { onConflict: 'user_id' });
+      if (roleErr) {
+        return jsonRes(corsHeaders, { error: roleErr.message }, 400);
+      }
+
+      await audit(payload.action, payload.user_id, {
+        reason,
+        from: previousRole,
+        to: newRole,
+      });
+      return jsonRes(corsHeaders, { success: true, role: newRole });
+    }
+
     if (payload.action === 'promote_role') {
       // Não pode alterar a si mesmo (evita rebaixamento acidental do único supervisor).
       if (payload.user_id === caller.id) {

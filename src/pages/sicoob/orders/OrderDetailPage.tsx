@@ -36,6 +36,10 @@ import { OrderIncidentsTab } from "@/components/sicoob/orders/OrderIncidentsTab"
 import { OrderBudgetIntelligence } from "@/components/sicoob/orders/OrderBudgetIntelligence";
 import { LogisticsCommandCenter } from "@/components/sicoob/orders/LogisticsCommandCenter";
 import { OrderProductionReadiness } from "@/components/sicoob/orders/OrderProductionReadiness";
+import { OrderSupplierHandoffCard } from "@/components/sicoob/orders/OrderSupplierHandoffCard";
+import { OrderRevisionBlock } from "@/components/sicoob/orders/OrderRevisionBlock";
+import { OrderEnrichmentCard } from "@/components/sicoob/orders/OrderEnrichmentCard";
+import { ProductionBatchesBlock } from "@/components/sicoob/orders/ProductionBatchesBlock";
 import { OneClickReorder } from "@/components/orders/OneClickReorder";
 import { OrderAddItemDialog } from "@/components/sicoob/orders/OrderAddItemDialog";
 import { cn } from "@/lib/utils";
@@ -363,6 +367,47 @@ function ConfiguredBudgetProgress({ controller }: { controller: DetailController
   );
 }
 
+function SupplierHandoffBlock({ controller }: { controller: DetailController }) {
+  const order = controller.order;
+  if (!order) return null;
+  return (
+    <OrderSupplierHandoffCard
+      orderId={controller.orderId}
+      orderStatus={order.status}
+      canManage={controller.canManageFulfillment}
+    />
+  );
+}
+
+function OrderRevisionSlot({ controller }: { controller: DetailController }) {
+  const order = controller.order;
+  if (!order) return null;
+  return (
+    <OrderRevisionBlock
+      orderId={controller.orderId}
+      orderStatus={order.status}
+      canManage={controller.canManageFulfillment}
+      items={controller.resources.details.items ?? []}
+    />
+  );
+}
+
+function ProductionBatchesSlot({ controller }: { controller: DetailController }) {
+  if (!controller.order) return null;
+  return (
+    <ProductionBatchesBlock
+      orderId={controller.orderId}
+      canManage={controller.canManageFulfillment}
+      items={controller.resources.details.items ?? []}
+    />
+  );
+}
+
+function EnrichmentSlot({ controller }: { controller: DetailController }) {
+  if (!controller.order) return null;
+  return <OrderEnrichmentCard orderId={controller.orderId} canManage={controller.canManageFulfillment} />;
+}
+
 function ProductionCard({ controller }: { controller: DetailController }) {
   const order = controller.order;
   if (!order) return null;
@@ -372,7 +417,7 @@ function ProductionCard({ controller }: { controller: DetailController }) {
 function IntelligenceSidebar({ controller }: { controller: DetailController }) {
   const order = controller.order;
   if (!order) return null;
-  return <div className="space-y-6"><OrderBudgetIntelligence orderTotal={controller.orderTotal} remainingBudget={controller.resources.budget.remainingBudget} allocatedBudget={controller.resources.budget.budget?.verba_total ?? null} paName={order.pa?.nome || "PA Sicoob"} competenceLabel={controller.resources.budget.competenceLabel ?? undefined} isLoading={controller.resources.budget.isLoading} hasError={Boolean(controller.resources.budget.error)} hasPaId={Boolean(controller.resources.budget.targetPaId)} onRetry={() => void controller.resources.budget.refetch()} orderStatus={order.status} /><LogisticsCommandCenter orderId={controller.orderId} trackingCode={order.tracking_code} status={order.status} /></div>;
+  return <div className="space-y-6"><OrderBudgetIntelligence orderTotal={controller.orderTotal} remainingBudget={controller.resources.budget.remainingBudget} allocatedBudget={controller.resources.budget.budget?.verba_total ?? null} paName={order.pa?.nome || "PA Sicoob"} competenceLabel={controller.resources.budget.competenceLabel ?? undefined} isLoading={controller.resources.budget.isLoading} hasError={Boolean(controller.resources.budget.error)} hasPaId={Boolean(controller.resources.budget.targetPaId)} onRetry={() => void controller.resources.budget.refetch()} orderStatus={order.status} remanejamentoHref="/admin/remanejamento-verba" /><LogisticsCommandCenter orderId={controller.orderId} trackingCode={order.tracking_code} status={order.status} /></div>;
 }
 
 export default function OrderDetailPage() {
@@ -381,5 +426,5 @@ export default function OrderDetailPage() {
   const controller = useOrderDetailController();
   if (controller.resources.orderQuery.isLoading) return <div className="flex items-center justify-center h-64"><p>Carregando detalhes do pedido...</p></div>;
   if (!controller.order) return null;
-  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
+  return <><PageSEO title={`Pedido #${controller.order.order_number || controller.orderId} - Sicoob`} description="Detalhes do pedido Sicoob." path={`/sicoob/pedidos/${controller.orderId}`} noIndex /><div className="space-y-6"><OrderAlerts controller={controller} /><DetailHeader controller={controller} /><OrderProductionReadiness orderId={controller.order.id} orderStatus={controller.order.status} requiresArtwork={controller.order.requires_artwork} /><div className="grid grid-cols-1 lg:grid-cols-3 gap-6"><div className="lg:col-span-2 space-y-6"><OrderItemsCard controller={controller} /><DetailTabs controller={controller} /></div><div className="space-y-6"><ProductionCard controller={controller} /><SupplierHandoffBlock controller={controller} /><OrderRevisionSlot controller={controller} /><ProductionBatchesSlot controller={controller} /><EnrichmentSlot controller={controller} /></div><IntelligenceSidebar controller={controller} /></div></div></>;
 }

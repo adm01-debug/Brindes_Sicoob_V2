@@ -14,7 +14,7 @@
 //        (`X-Contract-Version: v2`).
 
 import type { ContractFieldSpec, ContractSpec, ContractVersion } from "./contract-envelope.ts";
-import { versionar } from "./contracts/_base.ts";
+import { mesmaForma, versionar } from "./contracts/_base.ts";
 import { CONTRATOS as CONTRATOS_PEDIDOS, LEGADAS as LEGADAS_PEDIDOS } from "./contracts/sicoob-pedidos.ts";
 import { CONTRATOS as CONTRATOS_SEGURANCA, LEGADAS as LEGADAS_SEGURANCA } from "./contracts/seguranca.ts";
 import { CONTRATOS as CONTRATOS_RELATORIOS, LEGADAS as LEGADAS_RELATORIOS } from "./contracts/relatorios-bi.ts";
@@ -76,6 +76,15 @@ const DISPATCHER_FIELDS: readonly ContractFieldSpec[] = [
   { name: "test_config_id", kind: "uuid", required: false },
 ];
 
+// ========== outbound-event-worker ==========
+// Chamado so pelo pg_cron/operador interno (requireInternalService, header
+// x-internal-secret). O unico campo do corpo e `limit`; o handler ja lia com
+// parseContractBody e caia no default quando o tipo estava errado, sem teto
+// para valor absurdo. v1 mantem a tolerancia a chave desconhecida.
+const OUTBOUND_WORKER_FIELDS: readonly ContractFieldSpec[] = [
+  { name: "limit", kind: "int", required: false, min: 1, max: 200 },
+];
+
 // ========== inbound-webhook-processor ==========
 // Chamado por pg_cron a cada 2 min via dispatch_inbound_webhook_processor()
 // (supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql:202).
@@ -107,6 +116,11 @@ export const EDGE_CONTRACTS: Record<string, Record<ContractVersion, ContractSpec
   ...CONTRATOS_APROVACOES,
   ...CONTRATOS_UPLOADS,
   ...CONTRATOS_LEITURA,
+  "outbound-event-worker": mesmaForma(
+    "outbound-event-worker",
+    OUTBOUND_WORKER_FIELDS,
+    "Drenador da fila outbound_events (claim_outbound_events/finish_outbound_event); LOTE_MAXIMO = 200.",
+  ),
   "admin-audit-hook": versionar(
     "admin-audit-hook",
     AUDIT_HOOK_FIELDS_V1,

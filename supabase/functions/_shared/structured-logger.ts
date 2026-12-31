@@ -29,6 +29,7 @@
  */
 
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "./request-id.ts";
+import { dsnDoAmbiente, reportarErro } from "./sentry-reporter.ts";
 
 export type LogLevel = "debug" | "info" | "warn" | "error";
 
@@ -97,6 +98,16 @@ function emit(
       break;
     case "error":
       console.error(out);
+      // EDG-44: todo log de erro vira evento no Sentry. Fica no unico ponto de
+      // emissao em vez de em cada edge, e `reportarErro` engole a propria falha
+      // (sem DSN ou Sentry fora do ar a edge nao muda de comportamento).
+      void reportarErro(dsnDoAmbiente(), {
+        fn,
+        event,
+        request_id: requestId,
+        ts: line.ts as string,
+        fields,
+      });
       break;
     default:
       console.log(out);

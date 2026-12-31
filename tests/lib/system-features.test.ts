@@ -15,6 +15,7 @@ describe("catálogo de feature flags (ADM-19)", () => {
       "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
+      "feature_readonly_mode",
     ]);
   });
 
@@ -33,6 +34,7 @@ describe("resolveFeatureState", () => {
       feature_budget_enforcement: true,
       feature_cart_system: true,
       feature_marketing_newsletter: true,
+      feature_readonly_mode: false,
     });
     expect(resolveFeatureState([])).toEqual(defaultFeatureState());
     expect(resolveFeatureState(null)).toEqual(defaultFeatureState());
@@ -64,6 +66,7 @@ describe("resolveFeatureState", () => {
       "feature_budget_enforcement",
       "feature_cart_system",
       "feature_marketing_newsletter",
+      "feature_readonly_mode",
     ]);
   });
 });

@@ -9,6 +9,7 @@ import {
 } from "./notification-channels.ts";
 import { enviarEmailNotificacoes, type EmailNotificacao } from "./notification-email.ts";
 import { enviarWhatsappNotificacoes } from "./notification-whatsapp.ts";
+import { enviarSmsNotificacoes, type SmsConfig } from "./notification-sms.ts";
 
 const BATCH_LIMIT = 25;
 
@@ -24,11 +25,13 @@ export interface RunnerDeps {
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
   /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
-  canalAtivo?: (canal: "email" | "whatsapp") => Promise<boolean>;
+  canalAtivo?: (canal: "email" | "whatsapp" | "sms") => Promise<boolean>;
   resendKey: string | undefined;
   /** Porta unica de recado de maquina no WhatsApp (Zapp Web V2). */
   zappUrl?: string;
   zappSecret?: string;
+  /** EDG-23: credencial Twilio do canal SMS (segredo da edge). */
+  sms?: SmsConfig;
   fetcher?: typeof fetch;
   agora?: Date;
 }
@@ -54,7 +57,7 @@ export interface RunnerResultado {
 
 /** Resultado por canal de uma entrega — cada um vira uma linha em `notification_logs`. */
 export interface EntregaCanal {
-  channel: "email" | "whatsapp";
+  channel: "email" | "whatsapp" | "sms";
   status: "success" | "skipped" | "error";
   motivo?: string;
 }
@@ -107,6 +110,29 @@ async function entregar(
           { telefone, email },
           notificacoes,
           `whatsapp:${idempotencyKey}`,
+          deps.fetcher,
+        ),
+      });
+    }
+  }
+
+  // EDG-23: SMS e o canal mais intrusivo e cobrado por mensagem, entao segue a
+  // mesma regra do WhatsApp (Nao Perturbe + kill switch). Sem Twilio configurado
+  // o adaptador devolve `skipped`, entao nao ha custo nem erro no log.
+  if (canais.includes("sms")) {
+    if (dentroDoDnd(prefs, deps.agora)) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "nao_perturbe" });
+    } else if (deps.canalAtivo && !(await deps.canalAtivo("sms"))) {
+      entregas.push({ channel: "sms", status: "skipped", motivo: "canal_desativado" });
+    } else {
+      const telefone = await deps.buscarWhatsapp(userId);
+      entregas.push({
+        channel: "sms",
+        ...await enviarSmsNotificacoes(
+          deps.sms ?? { accountSid: undefined, authToken: undefined, from: undefined },
+          { telefone },
+          notificacoes,
+          `sms:${idempotencyKey}`,
           deps.fetcher,
         ),
       });
