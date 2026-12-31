@@ -10,8 +10,8 @@ Branch padrão: `main`. Referência da prova (D): `debf36425e6f822053847bb78def7
 | ATIVA (commit nas 24h anteriores ao inventário; não tocada) | 34 |
 | **Total do inventário** | **66** |
 
-Nenhuma branch excluída tinha PR aberta, então nenhuma PR foi fechada. As 20 PRs abertas são todas de
-branches ATIVAS. Só `main` é protegida. Não havia branch de dependabot nem de renovate.
+Nenhuma branch excluída tinha PR aberta, então nenhuma PR foi fechada. As 20 PRs abertas no inventário são
+todas de branches ATIVAS. Só `main` é protegida. Não havia branch de dependabot nem de renovate.
 
 ## Como foi provado
 
@@ -60,9 +60,9 @@ arquivo. Nenhuma das migrations listadas consta no ledger de produção. As vers
 |---|---|---|---|
 | `claude/chore-consolida-migrations-pendentes-2912291550` | `c9b2ddbbab` | #1311 fechada | DDL. 9 migrations ausentes: PLA-T074, SIC-002, SIC-080, SIC-113, SIC-070, EDG-34, validade de preço, PLC-35 e PLC-66. Há migration de mesmo nome nas PRs #1346, #1345, #1342, #1321, #1212 e #1198 |
 | `claude/fix-1198-ci-2912311000` | `f778106ae4` | — | DDL e CI. PLC-66: migration `20261223120000_plc66_*`, `scripts/qa/simular-teto-reenvio-crm.py`, passo em `sicoob-ci.yml` e ficha. Mesmo tema da #1198 |
-| `claude/fix-1301-refs-2912311200` | `01fb5bf135` | #1304 fechada | Grande, com DDL. 92 arquivos com resíduo (73 ausentes): 37 migrations ausentes, 16 arquivos novos em edge functions (`outbound-event-worker` e `recheck-file-scans` não publicadas) e telas de revisão de pedido e carteira. Mesmo tema da #1301 |
-| `claude/fix-edg26-publica-edges-do-cron-27121635` | `3958129fec` | #1286 fechada | Grande, com DDL e CI. 659 arquivos com resíduo (229 ausentes), 42 em migrations e 17 em workflows |
-| `copilot/chore-stub5-241223-2000` | `c2a31dd128` | #1235 fechada | Grande, com DDL e CI. 691 arquivos com resíduo (251 ausentes), 42 em migrations e 16 em workflows |
+| `claude/fix-1301-refs-2912311200` | `01fb5bf135` | #1304 fechada | Grande, com DDL. 92 arquivos com resíduo (73 ausentes): 38 migrations ausentes, 16 arquivos novos em edge functions (`outbound-event-worker` e `recheck-file-scans` não publicadas) e telas de revisão de pedido e carteira. Mesmo tema da #1301 |
+| `claude/fix-edg26-publica-edges-do-cron-27121635` | `3958129fec` | #1286 fechada | Grande, com DDL e CI. 659 arquivos com resíduo (229 ausentes), 42 migrations ausentes e 17 workflows |
+| `copilot/chore-stub5-241223-2000` | `c2a31dd128` | #1235 fechada | Grande, com DDL e CI. 691 arquivos com resíduo (251 ausentes), 42 migrations ausentes e 16 workflows |
 | `copilot/fix-edg29-observacao-cliente-231222-1600` | `ec28a3ca1e` | #1194 fechada | DDL e CI. A observação do cliente e o contato do vendedor já estão em produção (`20261213040000`). Faltam o filtro de vendedor excluído (`p.deleted_at IS NULL`), `scripts/qa/simular-projecao-aprovacao-publica.py` e o passo em `ci.yml` |
 | `resgate/20261223/fix-plc35-registro-e9d4f01` | `e9d4f01e78` | — | DDL e CI. PLC-35: migration `20261223120000_plc35_alerta_hook_silencioso.sql`, `scripts/qa/simular-plc35-consulta-negada.py` e passo em `sicoob-ci.yml`. Mesmo tema da #1321 |
 | `resgate/20261223/stash0-a6a98fd` | `a38de2704e` | #1244 fechada | CI. Passo da EDG-29 em `ci.yml` e entrada em `automation.config.json`; está inteira dentro da `copilot/fix-edg29-*` |
@@ -114,9 +114,16 @@ BRT, salvo a `contexto` (UTC).
 | `fix/resgate-7-branches-1302` | `8d56aedce0` | 30/12 21:09 | — (árvore = D; excluível quando sair da janela de 24h) |
 | `test/heranca-arte-1320` | `abc3bfa5bb` | 30/12 21:09 | — |
 
-## Criada nesta sessão
+## Movimento durante a auditoria
 
-`claude/docs-auditoria-branches-261231-0845`: só este arquivo; a ser apagada depois do merge.
+Outros agentes continuaram trabalhando depois do inventário:
+
+- `copilot/infra-qa39-e2e-noturno-orcamento-221222-2330`: a #1184 foi mergeada às 11:39 UTC (`a62509d39`) e a
+  branch foi apagada por outro agente, não por esta auditoria.
+- `copilot/fix-edg34-formato-upload-3112301000` (`ba3858fc8d`): criada depois do inventário. Tratada como
+  ATIVA, não tocada.
+- `claude/docs-auditoria-branches-261231-0845`: criada por esta auditoria, só com este arquivo; a ser apagada
+  depois do merge.
 
 ## Achados fora do escopo (não corrigidos)
 
