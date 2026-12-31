@@ -74,6 +74,10 @@ SELECT p.user_id, p.cooperativa_id, p.pa_id, 'membro'
    AND p.cooperativa_id IS NOT NULL
 ON CONFLICT DO NOTHING;
 
+-- A versao anterior devolvia public.user_active_unit; aqui passa a devolver jsonb.
+-- DROP antes do CREATE: CREATE OR REPLACE nao troca o tipo de retorno.
+DROP FUNCTION IF EXISTS public.switch_active_unit(uuid,uuid);
+
 CREATE OR REPLACE FUNCTION public.switch_active_unit(
   p_cooperativa_id uuid,
   p_pa_id uuid DEFAULT NULL
