@@ -1273,3 +1273,15 @@ que foram movidos para `tests/e2e/` ou substituidos (`QuoteHistoryTimeline.test`
 | `scripts/revisao/*`, `reports/AUDIT_REPORT_*`, `public/reports/*`, `sicoob_rls_validation.sql`, `e2e pwa-performance.spec.ts` | A/B | ferramenta de analise e relatorio; nada de produto |
 
 Correspondencia testada com conteudo (`git show <orfao>:<path>` comparado arquivo a arquivo), nao com titulo de commit.
+
+### Ramo arquivado `claude/fix-wcag-brand-contraste-261212-1830` (QA-52) — **A**
+
+Unico commit fora da main (`e453ded28`). A main ja tem tudo: `--brand: 175 100% 24%` (`src/index.css:88`),
+`brand_foreground vs brand` em `scripts/validate-wcag-colors.mjs:78-101` e `npm run check:wcag-colors` no
+`ci.yml:142-147`. Veredito A — nada a recuperar.
+
+### Ramo arquivado `claude/feat-plb19-competencia-marca-261213-0710` — trabalho preservado (nao e orfao)
+
+4 commits de competencia de marca separada da alcada financeira (PLB-19/SIC-071) seguem no ramo, fora da main.
+Ficam registrados como **C em espera de PR** (o trabalho existe e esta inteiro no ramo; precisa entrar por PR,
+nao por garimpo).
