@@ -411,7 +411,7 @@ export default function AdminTelemetriaPage() {
           <BreakerStatusCard />
         </Suspense>
 
-        {/* Vigia de bloqueios de QA (qa-block-monitor): erros, RLS e telemetria parada */}
+        {/* Monitor de erros (EDG-43): picos de erro de consulta */}
         <Suspense fallback={<CardSkeleton height={200} label="Carregando bloqueios de QA" />}>
           <QaBlockMonitorCard />
         </Suspense>
