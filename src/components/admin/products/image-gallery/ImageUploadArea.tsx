@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { Upload, Loader2, ImageIcon, Palette, FileImage, Plus } from 'lucide-react';
-import { type VariantInfo, IMAGE_TYPES } from "./types";
+import { type VariantInfo, IMAGE_TYPES, UPLOAD_EXTENSIONS } from "./types";
 
 interface Props {
   productId?: string;
@@ -90,7 +90,7 @@ function ImageDropZone({ isUploading, uploadCount, uploadProgress, isDragOver, f
   const progress = uploadCount > 0 ? (uploadProgress / uploadCount) * 100 : 0;
   return (
     <div onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} className={cn('py-6 px-4 flex flex-col items-center justify-center gap-3 transition-all duration-200 cursor-pointer', isDragOver ? 'bg-primary/8' : 'bg-background/30 hover:bg-muted/20', isUploading && 'bg-muted/20 pointer-events-none')} onClick={() => { if (!isUploading) fileInputRef.current?.click(); }}>
-      <input ref={fileInputRef} type="file" accept="image/*" multiple onChange={handleFilesChange} className="hidden" />
+      <input ref={fileInputRef} type="file" accept={UPLOAD_EXTENSIONS.map(ext => `.${ext}`).join(',')} multiple onChange={handleFilesChange} className="hidden" />
       {isUploading ? (
         <div className="flex flex-col items-center gap-2.5"><Loader2 className="h-6 w-6 animate-spin text-primary" /><span className="text-sm font-medium text-foreground/70">Enviando {uploadProgress}/{uploadCount} imagem(ns)...</span><div className="w-48 h-1 bg-muted rounded-full overflow-hidden"><div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: `${progress}%` }} /></div></div>
       ) : (

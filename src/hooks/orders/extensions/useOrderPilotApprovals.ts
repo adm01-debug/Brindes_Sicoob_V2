@@ -7,7 +7,9 @@ import { productionReadinessQueryKey } from '@/hooks/orders/extensions/useOrderP
 export interface OrderPilotApproval {
   id: string;
   version: number;
-  status: 'pending' | 'approved' | 'rejected' | 'revision';
+  // SIC-070: `invalidated` = o item mudou depois do envio; exige nova versao.
+  status: 'pending' | 'approved' | 'rejected' | 'revision' | 'invalidated';
+  invalidation_reason?: string | null;
   photo_url: string | null;
   feedback: string | null;
   identity_snapshot: Record<string, unknown>;
@@ -22,9 +24,6 @@ export interface OrderPilotApproval {
   previous_personalization_snapshot: Record<string, unknown> | unknown[] | null;
   has_previous: boolean;
 }
-
-const ARTWORK_SELECT =
-  'id, version, status, file_path, file_sha256, feedback, identity_snapshot, is_latest, sicoob_order_item_id, personalization_snapshot, mockup_id';
 
 export interface OrderArtworkItem {
   id: string;
@@ -71,7 +70,7 @@ export function useOrderPilotApprovals(orderId?: string) {
 
       const { data, error: versionsError } = await supabase
         .from('sicoob_order_artwork_versions')
-        .select(ARTWORK_SELECT)
+        .select('*')
         .eq('order_id', requireOrderId(orderId))
         .order('version', { ascending: false });
       if (versionsError) throw versionsError;

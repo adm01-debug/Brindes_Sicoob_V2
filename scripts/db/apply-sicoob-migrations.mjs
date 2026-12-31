@@ -1123,9 +1123,30 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
-  },{
+  },
+  {
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
+  },
+  {
+    file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
+  },
+  {
+    file: "supabase/migrations/20261226013000_sic080_heranca_de_arte_aprovada_funciona.sql",
+    sha256: "41832f2f6ee0ef526d0e147a088204b284c654f3c8e7fadb48ed1a1a1b9196ff",
+  },
+  {
+    file: "supabase/migrations/20261226014500_sic113_notificacoes_desconto_comentarios_no_servidor.sql",
+    sha256: "1d290cb39a53a9cad7b9cb09b17309ce8bddb4eda8e547c9e2f5c897d5d29a7a",
+  },
+  {
+    file: "supabase/migrations/20261226130000_sic070_invalida_aprovacao_da_arte.sql",
+    sha256: "9a17ba3bb419bf2feefabfb9e5e73e424df22ae79e0b4febf8b712dc86f7318a",
+  },
+  {
+    file: "supabase/migrations/20261226132000_edg34_upload_direto_no_storage_so_imagem.sql",
+    sha256: "e359d506461fd045ba1968b7d9070d9d56b0543bb5544295806a08c394dd3b4b",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
@@ -1329,7 +1350,20 @@ export function approvalWorkerMonitorBody() {
   // A base é sempre a declaração original: as migrations seguintes só carregam
   // patches (blocos $old_$/$new_$), não uma definição completa da função.
   const base = readFileSync(join(ROOT, "supabase/migrations/20260922225500_monitor_sicoob_approval_worker.sql"), "utf8");
-  const patches = MONITOR_PATCHES.map((file) => readFileSync(join(ROOT, "supabase/migrations", file), "utf8"));
+  const patches = MONITOR_PATCHES.map((entry) => {
+    const file = typeof entry === "string" ? join(ROOT, "supabase/migrations", entry) : join(ROOT, entry.file);
+    const source = readFileSync(file, "utf8");
+    // As entradas com sha256 congelam o patch: sem isso uma edição silenciosa no
+    // SQL mudaria o corpo do monitor sem nenhum teste notar.
+    const expected = typeof entry === "string" ? undefined : entry.sha256;
+    if (expected) {
+      const actual = createHash("sha256").update(source, "utf8").digest("hex");
+      if (actual !== expected) {
+        throw new Error(`Patch ${entry.file} nao corresponde ao sha256 congelado (${actual}).`);
+      }
+    }
+    return source;
+  });
   const findBlock = (sql, marker) => {
     const labelIndex = sql.indexOf(`:= $${marker}$`);
     if (labelIndex < 0) throw new Error(`Bloco $${marker}$ não encontrado no patch do monitor.`);
