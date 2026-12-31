@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae57ba1eb1911903b09d6aa5f525d0c22f20b68e",
+  "commit": "3573a8de246ec97d70b8b67d987c9179e541bc13",
   "branch": "main",
-  "data_commit": "2026-12-31T00:23:05Z",
+  "data_commit": "2026-12-31T01:27:17Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3573a8d",
+    "data": "2026-12-31",
+    "assunto": "fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)"
+   },
    {
     "sha": "ae57ba1",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "b0e0dd2",
     "data": "2026-12-29",
     "assunto": "chore(deps)(deps-dev): bump marked (#1285)"
-   },
-   {
-    "sha": "c037ba5",
-    "data": "2026-12-29",
-    "assunto": "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)"
    }
   ],
   "arquivos_mudados_7d": 464,

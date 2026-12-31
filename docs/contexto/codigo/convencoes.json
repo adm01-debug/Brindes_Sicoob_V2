@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)",
    "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)",
    "fix: monitor de erros nao apaga a trilha de execucoes (#1318)",
    "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)",
-   "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)",
-   "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)"
+   "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
