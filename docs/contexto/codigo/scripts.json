@@ -1589,7 +1589,7 @@
   {
    "arquivo": "scripts/security/inventario-credenciais.mjs",
    "descricao": "PLA-T007 — inventario de credenciais e configuracao publica por ambiente e consumidor. Le apenas fonte versionada (workflows, edges, src, .env.*.example). Nunca abre",
-   "linhas": 244,
+   "linhas": 246,
    "env": [],
    "npm_scripts": [
     "security:credenciais",

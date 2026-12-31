@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3656)",
+   "TypeScript (3661)",
    "Markdown (1052)",
    "SQL (892)",
    "JSON (302)",
@@ -1679,7 +1679,7 @@
   {
    "arquivo": "docs/secrets.md",
    "titulo": "Inventário de segredos e variáveis de ambiente",
-   "linhas": 164
+   "linhas": 168
   }
  ],
  "docs_em_subpastas": [
@@ -1794,6 +1794,10 @@
    "CRM_SUPABASE_SERVICE_KEY",
    "CRM_SUPABASE_URL",
    "DROPBOX_ACCESS_TOKEN",
+   "DROPBOX_APP_KEY",
+   "DROPBOX_APP_SECRET",
+   "DROPBOX_REFRESH_TOKEN",
+   "DROPBOX_ROOT_PATH",
    "E2E_CLEANUP_ALLOWED_EMAILS",
    "E2E_CLEANUP_RATE_LIMIT_MAX",
    "E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS",
@@ -2017,6 +2021,14 @@
     "arquivos": 4
    },
    {
+    "host": "api.dropboxapi.com",
+    "arquivos": 3
+   },
+   {
+    "host": "edge.test",
+    "arquivos": 3
+   },
+   {
     "host": "exemplo.com",
     "arquivos": 3
    },
@@ -2049,7 +2061,7 @@
     "arquivos": 2
    },
    {
-    "host": "edge.test",
+    "host": "dl.test",
     "arquivos": 2
    },
    {
@@ -2130,10 +2142,6 @@
    },
    {
     "host": "api.cnpja.com",
-    "arquivos": 1
-   },
-   {
-    "host": "api.dropboxapi.com",
     "arquivos": 1
    },
    {
@@ -2497,6 +2505,8 @@
    "BI_SHARE_SECRET",
    "CNPJA_API_KEY",
    "DROPBOX_ACCESS_TOKEN",
+   "DROPBOX_APP_SECRET",
+   "DROPBOX_REFRESH_TOKEN",
    "E2E_CLEANUP_TOKEN",
    "ELEVENLABS_API_KEY",
    "GITHUB_TOKEN",
@@ -2577,7 +2587,7 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 36
+    "ocorrencias": 38
    },
    {
     "papel": "user",

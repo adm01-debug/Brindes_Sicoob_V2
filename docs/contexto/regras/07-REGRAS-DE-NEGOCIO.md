@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d14312fbf8` · branch `main` · 2026-12-31 20:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d27b5cf44` · branch `main` · 2026-12-31 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1672,7 +1672,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | KitBuilderStep | box \| items \| personalization \| summary | `src/lib/kit-builder/types.ts` |
 | KNOWN_SCOPES | "quotes:read", "orders:read", "crm:read", "products:read", "code:read", "code:write", "*", | `src/lib/mcp/scopes.ts` |
 | DEV_ONLY_ROUTE_PREFIXES | "/admin/telemetria", "/admin/conexoes", "/admin/seguranca", "/admin/seguranca-acesso", "/admin/workflows", "/admin/prompts-ia", "/admin/rate-limit", "/admin/login-attempts", "/admin/status", "/admin/rbac-rotas", "/admin/qa", | `src/lib/navigation/restricted-routes.ts` |
-| ADMIN_ONLY_ROUTE_PREFIXES | "/admin/usuarios", "/admin/cadastros", "/admin/sicoob", | `src/lib/navigation/restricted-routes.ts` |
+| ADMIN_ONLY_ROUTE_PREFIXES | "/admin/usuarios", "/admin/cadastros", "/admin/sicoob", "/dropbox", | `src/lib/navigation/restricted-routes.ts` |
 | DELIVERED_LOG_STATUSES | "success", "sent", "delivered" | `src/lib/notifications/log-status.ts` |
 | PriceSchemaVersion | v5.9-nested \| v6.x-flat \| v7-new \| unknown | `src/lib/personalization/adapters/schema-detection.ts` |
 | RouteRole | public \| authenticated \| admin \| dev \| gestor_compras \| gerente_pa \| vendedor | `src/lib/rbac/route-matrix.ts` |
@@ -1937,7 +1937,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/dropbox-list/index.ts`, z.object):
   ```ts
-  { path: z.string().max(1000).default(''), action: z.enum(['list', 'check']).default('list'), }
+  { path: z.string().max(1000).default(''), action: z.enum(['list', 'check', 'link']).default('list'), cursor: z.string().max(5000).optional(), }
   ```
 - **TtsRequestSchema** (`supabase/functions/elevenlabs-tts/index.ts`, z.object):
   ```ts
@@ -5578,7 +5578,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +422 linhas — lista completa em `context.json` | | |
+| … +423 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5884,7 +5884,7 @@ _nenhum item encontrado_
 | `? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1000))])` | `src/utils/proposalPdfReactGenerator.ts` |
 | `setTimeout(resolve, 5000);` | `src/utils/proposalPdfReactGenerator.ts` |
 | `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
-| … +168 linhas — lista completa em `context.json` | |
+| … +169 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6340,7 +6340,7 @@ _nenhum item encontrado_
 | Atualização parcial | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha ao atualizar do banco | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha na auditoria: ${(error as Error).message} | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
-| … +1248 linhas — lista completa em `context.json` | |
+| … +1252 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6461,7 +6461,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9824 testes em 1146 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9848 testes em 1149 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6725,6 +6725,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/OrderOperationalTabs.test.tsx` | 10 | controles operacionais de pedidos · não oferece anexar NF para quem não gerencia o pedido · bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface · mostra a previsão salva sem voltar um dia e envia a data trocada … |
 | `tests/contexts/AuthContext.test.tsx` | 10 | AuthContext · throws error when useAuth is used outside AuthProvider · starts with isLoading=true then sets false when no session · sets up auth listener and calls getSession … |
 | `tests/edge-functions/connections-hub-audit.test.ts` | 10 | isCronEvidenceHealthy · aprova job ativo, bem-sucedido e dentro da janela · reprova job inativo · reprova ?ltima execu??o com falha … |
+| `tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts` | 10 | dropbox-list · repassa a recusa %s sem ler a credencial nem consultar o Dropbox · exige papel interno e lista para quem tem · recusa pasta fora da liberada e não lista nada sem pasta definida … |
 | `tests/edge-functions/sicoob-reorder-catalog.test.ts` | 10 | catálogo vigente da recompra Sicoob · soma linhas da mesma variante antes de validar o estoque · usa o preço vigente da variante e preserva cada item de origem · usa o maior mínimo vigente informado pelo catálogo … |
 | `tests/hooks/useBulkSelection-extended.test.ts` | 10 | useBulkSelection — extended · starts empty · toggleItem adds item · toggleItem removes when toggled again … |
 | `tests/hooks/useDebounce-extended.test.ts` | 10 | useDebounce — extended · returns initial value immediately · does not update before delay · updates exactly at delay … |
@@ -6753,6 +6754,7 @@ _nenhum item encontrado_
 | `tests/scripts/verifier-arguments.test.ts` | 10 | check-price-freshness-coverage — tolerância · COVERAGE_TOLERANCE_PP=%j é recusado (exit 2) · valor válido passa da validação (falha depois, por falta do coverage-summary) · check-edge-functions-health — --timeout … |
 | `tests/scripts/verify-supabase-functions-published.test.ts` | 10 | verifyPublishedFunctions · aceita função inalterada quando o deploy informa que não havia mudanças · aceita função recém-publicada com versão maior · rejeita função ausente na lista atual … |
 | `tests/security/portal-access-policy.test.ts` | 10 | política de acesso privilegiado do portal · falha fechado quando o usuário não possui papel · avalia todos os papéis sem permitir que vendedor amplie o acesso · nega CRM e clientId para vendedor … |
+| `tests/sicoob/rbac-routes-integrity.test.ts` | 10 | SICOOB RBAC Routes Integrity · should contain all matrix-mandated routes · registra a instalação do PWA como rota autenticada · o cadastro de Centrais tem rota, guarda de admin e entrada no menu … |
 | `tests/utils/price-freshness-timezone.test.ts` | 10 | getPriceFreshness — robustez de timezone · instante 23h atrás escrito em qualquer fuso ainda é  · instante de %i dias atrás produz o mesmo label em todos os fusos · singular  … |
 | `tests/utils/price-freshness.test.ts` | 10 | getPriceFreshness · returns  · returns  · returns  … |
 | `tests/utils/quote-calculations.test.ts` | 10 | calculateQuoteTotals · ignora desconto negativo · limita o desconto em reais ao subtotal · limita o desconto percentual a 100% … |
@@ -6763,9 +6765,7 @@ _nenhum item encontrado_
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
-| `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
-| `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
-| … +846 linhas — lista completa em `context.json` | | |
+| … +849 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7279,4 +7279,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +710 linhas — lista completa em `context.json` | |
+| … +711 linhas — lista completa em `context.json` | |

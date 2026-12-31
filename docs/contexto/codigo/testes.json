@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1392,
+ "total": 1395,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 70,
-  "unit": 1132
+  "unit": 1135
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1094
+   "arquivos": 1097
   },
   {
    "padrao": "e2e/",
@@ -5486,6 +5486,25 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/edge-functions/dropbox-credencial.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "supabase/functions/dropbox-list/credencial.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "supabase/functions/dropbox-list/credencial.ts",
+    "supabase/functions/dropbox-list/pasta-autorizada.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/edge-functions/error-monitor-contrato.test.ts",
    "tipo": "unit",
    "linhas": 25,
@@ -9644,6 +9663,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/pages/DropboxBrowserPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/pages/DropboxBrowserPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/pages/filters-page-helpers.test.ts",
    "tipo": "unit",
    "linhas": 142,
@@ -11742,7 +11770,7 @@
   {
    "arquivo": "tests/sicoob/rbac-routes-integrity.test.ts",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 170,
    "testa": [
     "src/components/layout/SidebarReorganized.tsx",
     "src/lib/access/role-policy.ts",
@@ -11753,7 +11781,7 @@
     "src/routes/config/sicoob.ts",
     "src/routes/config/tools.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "tests/sicoob/route-access-scenarios.test.tsx",
@@ -12941,6 +12969,7 @@
   "src/pages/BusinessIntelligencePage.tsx": 1,
   "src/pages/ClientDetailPage.tsx": 1,
   "src/pages/ClientsPage.tsx": 2,
+  "src/pages/DropboxBrowserPage.tsx": 1,
   "src/pages/FiltersPage.tsx": 1,
   "src/pages/GestorCompras.tsx": 1,
   "src/pages/HelpCenterPage.tsx": 1,
@@ -13129,6 +13158,8 @@
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": 2,
+  "supabase/functions/dropbox-list/credencial.ts": 2,
+  "supabase/functions/dropbox-list/pasta-autorizada.ts": 1,
   "supabase/functions/external-db-bridge/index.ts": 4,
   "supabase/functions/favorites-watcher/price-drop-core.ts": 1,
   "supabase/functions/github-fix-config/fluxo.ts": 1,
@@ -13178,7 +13209,6 @@
    "src/pages/CommercialIntelligencePage.tsx",
    "src/pages/ComparePage.tsx",
    "src/pages/CustomizableDashboard.tsx",
-   "src/pages/DropboxBrowserPage.tsx",
    "src/pages/ExternalDatabaseTest.tsx",
    "src/pages/FavoritesPage.tsx",
    "src/pages/ForbiddenPage.tsx",

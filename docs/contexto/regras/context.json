@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
+  "sha": "0d27b5cf4476293a34438394313d73102e6acaf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 20:33 UTC",
-  "files_total": 6395,
-  "code_files": 4807,
-  "code_lines": 701258
+  "generated_at": "2026-12-31 21:12 UTC",
+  "files_total": 6400,
+  "code_files": 4812,
+  "code_lines": 701778
  },
  "version": "1.3.2",
- "facts_hash": "f56d7af1899de4a5",
+ "facts_hash": "7cc3364f53bdaf49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,8 +463,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1912,
-   ".tsx": 1739,
+   ".ts": 1916,
+   ".tsx": 1740,
    ".sql": 892,
    ".mjs": 209,
    ".py": 90,
@@ -66203,7 +66203,7 @@
      "dropbox-list"
     ],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -67899,6 +67899,19 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 3
+   },
+   {
+    "path": "",
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "component": "DropboxBrowserPage.test",
+    "tables_transitive": [
+     "cms_config"
+    ],
+    "invokes_transitive": [
+     "dropbox-list"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 13
    },
    {
     "path": "",
@@ -69933,15 +69946,18 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "bot_detection_log"
+     "bot_detection_log",
+     "user_roles"
     ],
     "env": [
-     "DROPBOX_ACCESS_TOKEN"
+     "DROPBOX_ROOT_PATH"
     ],
     "external": [],
     "invokes": [],
     "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log.",
-    "errors": [],
+    "errors": [
+     "Não foi possível abrir o arquivo no Dropbox"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -77177,7 +77193,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50866,
+   "lines": 50868,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77767,7 +77783,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 54773,
+   "lines": 54860,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78069,7 +78085,7 @@
   {
    "module": "src/lib",
    "files": 211,
-   "lines": 27326,
+   "lines": 27327,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78244,7 +78260,7 @@
   {
    "module": "src/pages",
    "files": 223,
-   "lines": 60532,
+   "lines": 60557,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -78931,8 +78947,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 285,
-   "lines": 48655,
+   "files": 287,
+   "lines": 48772,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -79342,8 +79358,8 @@
   },
   {
    "module": "tests",
-   "files": 1121,
-   "lines": 134549,
+   "files": 1124,
+   "lines": 134837,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84306,6 +84322,18 @@
     "tests/lib/notifications-metrics-budget.test.ts"
    ],
    "DROPBOX_ACCESS_TOKEN": [
+    "supabase/functions/dropbox-list/credencial.ts"
+   ],
+   "DROPBOX_APP_KEY": [
+    "supabase/functions/dropbox-list/credencial.ts"
+   ],
+   "DROPBOX_APP_SECRET": [
+    "supabase/functions/dropbox-list/credencial.ts"
+   ],
+   "DROPBOX_REFRESH_TOKEN": [
+    "supabase/functions/dropbox-list/credencial.ts"
+   ],
+   "DROPBOX_ROOT_PATH": [
     "supabase/functions/dropbox-list/index.ts"
    ],
    "E2E_ADMIN_EMAIL": [
@@ -87344,7 +87372,7 @@
     "file": "supabase/functions/dropbox-list/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ path: z.string().max(1000).default(''), action: z.enum(['list', 'check']).default('list'), }",
+    "body": "{ path: z.string().max(1000).default(''), action: z.enum(['list', 'check', 'link']).default('list'), cursor: z.string().max(5000).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -88989,7 +89017,7 @@
    {
     "file": "src/lib/navigation/restricted-routes.ts",
     "name": "ADMIN_ONLY_ROUTE_PREFIXES",
-    "values": "\"/admin/usuarios\", \"/admin/cadastros\", \"/admin/sicoob\","
+    "values": "\"/admin/usuarios\", \"/admin/cadastros\", \"/admin/sicoob\", \"/dropbox\","
    },
    {
     "file": "src/lib/notifications/log-status.ts",
@@ -92644,6 +92672,14 @@
     "msg": "Erro Dropbox"
    },
    {
+    "file": "src/hooks/useDropboxFiles.ts",
+    "msg": "O navegador bloqueou a nova aba"
+   },
+   {
+    "file": "src/hooks/useDropboxFiles.ts",
+    "msg": "Resposta sem link"
+   },
+   {
     "file": "src/hooks/useEstruturaLegada.ts",
     "msg": "Resposta inesperada da reconciliação da estrutura legada."
    },
@@ -95026,6 +95062,14 @@
    {
     "file": "supabase/functions/crm-db-bridge/search-query.ts",
     "msg": "Unsupported CRM search columns or empty term"
+   },
+   {
+    "file": "supabase/functions/dropbox-list/credencial.ts",
+    "msg": "Não foi possível renovar o acesso ao Dropbox"
+   },
+   {
+    "file": "supabase/functions/dropbox-list/index.ts",
+    "msg": "Não foi possível abrir o arquivo no Dropbox"
    },
    {
     "file": "supabase/functions/elevenlabs-scribe-token/index.ts",
@@ -99377,7 +99421,11 @@
    },
    {
     "file": "supabase/functions/dropbox-list/index.ts",
-    "text": "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta"
+    "text": "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota"
+   },
+   {
+    "file": "supabase/functions/dropbox-list/index.ts",
+    "text": "O cursor carrega a própria pasta: a continuação passa pelo mesmo limite."
    },
    {
     "file": "supabase/functions/e2e-cleanup/index.ts",
@@ -115438,6 +115486,11 @@
     "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
     "name": "BATCH_LIMIT",
     "value": "25"
+   },
+   {
+    "file": "supabase/functions/dropbox-list/credencial.ts",
+    "name": "MARGEM_MS",
+    "value": "5"
    },
    {
     "file": "supabase/functions/expert-chat/index.ts",
@@ -134938,6 +134991,10 @@
     "line": "const timeout = setTimeout(() => controller.abort(), 5000);"
    },
    {
+    "file": "supabase/functions/dropbox-list/credencial.ts",
+    "line": "const MARGEM_MS = 5 * 60 * 1000;"
+   },
+   {
     "file": "supabase/functions/error-monitor/index.ts",
     "line": "const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000).toISOString();"
    },
@@ -151262,6 +151319,66 @@
     "name": "o despacho diario le URL e segredo do Vault em vez de fixar credencial"
    },
    {
+    "file": "tests/edge-functions/dropbox-credencial.test.ts",
+    "name": "credencial do Dropbox"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-credencial.test.ts",
+    "name": "gera o acesso pela renovação e reaproveita até perto de vencer"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-credencial.test.ts",
+    "name": "sem renovação completa, usa o token fixo e não chama o Dropbox"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-credencial.test.ts",
+    "name": "sem nenhuma credencial, avisa que não está conectado"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-credencial.test.ts",
+    "name": "renovação recusada vira erro claro, sem registrar o corpo da resposta"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "dropbox-list"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "repassa a recusa %s sem ler a credencial nem consultar o Dropbox"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "exige papel interno e lista para quem tem"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "recusa pasta fora da liberada e não lista nada sem pasta definida"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "gera o link só de arquivo dentro da pasta liberada"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "continua pasta grande pelo cursor, sem devolver item de fora da pasta liberada"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "informa a pasta listada: vazio na raiz, caminho completo abaixo dela"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "resolverPasta"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "%s → %s"
+   },
+   {
+    "file": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+    "name": "raiz inválida "
+   },
+   {
     "file": "tests/edge-functions/error-monitor-contrato.test.ts",
     "name": "error-monitor: alerta aos administradores"
    },
@@ -167158,6 +167275,38 @@
     "name": "não mexe no índice enquanto ele está dentro da faixa"
    },
    {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "DropboxBrowserPage"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "avisa quem não é da equipe interna, sem pedir configuração"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "sem pasta liberada, diz o que falta"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "não mostra nem oferece níveis acima da pasta liberada"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "arquivos"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "abre o arquivo em nova aba"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "fecha a aba se o link falhar"
+   },
+   {
+    "file": "tests/pages/DropboxBrowserPage.test.tsx",
+    "name": "carrega o restante de uma pasta grande"
+   },
+   {
     "file": "tests/pages/FixedUsersSeedCard.test.tsx",
     "name": "FixedUsersSeedCard"
    },
@@ -172968,6 +173117,10 @@
    {
     "file": "tests/sicoob/rbac-routes-integrity.test.ts",
     "name": "o cadastro de Centrais tem rota, guarda de admin e entrada no menu"
+   },
+   {
+    "file": "tests/sicoob/rbac-routes-integrity.test.ts",
+    "name": "Dropbox só aparece no menu para a equipe interna"
    },
    {
     "file": "tests/sicoob/rbac-routes-integrity.test.ts",
@@ -228251,7 +228404,7 @@
   },
   "scripts/security/inventario-credenciais.mjs": {
    "path": "scripts/security/inventario-credenciais.mjs",
-   "lines": 244,
+   "lines": 246,
    "params": [
     {
      "name": "SAIDA",
@@ -254109,7 +254262,7 @@
   },
   "src/hooks/useDropboxFiles.ts": {
    "path": "src/hooks/useDropboxFiles.ts",
-   "lines": 81,
+   "lines": 168,
    "exports": [
     "interface DropboxEntry",
     "function useDropboxFiles"
@@ -254118,7 +254271,9 @@
     "dropbox-list"
    ],
    "errors": [
-    "Erro Dropbox"
+    "Erro Dropbox",
+    "O navegador bloqueou a nova aba",
+    "Resposta sem link"
    ],
    "doc": "useDropboxFiles — Hook for browsing Dropbox files via dropbox-list edge function",
    "hooks": [
@@ -268242,7 +268397,7 @@
   },
   "src/lib/navigation/restricted-routes.ts": {
    "path": "src/lib/navigation/restricted-routes.ts",
-   "lines": 67,
+   "lines": 68,
    "exports": [
     "const DEV_ONLY_ROUTE_PREFIXES",
     "const ADMIN_ONLY_ROUTE_PREFIXES",
@@ -268257,7 +268412,7 @@
     },
     {
      "name": "ADMIN_ONLY_ROUTE_PREFIXES",
-     "values": "\"/admin/usuarios\", \"/admin/cadastros\", \"/admin/sicoob\","
+     "values": "\"/admin/usuarios\", \"/admin/cadastros\", \"/admin/sicoob\", \"/dropbox\","
     }
    ],
    "rule_comments": [
@@ -271145,7 +271300,7 @@
   },
   "src/pages/DropboxBrowserPage.tsx": {
    "path": "src/pages/DropboxBrowserPage.tsx",
-   "lines": 157,
+   "lines": 182,
    "exports": [
     "function DropboxBrowserPage"
    ]
@@ -287178,25 +287333,64 @@
    ],
    "doc": "ADM-27: `scheduled_notifications` (Não Perturbe) e `notification_digests` (resumo) acumulavam linhas e nenhum job as despachava."
   },
+  "supabase/functions/dropbox-list/credencial.ts": {
+   "path": "supabase/functions/dropbox-list/credencial.ts",
+   "lines": 50,
+   "exports": [
+    "function temCredencial",
+    "function obterToken"
+   ],
+   "env": [
+    "DROPBOX_ACCESS_TOKEN",
+    "DROPBOX_APP_KEY",
+    "DROPBOX_APP_SECRET",
+    "DROPBOX_REFRESH_TOKEN"
+   ],
+   "errors": [
+    "Não foi possível renovar o acesso ao Dropbox"
+   ],
+   "params": [
+    {
+     "name": "MARGEM_MS",
+     "value": "5"
+    }
+   ],
+   "doc": "Acesso ao Dropbox. O token de acesso vence em cerca de 4 horas: com o token de renovação e o app configurados, a função gera um novo quando precisa. O `DROPBOX_ACCESS_TOKEN` fixo continua valendo como alternativa.",
+   "temporal": [
+    "const MARGEM_MS = 5 * 60 * 1000;"
+   ]
+  },
   "supabase/functions/dropbox-list/index.ts": {
    "path": "supabase/functions/dropbox-list/index.ts",
-   "lines": 158,
+   "lines": 204,
    "env": [
-    "DROPBOX_ACCESS_TOKEN"
+    "DROPBOX_ROOT_PATH"
+   ],
+   "errors": [
+    "Não foi possível abrir o arquivo no Dropbox"
    ],
    "zod": [
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ path: z.string().max(1000).default(''), action: z.enum(['list', 'check']).default('list'), }",
+     "body": "{ path: z.string().max(1000).default(''), action: z.enum(['list', 'check', 'link']).default('list'), cursor: z.string().max(5000).optional(), }",
      "refines": [],
      "chain": []
     }
    ],
    "rule_comments": [
-    "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta"
+    "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota",
+    "O cursor carrega a própria pasta: a continuação passa pelo mesmo limite."
    ],
    "doc": "PLC-36: logger estruturado SSOT, que injeta `request_id` em cada log."
+  },
+  "supabase/functions/dropbox-list/pasta-autorizada.ts": {
+   "path": "supabase/functions/dropbox-list/pasta-autorizada.ts",
+   "lines": 21,
+   "exports": [
+    "function resolverPasta"
+   ],
+   "doc": "Prende a navegação à pasta liberada no servidor (`DROPBOX_ROOT_PATH`). Devolve o caminho a consultar, ou `null` quando o pedido sai da pasta."
   },
   "supabase/functions/e2e-auth-test/index.ts": {
    "path": "supabase/functions/e2e-auth-test/index.ts",
@@ -305896,6 +306090,42 @@
    ],
    "uses_service_role": true
   },
+  "tests/edge-functions/dropbox-credencial.test.ts": {
+   "path": "tests/edge-functions/dropbox-credencial.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "temporal": [
+    "buscar.mockImplementation(async () => Response.json({ access_token: `novo-${++n}`, expires_in: 14400 }));"
+   ],
+   "tests": [
+    "credencial do Dropbox",
+    "gera o acesso pela renovação e reaproveita até perto de vencer",
+    "sem renovação completa, usa o token fixo e não chama o Dropbox",
+    "sem nenhuma credencial, avisa que não está conectado",
+    "renovação recusada vira erro claro, sem registrar o corpo da resposta"
+   ]
+  },
+  "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts": {
+   "path": "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "errors": [
+    "dropbox-list não registrou handler"
+   ],
+   "doc": "Executa o handler real: o arquivo importa `npm:`, que o Vitest não resolve, então é transpilado e recebe as dependências por `require`.",
+   "tests": [
+    "dropbox-list",
+    "repassa a recusa %s sem ler a credencial nem consultar o Dropbox",
+    "exige papel interno e lista para quem tem",
+    "recusa pasta fora da liberada e não lista nada sem pasta definida",
+    "gera o link só de arquivo dentro da pasta liberada",
+    "continua pasta grande pelo cursor, sem devolver item de fora da pasta liberada",
+    "informa a pasta listada: vazio na raiz, caminho completo abaixo dela",
+    "resolverPasta",
+    "%s → %s",
+    "raiz inválida "
+   ]
+  },
   "tests/edge-functions/error-monitor-contrato.test.ts": {
    "path": "tests/edge-functions/error-monitor-contrato.test.ts",
    "lines": 25,
@@ -314093,6 +314323,25 @@
     "não mexe no índice enquanto ele está dentro da faixa"
    ]
   },
+  "tests/pages/DropboxBrowserPage.test.tsx": {
+   "path": "tests/pages/DropboxBrowserPage.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "DropboxBrowserPage",
+    "avisa quem não é da equipe interna, sem pedir configuração",
+    "sem pasta liberada, diz o que falta",
+    "não mostra nem oferece níveis acima da pasta liberada",
+    "arquivos",
+    "abre o arquivo em nova aba",
+    "fecha a aba se o link falhar",
+    "carrega o restante de uma pasta grande"
+   ],
+   "webhook_events": [
+    "check",
+    "link"
+   ]
+  },
   "tests/pages/FixedUsersSeedCard.test.tsx": {
    "path": "tests/pages/FixedUsersSeedCard.test.tsx",
    "lines": 93,
@@ -318781,13 +319030,14 @@
   },
   "tests/sicoob/rbac-routes-integrity.test.ts": {
    "path": "tests/sicoob/rbac-routes-integrity.test.ts",
-   "lines": 162,
+   "lines": 170,
    "is_test": true,
    "tests": [
     "SICOOB RBAC Routes Integrity",
     "should contain all matrix-mandated routes",
     "registra a instalação do PWA como rota autenticada",
     "o cadastro de Centrais tem rota, guarda de admin e entrada no menu",
+    "Dropbox só aparece no menu para a equipe interna",
     "nenhum item de menu leva a /403: a visibilidade segue a guarda de rota",
     "todo destino do menu mobile tem rota registrada",
     "matriz RBAC como retrato fiel das rotas (ADM-13)",
@@ -319881,10 +320131,36 @@
   }
  },
  "git": {
-  "sha": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
+  "sha": "0d27b5cf4476293a34438394313d73102e6acaf4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0d27b5c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(dropbox): restringe a navegação à equipe interna e a uma única pasta (#1366)",
+    "files": [
+     "docs/agentes/servicos.md",
+     "docs/execucao/inventario-credenciais.json",
+     "docs/pendencias/EDG-35-dropbox-list-credencial-ausente-sem-renova-o-e-s.md",
+     "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
+     "docs/pendencias/FE-190-navegador-dropbox-depende-de-token-s-lista-e-n-o.md",
+     "docs/secrets.md",
+     "scripts/security/inventario-credenciais.mjs",
+     "src/hooks/useDropboxFiles.ts",
+     "src/lib/navigation/restricted-routes.ts",
+     "src/pages/DropboxBrowserPage.tsx",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/dropbox-list/credencial.ts",
+     "supabase/functions/dropbox-list/index.ts",
+     "supabase/functions/dropbox-list/pasta-autorizada.ts",
+     "tests/edge-functions/dropbox-credencial.test.ts",
+     "tests/edge-functions/dropbox-list-exige-equipe-interna.test.ts",
+     "tests/pages/DropboxBrowserPage.test.tsx",
+     "tests/sicoob/rbac-routes-integrity.test.ts"
+    ]
+   },
    {
     "sha": "d14312f",
     "date": "2026-12-31",
@@ -320257,17 +320533,6 @@
      "e2e/flows/p0/03-quote-blocked.spec.ts",
      "scripts/check-critical-test-skip-budget.mjs"
     ]
-   },
-   {
-    "sha": "c0738c2",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)",
-    "files": [
-     "scripts/qa/simular-plc35-alertas-operacionais.py",
-     "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
-     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -320282,6 +320547,10 @@
    [
     "scripts/automation.config.json",
     3
+   ],
+   [
+    "docs/execucao/inventario-credenciais.json",
+    2
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -320304,51 +320573,47 @@
     2
    ],
    [
-    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
-    2
-   ],
-   [
-    "docs/agentes/banco.md",
+    "docs/agentes/servicos.md",
     1
    ],
    [
-    "src/lib/crm-db.ts",
+    "docs/pendencias/EDG-35-dropbox-list-credencial-ausente-sem-renova-o-e-s.md",
     1
    ],
    [
-    "supabase/functions/_shared/external-read-only.ts",
+    "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
     1
    ],
    [
-    "supabase/functions/_shared/portal-access-policy.ts",
+    "docs/pendencias/FE-190-navegador-dropbox-depende-de-token-s-lista-e-n-o.md",
     1
    ],
    [
-    "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
+    "docs/secrets.md",
     1
    ],
    [
-    "supabase/functions/crm-db-bridge/index.ts",
+    "scripts/security/inventario-credenciais.mjs",
     1
    ],
    [
-    "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
+    "src/hooks/useDropboxFiles.ts",
     1
    ],
    [
-    "tests/edge-functions/cors-por-requisicao.test.ts",
+    "src/lib/navigation/restricted-routes.ts",
     1
    ],
    [
-    "tests/edge-functions/crm-somente-leitura.test.ts",
+    "src/pages/DropboxBrowserPage.tsx",
     1
    ],
    [
-    "tests/functions/portal-access-policy.test.ts",
+    "supabase/functions/_shared/edge-authz-manifest.ts",
     1
    ],
    [
-    "tests/lib/crm-db-fixed.test.ts",
+    "supabase/functions/dropbox-list/credencial.ts",
     1
    ]
   ]

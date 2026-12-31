@@ -6178,7 +6178,7 @@
    "hooks_exportados": [
     "useDropboxFiles"
    ],
-   "linhas": 81,
+   "linhas": 168,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -6187,6 +6187,7 @@
    ],
    "hooks_internos": [
     "useCallback",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [],

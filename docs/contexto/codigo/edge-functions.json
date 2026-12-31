@@ -1036,8 +1036,8 @@
   {
    "nome": "dropbox-list",
    "entrada": "supabase/functions/dropbox-list/index.ts",
-   "arquivos": 1,
-   "linhas": 158,
+   "arquivos": 3,
+   "linhas": 275,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1045,7 +1045,11 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DROPBOX_ACCESS_TOKEN"
+    "DROPBOX_ACCESS_TOKEN",
+    "DROPBOX_APP_KEY",
+    "DROPBOX_APP_SECRET",
+    "DROPBOX_REFRESH_TOKEN",
+    "DROPBOX_ROOT_PATH"
    ],
    "buckets": [],
    "chama_edges": [],
@@ -1054,6 +1058,7 @@
     "content.dropboxapi.com"
    ],
    "usa_shared": [
+    "authorize.ts",
     "bot-protection.ts",
     "cors.ts",
     "external-fetch.ts",

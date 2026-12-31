@@ -9493,7 +9493,8 @@
    "src/lib/security/rls-denial-logger.ts"
   ],
   "src/hooks/useDropboxFiles.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/edge-function-error.ts"
   ],
   "src/hooks/useDuplicateKitDetector.ts": [
    "src/contexts/AuthContext.tsx",
@@ -14100,10 +14101,13 @@
    "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts"
   ],
   "supabase/functions/dropbox-list/index.ts": [
+   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/external-fetch.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/dropbox-list/credencial.ts",
+   "supabase/functions/dropbox-list/pasta-autorizada.ts"
   ],
   "supabase/functions/e2e-auth-test/index.ts": [
    "supabase/functions/_shared/request-id.ts",

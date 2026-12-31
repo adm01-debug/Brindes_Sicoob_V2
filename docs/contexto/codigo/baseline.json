@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
+  "commit": "0d27b5cf4476293a34438394313d73102e6acaf4",
   "branch": "main",
-  "data_commit": "2026-12-31T16:24:23Z",
+  "data_commit": "2026-12-31T20:31:35Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d27b5c",
+    "data": "2026-12-31",
+    "assunto": "fix(dropbox): restringe a navegação à equipe interna e a uma única pasta (#1366)"
+   },
    {
     "sha": "d14312f",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "db92383",
     "data": "2026-12-30",
     "assunto": "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)"
-   },
-   {
-    "sha": "464488e",
-    "data": "2026-12-30",
-    "assunto": "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)"
    }
   ],
-  "arquivos_mudados_7d": 477,
+  "arquivos_mudados_7d": 493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,18 +141,18 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/components/quotes",
     "mudancas": 118
    },
    {
-    "pasta": "docs/execucao/evidencias",
-    "mudancas": 112
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 113
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/execucao/evidencias",
     "mudancas": 112
    },
    {
@@ -254,6 +254,14 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/secrets.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 6
    },
@@ -263,10 +271,6 @@
    },
    {
     "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 6
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/secrets.md",
     "mudancas": 5
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6391,
-  "arquivos_codigo": 3967,
-  "linhas_codigo": 613493,
+  "arquivos_total": 6396,
+  "arquivos_codigo": 3972,
+  "linhas_codigo": 614013,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 767,
   "cron_jobs": 60,
-  "testes": 1392,
+  "testes": 1395,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -804,7 +804,7 @@
   },
   "scripts/security": {
    "arquivos": 1,
-   "linhas": 244
+   "linhas": 246
   },
   "scripts/seed-qa.mjs": {
    "arquivos": 1,
@@ -904,7 +904,7 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 54773
+   "linhas": 54860
   },
   "src/integrations": {
    "arquivos": 2,
@@ -912,7 +912,7 @@
   },
   "src/lib": {
    "arquivos": 211,
-   "linhas": 27326
+   "linhas": 27327
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -920,7 +920,7 @@
   },
   "src/pages": {
    "arquivos": 223,
-   "linhas": 60532
+   "linhas": 60557
   },
   "src/routes": {
    "arquivos": 9,
@@ -947,8 +947,8 @@
    "linhas": 5251
   },
   "supabase/functions": {
-   "arquivos": 285,
-   "linhas": 48655
+   "arquivos": 287,
+   "linhas": 48772
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1019,8 +1019,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 53,
-   "linhas": 4555
+   "arquivos": 55,
+   "linhas": 4746
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1071,8 +1071,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 70,
-   "linhas": 6967
+   "arquivos": 71,
+   "linhas": 7056
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1128,7 +1128,7 @@
   },
   "tests/sicoob": {
    "arquivos": 12,
-   "linhas": 749
+   "linhas": 757
   },
   "tests/sicoob-frete-tarifa-real-plb09.test.ts": {
    "arquivos": 1,

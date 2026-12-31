@@ -1766,7 +1766,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "hooks",
     "pages",
@@ -3485,7 +3485,7 @@
     "isDevOnlyPath"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 68,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

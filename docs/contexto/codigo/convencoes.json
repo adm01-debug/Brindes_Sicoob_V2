@@ -21,7 +21,7 @@
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1094)",
+   "tests/ (1097)",
    "e2e/ (160)",
    "outro (79)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(dropbox): restringe a navegação à equipe interna e a uma única pasta (#1366)",
    "fix(crm): deixa a ponte do CRM somente leitura (#1358)",
    "chore(graphify): regenera o índice de código na main de 31/12/2026 (#1355)",
    "docs(auditoria): revisa vereditos e prova das branches ativas de 31/12/2026 (#1354)",
-   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)",
-   "infra(qa39): rodada E2E noturna e orcamento de minutos documentado (#1184)"
+   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
