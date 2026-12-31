@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  applicationScope,
+  buildManagementApiBatch,
   declaredRequirements,
+  loadAuthorizedTargets,
   selectSingleTarget,
 } from '../../scripts/db/apply-sicoob-migrations.mjs';
 
@@ -66,5 +69,23 @@ describe('declaredRequirements — leitura do cabecalho', () => {
 
   it('nao confunde comentario que apenas cita a palavra', () => {
     expect(declaredRequirements('-- isso nao requer: nada\nSELECT 1;')).toEqual([]);
+  });
+});
+
+describe('--so monta o lote da versao escolhida', () => {
+  const registro = ({ version, name, sql }: { version: string; name: string; sql: string }) =>
+    [version, { version, name, statements: [sql] }] as const;
+
+  it('aplica so a escolhida e nao cobra as outras pendentes', () => {
+    const targets = loadAuthorizedTargets();
+    const [escolhida, outra] = targets.slice(-2);
+    const aplicadas = new Map(targets.slice(0, -2).map(registro));
+    const escopo = applicationScope(targets, aplicadas, [escolhida]);
+    expect(escopo).toHaveLength(targets.length - 1);
+
+    const lote = buildManagementApiBatch(escopo, aplicadas);
+    expect(lote.match(/INSERT INTO supabase_migrations\.schema_migrations\(version, statements, name\)\nVALUES/g)).toHaveLength(1);
+    expect(lote).toContain(escolhida.version);
+    expect(lote).not.toContain(outra.version);
   });
 });

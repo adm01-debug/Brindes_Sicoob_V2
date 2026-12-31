@@ -1319,16 +1319,22 @@ export function selectSingleTarget(targets, applied, version) {
   }
   const selected = targets.find((target) => target.version === normalized);
   if (!selected) {
-    throw new Error(`--so: ${normalized} n?o est? na allowlist de migrations autorizadas.`);
+    throw new Error(`--so: ${normalized} não está na allowlist de migrations autorizadas.`);
   }
   if (applied.has(selected.version)) {
-    throw new Error(`--so: ${normalized} j? est? aplicada; nada a fazer.`);
+    throw new Error(`--so: ${normalized} já está aplicada; nada a fazer.`);
   }
   const missing = declaredRequirements(selected.sql).filter((requirement) => !applied.has(requirement));
   if (missing.length) {
     throw new Error(`--so: ${normalized} requer ${missing.join(", ")} ainda pendente(s). Aplique na ordem, sem --so.`);
   }
   return [selected];
+}
+
+// Com `--so`, o contrato conferido e o das versoes ja aplicadas mais a escolhida:
+// as demais continuam pendentes e nao podem reprovar a aplicacao.
+export function applicationScope(targets, applied, selected) {
+  return targets.filter((target) => applied.has(target.version) || selected.includes(target));
 }
 
 
@@ -2067,7 +2073,7 @@ async function validateContract(client, targets) {
   }
 }
 
-export function buildManagementApiBatch(worklist, before) {
+export function buildManagementApiBatch(targets, before) {
   const currentRows = targets
     .filter((target) => before.has(target.version))
     .map((target) => {
@@ -2715,19 +2721,11 @@ async function main() {
     validateLedger(targets, before);
     const pendingAll = targets.filter((target) => !before.has(target.version));
     let pending = pendingAll;
-    let worklist = targets;
+    let scope = targets;
     if (onlyVersion) {
       pending = selectSingleTarget(targets, before, onlyVersion);
-      worklist = pending;
+      scope = applicationScope(targets, before, pending);
     }
-    console.log(JSON.stringify({
-      project_ref: PROJECT_REF,
-      authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
-      applied: [...before.keys()],
-      pending: pending.map((target) => target.version),
-      mutation: mode === "--apply",
-      ...(onlyVersion ? { only: onlyVersion, out_of_scope_pending: pendingAll.length - pending.length } : {}),
-    }, null, 2));
     console.log(JSON.stringify({
       project_ref: PROJECT_REF,
       authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
@@ -2747,7 +2745,7 @@ async function main() {
 
     if (client.transport === "management-api") {
       if (pending.length) {
-        const batch = buildManagementApiBatch(worklist, before);
+        const batch = buildManagementApiBatch(scope, before);
         const clauses = extractContractGuardClauses(batch);
         try {
           await client.query(batch);
@@ -2782,7 +2780,7 @@ async function main() {
         }
         const prepared = await readApplied(client, targets);
         validateLedger(targets, prepared);
-        await validateContract(client, targets);
+        await validateContract(client, scope);
         await client.query("COMMIT");
       } catch (error) {
         await client.query("ROLLBACK");
@@ -2792,9 +2790,9 @@ async function main() {
 
     const after = await readApplied(client, targets);
     validateLedger(targets, after);
-    const missing = targets.filter((target) => !after.has(target.version));
+    const missing = scope.filter((target) => !after.has(target.version));
     if (missing.length) throw new Error(`Ledger não registrou: ${missing.map((item) => item.version).join(", ")}`);
-    await validateContract(client, targets);
+    await validateContract(client, scope);
     console.log("Aplicação allowlisted concluída; contrato remoto validado.");
   } finally {
     await client.end();
