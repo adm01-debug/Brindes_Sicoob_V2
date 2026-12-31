@@ -3,10 +3,10 @@
   "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
   "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
   "resumo": {
-    "total": 80,
-    "segredos": 31,
+    "total": 85,
+    "segredos": 33,
     "publicas": 16,
-    "configuracoes": 33
+    "configuracoes": 36
   },
   "pendencias": {
     "segredo_sem_prazo_de_rotacao": [],
@@ -380,6 +380,18 @@
       "rotacao_dias": 180
     },
     {
+      "nome": "GITHUB_BRANCH_PADRAO",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/mcp-server"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
       "nome": "GITHUB_FIX_REPO",
       "classe": "configuracao",
       "ambientes": [
@@ -404,6 +416,18 @@
       "rotacao_dias": 90
     },
     {
+      "nome": "GITHUB_REPO",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/mcp-server"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
       "nome": "GITHUB_TOKEN",
       "classe": "segredo",
       "ambientes": [
@@ -413,7 +437,8 @@
       "consumidores": [
         ".github/workflows/alerta-falha-main.yml",
         ".github/workflows/security.yml",
-        "supabase/functions/github-fix-config"
+        "supabase/functions/github-fix-config",
+        "supabase/functions/mcp-server"
       ],
       "declarada_em_exemplo": false,
       "rotacao_dias": 90
@@ -425,7 +450,8 @@
         "supabase_edge"
       ],
       "consumidores": [
-        "supabase/functions/inbound-webhook-processor"
+        "supabase/functions/inbound-webhook-processor",
+        "supabase/functions/outbound-event-worker"
       ],
       "declarada_em_exemplo": false,
       "rotacao_dias": 90
@@ -801,6 +827,7 @@
         "supabase/functions/mcp-keys-update",
         "supabase/functions/mcp-server",
         "supabase/functions/monthly-health-report",
+        "supabase/functions/outbound-event-worker",
         "supabase/functions/ownership-audit",
         "supabase/functions/pre-login-ip-check",
         "supabase/functions/process-batch-export",
@@ -811,6 +838,7 @@
         "supabase/functions/quote-followup-reminders",
         "supabase/functions/quote-price-attestation",
         "supabase/functions/rate-limit-check",
+        "supabase/functions/recheck-file-scans",
         "supabase/functions/rls-audit",
         "supabase/functions/rls-integration-tests",
         "supabase/functions/rls-matrix-export",
@@ -881,6 +909,7 @@
         "supabase/functions/mcp-keys-update",
         "supabase/functions/mcp-server",
         "supabase/functions/monthly-health-report",
+        "supabase/functions/outbound-event-worker",
         "supabase/functions/ownership-audit",
         "supabase/functions/pre-login-ip-check",
         "supabase/functions/process-batch-export",
@@ -891,6 +920,7 @@
         "supabase/functions/quote-followup-reminders",
         "supabase/functions/quote-price-attestation",
         "supabase/functions/rate-limit-check",
+        "supabase/functions/recheck-file-scans",
         "supabase/functions/rls-audit",
         "supabase/functions/rls-integration-tests",
         "supabase/functions/rls-matrix-export",
@@ -968,6 +998,42 @@
       "rotacao_dias": 30
     },
     {
+      "nome": "TWILIO_ACCOUNT_SID",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 180
+    },
+    {
+      "nome": "TWILIO_AUTH_TOKEN",
+      "classe": "segredo",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": 90
+    },
+    {
+      "nome": "TWILIO_SMS_FROM",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dispatch-notification-queue"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
       "nome": "UPLOAD_SCAN_REQUIRED",
       "classe": "configuracao",
       "ambientes": [
@@ -1025,6 +1091,7 @@
         "supabase_edge"
       ],
       "consumidores": [
+        "supabase/functions/recheck-file-scans",
         "supabase/functions/secure-upload"
       ],
       "declarada_em_exemplo": false,
