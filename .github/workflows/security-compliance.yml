@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: compliance-${{ github.workflow }}-${{ github.ref }}
@@ -123,3 +124,23 @@ jobs:
           E2E_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
           E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/test-rls-compliance.mjs
+
+  # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
+  # Este workflow roda por schedule e nao tinha notificacao nenhuma — a falha
+  # ficava so na aba Actions.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - compliance-audit
+      - seller-quote-rls-test
+    if: failure() || cancelled()
+    # O `issues: write` mora no job chamado; aqui a permissao tambem precisa
+    # existir, senao o GITHUB_TOKEN chega sem `issues` e a issue nao abre.
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: security-compliance
+      workflow_nome: security-compliance
+    secrets: inherit
