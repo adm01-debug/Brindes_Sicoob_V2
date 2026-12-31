@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 08:20 UTC
+
+- **functions** alterado (5): `public.can_manage_quote_scope(p_actor_id uuid, p_quote_id uuid)`, `public.get_user_org_ids(_user_id uuid)`, `public.quote_approval_content_snapshot(p_quote_id uuid)`, `public.quote_approval_public_items(p_quote_id uuid)`, `public.sicoob_assert_current_reorder_items(p_items jsonb)`
+
 ## 2026-12-31 07:17 UTC
 
 - **functions** alterado (1): `public.generate_quote_number()`

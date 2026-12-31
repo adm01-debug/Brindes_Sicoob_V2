@@ -61261,9 +61261,13 @@
             {
               "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.append_quote_history_note",
@@ -67853,7 +67857,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 37,
+          "code_total_files": 38,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -72927,9 +72931,13 @@
             {
               "file": "supabase/migrations/20260922225000_secure_public_quote_approval.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.apply_local_quote_approval_response_core_20261013",
@@ -72969,9 +72977,13 @@
             {
               "file": "supabase/migrations/20261213040000_edg29_observacao_e_vendedor_na_projecao_publica.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.get_public_quote_approval"
@@ -76581,9 +76593,13 @@
             {
               "file": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.refresh_sicoob_reorder_quote",
