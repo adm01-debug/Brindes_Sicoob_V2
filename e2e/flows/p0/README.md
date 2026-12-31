@@ -26,7 +26,7 @@ em `src/routes` (`/produtos`, `/reset-password`, `/favoritos`).
 | `03-quote-blocked.spec.ts`     | CRM nativo/catálogo offline durante criação de orçamento | 1 |
 | `04-checkout-blocked.spec.ts`  | RPC `convert_quote_to_sicoob_order` com 5xx      | 1 |
 | `05-admin-down.spec.ts`        | full-op-diagnostics ou MCP fora do ar           | 3 |
-| `06-auth-lifecycle.spec.ts`    | Login, refresh e logout (requer conta E2E)      | 4 |
+| `06-auth-lifecycle.spec.ts`    | Login, refresh e logout (sessão semeada, sem backend) | 0 |
 | `07-rls-enforcement.spec.ts`   | Isolamento remoto entre personas                | 2 |
 | `08-password-recovery.spec.ts` | Recuperação, validações e anti-enumeração       | 0 |
 
