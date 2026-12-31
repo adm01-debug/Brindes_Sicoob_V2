@@ -8,8 +8,9 @@ DROP POLICY IF EXISTS "Authenticated users can insert own telemetry" ON public."
 CREATE POLICY "Authenticated users can insert own telemetry" ON public.query_telemetry AS PERMISSIVE FOR INSERT TO authenticated WITH CHECK ((user_id = ( SELECT auth.uid() AS uid)));
 DROP FUNCTION IF EXISTS record_error_monitor_run(text,uuid);
 DROP FUNCTION IF EXISTS run_error_monitor_now();
--- A volta NAO devolve INSERT para o visitante: desfazer nunca reabre acesso a anon.
--- Em producao o anon ja nao podia inserir antes desta migration (REVOKE feito na propria entrega).
+-- Desfazer nunca devolve acesso a visitante: a 20261226134300 faz
+-- REVOKE INSERT ... FROM anon, authenticated, entao a volta restaura apenas
+-- quem tinha o privilegio de fato (authenticated). O anon segue sem INSERT.
 GRANT INSERT ON query_telemetry TO authenticated;
 COMMIT;
 COMMIT;
