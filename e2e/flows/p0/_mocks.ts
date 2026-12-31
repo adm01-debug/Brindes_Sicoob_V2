@@ -95,3 +95,106 @@ export async function mockSessionExpired(page: Page) {
     });
   });
 }
+
+/**
+ * Sessão autenticada sem backend (o CI do PR não tem Supabase).
+ *
+ * Regra de precedência do Playwright: a ÚLTIMA rota registrada responde
+ * primeiro. Por isso o catch-all abaixo é registrado ANTES das rotas
+ * específicas do backend — assim qualquer mock de falha que venha depois
+ * (RPC quebrada, edge function fora) continua vencendo a resposta feliz.
+ * Rotas registradas pelo spec antes desta chamada também continuam na frente.
+ */
+export const SEEDED_USER_ID = "00000000-0000-4000-8000-000000000006";
+
+const E2E_CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-headers": "*",
+  "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+};
+
+export function seededSession(expiresInSeconds = 3600) {
+  const supabaseUrl = process.env.VITE_SUPABASE_URL ?? "https://e2e-public.invalid";
+  const ref = new URL(supabaseUrl).hostname.split(".")[0];
+  const now = Math.floor(Date.now() / 1000);
+  const user = {
+    id: SEEDED_USER_ID,
+    aud: "authenticated",
+    role: "authenticated",
+    email: "e2e.sicoob@example.com",
+    app_metadata: { provider: "email", providers: ["email"] },
+    user_metadata: { full_name: "Usuária E2E" },
+    created_at: "2024-01-01T00:00:00.000Z",
+  };
+  return {
+    storageKey: `sb-${ref}-auth-token`,
+    session: {
+      access_token: "e2e-access-token",
+      refresh_token: "e2e-refresh-token",
+      token_type: "bearer",
+      expires_in: expiresInSeconds,
+      expires_at: now + expiresInSeconds,
+      user,
+    },
+    user,
+  };
+}
+
+/** Semeia a sessão no formato do supabase-js e responde Auth/PostgREST/functions. */
+export async function mockAuthenticatedSession(page: Page, options: { role?: string } = {}) {
+  const { storageKey, session, user } = seededSession();
+  const role = options.role ?? "agente";
+  await page.addInitScript(
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    ([key, value]: [string, any]) => window.localStorage.setItem(key, JSON.stringify(value)),
+    [storageKey, session] as [string, unknown],
+  );
+
+  await page.route(
+    (url) =>
+      url.pathname.startsWith("/auth/v1/") ||
+      url.pathname.startsWith("/rest/v1/") ||
+      url.pathname.startsWith("/functions/v1/"),
+    (route) => {
+      const request = route.request();
+      const { pathname } = new URL(request.url());
+      const method = request.method();
+      if (method === "OPTIONS") return route.fulfill({ status: 204, headers: E2E_CORS });
+      const json = (body: unknown, status = 200) =>
+        route.fulfill({
+          status,
+          headers: E2E_CORS,
+          contentType: "application/json",
+          body: JSON.stringify(body),
+        });
+
+      if (pathname === "/auth/v1/user") return json(user);
+      if (pathname === "/auth/v1/logout") return route.fulfill({ status: 204, headers: E2E_CORS });
+      if (pathname.startsWith("/auth/v1/token")) return json(session);
+      // Sem esta RPC o AuthContext derruba a sessão (fail-closed).
+      if (pathname === "/rest/v1/rpc/get_sicoob_access_state") {
+        return json([{ active: true, reason: "active" }]);
+      }
+      if (pathname === "/rest/v1/user_roles") return json([{ role }]);
+      if (pathname === "/rest/v1/profiles") {
+        if (method === "PATCH") return route.fulfill({ status: 204, headers: E2E_CORS });
+        if (method === "GET") {
+          return json([
+            {
+              user_id: user.id,
+              full_name: user.user_metadata.full_name,
+              email: user.email,
+              created_at: "2024-01-01T00:00:00.000Z",
+            },
+          ]);
+        }
+        return route.fulfill({ status: 204, headers: E2E_CORS });
+      }
+      if (pathname === "/rest/v1/organization_members") return json([]);
+      if (pathname.startsWith("/functions/v1/")) {
+        return json({ allowed: true, active: true, remaining: 10, reason: "ok" });
+      }
+      return json([]);
+    },
+  );
+}
