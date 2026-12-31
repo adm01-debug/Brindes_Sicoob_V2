@@ -203,7 +203,7 @@ export function ConnectionTimelineDrawer({
             <History className="h-4 w-4" /> Histórico — {label}
           </SheetTitle>
           <SheetDescription>
-            Últimos 50 testes registrados (retenção automática).
+            Últimos 50 testes registrados.
           </SheetDescription>
         </SheetHeader>
 

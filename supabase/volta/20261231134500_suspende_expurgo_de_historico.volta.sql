@@ -5,6 +5,7 @@ DECLARE
     'cleanup-security-logs',
     'cleanup-webhook-logs',
     'cleanup-old-notifications',
+    'cleanup-notifications',
     'workspace-notification-alert-retention',
     'cleanup-expired-collection-trash',
     'cleanup-expired-favorite-trash',
@@ -38,6 +39,18 @@ BEGIN
 
   DELETE FROM public.bot_detection_log
   WHERE created_at < now() - INTERVAL '30 days';
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.cleanup_old_notifications()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $function$
+BEGIN
+  DELETE FROM public.notifications
+  WHERE created_at < NOW() - INTERVAL '90 days' AND is_read = TRUE;
 END;
 $function$;
 

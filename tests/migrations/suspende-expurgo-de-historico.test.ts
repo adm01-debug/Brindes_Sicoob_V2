@@ -9,6 +9,7 @@ const SUSPENSAS = [
   'cleanup-security-logs',
   'cleanup-webhook-logs',
   'cleanup-old-notifications',
+  'cleanup-notifications',
   'workspace-notification-alert-retention',
   'cleanup-expired-collection-trash',
   'cleanup-expired-favorite-trash',
@@ -26,6 +27,24 @@ describe('suspensão das rotinas que apagam histórico', () => {
     expect(migration).not.toMatch(/cron\.unschedule|DROP\s|TRUNCATE/i);
     const apagados = [...migration.matchAll(/DELETE\s+FROM\s+([\w.]+)/gi)].map((m) => m[1]);
     expect(apagados).toEqual(['public.request_rate_limits']);
+  });
+
+  it('nenhum chamador de cleanup_old_notifications volta a apagar notificação', () => {
+    const corpo = migration.match(/FUNCTION public\.cleanup_old_notifications\(\)[\s\S]*?\$function\$([\s\S]*?)\$function\$/)?.[1];
+    expect(corpo).toBeDefined();
+    expect(corpo).not.toMatch(/DELETE/i);
+    expect(volta).toMatch(/DELETE FROM public\.notifications/);
+  });
+
+  it('a lixeira não promete mais exclusão automática', () => {
+    for (const tela of [
+      'src/components/collections/CollectionsTrashView.tsx',
+      'src/components/favorites/FavoritesTrashView.tsx',
+      'src/components/favorites/FavoriteListsSidebar.tsx',
+      'src/hooks/useFavoriteLists.ts',
+    ]) {
+      expect(readFileSync(tela, 'utf8'), tela).not.toMatch(/30 dias|daysLeft/);
+    }
   });
 
   it('o vigia deixa de tratar a limpeza parada como regressão', () => {

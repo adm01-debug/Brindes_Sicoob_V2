@@ -16,6 +16,7 @@ DECLARE
     'cleanup-security-logs',
     'cleanup-webhook-logs',
     'cleanup-old-notifications',
+    'cleanup-notifications',
     'workspace-notification-alert-retention',
     'cleanup-expired-collection-trash',
     'cleanup-expired-favorite-trash',
@@ -50,10 +51,25 @@ BEGIN
 END;
 $function$;
 
--- 3. O gatilho guardava so os 200 ultimos testes de cada conexao.
+-- 3. A limpeza de notificacoes lidas tem mais de um chamador alem do agendamento
+--    acima: as funcoes process-queue e cleanup-notifications, que a 20261218240000
+--    (ainda pendente) agenda. Sem apagar aqui, nenhum caminho apaga, seja qual for a
+--    ordem de aplicacao. Assinatura, retorno e permissoes seguem os mesmos.
+CREATE OR REPLACE FUNCTION public.cleanup_old_notifications()
+RETURNS void
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $function$
+BEGIN
+  RETURN;
+END;
+$function$;
+
+-- 4. O gatilho guardava so os 200 ultimos testes de cada conexao.
 ALTER TABLE public.connection_test_history DISABLE TRIGGER trg_trim_connection_test_history;
 
--- 4. O vigia tratava a limpeza parada como regressao e avisaria todo dia. Agora o
+-- 5. O vigia tratava a limpeza parada como regressao e avisaria todo dia. Agora o
 --    alerta e o inverso: rotina que apaga a trilha estar ligada. O restante das duas
 --    funcoes e identico a 20261213060000 e a 20261207370000.
 CREATE OR REPLACE FUNCTION public.snapshot_hardening_status()
