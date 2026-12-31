@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1392,
+ "total": 1393,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
-  "qa": 69,
+  "qa": 70,
   "unit": 1133
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 78
+   "arquivos": 79
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1496,6 +1496,13 @@
    "arquivo": "scripts/qa/simular-notification-preferences-auth.py",
    "tipo": "qa",
    "linhas": 81,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-numeracao-orcamento.py",
+   "tipo": "qa",
+   "linhas": 183,
    "testa": [],
    "casos": 0
   },

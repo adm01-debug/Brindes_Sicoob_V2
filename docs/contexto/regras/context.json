@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8d29f937ba434050ef01f13254fb1a31c4608870",
+  "sha": "f54f7da6409b4897152376c2b10d6a3956b37db4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 06:03 UTC",
-  "files_total": 6388,
-  "code_files": 4801,
-  "code_lines": 700057
+  "generated_at": "2026-12-31 06:26 UTC",
+  "files_total": 6391,
+  "code_files": 4804,
+  "code_lines": 700416
  },
  "version": "1.3.2",
- "facts_hash": "0a26068849ed56b4",
+ "facts_hash": "84ae045ee5b856cb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -465,9 +465,9 @@
   "languages": {
    ".ts": 1913,
    ".tsx": 1739,
-   ".sql": 886,
+   ".sql": 888,
    ".mjs": 209,
-   ".py": 89,
+   ".py": 90,
    ".cjs": 10,
    ".js": 6
   },
@@ -7522,22 +7522,29 @@
     "columns": [
      {
       "name": "year",
-      "type": "INTEGER PRIMARY KEY",
+      "type": "integer PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260219133353_4495e564-cec8-44b1-a590-1fb18ca8c91d.sql"
+      "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
      },
      {
       "name": "last_number",
-      "type": "INTEGER NOT NULL DEFAULT 10000",
+      "type": "integer NOT NULL DEFAULT 10000",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260219133353_4495e564-cec8-44b1-a590-1fb18ca8c91d.sql"
+      "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260219133353_4495e564-cec8-44b1-a590-1fb18ca8c91d.sql",
-    "comment": "",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+    "comment": "DB-10: contador anual de numero de orcamento. Uma linha por ano; o UPDATE ... RETURNING tranca a linha e serializa os INSERTs concorrentes.",
     "origin": "migration"
    },
    "ip_whitelist": {
@@ -37827,15 +37834,6 @@
     "src": "supabase/migrations/20260214152115_900b7a1c-3aa4-48e7-afc1-5e44ea411a12.sql"
    },
    {
-    "name": "set_quote_number",
-    "when": "BEFORE INSERT",
-    "table": "quotes",
-    "function": "generate_quote_number",
-    "condition": "NEW.quote_number IS NULL OR NEW.quote_number = ''",
-    "each": "row",
-    "src": "supabase/migrations/20260219133353_4495e564-cec8-44b1-a590-1fb18ca8c91d.sql"
-   },
-   {
     "name": "update_ip_whitelist_updated_at",
     "when": "BEFORE UPDATE",
     "table": "ip_whitelist",
@@ -37879,15 +37877,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
-   },
-   {
-    "name": "trigger_generate_quote_number",
-    "when": "BEFORE INSERT",
-    "table": "quotes",
-    "function": "generate_quote_number",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql"
    },
    {
     "name": "set_order_number",
@@ -39670,6 +39659,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "trigger_generate_quote_number",
+    "when": "BEFORE INSERT",
+    "table": "quotes",
+    "function": "generate_quote_number",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql"
    }
   ],
   "functions": {
@@ -39988,7 +39986,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE year_short text; max_num integer; new_number text; BEGIN year_short := to_char(now(), 'YY'); SELECT COALESCE(MAX( CASE WHEN split_part(quote_number, '/', 1) ~ '^\\d+$' THEN split_part(quote_number, '/', 1)::integer ELSE 0 END ), 10000) INTO max_num FROM public.quotes WHERE quote_number LIKE '%/' || year_short; new_number := (max_num + 1)::text || '/' || year_short; IF NEW.quote_number IS NULL OR NEW.quote_number = '' THEN NEW.quote_number := new_number; END IF; RETURN NEW; END;",
@@ -53167,6 +53165,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql"
+   },
+   {
+    "name": "quotes_quote_number_key",
+    "table": "quotes",
+    "columns": "quote_number",
+    "unique": true,
+    "where": "WHERE quote_number IS NOT NULL AND quote_number <> ''",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
    }
   ],
   "cron_jobs": [
@@ -54107,6 +54113,7 @@
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+   "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -54114,6 +54121,7 @@
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+   "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64506,6 +64514,38 @@
     "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -65839,7 +65879,8 @@
    "table:cron_dispatch_runs": "Uma linha por disparo HTTP assincrono feito por cron via pg_net. O resultado e materializado por collect_cron_dispatch_results(), porque net.http_post devolve request_id e nao status HTTP.",
    "table:local_products": "Base local de produtos importados por planilha em /admin/cadastros (decisao do dono, 24/12/2026). Nao substitui o catalogo mestre externo, que segue somente leitura.",
    "table:sicoob_order_receipts": "SIC-131: conferencia de recebimento de pedido avulso, com comprovante inspecionado.",
-   "table:sicoob_order_receipt_items": "SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia."
+   "table:sicoob_order_receipt_items": "SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia.",
+   "table:quote_number_counters": "DB-10: contador anual de numero de orcamento. Uma linha por ano; o UPDATE ... RETURNING tranca a linha e serializa os INSERTs concorrentes."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -77110,8 +77151,8 @@
   },
   {
    "module": "scripts",
-   "files": 225,
-   "lines": 50646,
+   "files": 226,
+   "lines": 50829,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79137,8 +79178,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 764,
-   "lines": 76587,
+   "files": 765,
+   "lines": 76695,
    "tables": [
     "products"
    ],
@@ -79257,8 +79298,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 4,
-   "lines": 161,
+   "files": 5,
+   "lines": 229,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79268,7 +79309,8 @@
     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
-    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
+    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql"
    ]
   },
   {
@@ -90208,6 +90250,14 @@
    {
     "file": "scripts/qa/simular-notification-preferences-auth.py",
     "msg": "A função anônima obteve acesso indevido às preferências"
+   },
+   {
+    "file": "scripts/qa/simular-numeracao-orcamento.py",
+    "msg": "initdb nao concluiu"
+   },
+   {
+    "file": "scripts/qa/simular-numeracao-orcamento.py",
+    "msg": "postgres nao ficou pronto"
    },
    {
     "file": "scripts/qa/simular-politica-aprovacao-sicoob.py",
@@ -103294,6 +103344,11 @@
     "table": "quote_number_counters",
     "column": "last_number",
     "rule": "default 10000"
+   },
+   {
+    "table": "quote_number_counters",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "ip_whitelist",
@@ -185652,15 +185707,6 @@
     "src": "supabase/migrations/20260214152115_900b7a1c-3aa4-48e7-afc1-5e44ea411a12.sql"
    },
    {
-    "name": "set_quote_number",
-    "when": "BEFORE INSERT",
-    "table": "quotes",
-    "function": "generate_quote_number",
-    "condition": "NEW.quote_number IS NULL OR NEW.quote_number = ''",
-    "each": "row",
-    "src": "supabase/migrations/20260219133353_4495e564-cec8-44b1-a590-1fb18ca8c91d.sql"
-   },
-   {
     "name": "update_ip_whitelist_updated_at",
     "when": "BEFORE UPDATE",
     "table": "ip_whitelist",
@@ -185704,15 +185750,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260317155554_ba3ad0d9-b31e-425a-9808-f271eeeece06.sql"
-   },
-   {
-    "name": "trigger_generate_quote_number",
-    "when": "BEFORE INSERT",
-    "table": "quotes",
-    "function": "generate_quote_number",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql"
    },
    {
     "name": "set_order_number",
@@ -187495,6 +187532,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261224190000_cria_tabela_local_products.sql"
+   },
+   {
+    "name": "trigger_generate_quote_number",
+    "when": "BEFORE INSERT",
+    "table": "quotes",
+    "function": "generate_quote_number",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql"
    }
   ],
   "db_functions": {
@@ -187813,7 +187859,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE year_short text; max_num integer; new_number text; BEGIN year_short := to_char(now(), 'YY'); SELECT COALESCE(MAX( CASE WHEN split_part(quote_number, '/', 1) ~ '^\\d+$' THEN split_part(quote_number, '/', 1)::integer ELSE 0 END ), 10000) INTO max_num FROM public.quotes WHERE quote_number LIKE '%/' || year_short; new_number := (max_num + 1)::text || '/' || year_short; IF NEW.quote_number IS NULL OR NEW.quote_number = '' THEN NEW.quote_number := new_number; END IF; RETURN NEW; END;",
@@ -205746,6 +205792,7 @@
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+   "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -216387,6 +216434,38 @@
     "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "quote_number_counters",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -217225,7 +217304,9 @@
    "generated_mockups": [
     "created_at"
    ],
-   "quote_number_counters": [],
+   "quote_number_counters": [
+    "updated_at"
+   ],
    "ip_whitelist": [
     "created_at",
     "created_by",
@@ -220407,7 +220488,7 @@
    "`sicoob_order_artwork_version_changes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.estado_recebimento` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`sicoob_order_settlement_audit.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "280/324 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
+   "279/324 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `personalization_techniques`, `quotes`, `quote_item_personalizations`, `personalization_locations`, `personalization_sizes`, `product_components` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -227403,6 +227484,26 @@
    ],
    "doc": "!/usr/bin/env python3",
    "uses_service_role": true
+  },
+  "scripts/qa/simular-numeracao-orcamento.py": {
+   "path": "scripts/qa/simular-numeracao-orcamento.py",
+   "lines": 183,
+   "exports": [
+    "def command",
+    "def sql",
+    "def scalar",
+    "def defeito_antigo",
+    "def inserir_concorrente"
+   ],
+   "errors": [
+    "initdb nao concluiu",
+    "postgres nao ficou pronto"
+   ],
+   "rule_comments": [
+    "Esquema minimo, igual ao que a trigger encontra em producao.",
+    "O script vai pelo stdin; fechamos apenas a copia nossa, sem deixar"
+   ],
+   "doc": "!/usr/bin/env python3"
   },
   "scripts/qa/simular-outbox-aprovacao.py": {
    "path": "scripts/qa/simular-outbox-aprovacao.py",
@@ -298892,6 +298993,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql": {
+   "path": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+   "lines": 108,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -298920,6 +299026,10 @@
   "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql": {
    "path": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
    "lines": 16
+  },
+  "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql": {
+   "path": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
+   "lines": 68
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -319864,10 +319974,23 @@
   }
  },
  "git": {
-  "sha": "8d29f937ba434050ef01f13254fb1a31c4608870",
+  "sha": "f54f7da6409b4897152376c2b10d6a3956b37db4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f54f7da",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "scripts/automation.config.json",
+     "scripts/qa/simular-numeracao-orcamento.py",
+     "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql"
+    ]
+   },
    {
     "sha": "8d29f93",
     "date": "2026-12-31",
@@ -320236,23 +320359,6 @@
      "src/lib/fetch-print-areas.ts",
      "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx"
     ]
-   },
-   {
-    "sha": "eca8d02",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(adm): oito fichas que diziam NAO IMPLEMENTADO ja estavam na main (#1229)",
-    "files": [
-     "docs/pendencias/ADM-04-qa-evid-ncias-de-release-auditoria-rls-e-detalhe.md",
-     "docs/pendencias/ADM-09-views-sicoob-budget-audit-e-v-full-scope-grants-.md",
-     "docs/pendencias/ADM-13-matriz-rbac-exibida-em-auditoria-rbac-diverge-da.md",
-     "docs/pendencias/ADM-17-p-gina-de-exemplos-de-desafio-mfa-dev-sem-rota.md",
-     "docs/pendencias/ADM-21-central-de-seguran-a-da-pr-pria-conta-inacess-ve.md",
-     "docs/pendencias/ADM-39-recomenda-es-por-ramo-de-atividade-curadoria-fix.md",
-     "docs/pendencias/ADM-46-exporta-o-de-relat-rios-da-intelig-ncia-comercia.md",
-     "docs/pendencias/ADM-51-erros-de-cr-dito-limite-de-ia-n-o-traduzidos-moc.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
@@ -320262,7 +320368,7 @@
    ],
    [
     "scripts/automation.config.json",
-    3
+    4
    ],
    [
     "package-lock.json",
@@ -320305,8 +320411,20 @@
     2
    ],
    [
-    "docs/pendencias/_ordem.md",
-    2
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "scripts/qa/simular-numeracao-orcamento.py",
+    1
+   ],
+   [
+    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
+    1
    ],
    [
     ".github/workflows/carga-semanal.yml",
@@ -320322,18 +320440,6 @@
    ],
    [
     ".github/workflows/db-performance-audit.yml",
-    1
-   ],
-   [
-    ".github/workflows/edge-published-drift.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-runtime-semanal.yml",
     1
    ]
   ]

@@ -5,10 +5,10 @@
   "linguagens": [
    "TypeScript (3657)",
    "Markdown (1051)",
-   "SQL (886)",
+   "SQL (888)",
    "JSON (302)",
    "JavaScript (224)",
-   "Python (89)",
+   "Python (90)",
    "YAML (38)",
    "CSS (7)"
   ],
@@ -439,6 +439,7 @@
     "scripts/qa/simular-governanca-orcamento.sh",
     "scripts/qa/simular-idempotencia-orcamento.py",
     "scripts/qa/simular-logistica-canonica.py",
+    "scripts/qa/simular-numeracao-orcamento.py",
     "scripts/qa/simular-outbox-aprovacao.py",
     "scripts/qa/simular-reacoes-favoritos-rls.py",
     "scripts/qa/simular-relatorios-agendados-cron.py",

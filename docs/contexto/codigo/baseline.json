@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8d29f937ba434050ef01f13254fb1a31c4608870",
+  "commit": "f54f7da6409b4897152376c2b10d6a3956b37db4",
   "branch": "main",
-  "data_commit": "2026-12-31T06:02:07Z",
+  "data_commit": "2026-12-31T06:25:18Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f54f7da",
+    "data": "2026-12-31",
+    "assunto": "fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)"
+   },
    {
     "sha": "8d29f93",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "a2f60e3",
     "data": "2026-12-29",
     "assunto": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)"
-   },
-   {
-    "sha": "5150328",
-    "data": "2026-12-29",
-    "assunto": "chore(db): atualiza baseline do ledger com o passivo de 451 versoes revisado (#1315)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -234,12 +234,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/RECUPERACAO/README.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "docs/RECUPERACAO/README.md",
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6384,
-  "arquivos_codigo": 3967,
-  "linhas_codigo": 613803,
+  "arquivos_total": 6387,
+  "arquivos_codigo": 3968,
+  "linhas_codigo": 613986,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 764,
+  "migrations": 765,
   "cron_jobs": 59,
-  "testes": 1392,
+  "testes": 1393,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1051
@@ -779,8 +779,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 62,
-   "linhas": 13733
+   "arquivos": 63,
+   "linhas": 13916
   },
   "scripts/regras_negocio": {
    "arquivos": 3,

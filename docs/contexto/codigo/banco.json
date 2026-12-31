@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 764,
+ "migrations": 765,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1648,13 +1648,6 @@
    "evento": "delete",
    "tabela": "quotes",
    "funcao": "prevent_critical_deletion"
-  },
-  {
-   "nome": "trigger_generate_quote_number",
-   "quando": "before",
-   "evento": "insert",
-   "tabela": "quotes",
-   "funcao": "generate_quote_number"
   },
   {
    "nome": "update_quotes_updated_at",
@@ -30640,6 +30633,13 @@
      "default": "10000",
      "ref": null
     },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
     "year": {
      "tipo": "integer",
      "nn": false,
@@ -31583,6 +31583,11 @@
      "nome": "quotes_campaign_idx",
      "colunas": "campaign_id",
      "unico": false
+    },
+    {
+     "nome": "quotes_quote_number_key",
+     "colunas": "quote_number",
+     "unico": true
     }
    ],
    "fks": [
@@ -31696,7 +31701,6 @@
     "trg_set_seller_id_default_quotes",
     "trg_validate_quote_status",
     "trig_prevent_quote_deletion",
-    "trigger_generate_quote_number",
     "update_quotes_updated_at",
     "zzz_guard_quote_price_attestation",
     "zzzz_quote_campaign_ativa"

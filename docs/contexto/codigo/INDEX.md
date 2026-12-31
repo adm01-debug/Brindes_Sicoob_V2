@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d29f937ba434050ef01f13254fb1a31c4608870` (2026-12-31T06:02:07Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f54f7da6409b4897152376c2b10d6a3956b37db4` (2026-12-31T06:25:18Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3657), Markdown (1051), SQL (886), JSON (302), JavaScript (224), Python (89), YAML (38), CSS (7)
+- linguagens: TypeScript (3657), Markdown (1051), SQL (888), JSON (302), JavaScript (224), Python (90), YAML (38), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 6384 |
-| arquivos_codigo | 3967 |
-| linhas_codigo | 613803 |
+| arquivos_total | 6387 |
+| arquivos_codigo | 3968 |
+| linhas_codigo | 613986 |
 | rotas | 172 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 448 |
 | edge_functions | 113 |
 | tabelas | 325 |
-| migrations | 764 |
+| migrations | 765 |
 | cron_jobs | 59 |
-| testes | 1392 |
+| testes | 1393 |
 | workflows | 29 |
 | scripts | 152 |
 | docs_md | 1051 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1077), src/pages (181), src/contexts (10)
 - hooks: src/hooks (331), src/components (71), src/pages (26)
 - servicos_logica: src/lib (211), src/services (45), src/utils (37)
-- testes: tests/ (1093), e2e/ (160), outro (78)
+- testes: tests/ (1093), e2e/ (160), outro (79)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/db (16), scripts/rules (10), scripts/lib (8)
@@ -543,23 +543,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 46167 nós · 78754 arestas · 3128 comunidades · grafo do commit `8d29f937`
-- comunidades maiores: ref_lib (869), ref_components (564), schema-baseline.sql (496), @tanstack/react-query (431), ref_hooks (387), structured-logger.ts (360), react (328), ref_node_fs (324), ref_integrations (261), withStructuredLogging (228), react-router-dom (218), ref_contexts (217)
+- 46185 nós · 78777 arestas · 3130 comunidades · grafo do commit `f54f7da6`
+- comunidades maiores: ref_lib (816), ref_components (593), schema-baseline.sql (496), @tanstack/react-query (444), ref_integrations (443), getCorsHeaders (344), react (339), ref_node_fs (326), lucide-react (320), react-router-dom (256), framer-motion (244), sonner (227)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (34)
 - scripts/db/apply-sicoob-migrations.mjs (29)
-- scripts/automation.config.json (26)
+- scripts/automation.config.json (27)
 - docs/pendencias/_ordem.md (21)
 - package.json (15)
 - package-lock.json (13)
 - .github/workflows/sicoob-ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv (11)
 - src/pages/QuoteViewPage.tsx (11)
+- .github/workflows/ci.yml (10)
 - docs/RECUPERACAO/README.md (10)
-- .github/workflows/ci.yml (9)
 - src/integrations/supabase/types.ts (8)
 - src/pages/QuoteBuilderPage.tsx (8)
 - src/components/layout/SidebarReorganized.tsx (7)
@@ -804,6 +804,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `f54f7da` fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)
 - 2026-12-31 `8d29f93` feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)
 - 2026-12-31 `3573a8d` fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)
 - 2026-12-31 `ae57ba1` fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)
@@ -818,7 +819,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `dc523c8` fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)
 - 2026-12-30 `db92383` fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)
 - 2026-12-30 `464488e` feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)
-- 2026-12-30 `80cc7ca` fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

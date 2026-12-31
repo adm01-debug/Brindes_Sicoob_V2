@@ -23,7 +23,7 @@
   "testes": [
    "tests/ (1093)",
    "e2e/ (160)",
-   "outro (78)"
+   "outro (79)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)",
    "feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)",
    "fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)",
    "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)",
-   "fix: monitor de erros nao apaga a trilha de execucoes (#1318)",
-   "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)"
+   "fix: monitor de erros nao apaga a trilha de execucoes (#1318)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

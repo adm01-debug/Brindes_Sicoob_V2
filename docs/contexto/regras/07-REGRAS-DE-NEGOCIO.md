@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8d29f937ba` · branch `main` · 2026-12-31 06:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f54f7da640` · branch `main` · 2026-12-31 06:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `orders` | `fulfillment_status` | default 'unfulfilled'::text |
 | `orders` | `subtotal` | default 0 |
 | `orders` | `discount_amount` | default 0 |
-| … +2146 linhas — lista completa em `context.json` | | |
+| … +2147 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -641,13 +641,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_simulator_wizard_drafts_updated_at | BEFORE UPDATE | `simulator_wizard_drafts` | `update_updated_at_column` |  |
 | update_seller_cart_items_updated_at | BEFORE UPDATE | `seller_cart_items` | `update_updated_at_column` |  |
 | enforce_seller_cart_limit | BEFORE INSERT | `seller_carts` | `check_seller_cart_limit` |  |
-| set_quote_number | BEFORE INSERT | `quotes` | `generate_quote_number` | `NEW.quote_number IS NULL OR NEW.quote_number = ''` |
 | update_ip_whitelist_updated_at | BEFORE UPDATE | `ip_whitelist` | `update_updated_at_column` |  |
 | update_city_whitelist_updated_at | BEFORE UPDATE | `city_whitelist` | `update_updated_at_column` |  |
 | update_access_security_settings_updated_at | BEFORE UPDATE | `access_security_settings` | `update_updated_at_column` |  |
 | trg_prevent_role_self_update | BEFORE UPDATE | `profiles` | `prevent_role_self_update` |  |
 | prevent_profile_role_change_trigger | BEFORE UPDATE | `profiles` | `prevent_profile_role_change` |  |
-| trigger_generate_quote_number | BEFORE INSERT | `quotes` | `generate_quote_number` |  |
 | set_order_number | BEFORE INSERT | `orders` | `generate_order_number` |  |
 | trg_generate_secure_approval_token | BEFORE INSERT | `quote_approval_tokens` | `generate_secure_token` |  |
 | trg_invalidate_used_approval_token | BEFORE UPDATE | `quote_approval_tokens` | `invalidate_used_approval_token` |  |
@@ -846,6 +844,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_seller_crm_map_fill_user_id | BEFORE INSERT | `seller_crm_map` | `seller_crm_map_fill_user_id` |  |
 | trg_crm_deals_updated_at | BEFORE UPDATE | `crm_deals` | `set_crm_deals_updated_at` |  |
 | trg_local_products_updated_at | BEFORE UPDATE | `local_products` | `set_local_products_updated_at` |  |
+| trigger_generate_quote_number | BEFORE INSERT | `quotes` | `generate_quote_number` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -6248,6 +6247,8 @@ _nenhum item encontrado_
 | migração/snapshot da jornada falhou:  | `scripts/qa/simular-jornada-receita.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-kit-orcamento-sicoob.py` |
 | A função anônima obteve acesso indevido às preferências | `scripts/qa/simular-notification-preferences-auth.py` |
+| initdb nao concluiu | `scripts/qa/simular-numeracao-orcamento.py` |
+| postgres nao ficou pronto | `scripts/qa/simular-numeracao-orcamento.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-politica-aprovacao-sicoob.py` |
 | A consulta não retornou valor | `scripts/qa/simular-reacoes-favoritos-rls.py` |
 | A migration aceitou publicação sem RLS. | `scripts/qa/simular-realtime-negocio.py` |
@@ -6349,9 +6350,7 @@ _nenhum item encontrado_
 | Atualização parcial | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha ao atualizar do banco | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha na auditoria: ${(error as Error).message} | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
-| Falha ao emitir chave | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
-| Não foi possível emitir a chave | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
-| … +1245 linhas — lista completa em `context.json` | |
+| … +1247 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
