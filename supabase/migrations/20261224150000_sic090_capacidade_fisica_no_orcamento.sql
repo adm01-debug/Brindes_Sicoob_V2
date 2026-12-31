@@ -141,7 +141,9 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 DECLARE
-  v_conf public.sicoob_conferir_caixa_do_kit%ROWTYPE;
+  -- Nao usar %ROWTYPE: uma funcao RETURNS TABLE nao cria tipo composto e
+  -- o %ROWTYPE so existe depois que a funcao roda uma vez neste psql.
+  v_conf record;
   v_quote public.quotes;
 BEGIN
   SELECT * INTO v_conf FROM public.sicoob_conferir_caixa_do_kit(p_box, p_items);
