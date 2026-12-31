@@ -5,13 +5,10 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
--- Funcoes que devolvem o TIPO das tabelas: precisam sair antes do DROP TABLE.
-DROP FUNCTION IF EXISTS public.support_request_technical_analysis(text,text,text[],text);
-DROP FUNCTION IF EXISTS public.support_update_ticket(uuid,text,text,text,boolean);
-DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text,text);
+-- support_reply_ticket(uuid,text) e support_update_ticket devolvem o TIPO das
+-- tabelas, entao saem antes do DROP TABLE.
 DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text);
-DROP FUNCTION IF EXISTS public.support_open_ticket(text,text,text,text,text,text);
-DROP FUNCTION IF EXISTS public.support_ticket_before_write();
+DROP FUNCTION IF EXISTS public.support_update_ticket(uuid,text,text,text,boolean);
 
 DROP TRIGGER IF EXISTS "support_tickets_before_write" ON public.support_tickets;
 DROP POLICY IF EXISTS "sicoob_parametros_select" ON public.sicoob_parametros_cooperativa;
