@@ -6,15 +6,17 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   peers: vi.fn(),
   isDemoClient: vi.fn(),
+  externalDb: vi.fn(),
   options: null as null | Record<string, unknown>,
 }));
 
 vi.mock('@tanstack/react-query', () => ({ useQuery: mocks.useQuery }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc: mocks.rpc } }));
+vi.mock('@/lib/external-db', () => ({ invokeExternalDb: mocks.externalDb }));
 vi.mock('@/lib/crm-db', () => ({ fetchIndustryPeerIds: mocks.peers }));
 vi.mock('@/lib/bi/demoClient', () => ({ isDemoClient: mocks.isDemoClient }));
 
-import { useIndustryTrends } from '@/hooks/bi/useIndustryTrends';
+import { deriveCategory, useIndustryTrends } from '@/hooks/bi/useIndustryTrends';
 
 describe('useIndustryTrends — integridade da amostra real', () => {
   beforeEach(() => {
@@ -53,6 +55,34 @@ describe('useIndustryTrends — integridade da amostra real', () => {
       trends: [],
     });
     expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  describe('categoria do ranking', () => {
+    const produto = {
+      product_id: 'p-1', product_name: 'Caneca Inox', product_image_url: null,
+      total_quantity: 10, unique_clients: 5, avg_unit_price: 20,
+    };
+    const buscar = async () => {
+      mocks.peers.mockResolvedValue(['empresa-1', 'empresa-2', 'empresa-3']);
+      mocks.rpc.mockResolvedValue({ data: [produto], error: null });
+      renderHook(() => useIndustryTrends('Cooperativa', 'cliente-real'));
+      const queryFn = mocks.options?.queryFn as () => Promise<{ trends: Array<{ category: string }> }>;
+      return (await queryFn()).trends[0]?.category;
+    };
+
+    it('usa a categoria real do catálogo', async () => {
+      mocks.externalDb.mockImplementation(({ table }: { table: string }) => Promise.resolve({
+        records: table === 'products'
+          ? [{ id: 'p-1', category_id: 'c-1', main_category_id: null }]
+          : [{ id: 'c-1', name: 'casa e cozinha' }],
+      }));
+      expect(await buscar()).toBe('Casa e cozinha');
+    });
+
+    it('com o catálogo fora do ar mantém o ranking pela heurística do nome', async () => {
+      mocks.externalDb.mockRejectedValue(new Error('catálogo fora do ar'));
+      expect(await buscar()).toBe(deriveCategory('Caneca Inox'));
+    });
   });
 
   it('separa a chave de cache da demonstração da chave operacional', () => {

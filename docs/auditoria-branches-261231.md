@@ -151,3 +151,31 @@ Outros agentes continuaram trabalhando depois do inventário:
   `c5f72f8bf` (#1138).
 - **`20261212240000_plb43_conciliacao_tripla.sql` contém status que não existem** (`entregue`/`concluido`).
   Não é problema em produção, corrigido por `20261212290000`; só importa se alguém reaplicar o arquivo isolado.
+
+## Segunda revisão — trabalho parcial (31/12, 16:00 UTC)
+
+As 19 excluídas foram relidas em todos os commits (não só na ponta), linha a linha contra o mesmo arquivo da
+`main`. Um item estava inacabado: a margem no editor de orçamento (FE-082), terminada em PR própria. As 19
+pontas têm etiqueta `arquivo/*` no GitHub e podem ser restauradas a qualquer momento.
+
+**Correção desta auditoria:** a linha da `claude/fix-edg26-*` (#1286) dizia só "grande, com DDL". Faltou dizer
+que cerca de 30 arquivos dela não estão em nenhuma PR aberta. As PRs de resgate trazem os componentes, mas não
+a ligação deles às telas; sem isto, entram como código morto. Etiquetas: `arquivo/2026-12-31/pr-1286` e
+`arquivo/2026-12-31/pr-1235`. **Não apagar essas duas branches antes de esvaziar a tabela.**
+
+| Entrega | Arquivos a portar da `arquivo/2026-12-31/pr-1286` | Espera |
+|---|---|---|
+| PLB-03 "Você quis dizer…" | `CatalogContent.tsx`, `Index.tsx`, `SmartSearchInput.tsx` (este, da `pr-1235`) | `SugestaoDeBusca` e `search-suggestion` (#1283/#1349) |
+| DOC-14 senha em ação sensível | `ActiveSessionsCard.tsx`, `IPRestrictionManager.tsx`, `PasskeyManager.tsx` | `ReauthDialog` e `useReauthentication` (#1283/#1349) |
+| SIC-030 catálogo e preço por cooperativa | `useCatalogState.ts` | `useCatalogoCooperativa` (#1283/#1349) e migration `20261224223000` |
+| SIC-014 carteira do vendedor | `SellerDashboardPage.tsx`, `statsService.ts` | `useCarteiraVendedor` (#1301/#1343) e migration `20261225140000` |
+| SIC-005 marca da Central | `useCooperativeIdentity.ts`, `CooperativeIdentityBadge.tsx` | a #1362 está aberta no mesmo `CooperativeIdentityBadge.tsx` |
+| DB-11 assinatura no PDF | `ProposalSections.tsx`, `useQuoteViewData.ts`, `types/users.ts` | coluna `profiles.signature_url`, ausente em produção, e `MeuPerfilPage.tsx` (#1283) |
+| PLB-09 frete na criação do kit | `kitQuoteRequest.ts`, `useKitBuilderQuote.ts` | `sicoob-kit-quote` publicada antes e migration `20261228140000` |
+| PLA-T043 rascunho por unidade | `useWizardDrafts.ts` | migration `20261228170000` |
+| Remanejamento de verba | `PADashboardPage.tsx`, rótulos em `PersistentBreadcrumbs.tsx` | rotas das #1283/#1301 |
+| DB-31 papel Dev com dupla confirmação | `UserService.db31.test.ts` | `UserService.ts` (#1283) |
+| CI | `persist-credentials: false`, permissão de `issues` e trava do `despublicar-funcoes-inertes.yml`; `scripts/db/test-restore.mjs` | dono (CI/workflows) |
+
+Não portados de propósito: `QuickTestLogin.tsx` (removido por segurança na #1310), o log a cada render de
+`QAPage.tsx` e os métodos `get*ProductsFromMap` das stores (os hooks originais continuam na `main`).

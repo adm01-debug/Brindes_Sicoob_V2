@@ -44,16 +44,21 @@ function isAllowedOrigin(origin: string): boolean {
 /**
  * Returns CORS headers with origin validation.
  * If the request origin is in the allowlist, it is reflected back.
- * Otherwise, the first allowed origin is used (blocks browser requests from unknown origins).
+ * Otherwise no `Access-Control-Allow-Origin` at all is returned, which is what
+ * actually blocks the browser (`null` or any foreign value would still block,
+ * but announcing the Lovable origin promoted it: any request without a
+ * recognised Origin received permission for the app we are trying to retire).
+ * EDG-39.
  */
 export function getCorsHeaders(req?: Request): Record<string, string> {
   const origin = req?.headers.get('Origin') || req?.headers.get('origin') || '';
-  const fallbackOrigin = 'https://vamos-build-awesome.lovable.app';
-  const allowedOrigin = origin && isAllowedOrigin(origin) ? origin : fallbackOrigin;
+  if (!origin || !isAllowedOrigin(origin)) {
+    return { ...CORS_HEADERS_BASE };
+  }
 
   return {
     ...CORS_HEADERS_BASE,
-    'Access-Control-Allow-Origin': allowedOrigin,
+    'Access-Control-Allow-Origin': origin,
   };
 }
 
