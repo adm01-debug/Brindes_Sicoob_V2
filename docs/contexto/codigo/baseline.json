@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "debf36425e6f822053847bb78def74901041a2fd",
+  "commit": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
   "branch": "main",
-  "data_commit": "2026-12-31T09:14:38Z",
+  "data_commit": "2026-12-31T12:12:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1325d9a",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)"
+   },
+   {
+    "sha": "a62509d",
+    "data": "2026-12-31",
+    "assunto": "infra(qa39): rodada E2E noturna e orcamento de minutos documentado (#1184)"
+   },
    {
     "sha": "debf364",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "f1aaa66",
     "data": "2026-12-30",
     "assunto": "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)"
-   },
-   {
-    "sha": "389d259",
-    "data": "2026-12-30",
-    "assunto": "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)"
-   },
-   {
-    "sha": "c0738c2",
-    "data": "2026-12-29",
-    "assunto": "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -234,12 +234,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "docs/RECUPERACAO/README.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/RECUPERACAO/README.md",
-    "mudancas": 10
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -250,12 +250,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": ".github/workflows/e2e.yml",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 6
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/quotes/quoteHelpers.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6391,
+  "arquivos_total": 6392,
   "arquivos_codigo": 3968,
   "linhas_codigo": 614034,
   "rotas": 172,
@@ -331,7 +331,7 @@
   "testes": 1393,
   "workflows": 29,
   "scripts": 152,
-  "docs_md": 1051
+  "docs_md": 1052
  },
  "por_pasta": {
   "docs/execucao": {

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "debf36425e6f822053847bb78def74901041a2fd",
+  "sha": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 09:16 UTC",
-  "files_total": 6395,
+  "generated_at": "2026-12-31 12:41 UTC",
+  "files_total": 6396,
   "code_files": 4808,
   "code_lines": 701799
  },
@@ -320051,10 +320051,30 @@
   }
  },
  "git": {
-  "sha": "debf36425e6f822053847bb78def74901041a2fd",
+  "sha": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1325d9a",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
+   {
+    "sha": "a62509d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "infra(qa39): rodada E2E noturna e orcamento de minutos documentado (#1184)",
+    "files": [
+     ".github/workflows/e2e.yml",
+     "docs/CI_CD.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "debf364",
     "date": "2026-12-31",
@@ -320414,23 +320434,6 @@
      "src/components/search/GlobalSearchPaletteView.tsx",
      "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx"
     ]
-   },
-   {
-    "sha": "e85a976",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)",
-    "files": [
-     "e2e/flows/p0/04-checkout-blocked.spec.ts",
-     "e2e/flows/p0/05-admin-down.spec.ts"
-    ]
-   },
-   {
-    "sha": "a2f60e3",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -320483,6 +320486,22 @@
     2
    ],
    [
+    "docs/auditoria-branches-261231.md",
+    1
+   ],
+   [
+    ".github/workflows/e2e.yml",
+    1
+   ],
+   [
+    "docs/CI_CD.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    1
+   ],
+   [
     "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     1
    ],
@@ -320496,22 +320515,6 @@
    ],
    [
     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "scripts/qa/simular-numeracao-orcamento.py",
-    1
-   ],
-   [
-    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     1
    ]
   ]

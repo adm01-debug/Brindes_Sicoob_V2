@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3657)",
-   "Markdown (1051)",
+   "Markdown (1052)",
    "SQL (892)",
    "JSON (302)",
    "JavaScript (224)",
@@ -1414,7 +1414,7 @@
   {
    "arquivo": "docs/CI_CD.md",
    "titulo": "CI e entrega — Brindes Sicoob V2",
-   "linhas": 39
+   "linhas": 57
   },
   {
    "arquivo": "docs/CONFIGURACAO_LOCALE_PT_BR.md",
@@ -1630,6 +1630,11 @@
    "arquivo": "docs/TESTING.md",
    "titulo": "Guia de testes",
    "linhas": 77
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches remotas — 31/12/2026",
+   "linhas": 138
   },
   {
    "arquivo": "docs/auditoria-validacao-2026-09-22.md",
