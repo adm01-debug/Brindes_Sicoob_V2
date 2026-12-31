@@ -3377,6 +3377,291 @@
         "manual"
       ],
       "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "qa-transacoes-var020-vinculo-ativo",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-helper-vinculo-ativo.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-helper-vinculo-ativo.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Referencia literal: .github/workflows/sicoob-ci.yml (job transacoes, linha do python3 simular-helper-vinculo-ativo.py)."
+    },
+    {
+      "id": "legacy-inventario-credenciais",
+      "kind": "legacy",
+      "files": [
+        "scripts/security/inventario-credenciais.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/security/inventario-credenciais.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Chamado pelo job gitleaks de .github/workflows/security.yml via 'npm run security:credenciais:conferir'; o dispatcher nao executa esta operacao. Le somente fonte versionada (workflows, edges, src, *.example) e nunca abre arquivo de valor."
+    },
+    {
+      "id": "legacy-validate-commit-msg",
+      "kind": "legacy",
+      "files": [
+        "scripts/validate-commit-msg.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/validate-commit-msg.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-ci-falha-rotina",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/falha-rotina.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/falha-rotina.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-docs-gerar-dicionario-de-dados",
+      "kind": "legacy",
+      "files": [
+        "scripts/docs/gerar-dicionario-de-dados.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/docs/gerar-dicionario-de-dados.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-qa-check-mcp-scopes-coverage",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/check-mcp-scopes-coverage.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/qa/check-mcp-scopes-coverage.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-release-verificar-deploy-sha",
+      "kind": "legacy",
+      "files": [
+        "scripts/release/verificar-deploy-sha.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/release/verificar-deploy-sha.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-sicoob-storage-gc",
+      "kind": "legacy",
+      "files": [
+        "scripts/sicoob/storage-gc.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/sicoob/storage-gc.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-sicoob-storage-recovery-drill",
+      "kind": "legacy",
+      "files": [
+        "scripts/sicoob/storage-recovery-drill.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/sicoob/storage-recovery-drill.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Verificacao do resgate SIC-113; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-migration-safety",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migration-safety.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migration-safety.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-readonly-mode",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-readonly-mode.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-readonly-mode.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-single-write-path",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-single-write-path.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-single-write-path.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-sql-dialect",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-sql-dialect.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-sql-dialect.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-test-layout",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-test-layout.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-test-layout.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-test-quarantine",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-test-quarantine.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-test-quarantine.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-vercel-deployment-gate",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-vercel-deployment-gate.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-vercel-deployment-gate.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-workflow-alertas",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-workflow-alertas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-workflow-alertas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-check-workflow-supply-chain",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-workflow-supply-chain.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-workflow-supply-chain.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-maintenance-run",
+      "kind": "legacy",
+      "files": [
+        "scripts/maintenance/run.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/maintenance/run.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

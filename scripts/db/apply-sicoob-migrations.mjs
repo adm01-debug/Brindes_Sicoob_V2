@@ -1322,6 +1322,7 @@ const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
   "20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+  { file: "supabase/migrations/20261227120100_plc35_alerta_hook_silencioso.sql", sha256: "a2b4baf56702c0f43aef7a68218966e5a280c4afee3805bb6b9156e7f461c586" },
 ];
 
 export function approvalWorkerMonitorBody() {
