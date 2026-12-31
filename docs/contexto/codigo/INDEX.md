@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f54f7da6409b4897152376c2b10d6a3956b37db4` (2026-12-31T06:25:18Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab` (2026-12-31T07:02:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6387 |
 | arquivos_codigo | 3968 |
-| linhas_codigo | 613986 |
+| linhas_codigo | 613998 |
 | rotas | 172 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -543,14 +543,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 46185 nós · 78777 arestas · 3130 comunidades · grafo do commit `f54f7da6`
-- comunidades maiores: ref_lib (816), ref_components (593), schema-baseline.sql (496), @tanstack/react-query (444), ref_integrations (443), getCorsHeaders (344), react (339), ref_node_fs (326), lucide-react (320), react-router-dom (256), framer-motion (244), sonner (227)
+- 46186 nós · 78778 arestas · 3144 comunidades · grafo do commit `9a1fcc05`
+- comunidades maiores: ref_lib (824), ref_components (549), schema-baseline.sql (496), ref_integrations (470), @tanstack/react-query (369), lucide-react (329), getCorsHeaders (286), ref_node_fs (285), ref_pages (269), framer-motion (262), react (259), structured-logger.ts (228)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (34)
-- scripts/db/apply-sicoob-migrations.mjs (29)
+- scripts/db/apply-sicoob-migrations.mjs (30)
 - scripts/automation.config.json (27)
 - docs/pendencias/_ordem.md (21)
 - package.json (15)
@@ -804,6 +804,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `9a1fcc0` fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)
 - 2026-12-31 `f54f7da` fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)
 - 2026-12-31 `8d29f93` feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)
 - 2026-12-31 `3573a8d` fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)
@@ -818,7 +819,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `0a64963` chore(e125): manifesto de migrations remedido contra producao (#1332)
 - 2026-12-30 `dc523c8` fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)
 - 2026-12-30 `db92383` fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)
-- 2026-12-30 `464488e` feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)",
    "fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)",
    "feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)",
    "fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)",
-   "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)",
-   "fix: monitor de erros nao apaga a trilha de execucoes (#1318)"
+   "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

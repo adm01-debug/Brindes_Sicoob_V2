@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f54f7da6409b4897152376c2b10d6a3956b37db4",
+  "commit": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
   "branch": "main",
-  "data_commit": "2026-12-31T06:25:18Z",
+  "data_commit": "2026-12-31T07:02:41Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9a1fcc0",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)"
+   },
    {
     "sha": "f54f7da",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "e85a976",
     "data": "2026-12-29",
     "assunto": "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)"
-   },
-   {
-    "sha": "a2f60e3",
-    "data": "2026-12-29",
-    "assunto": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)"
    }
   ],
   "arquivos_mudados_7d": 464,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6387,
   "arquivos_codigo": 3968,
-  "linhas_codigo": 613986,
+  "linhas_codigo": 613998,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5784
+   "linhas": 5785
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "tests/migrations": {
    "arquivos": 11,
-   "linhas": 929
+   "linhas": 940
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2713
+   "linhas": 2714
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

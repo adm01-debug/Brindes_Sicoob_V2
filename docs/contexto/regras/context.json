@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f54f7da6409b4897152376c2b10d6a3956b37db4",
+  "sha": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 06:26 UTC",
+  "generated_at": "2026-12-31 07:04 UTC",
   "files_total": 6391,
   "code_files": 4804,
-  "code_lines": 700416
+  "code_lines": 700429
  },
  "version": "1.3.2",
- "facts_hash": "84ae045ee5b856cb",
+ "facts_hash": "ab6c75f8e12cec73",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77152,7 +77152,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50829,
+   "lines": 50830,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79299,7 +79299,7 @@
   {
    "module": "supabase/volta",
    "files": 5,
-   "lines": 229,
+   "lines": 230,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79316,7 +79316,7 @@
   {
    "module": "tests",
    "files": 1120,
-   "lines": 134549,
+   "lines": 134560,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -166156,6 +166156,10 @@
    },
    {
     "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "name": "a volta nao devolve acesso a visitante"
+   },
+   {
+    "file": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
     "name": "o botao da tela usa a RPC, nao a edge nao publicada"
    },
    {
@@ -225901,7 +225905,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2713,
+   "lines": 2714,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -299025,7 +299029,7 @@
   },
   "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql": {
    "path": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
-   "lines": 16
+   "lines": 17
   },
   "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql": {
    "path": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
@@ -313530,7 +313534,7 @@
   },
   "tests/migrations/edg43-monitor-unico-de-erros.test.ts": {
    "path": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
-   "lines": 55,
+   "lines": 66,
    "is_test": true,
    "rpc": [
     "run_error_monitor_now"
@@ -313542,6 +313546,7 @@
     "o alerta nao e forjavel nem silenciavel pelo cliente",
     "grava o historico e avisa usando a coluna ",
     "fecha a funcao interna e exige dev na verificacao manual",
+    "a volta nao devolve acesso a visitante",
     "o botao da tela usa a RPC, nao a edge nao publicada"
    ]
   },
@@ -319974,10 +319979,21 @@
   }
  },
  "git": {
-  "sha": "f54f7da6409b4897152376c2b10d6a3956b37db4",
+  "sha": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9a1fcc0",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+     "tests/migrations/edg43-monitor-unico-de-erros.test.ts"
+    ]
+   },
    {
     "sha": "f54f7da",
     "date": "2026-12-31",
@@ -320346,19 +320362,6 @@
      "docs/pendencias/_ordem.md",
      "scripts/qa/simular-helper-vinculo-ativo.py"
     ]
-   },
-   {
-    "sha": "63e5678",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1306)",
-    "files": [
-     "src/components/pricing/simulator/TechniqueSelector.tsx",
-     "src/components/pricing/simulator/types.ts",
-     "src/hooks/useExternalSimulator.ts",
-     "src/lib/fetch-print-areas.ts",
-     "tests/components/pricing/TechniqueSelector.prazo-preco.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -320371,6 +320374,10 @@
     4
    ],
    [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    3
+   ],
+   [
     "package-lock.json",
     3
    ],
@@ -320379,11 +320386,11 @@
     3
    ],
    [
-    "src/hooks/useExternalSimulator.ts",
+    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
     2
    ],
    [
-    "src/lib/fetch-print-areas.ts",
+    "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
     2
    ],
    [
@@ -320392,10 +320399,6 @@
    ],
    [
     "docs/execucao/inventario-credenciais.json",
-    2
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
     2
    ],
    [
@@ -320427,19 +320430,19 @@
     1
    ],
    [
+    "src/hooks/useExternalSimulator.ts",
+    1
+   ],
+   [
+    "src/lib/fetch-print-areas.ts",
+    1
+   ],
+   [
     ".github/workflows/carga-semanal.yml",
     1
    ],
    [
     ".github/workflows/codeql.yml",
-    1
-   ],
-   [
-    ".github/workflows/contexto.yml",
-    1
-   ],
-   [
-    ".github/workflows/db-performance-audit.yml",
     1
    ]
   ]

@@ -9376,9 +9376,9 @@
   {
    "arquivo": "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 66,
    "testa": [],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
