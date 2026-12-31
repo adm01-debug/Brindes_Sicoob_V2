@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3573a8de246ec97d70b8b67d987c9179e541bc13",
+  "commit": "8d29f937ba434050ef01f13254fb1a31c4608870",
   "branch": "main",
-  "data_commit": "2026-12-31T01:27:17Z",
+  "data_commit": "2026-12-31T06:02:07Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8d29f93",
+    "data": "2026-12-31",
+    "assunto": "feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)"
+   },
    {
     "sha": "3573a8d",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "5150328",
     "data": "2026-12-29",
     "assunto": "chore(db): atualiza baseline do ledger com o passivo de 451 versoes revisado (#1315)"
-   },
-   {
-    "sha": "b0e0dd2",
-    "data": "2026-12-29",
-    "assunto": "chore(deps)(deps-dev): bump marked (#1285)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6384,
   "arquivos_codigo": 3967,
-  "linhas_codigo": 613802,
+  "linhas_codigo": 613803,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -904,7 +904,7 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 54771
+   "linhas": 54773
   },
   "src/integrations": {
    "arquivos": 2,
@@ -912,7 +912,7 @@
   },
   "src/lib": {
    "arquivos": 211,
-   "linhas": 27412
+   "linhas": 27411
   },
   "src/main.tsx": {
    "arquivos": 1,

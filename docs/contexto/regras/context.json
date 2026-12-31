@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3573a8de246ec97d70b8b67d987c9179e541bc13",
+  "sha": "8d29f937ba434050ef01f13254fb1a31c4608870",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 02:21 UTC",
+  "generated_at": "2026-12-31 06:03 UTC",
   "files_total": 6388,
   "code_files": 4801,
-  "code_lines": 700056
+  "code_lines": 700057
  },
  "version": "1.3.2",
- "facts_hash": "cb89e530de56edac",
+ "facts_hash": "0a26068849ed56b4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77701,7 +77701,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 54771,
+   "lines": 54773,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78003,7 +78003,7 @@
   {
    "module": "src/lib",
    "files": 211,
-   "lines": 27412,
+   "lines": 27411,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -97748,10 +97748,6 @@
    {
     "file": "src/lib/feature-flags.ts",
     "text": "banco. Nada novo deve ser ligado por default escrito no código."
-   },
-   {
-    "file": "src/lib/fetch-print-areas.ts",
-    "text": "* Prazo de producao da tecnica, em dias uteis (quando a tabela traz). */"
    },
    {
     "file": "src/lib/freight-estimate.ts",
@@ -254399,7 +254395,7 @@
   },
   "src/hooks/useExternalSimulator.ts": {
    "path": "src/hooks/useExternalSimulator.ts",
-   "lines": 397,
+   "lines": 399,
    "exports": [
     "interface ExternalProduct",
     "interface ExternalPrintArea",
@@ -264889,16 +264885,13 @@
   },
   "src/lib/fetch-print-areas.ts": {
    "path": "src/lib/fetch-print-areas.ts",
-   "lines": 187,
+   "lines": 186,
    "exports": [
     "interface PrintAreaFromProduct",
     "function fetchPrintAreasFromProduct"
    ],
    "invokes": [
     "external-db-bridge"
-   ],
-   "rule_comments": [
-    "* Prazo de producao da tecnica, em dias uteis (quando a tabela traz). */"
    ],
    "doc": "Busca áreas de gravação de um produto do BD externo. FONTE ÚNICA: tabela 'print_area_techniques' no BD externo. Dados da técnica vêm via lookup em 'tabela_preco_gravacao_oficial'.",
    "calc_fns": [
@@ -319871,10 +319864,20 @@
   }
  },
  "git": {
-  "sha": "3573a8de246ec97d70b8b67d987c9179e541bc13",
+  "sha": "8d29f937ba434050ef01f13254fb1a31c4608870",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8d29f93",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)",
+    "files": [
+     "src/hooks/useExternalSimulator.ts",
+     "src/lib/fetch-print-areas.ts"
+    ]
+   },
    {
     "sha": "3573a8d",
     "date": "2026-12-30",
@@ -320250,16 +320253,6 @@
      "docs/pendencias/ADM-51-erros-de-cr-dito-limite-de-ia-n-o-traduzidos-moc.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "9c16dee",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): atestado aceita os 70% da tela no ar e o sku público da variante (#1263)",
-    "files": [
-     "supabase/functions/quote-price-attestation/contract.ts",
-     "tests/edge-functions/quote-price-attestation.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -320278,6 +320271,14 @@
    [
     "package.json",
     3
+   ],
+   [
+    "src/hooks/useExternalSimulator.ts",
+    2
+   ],
+   [
+    "src/lib/fetch-print-areas.ts",
+    2
    ],
    [
     ".github/workflows/security.yml",
@@ -320333,14 +320334,6 @@
    ],
    [
     ".github/workflows/inventario-runtime-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/migration-ledger-drift.yml",
-    1
-   ],
-   [
-    ".github/workflows/notificar-falha.yml",
     1
    ]
   ]

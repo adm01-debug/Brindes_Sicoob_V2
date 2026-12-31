@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3573a8de246ec97d70b8b67d987c9179e541bc13` (2026-12-31T01:27:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8d29f937ba434050ef01f13254fb1a31c4608870` (2026-12-31T06:02:07Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6384 |
 | arquivos_codigo | 3967 |
-| linhas_codigo | 613802 |
+| linhas_codigo | 613803 |
 | rotas | 172 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -543,7 +543,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 46167 nós · 78754 arestas · 3128 comunidades · grafo do commit `3573a8de`
+- 46167 nós · 78754 arestas · 3128 comunidades · grafo do commit `8d29f937`
 - comunidades maiores: ref_lib (869), ref_components (564), schema-baseline.sql (496), @tanstack/react-query (431), ref_hooks (387), structured-logger.ts (360), react (328), ref_node_fs (324), ref_integrations (261), withStructuredLogging (228), react-router-dom (218), ref_contexts (217)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -804,6 +804,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `8d29f93` feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)
 - 2026-12-31 `3573a8d` fix: resgata as 7 branches claude/fix-* e completa as implementações (#1302)
 - 2026-12-31 `ae57ba1` fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)
 - 2026-12-30 `dfb188c` fix: monitor de erros nao apaga a trilha de execucoes (#1318)
@@ -818,7 +819,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `db92383` fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)
 - 2026-12-30 `464488e` feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)
 - 2026-12-30 `80cc7ca` fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)
-- 2026-12-30 `05db4a2` fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

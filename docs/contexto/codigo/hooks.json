@@ -6453,7 +6453,7 @@
     "useExternalProductSearch",
     "useExternalProductsList"
    ],
-   "linhas": 397,
+   "linhas": 399,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

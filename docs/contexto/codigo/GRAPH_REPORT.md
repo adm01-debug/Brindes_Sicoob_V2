@@ -1,7 +1,7 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-31)
 
 ## Corpus Check
-- 5755 files · ~4,473,086 words
+- 5755 files · ~4,473,070 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 43 file(s) not represented in the graph (top: (none) 14, .csv 9, .toml 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3573a8de`
+- Built from commit: `8d29f937`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
