@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: edge-published-drift
@@ -81,3 +82,22 @@ jobs:
       # CI de PR.
       - name: CSP da raiz publicada confere com o vercel.json
         run: node scripts/verify-csp-producao.mjs
+
+  # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
+  # Este workflow roda por schedule e nao tinha notificacao nenhuma — a falha
+  # ficava so na aba Actions.
+  notificar-falha:
+    name: Notificar falha (QA-43)
+    needs:
+      - drift-check
+    if: failure() || cancelled()
+    # O `issues: write` mora no job chamado; aqui a permissao tambem precisa
+    # existir, senao o GITHUB_TOKEN chega sem `issues` e a issue nao abre.
+    permissions:
+      contents: read
+      issues: write
+    uses: ./.github/workflows/notificar-falha.yml
+    with:
+      motivo: edge-published-drift
+      workflow_nome: edge-published-drift
+    secrets: inherit
