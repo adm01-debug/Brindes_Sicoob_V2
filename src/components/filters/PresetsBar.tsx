@@ -36,6 +36,22 @@ interface PresetsBarProps {
   activePresetId?: string;
 }
 
+/** Selo do cartao: "padrao" quando e o default, contagem de filtros quando nao. */
+function PresetStatusMark({ isDefault, isActive, count, color }: {
+  readonly isDefault: boolean; readonly isActive: boolean; readonly count: number; readonly color: string;
+}) {
+  if (isDefault) return <Star className="h-3 w-3 text-primary shrink-0" aria-label="Preset padrão" />;
+  if (isActive || count === 0) return null;
+  return (
+    <span
+      className="text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0"
+      style={{ backgroundColor: color + "20", color }}
+    >
+      {count}
+    </span>
+  );
+}
+
 function PresetCountBadge({ count }: { readonly count: number }) {
   if (count === 0) return null;
   return <Badge variant="secondary" className="absolute -top-1.5 -right-1.5 h-5 min-w-5 p-0 flex items-center justify-center text-[10px] font-bold bg-primary text-primary-foreground rounded-full">{count}</Badge>;
@@ -254,7 +270,7 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                 <div className="space-y-1 max-h-60 overflow-y-auto scrollbar-thin">
                   {presets.map((preset) => {
                     const filterCount = countFilters(preset.filters);
-                    const presetColor = preset.color || PRESET_COLORS[0];
+                    const presetColor = preset.color || PRESET_COLORS[0] || "#003641";
                     const isActive = activePresetId === preset.id;
                     const summary = summarizeFilters(preset.filters);
 
@@ -296,18 +312,7 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                             </div>
                             {/* Active check */}
                             {isActive && <Check className="h-3.5 w-3.5 text-primary shrink-0" />}
-                            {preset.is_default && !isActive && (
-                              <Star className="h-3 w-3 text-primary shrink-0" aria-label="Preset padrão" />
-                            )}
-                            {/* Filter count badge */}
-                            {!isActive && filterCount > 0 && (
-                              <span
-                                className="text-[9px] font-bold px-1.5 py-0.5 rounded-full shrink-0"
-                                style={{ backgroundColor: presetColor + "20", color: presetColor }}
-                              >
-                                {filterCount}
-                              </span>
-                            )}
+                            <PresetStatusMark isDefault={preset.is_default} isActive={isActive} count={filterCount} color={presetColor} />
                             {/* Actions menu */}
                             <DropdownMenu>
                               <DropdownMenuTrigger asChild>
@@ -329,15 +334,9 @@ export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
                                 <DropdownMenuItem onClick={() => handleDuplicatePreset(preset)}>
                                   <Copy className="h-3.5 w-3.5 mr-2" />Duplicar
                                 </DropdownMenuItem>
-                                {!preset.is_default ? (
-                                  <DropdownMenuItem onClick={() => handleSetDefault(preset)}>
-                                    <Star className="h-3.5 w-3.5 mr-2" />Tornar padrão
-                                  </DropdownMenuItem>
-                                ) : (
-                                  <DropdownMenuItem disabled>
-                                    <Star className="h-3.5 w-3.5 mr-2" />É o padrão
-                                  </DropdownMenuItem>
-                                )}
+                                <DropdownMenuItem onClick={() => handleSetDefault(preset)} disabled={preset.is_default}>
+                                  <Star className="h-3.5 w-3.5 mr-2" />{preset.is_default ? "É o padrão" : "Tornar padrão"}
+                                </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem onClick={() => openDeleteDialog(preset)} className="text-destructive focus:text-destructive">
                                   <Trash2 className="h-3.5 w-3.5 mr-2" />Excluir

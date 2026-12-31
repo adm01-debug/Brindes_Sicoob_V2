@@ -6,7 +6,6 @@ import { getCdnUrl } from "@/utils/image-utils";
 import { ProductStickyHeader } from "@/components/products/ProductStickyHeader";
 import { SimilarProducts } from "@/components/products/SimilarProducts";
 import { RelatedProducts } from "@/components/products/RelatedProducts";
-import type { Product } from "@/hooks/useProducts";
 import { SmartRecommendations } from "@/components/products/SmartRecommendations";
 import { useSimilarProducts } from "@/hooks/useSimilarProducts";
 import type { ProductForRecommendation } from "@/hooks/useAIRecommendations";
@@ -20,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { showUndoToast } from "@/utils/undoToast";
 
 import { useProductAnalytics } from "@/hooks/useProductAnalytics";
-import { useProduct, useRelatedProducts } from "@/hooks/useProducts";
+import { useProduct, useRelatedProducts, type Product } from "@/hooks/useProducts";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ProductDetailSkeleton } from "@/components/products/ProductDetailSkeleton";
