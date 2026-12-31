@@ -34,7 +34,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    sha256: "33a9e4fb13cf4a611d9d558500139c5088dfc160dbf269c2e93692b24aaba615",
+    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
   },
   {
     file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
@@ -1162,6 +1162,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
+  },
+  {
+    file: "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+    sha256: "1c0315dfde78989e1953ba22e76d0de7f5ba9bf060760a432c1704c110e20608",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
