@@ -2832,6 +2832,21 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
+      "id": "legacy-simular-notificacoes-sic113",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "SIC-113: simulador dos avisos de desconto e de comentario gerados no servidor. Roda manualmente em PostgreSQL descartavel."
+    },
+    {
       "id": "legacy-inventario-credenciais",
       "kind": "legacy",
       "files": [
