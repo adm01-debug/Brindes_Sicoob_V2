@@ -79,6 +79,9 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
 | `VIRUSTOTAL_API_KEY` | `secure-upload`; consulta só o hash do arquivo. Hash desconhecido é aceito e auditado como **não analisado** — não substitui o scanner | **preencher** |
 | `UPLOAD_SCAN_REQUIRED` | `secure-upload`; `true` recusa todo upload sem parecer do scanner (503), mesmo se os segredos do scanner sumirem. Sem o scanner configurado, `true` **bloqueia todos os uploads** | opcional — ligar só depois do scanner homologado |
+| `GITHUB_REPO` | `mcp-server`; repositorio padrao em `owner/repo` que a ferramenta de conserto usa quando o pedido nao informa outro. Sem ele a funcao responde que falta o repositorio em vez de chutar um | **configurar nas Edge Functions antes de publicar** |
+| `GITHUB_BRANCH_PADRAO` | `mcp-server`; unico ramo em que o conserto automatico aceita escrever (checado por `branchAceitaEscrita`). Vazio = nenhum ramo aceito, entao o conserto falha fechado | **configurar nas Edge Functions antes de publicar** |
+| `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_SMS_FROM` | `dispatch-notification-queue`; canal SMS dos avisos, no mesmo fallback do WhatsApp: sem os tres o SMS do usuario sai como `skipped` e o sino e o e-mail seguem | **preencher** |
 | `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
 | `LOVABLE_API_KEY` | integração Lovable | **preencher** |
 | `N8N_PRODUCT_WEBHOOK_SECRET` | integração n8n | **preencher** |
