@@ -49,9 +49,6 @@
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "update_quote_atomic_idempotent_attested": "RPC da migration 20261212250000 (SIC-051), pendente de aplicação em produção",
         "verificar_evidencia_aprovacao": "DB-12 - funcao criada em supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql, ainda nao aplicada em producao. Usada por src/hooks/useQuoteEvidence.ts. Remover assim que a migration rodar e o cache de inventario for renovado.",
-<<<<<<< HEAD
         "vincular_usuario_central": "SIC-002 - funcao criada na migration 20261222210000, ainda nao aplicada em producao pelo mesmo motivo. Usada por src/services/sicoob/centralService.ts. PR #1212 registra a migration em TARGETS; remover desta allowlist apos aplicar e renovar o cache de runtime refs."
-=======
->>>>>>> e294cb2b1 (fix(banco): allowlist das funcoes da central ja existentes na main)
     }
 }
