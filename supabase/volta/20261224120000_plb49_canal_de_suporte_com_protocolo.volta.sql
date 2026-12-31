@@ -6,7 +6,8 @@ BEGIN;
 DROP FUNCTION IF EXISTS public.support_update_ticket(uuid,text,text,text,boolean);
 DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text);
 DROP FUNCTION IF EXISTS public.support_open_ticket(text,text,text,text,text,text);
-DROP TRIGGER IF EXISTS support_tickets_before_write ON public.support_tickets;
+-- o trigger some com a tabela; aqui nao se referencia a tabela, que pode ja ter saido
+DO $g$ BEGIN IF to_regclass('public.support_tickets') IS NOT NULL THEN DROP TRIGGER IF EXISTS support_tickets_before_write ON public.support_tickets; END IF; END $g$;
 DROP FUNCTION IF EXISTS public.support_ticket_before_write();
 DO $g$
 BEGIN
