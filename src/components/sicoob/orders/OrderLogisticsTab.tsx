@@ -18,7 +18,7 @@ interface OrderLogisticsTabProps {
   orderId: string;
   orderStatus: OrderStatus;
   canManage: boolean;
-  cooperativeId?: string | null;
+  cooperativeId: string | null;
 }
 
 const DELIVERY_IMAGE_EXTENSIONS: Record<string, string> = {
