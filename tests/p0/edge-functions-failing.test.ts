@@ -29,14 +29,14 @@ describe("P0 — Edge Functions críticas", () => {
     ]);
   });
 
-  it("crm-db-bridge: impede escrita quando o módulo opcional não está disponível", () => {
+  it("crm-db-bridge: não tem operação de escrita no CRM", () => {
     const bridge = source("supabase/functions/crm-db-bridge/index.ts");
 
     expectContract(bridge, [
-      "function createOptionalWriteError",
-      "return jsonResponse({ error }, 503)",
-      "isOptionalQuoteTable",
+      'z.enum(["select", "search", "batch", "quote_directory"])',
+      "global: { fetch: createReadOnlyCrmFetch() }",
     ]);
+    expect(bridge).not.toMatch(/crm\s*\.from\([^)]*\)\s*\.(insert|update|upsert|delete)\(/);
   });
 
   it("external-db-bridge: exige usuário autenticado e bloqueia dados sensíveis", () => {
