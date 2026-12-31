@@ -66040,6 +66040,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-numeracao-orcamento.py",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20251214194907_a5a0f44d-0504-411d-842a-cb07597b6ed5.sql",
               "hits": 1
             },
@@ -66050,9 +66054,13 @@
             {
               "file": "supabase/migrations/20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [

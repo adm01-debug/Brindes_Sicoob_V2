@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 07:17 UTC
+
+- **functions** alterado (1): `public.generate_quote_number()`
+
 ## 2026-12-30 22:26 UTC
 
 - **functions** alterado (2): `public.check_rls_denials()`, `public.is_dev(_user_id uuid)`
