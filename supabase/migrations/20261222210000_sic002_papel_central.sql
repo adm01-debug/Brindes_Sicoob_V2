@@ -95,13 +95,12 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $$
   WITH escopo AS (
-    -- `cooperativas` e a Singular (mesma leitura da view v_sicoob_hierarchy,
-    -- que a producao ja usa): a linha da cooperativa carrega o nome da Singular
-    -- e o `central_id` que a liga a Central. Nao existe `cooperativas.singular_id`
-    -- no banco real, e as agencias dela sao as linhas de `postos_atendimento`.
+    -- `cooperativas` é a hierarquia única: a própria linha é a Singular quando
+    -- `singular_id` é nulo; as agências da Singular apontam para ela.
     SELECT s.id AS singular_id, s.nome AS singular_name, s.central_id
       FROM public.cooperativas s
      WHERE s.central_id IS NOT NULL
+       AND (s.singular_id IS NULL OR s.singular_id = s.id)
        AND (
          s.central_id = public.get_user_central_id()
          OR has_role(auth.uid(), 'admin'::app_role)
@@ -121,14 +120,16 @@ AS $$
            ), 0) AS valor
       FROM public.quotes o
       JOIN public.postos_atendimento o_pa ON o_pa.id = o.pa_id
-      JOIN escopo e ON e.singular_id = o_pa.cooperativa_id
+      JOIN public.cooperativas o_coop ON o_coop.id = o_pa.cooperativa_id
+      JOIN escopo e ON e.singular_id = COALESCE(o_coop.singular_id, o_coop.id)
      WHERE o.deleted_at IS NULL
      GROUP BY e.singular_id
   ),
   p AS (
     SELECT e.singular_id, count(*) AS pedidos
       FROM public.sicoob_orders o
-      JOIN escopo e ON e.singular_id = o.cooperative_id
+      JOIN public.cooperativas o_coop ON o_coop.id = o.cooperative_id
+      JOIN escopo e ON e.singular_id = COALESCE(o_coop.singular_id, o_coop.id)
      WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1))
      GROUP BY e.singular_id
   )
