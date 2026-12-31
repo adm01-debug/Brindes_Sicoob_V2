@@ -1,0 +1,18 @@
+-- Desfazer de 20261222210000_sic002_papel_central.sql (SIC-002).
+-- Volta ao estado anterior: sem profiles.central_id, sem as funcoes de visao
+-- consolidada (get_user_central_id, vincular_usuario_central,
+-- central_visao_consolidada). A view v_sicoob_hierarchy nao e tocada por esta
+-- migration e continua como esta.
+--
+-- Ordem: funcoes primeiro (a de visao le profiles.central_id), depois a coluna.
+\set ON_ERROR_STOP on
+BEGIN;
+
+DROP FUNCTION IF EXISTS public.central_visao_consolidada(integer);
+DROP FUNCTION IF EXISTS public.vincular_usuario_central(uuid, uuid);
+DROP FUNCTION IF EXISTS public.get_user_central_id();
+
+DROP INDEX IF EXISTS public.idx_profiles_central_id;
+ALTER TABLE public.profiles DROP COLUMN IF EXISTS central_id;
+
+COMMIT;
