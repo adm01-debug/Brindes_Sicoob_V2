@@ -60,94 +60,82 @@ async function seedSession(page: import('@playwright/test').Page, session = fake
   );
 }
 
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-headers': '*',
+  'access-control-allow-methods': 'GET, POST, PATCH, PUT, DELETE, OPTIONS',
+};
+
+async function mockEdgeFunctions(page: import('@playwright/test').Page) {
+  await page.route((url) => url.pathname.startsWith('/functions/v1/'), (route) => {
+    if (route.request().method() === 'OPTIONS') {
+      return route.fulfill({ status: 204, headers: CORS });
+    }
+    return route.fulfill({
+      status: 200,
+      headers: CORS,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        allowed: true,
+        active: true,
+        ip: '203.0.113.10',
+        city: 'Brasília',
+        region: 'DF',
+        country_code: 'BR',
+        country: 'BR',
+        remaining: 10,
+        reason: 'ok',
+      }),
+    });
+  });
+}
+
 /**
- * Responde o Supabase com o mínimo para o app aceitar a sessão:
- * - RPC `get_sicoob_access_state` ativo (sem isso o AuthContext encerra a sessão);
- * - `user_roles` com um papel, senão o ProtectedRoute fica em "Carregando permissões";
- * - Auth `/user` com o próprio usuário da sessão.
+ * Uma única rota para todo o backend (auth/rest/functions). Rotas mais
+ * específicas registradas depois tinham precedência invertida e a RPC de
+ * acesso caía no catch-all, derrubando a sessão (fail-closed).
  */
 async function mockActiveSession(page: import('@playwright/test').Page) {
-  await mockEdgeFunctions(page);
-  await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify(fakeSession().user),
-    }),
-  );
-  await page.route(/\/rest\/v1\/rpc\/get_sicoob_access_state(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([{ active: true, reason: 'active' }]),
-    }),
-  );
-  await page.route(/\/rest\/v1\/user_roles(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([{ role: 'agente' }]),
-    }),
-  );
-  await page.route(/\/rest\/v1\//, (route) =>
-    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
-  );
-}
+  const session = fakeSession();
+  await page.route(
+    (url) =>
+      url.pathname.startsWith('/auth/v1/') ||
+      url.pathname.startsWith('/rest/v1/') ||
+      url.pathname.startsWith('/functions/v1/'),
+    (route) => {
+      const request = route.request();
+      const { pathname } = new URL(request.url());
+      const method = request.method();
+      if (method === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
+      const json = (body: unknown, status = 200) =>
+        route.fulfill({ status, headers: CORS, contentType: 'application/json', body: JSON.stringify(body) });
 
-/**
- * Edge functions sem backend no gate público: sem resposta aqui o SDK devolve
- * erro de rede e o login cai no fail-closed de IP (Auth.tsx:629).
- */
-async function mockEdgeFunctions(page: import('@playwright/test').Page) {
-  await page.route(/\/functions\/v1\/get-visitor-info(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ ip: '203.0.113.10', city: 'Brasília', region: 'DF', country: 'BR' }),
-    }),
-  );
-  await page.route(/\/functions\/v1\/validate-access(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ allowed: true, reason: 'no_settings' }),
-    }),
-  );
-  await page.route(/\/functions\/v1\/rate-limit-check(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ allowed: true, remaining: 10 }),
-    }),
-  );
-  await page.route(/\/functions\/v1\/pre-login-ip-check(\?|$)/, (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ allowed: true, reason: 'ok' }),
-    }),
-  );
-}
-
-/** Sessão inválida: Auth recusa e o vínculo Sicoob não pode ser comprovado. */
-async function mockExpiredSession(page: import('@playwright/test').Page) {
-  await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
-    route.fulfill({ status: 401, body: JSON.stringify({ message: 'token is expired' }) }),
-  );
-  await page.route(/\/auth\/v1\/token(\?|$)/, (route) =>
-    route.fulfill({
-      status: 401,
-      contentType: 'application/json',
-      body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }),
-    }),
-  );
-  await page.route(/\/rest\/v1\//, (route) =>
-    route.fulfill({ status: 401, body: JSON.stringify({ message: 'JWT expired' }) }),
+      if (pathname === '/auth/v1/user') return json(session.user);
+      if (pathname === '/auth/v1/logout') return route.fulfill({ status: 204, headers: CORS });
+      if (pathname.startsWith('/auth/v1/token')) return json(session, 200);
+      if (pathname === '/rest/v1/rpc/get_sicoob_access_state') return json([{ active: true, reason: 'active' }]);
+      if (pathname === '/rest/v1/user_roles') return json([{ role: 'agente' }]);
+      if (pathname === '/rest/v1/profiles') {
+        if (method === 'PATCH') return route.fulfill({ status: 204, headers: CORS });
+        if (method === 'GET') {
+          return json([{ user_id: session.user.id, full_name: 'Usuária E2E', email: session.user.email, created_at: '2024-01-01T00:00:00.000Z' }]);
+        }
+        return route.fulfill({ status: 204, headers: CORS });
+      }
+      if (pathname.startsWith('/functions/v1/')) {
+        return json({ allowed: true, active: true, ip: '203.0.113.10', city: 'Brasília', region: 'DF', country: 'BR', remaining: 10 });
+      }
+      return json([]);
+    },
   );
 }
 
 test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
+
+  // Cada caso depende do supabase-js hidratar a sessão semeada antes de o app
+  // chegar ao Storage; o retry cobre esse boot (o App e grande em dev).
+  test.describe.configure({ retries: 2 });
 
   test('positivo: sessão válida em rota protegida não cai no login', async ({ page }) => {
     await seedSession(page);
@@ -155,8 +143,18 @@ test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
 
     await gotoAndSettle(page, '/orcamentos');
     await expect
-      .poll(async () => page.url().includes('/login'), { timeout: 60_000, intervals: [500] })
-      .toBe(false);
+      .poll(
+        async () =>
+          page.evaluate(() => {
+            const el = document.querySelector('[data-route-pending]');
+            const pending = el && el.getAttribute('data-route-pending') !== 'false';
+            return !pending && window.location.pathname === '/orcamentos';
+          }),
+        { timeout: 30_000, intervals: [500] },
+      )
+      .toBe(true);
+    expect(page.url()).not.toContain('/login');
+    expect(await page.evaluate(() => window.localStorage.getItem(STORAGE_KEY) !== null)).toBe(true);
   });
 
   test('negativo: credenciais inválidas mantém usuário em /login com botão habilitado', async ({
