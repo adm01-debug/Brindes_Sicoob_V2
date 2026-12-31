@@ -57,7 +57,8 @@ resposta). MCP com nome parecido apontando para outro banco é o erro mais caro 
   coisa fora de `GET|HEAD` em `/rest/v1/` com `CATALOG_READ_ONLY`. A interface não pode gravar nesse
   mestre (`docs/plano-implementacao/plano-100-etapas.md:11`).
 - **`pgxfvjmuubtbowutlide`** — CRM externo, acessado pela edge `crm-db-bridge` (`src/lib/crm-db.ts:4`,
-  `src/types/crm.ts:2`).
+  `src/types/crm.ts:2`). Somente leitura, imposta em código (`createReadOnlyCrmFetch`,
+  `_shared/external-read-only.ts`).
 - **`nmojwpihnslkssljowjh`**, **`bojgeppypmtormfjsyun`**, **`hgbzltfwozdkcudofypy`** — projetos de outra
   origem (Lovable antigo / config antiga) ainda citados em migrations históricas de `pg_cron`/`pg_net`
   (`supabase/migrations/20260429163414_schedule_connections_auto_test_cron.sql:28`,
