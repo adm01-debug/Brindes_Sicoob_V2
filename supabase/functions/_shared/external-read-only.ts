@@ -24,3 +24,14 @@ export function createReadOnlyCatalogFetch(transport: typeof fetch = fetch): typ
     return transport(input, { ...init, redirect: "error" });
   };
 }
+
+/** O CRM (Singu) é dono do cadastro de cliente: o portal consulta, nunca grava. */
+export function createReadOnlyCrmFetch(transport: typeof fetch = fetch): typeof fetch {
+  return (input: RequestInfo | URL, init?: RequestInit) => {
+    const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
+    if (!["GET", "HEAD"].includes(method)) {
+      throw new Error("CRM_READ_ONLY: o portal só consulta o CRM");
+    }
+    return transport(input, init);
+  };
+}

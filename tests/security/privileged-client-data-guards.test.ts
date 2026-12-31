@@ -220,8 +220,7 @@ describe("barreiras estaticas para dados privilegiados de clientes", () => {
 
   it("nao registra valores de filtros nem previews de registros do CRM", () => {
     expect(crmBridge).not.toContain("filters=${JSON.stringify(filters)}");
-    expect(crmBridge).not.toContain("preview: diagnostic.preview");
-    expect(crmBridge).toContain('preview: "[redacted]"');
+    expect(crmBridge).not.toContain("preview");
   });
 
   it("nega clientId antes da primeira busca de PII no expert-chat", () => {
