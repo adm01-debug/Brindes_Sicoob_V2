@@ -111,6 +111,8 @@ interface SearchFieldProps {
   isListening: boolean;
   isSearching: boolean;
   showDropdown: boolean;
+  /** Sugestão de autocompletar exibida como texto fantasma dentro do campo. */
+  inlineCompletion?: string | null;
   onQueryChange: (query: string) => void;
   onFocus: () => void;
   onKeyDown: (event: KeyboardEvent) => void;
@@ -141,6 +143,15 @@ const SearchInputControl = forwardRef<HTMLDivElement, SearchFieldProps>(function
           )}
         />
       </button>
+      {props.inlineCompletion ? (
+        <span
+          data-testid="catalog-search-completion"
+          aria-hidden="true"
+          className="pointer-events-none absolute left-10 top-1/2 z-0 max-w-[calc(100%-5.5rem)] -translate-y-1/2 truncate pl-3 text-sm text-muted-foreground/70"
+        >
+          {props.inlineCompletion}
+        </span>
+      ) : null}
       <Input
         ref={props.inputRef}
         data-testid="catalog-search-input"
@@ -154,10 +165,12 @@ const SearchInputControl = forwardRef<HTMLDivElement, SearchFieldProps>(function
         aria-label="Campo de busca"
         aria-expanded={props.showDropdown}
         aria-haspopup="listbox"
+        aria-autocomplete={props.inlineCompletion ? 'both' : 'list'}
         role="combobox"
         autoComplete="off"
         className={cn(
-          'h-11 border-muted-foreground/20 bg-background/80 pl-10 pr-20 backdrop-blur-sm transition-all duration-300 ease-out',
+          'h-11 bg-background/80 pl-10 pr-20 backdrop-blur-sm transition-all duration-300 ease-out',
+          props.inlineCompletion ? 'border-transparent bg-transparent' : 'border-muted-foreground/20',
           focusClass,
           props.isListening && 'animate-pulse ring-2 ring-primary ring-offset-2',
         )}
@@ -431,6 +444,9 @@ function KeyboardHints() {
           <kbd className="rounded bg-muted px-1 py-0.5 font-mono text-[9px]">↑↓</kbd> navegar
         </span>
         <span>
+          <kbd className="rounded bg-muted px-1 py-0.5 font-mono text-[9px]">Tab</kbd> completar
+        </span>
+        <span>
           <kbd className="rounded bg-muted px-1 py-0.5 font-mono text-[9px]">Enter</kbd> selecionar
         </span>
         <span>
@@ -506,11 +522,37 @@ function useSmartSearchActions(
   return { isFocused, setIsFocused, submitSearch, selectResult, handleVoiceResult };
 }
 
+function isAcceptInlineKey(
+  event: KeyboardEvent,
+  inline: { completion: string | null },
+): boolean {
+  return event.key === 'Tab' && Boolean(inline.completion);
+}
+
+function useInlineCompletion(
+  query: string,
+  suggestions: SearchResult[],
+  history: string[],
+  quickSuggestions: { label: string }[],
+  popularProducts: ReadonlyArray<PopularProduct>,
+) {
+  return useMemo(() => {
+    const trimmed = query.trim().toLowerCase();
+    if (trimmed.length < 2) return null;
+    const term = completarTermo(trimmed, history, quickSuggestions, popularProducts)[0]?.term;
+    if (!term) return null;
+    const start = term.toLowerCase().indexOf(trimmed);
+    if (start === -1 || query.length >= term.length) return null;
+    return term.slice(start + query.length);
+  }, [query, history, quickSuggestions, popularProducts]);
+}
+
 function useSmartSearchKeyDown(
   search: SearchState,
   selection: { index: number; setIndex: Dispatch<SetStateAction<number>> },
   actions: ReturnType<typeof useSmartSearchActions>,
   inputRef: RefObject<HTMLInputElement>,
+  inline: { completion: string | null; accept: () => void },
 ) {
   return useCallback(
     (event: KeyboardEvent) => {
@@ -521,17 +563,22 @@ function useSmartSearchKeyDown(
       } else if (event.key === 'ArrowUp') {
         event.preventDefault();
         selection.setIndex((current) => (current > 0 ? current - 1 : maxIndex));
+      } else if (isAcceptInlineKey(event, inline)) {
+        // Autocompletar inline: Tab aceita o termo sugerido sem sair do campo.
+        event.preventDefault();
+        inline.accept();
       } else if (event.key === 'Enter') {
         event.preventDefault();
         const result = search.suggestions[selection.index];
         if (result) actions.selectResult(result);
+        else if (inline.completion) inline.accept();
         else if (search.query.trim()) actions.submitSearch(search.query);
       } else if (event.key === 'Escape') {
         actions.setIsFocused(false);
         inputRef.current?.blur();
       }
     },
-    [actions, inputRef, search.query, search.suggestions, selection],
+    [actions, inline, inputRef, search.query, search.suggestions, selection],
   );
 }
 
@@ -565,7 +612,20 @@ function useSmartSearchController(props: SmartSearchInputProps) {
     language: 'pt-BR',
   });
   const selection = { index: selectedIndex, setIndex: setSelectedIndex };
-  const handleKeyDown = useSmartSearchKeyDown(search, selection, actions, inputRef);
+  const inlineCompletion = useInlineCompletion(
+    search.query,
+    search.suggestions,
+    search.history,
+    search.quickSuggestions,
+    popularProducts,
+  );
+  const acceptInline = useCallback(() => {
+    if (!inlineCompletion) return;
+    search.setQuery(search.query + inlineCompletion);
+    inputRef.current?.focus();
+  }, [inlineCompletion, search, inputRef]);
+  const inline = { completion: inlineCompletion, accept: acceptInline };
+  const handleKeyDown = useSmartSearchKeyDown(search, selection, actions, inputRef, inline);
   const showDropdown =
     actions.isFocused &&
     (search.suggestions.length > 0 ||
@@ -584,6 +644,7 @@ function useSmartSearchController(props: SmartSearchInputProps) {
     handleKeyDown,
     showDropdown,
     matchingProducts,
+    inlineCompletion,
   };
 }
 
@@ -624,6 +685,7 @@ function SmartSearchView({
         isListening={controller.isListening}
         isSearching={controller.isSearching}
         showDropdown={controller.showDropdown}
+        inlineCompletion={controller.inlineCompletion}
         onQueryChange={search.setQuery}
         onFocus={() => actions.setIsFocused(true)}
         onKeyDown={controller.handleKeyDown}

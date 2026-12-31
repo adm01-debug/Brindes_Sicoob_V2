@@ -48,3 +48,27 @@ Das 38 PRs abertas, **21 tem CI vermelha**. Em **9 de 9** conferidas, a unica ve
 `Liberacao de banco` ("entrega com banco: peca ao coordenador"). Duas (#1345, #1303) tem tambem
 `Gate de ref warnings do React`. Ou seja: o trabalho esta pronto e o que barra e a **marca do
 coordenador**, nao defeito.
+
+## Segunda leva de vereditos (31/12)
+
+| Origem | Item | Veredito | Evidencia | Entrega |
+|---|---|---|---|---|
+| `GlobalSearch.tsx` (PR #1246) | Filtrar resultado da busca global por tipo (chips) | **B** | `GlobalSearchPaletteView.tsx:311` renderiza `TypeChip` "Todos"/por tipo com `SearchResultTypes` (`:293-321`, role group "Filtrar por tipo de resultado") e `SearchResults` filtra por `activeType` | ja vale na tela viva |
+| `SmartSuggestions.tsx` (PR #1246) | Autocompletar inline no campo enquanto se digita (completar termo com Tab/Enter) | **C — entregue** | O arquivo resgatado e mock (`MOCK_SUGGESTIONS`) e nao tem caller. A funcao real faltava: `SmartSearchInput.tsx` chamava `completarTermo` com history/quick vazios e nao tinha Tab. Implementado texto fantasma em `SearchInputControl` + `useInlineCompletion` + Tab/Enter aceita o termo; teste `tests/components/search/SmartSearchInput-autocomplete.test.tsx` | `copilot/garimpo-inventario-311231-1445` |
+| `BulkImportDialog.tsx` (PR #1246, nº 5) | Avisar SKU ja existente na importacao em massa | **B** | Fluxo vivo `BulkImportPanel.tsx:95-110,159-181` usa `listExistingLocalSkus` (`src/lib/local-products.ts:42`), alerta `skus-ja-existentes`; teste `tests/components/BulkImportPanel.sku-existente.test.tsx`. O Dialog usa `checkExistingSkus` e nao e renderizado por ninguem | — nada a fazer |
+| `TechniqueSelector.tsx` (PR #1246, nº 30) | Filtrar tecnicas por prazo e preco | **B** | `src/components/pricing/simulator/TechniqueSLACard.tsx` cobre prazo; selecao viva em `src/components/pricing/simulator/TechniqueSelector.tsx:30` | — nada a fazer |
+| `GestorApprovalsPage.tsx` (PR #1246, nº 73) | Historico de decisoes do gestor + exportacao | **A + C — entregue** | `ApprovalHistoryCard` ja e renderizado na tela (`GestorApprovalsPage.tsx:522`). Faltava exportar o historico: `ExportButton` + colunas CSV/JSON na mesma tela | `copilot/garimpo-inventario-311231-1445` |
+| `SavedFilters.tsx` (PR #1246, nº 20) | Marcar preset como padrao e reaplicar ao abrir | **C — entregue** | `PresetsBar.tsx`: `setDefault`/`getDefaultPreset` ligados com menu "Tornar padrao", selo e aplicacao automatica uma vez | `copilot/garimpo-inventario-311231-1445` |
+| `RelatedProducts.tsx` (PR #1246, nº 36) | "Recomendados para voce" por pontuacao de tags | **C — entregue** | `ProductDetail.tsx` monta `RelatedProductsSection`; `RelatedProducts` ligado no detalhe do produto | `copilot/garimpo-inventario-311231-1445` |
+
+## Fontes varridas (somente leitura)
+
+- `git log --diff-filter=D`: `f3e66c11a` (#1246, 85 caminhos / 10.868 linhas — ver `apagados-pr-1246.md`), `529ac5022` (QuickTestLogin removido por seguranca = **E**), `ae57ba1eb` (teste de favoritos), `d14312fbf` (testes do crm-db-bridge) — tudo catalogado nos arquivos de `docs/garimpo/`.
+- 33 reverts (`git log --grep='^Revert'`): os recentes (`8f6ec92f9` #1240, `0cfb4b700` #1117) estao absorvidos e os arquivos existem na main com conteudo mais novo; os 31 antigos (fev–mai 2026) sao de UI/estilos (header, forwardRef, SmartSearchInput) — nada de negocio a ressuscitar.
+- Quarentena `supabase/migrations/README-quarentena-20251228.md`: 12 esqueleto de 2025 nunca aplicados, o proprio documento diz "nao reative"; so nomes em `SYSTEM_TABLES` do DataHub (lista de bloqueio). **E**.
+
+## Alarme 10512 (CORRIGIR #1356) — NAO EXECUTADO
+
+A PR #1356 e de outro agente (`claude_adm01/determined-brown-4gfu0d`, `2e9950d2e`); regra: branch alheia e
+somente leitura. O defeito apontado e real: `guard_profile_authority_fields` (`20261013115605_harden_sicoob_budget_authority.sql:271-321`)
+lista `singular_id` no INSERT/UPDATE mas nao `central_id`; falta o `REVOKE EXECUTE` nas 3 funcoes. Registrado para o autor da PR.

@@ -337,6 +337,44 @@ function RelatedProductsSection({ product }: { readonly product: Product }) {
   );
 }
 
+function productMinQuantity(product: Product): number {
+  return product.minQuantity || 1;
+}
+
+function productImageOrPlaceholder(product: Product): string {
+  return product.images?.[0] || '/placeholder.svg';
+}
+
+function categoryName(product: Product): string | null {
+  return product.category?.name ?? null;
+}
+
+function supplierName(product: Product): string | null {
+  return product.supplier?.name ?? null;
+}
+
+/** Escolha da variacao favorita: sem produto carregado nao ha o que escolher. */
+function FavoriteVariantPicker({
+  productId,
+  productName,
+  open,
+  onOpenChange,
+  onComplete,
+}: {
+  readonly productId: string | undefined;
+  readonly productName: string;
+  readonly open: boolean;
+  readonly onOpenChange: (open: boolean) => void;
+  readonly onComplete: LoadedProductDetailProps['onFavoriteVariant'];
+}) {
+  if (!productId) return null;
+  return (
+    <VariantPickerDialog open={open} onOpenChange={onOpenChange} productId={productId}
+      productName={productName} mode="favorite" onComplete={onComplete}
+    />
+  );
+}
+
 function LoadedProductDetail({
   product, id, isFavorite, onFavorite, intelligenceBadges, turnoverScore,
   intelligenceIsError, intelligenceIsEmpty, intelligenceHasMarketData, intelligenceIsFetching, onRetryIntelligence,
@@ -346,14 +384,25 @@ function LoadedProductDetail({
   selectedTechnique, setSelectedTechnique,
 }: LoadedProductDetailProps) {
   const priceHistory = useProductPriceHistory(product.id);
+  const minQuantity = productMinQuantity(product);
+  const productImage = productImageOrPlaceholder(product);
+  const priceHistoryData = priceHistory.data ?? [];
+  const recommendationProduct = {
+    id: product.id,
+    name: product.name,
+    sku: product.sku,
+    price: product.price,
+    categoryName: categoryName(product),
+    brand: supplierName(product),
+  };
 
   return (
     <>
       <ProductMetadata product={product} />
 
       <ProductStickyHeader productId={product.id} productName={product.name} productSku={product.sku}
-        productPrice={product.price} productImage={product.images?.[0] || '/placeholder.svg'}
-        minQuantity={product.minQuantity || 1} isFavorite={isFavorite} onToggleFavorite={onFavorite} product={product}
+        productPrice={product.price} productImage={productImage} minQuantity={minQuantity}
+        isFavorite={isFavorite} onToggleFavorite={onFavorite} product={product}
       />
 
       <div className="max-w-[1600px] mx-auto space-y-4 md:space-y-6 xl:space-y-8 animate-fade-in pb-20 md:pb-0 min-w-0 overflow-x-hidden xl:px-4 2xl:px-8">
@@ -377,7 +426,7 @@ function LoadedProductDetail({
         />
 
         <ProductDetailHero
-          product={product} id={id || ''} selectedVariation={selectedVariation}
+          product={product} id={id ?? ''} selectedVariation={selectedVariation}
           setSelectedVariation={setSelectedVariation} isFavorite={isFavorite}
           onToggleFavorite={onFavorite} viewCount={viewCount}
           onOpenPackagingModal={() => setPackagingModalOpen(true)}
@@ -385,8 +434,8 @@ function LoadedProductDetail({
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
 
-        <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique}
-          recommendationProduct={{ id: product.id, name: product.name, sku: product.sku, price: product.price, categoryName: product.category?.name ?? null, brand: product.supplier?.name ?? null }} />
+        <PersonalizationTechniquesSection productId={product.id} quantity={minQuantity} selected={selectedTechnique} onSelect={setSelectedTechnique}
+          recommendationProduct={recommendationProduct} />
 
         <FrequentlyBoughtTogetherCard productId={product.id} productSku={product.sku}
           className="mt-6 xl:mt-8" />
@@ -406,7 +455,7 @@ function LoadedProductDetail({
 
         <div id="sec-preco" className="pt-6 xl:pt-8">
           <PriceHistoryChart
-            data={priceHistory.data ?? []}
+            data={priceHistoryData}
             isLoading={priceHistory.isPending}
             isError={priceHistory.isError}
             onRetry={() => { void priceHistory.refetch(); }}
@@ -420,15 +469,17 @@ function LoadedProductDetail({
 
       <FloatingCompareBar />
       <MobileProductActions productId={product.id} productName={product.name} productSku={product.sku}
-        productPrice={product.price} productImageUrl={product.images?.[0]} minQuantity={product.minQuantity || 1}
+        productPrice={product.price} productImageUrl={product.images?.[0]} minQuantity={minQuantity}
         isFavorite={isFavorite} onToggleFavorite={onFavorite} product={product}
       />
 
-      {id && (
-        <VariantPickerDialog open={favPickerOpen} onOpenChange={setFavPickerOpen} productId={id}
-          productName={product.name} mode="favorite" onComplete={onFavoriteVariant}
-        />
-      )}
+      <FavoriteVariantPicker
+        productId={id}
+        productName={product.name}
+        open={favPickerOpen}
+        onOpenChange={setFavPickerOpen}
+        onComplete={onFavoriteVariant}
+      />
     </>
   );
 }
