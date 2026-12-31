@@ -12,7 +12,7 @@ definida, não lista nada; por decisão do dono, nenhuma está liberada por enqu
 
 ## O que falta (auditoria)
 
-app Dropbox com refresh token (a credencial é externa) e a definição da pasta pelo dono.
+cadastrar as credenciais do app Dropbox (externas) e a definição da pasta pelo dono.
 
 ## Camadas afetadas
 
@@ -36,4 +36,5 @@ app Dropbox com refresh token (a credencial é externa) e a definição da pasta
 
 ## Estado final
 
-- PARCIAL: autenticação e restrição de pasta prontas; renovação do token e pasta dependem do dono.
+- PARCIAL: autenticação, restrição de pasta e renovação do acesso (`credencial.ts`) prontas; credenciais e pasta
+  dependem do dono.

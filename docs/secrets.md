@@ -65,7 +65,10 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_KEY` | `categories-api`, `external-db-inspect` (catálogo externo) | **preencher** |
 | `EXTERNAL_CRM_URL` / `EXTERNAL_CRM_ANON_KEY` / `EXTERNAL_CRM_SERVICE_ROLE_KEY` (aliases aceitos: `CRM_SUPABASE_URL` / `CRM_SUPABASE_ANON_KEY` / `CRM_SUPABASE_SERVICE_KEY`) | `crm-db-bridge`, `expert-chat` | **preencher** |
 | `CNPJA_API_KEY` | `cnpj-lookup` | **preencher** |
-| `DROPBOX_ACCESS_TOKEN` | `dropbox-list` | **preencher** |
+| `DROPBOX_REFRESH_TOKEN` | `dropbox-list`; renova o acesso sozinho, junto com a chave e o segredo do app | **preencher** |
+| `DROPBOX_APP_KEY` | `dropbox-list`; identificador do app do Dropbox, não é segredo | **preencher** |
+| `DROPBOX_APP_SECRET` | `dropbox-list`; segredo do app do Dropbox | **preencher** |
+| `DROPBOX_ACCESS_TOKEN` | `dropbox-list`; alternativa aos três acima, vence em cerca de 4 horas | opcional |
 | `DROPBOX_ROOT_PATH` | `dropbox-list`; pasta liberada para navegação, no formato `/Pasta/Subpasta`. Sem ela a função não lista nada | **preencher** |
 | `ELEVENLABS_API_KEY` | `elevenlabs-scribe-token`, `elevenlabs-tts` | **preencher** |
 | `SCHEDULED_REPORT_FROM` | `send-scheduled-reports`, `process-scheduled-reports`; remetente dos relatórios no formato `Nome <email>` com domínio verificado no Resend. Quando ausente o código usa `Promo Gifts <noreply@promogifts.com.br>` | **configurar nas Edge Functions antes de publicar** |

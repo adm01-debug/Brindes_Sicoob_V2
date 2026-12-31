@@ -5,6 +5,7 @@ import ts from 'typescript';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as zod from 'zod';
 import { resolverPasta } from '../../supabase/functions/dropbox-list/pasta-autorizada';
+import { obterToken, temCredencial } from '../../supabase/functions/dropbox-list/credencial';
 
 type Handler = (req: Request) => Promise<Response>;
 
@@ -13,9 +14,12 @@ const fetchWithBreaker = vi.fn();
 const segredos: Record<string, string | undefined> = {};
 const lerSegredo = vi.fn((nome: string) => segredos[nome]);
 
+vi.stubGlobal('Deno', { env: { get: lerSegredo } });
+
 const DEPENDENCIAS: Record<string, unknown> = {
   'npm:zod@3.23.8': zod,
   './pasta-autorizada.ts': { resolverPasta },
+  './credencial.ts': { obterToken, temCredencial },
   '../_shared/authorize.ts': { authorize },
   '../_shared/cors.ts': { getCorsHeaders: () => ({}) },
   '../_shared/bot-protection.ts': { runBotProtection: async () => ({ allowed: true }) },

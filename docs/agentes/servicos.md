@@ -87,7 +87,7 @@ dela (previews antigos, por exemplo).
 | **CNPJa** (consulta de CNPJ) | `supabase/functions/cnpj-lookup/` | `CNPJA_API_KEY`; host `api.cnpja.com` liberado na CSP |
 | **VirusTotal** | `supabase/functions/secure-upload/` | `VIRUSTOTAL_API_KEY` |
 | **Scanner de malware Sicoob** | `sicoob-document-ingest/` (`inspection.ts`, `scanner.ts`) | `SICOOB_MALWARE_SCANNER_URL`, `SICOOB_MALWARE_SCANNER_TOKEN` |
-| **Dropbox** | `supabase/functions/dropbox-list/`, `src/pages/DropboxBrowserPage.tsx` | `DROPBOX_ACCESS_TOKEN`, `DROPBOX_ROOT_PATH` |
+| **Dropbox** | `supabase/functions/dropbox-list/`, `src/pages/DropboxBrowserPage.tsx` | `DROPBOX_REFRESH_TOKEN` + `DROPBOX_APP_KEY` + `DROPBOX_APP_SECRET` (ou `DROPBOX_ACCESS_TOKEN`), `DROPBOX_ROOT_PATH` |
 | **GitHub (pelas edges)** | `github-fix-config/`, `github-credentials-test/` | `GITHUB_PAT` |
 | **BI share / dossiê público** | `bi-share-dossier/`, `src/lib/bi/dossierPdfGenerator.ts`, `pptxGenerator.ts` | `BI_SHARE_SECRET` |
 | **MCP próprio** | `mcp-server/`, `mcp-keys-{issue,revoke,rotate,update}/`, `src/lib/mcp/` | tabela `mcp_api_keys`; emissão restrita a `is_dev` |

@@ -4,6 +4,7 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { authorize } from '../_shared/authorize.ts';
 import { resolverPasta } from './pasta-autorizada.ts';
+import { obterToken, temCredencial } from './credencial.ts';
 import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
 
@@ -51,18 +52,17 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     }
 
     const { path, action } = body;
-    const accessToken = Deno.env.get("DROPBOX_ACCESS_TOKEN");
     const rootPath = Deno.env.get("DROPBOX_ROOT_PATH");
 
     // Check if Dropbox is configured
     if (action === "check") {
       return new Response(
-        JSON.stringify({ connected: !!accessToken && !!rootPath }),
+        JSON.stringify({ connected: temCredencial() && !!rootPath }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    if (!accessToken || !rootPath) {
+    if (!temCredencial() || !rootPath) {
       return new Response(
         JSON.stringify({ error: "Dropbox não configurado", entries: [] }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -77,6 +77,8 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
+
+    const accessToken = await obterToken(fetchWithBreaker);
 
     // List files from Dropbox
     const dropboxResponse = await fetchWithBreaker("dropbox", "https://api.dropboxapi.com/2/files/list_folder", {
