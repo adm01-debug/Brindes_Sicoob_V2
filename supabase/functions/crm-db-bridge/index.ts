@@ -14,6 +14,7 @@ import {
   hasActivePortalMembership,
 } from "../_shared/portal-access-policy.ts";
 import { escapeIlikeSearchTerm } from "../_shared/ilike-pattern.ts";
+import { createReadOnlyCrmFetch } from "../_shared/external-read-only.ts";
 
 const breaker = getBreaker("crm-db");
 
@@ -54,6 +55,7 @@ function buildCrmClient(url: string, key: string): SupabaseClient {
   const t0 = performance.now();
   const client = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: createReadOnlyCrmFetch() },
   });
   // Só registra a primeira construção (singleton) — chamadas subsequentes não acontecem.
   if (clientBuildMs === null) {
@@ -273,159 +275,9 @@ const ALLOWED_TABLES = [
 
 const OPTIONAL_QUOTE_TABLES = new Set<string>();
 
-// ============================================
-// TYPE-SAFE RESULT HELPERS
-// ============================================
-
-/**
- * Narrow an unknown value (which may also be a PostgREST GenericStringError
- * or any other non-row payload) to a plain Record<string, unknown>.
- * Returns null when the value is not a usable row object.
- */
-export function toRecord(value: unknown): Record<string, unknown> | null {
-  if (value === null || value === undefined) return null;
-  if (typeof value !== "object") return null;
-  if (Array.isArray(value)) return null;
-  // PostgREST GenericStringError has shape { error: true; message: string }
-  // and should never be treated as a row.
-  const maybeErr = value as { error?: unknown; message?: unknown };
-  if (maybeErr.error === true && typeof maybeErr.message === "string") return null;
-  return value as Record<string, unknown>;
-}
-
-/**
- * Safely access the first row of a PostgREST result (`data` from `.select()`),
- * which Supabase types as `T[] | null` but at runtime can also surface
- * `GenericStringError`-like payloads when selectors fail. Returns null
- * unless the first element is a real row object.
- */
-export function firstRowAsRecord(result: unknown): Record<string, unknown> | null {
-  if (!Array.isArray(result) || result.length === 0) return null;
-  return toRecord(result[0]);
-}
-
-/**
- * Classify the shape of a PostgREST `data` payload returned by an
- * insert/update so we can log clearly when it is NOT a real row array.
- *
- * Possible shapes:
- *  - "rows"        → expected: Array<Record>
- *  - "empty-array" → [] returned (no rows affected, no error)
- *  - "null"        → null returned
- *  - "generic-string-error" → { error: true, message: "..." } (PostgREST shape)
- *  - "single-object"        → object returned instead of array (.single()/.maybeSingle())
- *  - "primitive"            → string/number/boolean
- *  - "unknown"              → anything else
- */
-export type InsertResultShape =
-  | "rows"
-  | "empty-array"
-  | "null"
-  | "generic-string-error"
-  | "single-object"
-  | "primitive"
-  | "unknown";
-
-export interface InsertResultDiagnostic {
-  shape: InsertResultShape;
-  rowCount: number;
-  /** Stringified preview of the payload (truncated) for log readability. */
-  preview: string;
-  /** Extracted message when shape is "generic-string-error". */
-  errorMessage?: string;
-}
-
-const PREVIEW_MAX = 400;
-
-function previewValue(value: unknown): string {
-  try {
-    const json = JSON.stringify(value);
-    if (!json) return String(value);
-    return json.length > PREVIEW_MAX ? `${json.slice(0, PREVIEW_MAX)}…` : json;
-  } catch {
-    return String(value);
-  }
-}
-
-export function inspectInsertResult(value: unknown): InsertResultDiagnostic {
-  if (value === null) return { shape: "null", rowCount: 0, preview: "null" };
-  if (value === undefined) return { shape: "null", rowCount: 0, preview: "undefined" };
-
-  if (Array.isArray(value)) {
-    if (value.length === 0) return { shape: "empty-array", rowCount: 0, preview: "[]" };
-    const first = value[0];
-    if (first && typeof first === "object" && !Array.isArray(first)) {
-      const maybeErr = first as { error?: unknown; message?: unknown };
-      if (maybeErr.error === true && typeof maybeErr.message === "string") {
-        return {
-          shape: "generic-string-error",
-          rowCount: value.length,
-          preview: previewValue(value),
-          errorMessage: maybeErr.message,
-        };
-      }
-      return { shape: "rows", rowCount: value.length, preview: previewValue(value) };
-    }
-    return { shape: "unknown", rowCount: value.length, preview: previewValue(value) };
-  }
-
-  if (typeof value === "object") {
-    const maybeErr = value as { error?: unknown; message?: unknown };
-    if (maybeErr.error === true && typeof maybeErr.message === "string") {
-      return {
-        shape: "generic-string-error",
-        rowCount: 0,
-        preview: previewValue(value),
-        errorMessage: maybeErr.message,
-      };
-    }
-    return { shape: "single-object", rowCount: 1, preview: previewValue(value) };
-  }
-
-  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
-    return { shape: "primitive", rowCount: 0, preview: previewValue(value) };
-  }
-  return { shape: "unknown", rowCount: 0, preview: previewValue(value) };
-}
-
-/**
- * Emit a structured log line whenever an insert/update result is not a
- * regular array of rows. This makes runtime debugging of GenericStringError
- * (and other unexpected shapes) trivial — search logs for `result-shape-anomaly`.
- *
- * Returns true if an anomaly was logged.
- */
-export function logInsertResultIfAnomalous(
-  context: { callSite: string; table: string; operation: "insert" | "update"; returning?: string },
-  diagnostic: InsertResultDiagnostic,
-): boolean {
-  if (diagnostic.shape === "rows") return false;
-
-  const payload = {
-    event: "result-shape-anomaly",
-    callSite: context.callSite,
-    operation: context.operation,
-    table: context.table,
-    returning: context.returning ?? "*",
-    shape: diagnostic.shape,
-    rowCount: diagnostic.rowCount,
-    errorKind: diagnostic.errorMessage ? "database_error" : undefined,
-    preview: "[redacted]",
-  };
-
-  const icon = diagnostic.shape === "generic-string-error" ? "🚨" : "⚠️";
-  console.error(
-    `[crm-db-bridge] ${icon} result-shape-anomaly op=${context.operation} table=${context.table} ` +
-      `shape=${diagnostic.shape}` +
-      ` → ${JSON.stringify(payload)}`,
-  );
-  return true;
-}
-
-
 interface CrmQuery {
   table: string;
-  operation: "select" | "search" | "insert" | "update" | "delete" | "batch" | "quote_directory";
+  operation: "select" | "search" | "batch" | "quote_directory";
   id?: string;
   filters?: Record<string, unknown>;
   select?: string;
@@ -436,8 +288,6 @@ interface CrmQuery {
   count?: "exact";
   head?: boolean;
   relations?: string;
-  data?: Record<string, unknown> | Record<string, unknown>[];
-  returning?: string;
   queries?: BatchQuery[];
   action?: "companies" | "contacts" | "industry_peers";
   companyId?: string;
@@ -467,7 +317,7 @@ interface PostgrestLikeError {
 }
 
 const CrmRequestSchema = z.object({
-  operation: z.enum(["select", "search", "insert", "update", "delete", "batch", "quote_directory"]),
+  operation: z.enum(["select", "search", "batch", "quote_directory"]),
   table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(),
   id: z.string().uuid().optional(),
   filters: z.record(z.unknown()).optional(),
@@ -487,8 +337,6 @@ const CrmRequestSchema = z.object({
   count: z.enum(["exact"]).optional(),
   head: z.boolean().optional(),
   relations: z.string().max(2000).optional(),
-  data: z.union([z.record(z.unknown()), z.array(z.record(z.unknown()))]).optional(),
-  returning: z.string().max(2000).optional(),
   queries: z.array(z.record(z.unknown())).max(10).optional(),
   action: z.enum(["companies", "contacts", "industry_peers"]).optional(),
   companyId: z.string().uuid().optional(),
@@ -623,45 +471,6 @@ function createOptionalSelectFallback(corsHeaders: Record<string, string>, table
   });
 }
 
-function createOptionalWriteError(corsHeaders: Record<string, string>, table: string): Response {
-  const jsonResponse = criarJsonResponse(corsHeaders);
-  const error = getOptionalTableMessage(table);
-  console.warn(`[crm-db-bridge] ${error} — bloqueando operação de escrita.`);
-  return jsonResponse({ error }, 503);
-}
-
-// ============================================
-// QUOTE NUMBER GENERATOR
-// ============================================
-
-async function generateQuoteNumber(crm: SupabaseClient, data: Record<string, unknown> | Record<string, unknown>[]): Promise<void> {
-  const now = new Date();
-  const yearShort = String(now.getFullYear()).slice(-2);
-
-  const { data: lastQuotes } = await crm
-    .from("quotes")
-    .select("quote_number")
-    .ilike("quote_number", `%/${yearShort}`)
-    .order("quote_number", { ascending: false })
-    .limit(50);
-
-  let maxNum = 10000;
-  if (lastQuotes?.length) {
-    for (const row of lastQuotes) {
-      const parsed = parseInt((row.quote_number || "").replace(/\s+/g, "").split("/")[0] || "0", 10);
-      if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed;
-    }
-  }
-
-  const generatedNumber = `${maxNum + 1}/${yearShort}`;
-  const rows = Array.isArray(data) ? data : [data];
-  for (const row of rows) {
-    if (!row.quote_number || row.quote_number === "") {
-      row.quote_number = generatedNumber;
-    }
-  }
-}
-
 // ============================================
 // OPERATION HANDLERS
 // ============================================
@@ -724,106 +533,6 @@ async function handleBatch(corsHeaders: Record<string, string>, crm: SupabaseCli
 
   console.log(`[batch] Total: ${Math.round(performance.now() - batchStart)}ms for ${queries.length} queries`);
   return jsonResponse({ success: true, results });
-}
-
-async function handleInsert(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
-  const jsonResponse = criarJsonResponse(corsHeaders);
-  const { table, data, returning } = body;
-  if (!data) return jsonResponse({ error: "Insert requires 'data' field" }, 400);
-
-  if (table === "quotes") {
-    await generateQuoteNumber(crm, data);
-  }
-
-  const { data: result, error } = await crm.from(table).insert(data as any).select(returning || "*");
-
-  // Diagnose result shape BEFORE doing anything else so GenericStringError
-  // payloads (and other anomalies) are visible immediately in runtime logs.
-  if (!error) {
-    const diag = inspectInsertResult(result);
-    logInsertResultIfAnomalous(
-      { callSite: "handleInsert", table, operation: "insert", returning: returning || "*" },
-      diag,
-    );
-  }
-
-  // Fix quote_number if it was overridden by DB default
-  if (!error && table === "quotes") {
-    const insertedRow = firstRowAsRecord(result);
-    if (insertedRow) {
-      const sourceRow = Array.isArray(data) ? toRecord(data[0]) : toRecord(data);
-      const targetNumber = sourceRow?.quote_number;
-
-      if (targetNumber && targetNumber !== "" && insertedRow.quote_number !== targetNumber) {
-        await crm.from("quotes").update({ quote_number: targetNumber }).eq("id", insertedRow.id as string);
-        insertedRow.quote_number = targetNumber;
-      }
-    }
-  }
-
-  if (error) {
-    if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(corsHeaders, table);
-    }
-    console.error(`CRM insert error code=${error.code ?? "unknown"}`);
-    return jsonResponse({ error: "insert_failed" }, 500);
-  }
-  return jsonResponse({ data: result, count: result?.length || 0 });
-}
-
-async function handleUpdate(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
-  const jsonResponse = criarJsonResponse(corsHeaders);
-  const { table, id, filters, data, returning } = body;
-  if (!data) return jsonResponse({ error: "Update requires 'data' field" }, 400);
-
-  let query = crm.from(table).update(data as any);
-
-  if (id) {
-    query = query.eq("id", id);
-  } else if (filters) {
-    query = applyFilters(query, filters);
-  }
-
-  const { data: result, error } = await query.select(returning || "*");
-  if (!error) {
-    const diag = inspectInsertResult(result);
-    logInsertResultIfAnomalous(
-      { callSite: "handleUpdate", table, operation: "update", returning: returning || "*" },
-      diag,
-    );
-  }
-  if (error) {
-    if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(corsHeaders, table);
-    }
-    console.error(`CRM update error code=${error.code ?? "unknown"}`);
-    return jsonResponse({ error: "update_failed" }, 500);
-  }
-  return jsonResponse({ data: result, count: result?.length || 0 });
-}
-
-async function handleDelete(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
-  const jsonResponse = criarJsonResponse(corsHeaders);
-  const { table, id, filters } = body;
-  let query = crm.from(table).delete();
-
-  if (id) {
-    query = query.eq("id", id);
-  } else if (filters) {
-    query = applyFilters(query, filters);
-  } else {
-    return jsonResponse({ error: "Delete requires 'id' or 'filters' to prevent mass deletion" }, 400);
-  }
-
-  const { error } = await query;
-  if (error) {
-    if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(corsHeaders, table);
-    }
-    console.error(`CRM delete error code=${error.code ?? "unknown"}`);
-    return jsonResponse({ error: "delete_failed" }, 500);
-  }
-  return jsonResponse({ data: null, success: true });
 }
 
 async function handleSelect(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
@@ -1348,9 +1057,6 @@ Deno.serve(withStructuredLogging("crm-db-bridge", (req) => {
     // Route to operation handler
     let response: Response;
     switch (operation) {
-      case "insert": response = await handleInsert(corsHeaders, crm, body); break;
-      case "update": response = await handleUpdate(corsHeaders, crm, body); break;
-      case "delete": response = await handleDelete(corsHeaders, crm, body); break;
       case "select": response = await handleSelect(corsHeaders, crm, body); break;
       case "search": response = await handleSearch(corsHeaders, crm, body); break;
       default: return jsonResponse({ error: `Operation '${operation}' not supported.` }, 400);
