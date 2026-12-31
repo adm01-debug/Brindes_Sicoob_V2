@@ -3,6 +3,7 @@ import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { authorize } from '../_shared/authorize.ts';
+import { resolverPasta } from './pasta-autorizada.ts';
 import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
 
@@ -51,19 +52,28 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
 
     const { path, action } = body;
     const accessToken = Deno.env.get("DROPBOX_ACCESS_TOKEN");
+    const rootPath = Deno.env.get("DROPBOX_ROOT_PATH");
 
     // Check if Dropbox is configured
     if (action === "check") {
       return new Response(
-        JSON.stringify({ connected: !!accessToken }),
+        JSON.stringify({ connected: !!accessToken && !!rootPath }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    if (!accessToken) {
+    if (!accessToken || !rootPath) {
       return new Response(
-        JSON.stringify({ error: "DROPBOX_ACCESS_TOKEN não configurado", entries: [] }),
+        JSON.stringify({ error: "Dropbox não configurado", entries: [] }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const pasta = resolverPasta(rootPath, path);
+    if (!pasta) {
+      return new Response(
+        JSON.stringify({ error: "Pasta não autorizada", entries: [] }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
@@ -75,7 +85,7 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        path: path || "",
+        path: pasta,
         recursive: false,
         include_media_info: true,
         include_deleted: false,

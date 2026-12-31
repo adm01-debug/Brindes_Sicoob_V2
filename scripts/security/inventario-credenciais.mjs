@@ -36,6 +36,7 @@ const PUBLICO_POR_NOME = new Set([
 // Endereco, flag e identificador publico do projeto nunca sao segredo, mesmo com
 // "KEY" no nome: E2E_SUPABASE_PUBLISHABLE_KEY e a sb_publishable_* que vai no bundle.
 const CONFIGURACAO_POR_NOME = new Set([
+  "DROPBOX_ROOT_PATH",
   "DEV",
   "PROD",
   "MODE",

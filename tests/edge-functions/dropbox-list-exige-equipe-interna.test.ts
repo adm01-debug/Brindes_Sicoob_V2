@@ -4,15 +4,18 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as zod from 'zod';
+import { resolverPasta } from '../../supabase/functions/dropbox-list/pasta-autorizada';
 
 type Handler = (req: Request) => Promise<Response>;
 
 const authorize = vi.fn();
 const fetchWithBreaker = vi.fn();
-const lerSegredo = vi.fn(() => 'valor-de-teste');
+const segredos: Record<string, string | undefined> = {};
+const lerSegredo = vi.fn((nome: string) => segredos[nome]);
 
 const DEPENDENCIAS: Record<string, unknown> = {
   'npm:zod@3.23.8': zod,
+  './pasta-autorizada.ts': { resolverPasta },
   '../_shared/authorize.ts': { authorize },
   '../_shared/cors.ts': { getCorsHeaders: () => ({}) },
   '../_shared/bot-protection.ts': { runBotProtection: async () => ({ allowed: true }) },
@@ -36,7 +39,10 @@ const pedir = (body: unknown) =>
   carregarHandler()(new Request('https://edge.test/dropbox-list', { method: 'POST', body: JSON.stringify(body) }));
 
 describe('dropbox-list', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    Object.assign(segredos, { DROPBOX_ACCESS_TOKEN: 'valor-de-teste', DROPBOX_ROOT_PATH: '/Artes' });
+  });
 
   it.each([401, 403])('repassa a recusa %s sem ler a credencial nem consultar o Dropbox', async (status) => {
     for (const action of ['list', 'check']) {
@@ -50,8 +56,37 @@ describe('dropbox-list', () => {
   it('exige papel interno e lista para quem tem', async () => {
     authorize.mockResolvedValueOnce({ ok: true });
     fetchWithBreaker.mockResolvedValueOnce(Response.json({ entries: [], cursor: 'c', has_more: false }));
-    const resposta = await pedir({ action: 'list', path: '/artes' });
+    const resposta = await pedir({ action: 'list', path: '/artes/2026' });
     expect(resposta.status).toBe(200);
+    expect(JSON.parse(fetchWithBreaker.mock.calls[0][2].body).path).toBe('/artes/2026');
     expect(authorize).toHaveBeenCalledWith(expect.any(Request), { requireRole: 'supervisor' });
+  });
+
+  it('recusa pasta fora da liberada e não lista nada sem pasta definida', async () => {
+    authorize.mockResolvedValue({ ok: true });
+    expect((await pedir({ action: 'list', path: '/Financeiro' })).status).toBe(403);
+    segredos.DROPBOX_ROOT_PATH = undefined;
+    expect((await pedir({ action: 'list' })).status).toBe(400);
+    expect(await (await pedir({ action: 'check' })).json()).toEqual({ connected: false });
+    expect(fetchWithBreaker).not.toHaveBeenCalled();
+  });
+});
+
+describe('resolverPasta', () => {
+  it.each([
+    ['', '/Artes/Sicoob'],
+    ['/', '/Artes/Sicoob'],
+    ['/artes/sicoob/2026', '/artes/sicoob/2026'],
+    ['/artes', '/Artes/Sicoob'],
+    ['/artes/sicoob-outro', null],
+    ['/Financeiro', null],
+    ['/artes/sicoob/../financeiro', null],
+    ['id:abc123', null],
+  ])('%s → %s', (pedido, esperado) => {
+    expect(resolverPasta('/Artes/Sicoob/', pedido)).toBe(esperado);
+  });
+
+  it.each(['', '/', 'Artes'])('raiz inválida "%s" não libera nada', (raiz) => {
+    expect(resolverPasta(raiz, '')).toBeNull();
   });
 });

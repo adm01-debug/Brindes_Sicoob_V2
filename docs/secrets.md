@@ -66,6 +66,7 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `EXTERNAL_CRM_URL` / `EXTERNAL_CRM_ANON_KEY` / `EXTERNAL_CRM_SERVICE_ROLE_KEY` (aliases aceitos: `CRM_SUPABASE_URL` / `CRM_SUPABASE_ANON_KEY` / `CRM_SUPABASE_SERVICE_KEY`) | `crm-db-bridge`, `expert-chat` | **preencher** |
 | `CNPJA_API_KEY` | `cnpj-lookup` | **preencher** |
 | `DROPBOX_ACCESS_TOKEN` | `dropbox-list` | **preencher** |
+| `DROPBOX_ROOT_PATH` | `dropbox-list`; pasta liberada para navegação, no formato `/Pasta/Subpasta`. Sem ela a função não lista nada | **preencher** |
 | `ELEVENLABS_API_KEY` | `elevenlabs-scribe-token`, `elevenlabs-tts` | **preencher** |
 | `SCHEDULED_REPORT_FROM` | `send-scheduled-reports`, `process-scheduled-reports`; remetente dos relatórios no formato `Nome <email>` com domínio verificado no Resend. Quando ausente o código usa `Promo Gifts <noreply@promogifts.com.br>` | **configurar nas Edge Functions antes de publicar** |
 | `RESEND_API_KEY` | e-mail da fila de aprovações Sicoob e relatórios | **configuração remota ainda não verificada** |

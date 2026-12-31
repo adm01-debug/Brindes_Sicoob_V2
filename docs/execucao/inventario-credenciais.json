@@ -3,10 +3,10 @@
   "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
   "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
   "resumo": {
-    "total": 79,
+    "total": 80,
     "segredos": 31,
     "publicas": 16,
-    "configuracoes": 32
+    "configuracoes": 33
   },
   "pendencias": {
     "segredo_sem_prazo_de_rotacao": [],
@@ -119,6 +119,18 @@
       ],
       "declarada_em_exemplo": false,
       "rotacao_dias": 90
+    },
+    {
+      "nome": "DROPBOX_ROOT_PATH",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/dropbox-list"
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
     },
     {
       "nome": "E2E_ADMIN_EMAIL",
