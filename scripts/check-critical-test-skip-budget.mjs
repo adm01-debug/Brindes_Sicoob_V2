@@ -61,8 +61,10 @@ export const BASELINE_BY_FILE = {
   //     `crm-db-bridge 503` (VAR-159) foi implementado e segue skip porque
   //     `/orcamentos` para na guarda de sessao no gate sem backend. Dois cenarios,
   //     dois skips justificados.
-  "e2e/flows/p0/03-quote-blocked.spec.ts": 2,
-  "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
+  // 31/12/2026: 03 e 04 destravados com sessao semeada via `page.route`
+  // (sem backend obrigatorio). 03: 2 -> 0; 04: 3 -> 0.
+  "e2e/flows/p0/03-quote-blocked.spec.ts": 0,
+  "e2e/flows/p0/04-checkout-blocked.spec.ts": 0,
   "e2e/flows/p0/05-admin-down.spec.ts": 4,
   // 31/12/2026: 06-auth-lifecycle destravado — sessao montada no localStorage
   // no formato do supabase-js e Auth respondido via `page.route`, roda no
