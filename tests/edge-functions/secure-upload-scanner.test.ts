@@ -10,6 +10,13 @@ const state = vi.hoisted(() => ({
   logs: [] as { status_code: number; scan_result: Record<string, unknown> }[],
 }));
 
+// `zod-validate.ts` importa `npm:zod`, que o Vitest nao resolve (so o Deno).
+// O contrato entra por parametro na `secure-upload` e o zod real e exercitado em
+// tests/contract/edge-contract-envelope.test.ts; aqui basta um zod de forma.
+vi.mock('../../supabase/functions/_shared/zod-validate.ts', async () => ({
+  z: (await import('zod')).z,
+}));
+
 vi.mock('../../supabase/functions/_shared/auth.ts', () => ({
   authenticateRequest: async () => ({
     userId: 'u-1',
