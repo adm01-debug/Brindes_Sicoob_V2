@@ -85,8 +85,8 @@ dela (previews antigos, por exemplo).
 | **Resend** (e-mail) | `send-transactional-email/`, `process-scheduled-reports/`, `_shared/approval-delivery.ts` | `RESEND_API_KEY`, `NOTIFICATION_FROM_EMAIL`, `PUBLIC_APP_URL` |
 | **n8n** | `n8n-product-sync/` | `N8N_PRODUCT_WEBHOOK_SECRET`; `N8N_API_KEY` e `N8N_BASE_URL` só para o autoteste de conexão (`secrets-manager/`) |
 | **CNPJa** (consulta de CNPJ) | `supabase/functions/cnpj-lookup/` | `CNPJA_API_KEY`; host `api.cnpja.com` liberado na CSP |
-| **VirusTotal** | `supabase/functions/secure-upload/` | `VIRUSTOTAL_API_KEY` |
-| **Scanner de malware Sicoob** | `sicoob-document-ingest/` (`inspection.ts`, `scanner.ts`) | `SICOOB_MALWARE_SCANNER_URL`, `SICOOB_MALWARE_SCANNER_TOKEN` |
+| **VirusTotal** (só hash) | `supabase/functions/secure-upload/` | `VIRUSTOTAL_API_KEY` |
+| **Scanner de malware Sicoob** | `sicoob-document-ingest/` (`inspection.ts`, `scanner.ts`) e `secure-upload/` (usa o mesmo `scanner.ts`; obrigatório quando configurado) | `SICOOB_MALWARE_SCANNER_URL`, `SICOOB_MALWARE_SCANNER_TOKEN` |
 | **Dropbox** | `supabase/functions/dropbox-list/`, `src/pages/DropboxBrowserPage.tsx` | `DROPBOX_ACCESS_TOKEN` |
 | **GitHub (pelas edges)** | `github-fix-config/`, `github-credentials-test/` | `GITHUB_PAT` |
 | **BI share / dossiê público** | `bi-share-dossier/`, `src/lib/bi/dossierPdfGenerator.ts`, `pptxGenerator.ts` | `BI_SHARE_SECRET` |

@@ -44,6 +44,22 @@ describe('OrderPilotApprovalsTab', () => {
     expect(screen.getAllByRole('button', { name: /^rejeitar$/i })).toHaveLength(1);
   });
 
+  it('mostra o motivo da aprovação invalidada e não oferece nova decisão', () => {
+    hookState.approvals = [
+      {
+        id: 'arte-1', version: 1, status: 'invalidated', is_latest: true,
+        invalidation_reason: 'Item alterado (Caneta): quantidade de 10 para 50.',
+        photo_url: null, file_path: 'pedido-1/artwork/v1.png', feedback: null, identity_snapshot: {},
+      },
+    ];
+
+    render(<OrderPilotApprovalsTab orderId="pedido-1" />);
+
+    expect(screen.getByText('Aprovação invalidada')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('quantidade de 10 para 50');
+    expect(screen.queryByRole('button', { name: /aprovar piloto/i })).not.toBeInTheDocument();
+  });
+
   it('permite enviar uma nova versão antes da etapa de produção', async () => {
     render(<OrderPilotApprovalsTab orderId="pedido-1" />);
 

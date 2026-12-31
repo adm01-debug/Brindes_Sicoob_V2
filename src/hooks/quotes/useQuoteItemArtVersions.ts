@@ -59,6 +59,8 @@ export function useQuoteItemArtVersions(quoteItemId: string | null | undefined):
     queryKey,
     queryFn: () => listQuoteItemArtVersions(quoteItemId as string),
     enabled: Boolean(quoteItemId),
+    // SIC-070: salvar o orcamento pode invalidar a versao no banco.
+    refetchOnMount: "always",
   });
 
   const specQuery = useQuery({
