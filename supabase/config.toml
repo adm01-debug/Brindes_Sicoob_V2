@@ -199,3 +199,8 @@ verify_jwt = false
 # (timingSafeEqual, index.ts:224) e sem Authorization.
 [functions.e2e-cleanup]
 verify_jwt = false
+
+# PLA-T074: `sicoob-document-orphans` roda so por pg_cron com
+# `x-sicoob-internal-secret`; nao existe JWT de usuario para o gateway exigir.
+[functions.sicoob-document-orphans]
+verify_jwt = false

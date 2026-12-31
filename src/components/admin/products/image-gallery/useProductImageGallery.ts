@@ -15,7 +15,7 @@ import {
   createPrivateStorageReference,
   privateStoragePathFromUrl,
 } from '@/lib/private-storage';
-import { type ExternalImage, type FilterMode, type VariantInfo, type GalleryStats, IMAGE_TYPES } from "./types";
+import { type ExternalImage, type FilterMode, type VariantInfo, type GalleryStats, IMAGE_TYPES, UPLOAD_EXTENSIONS } from "./types";
 
 const EXTERNAL_IMAGES_QUERY_KEY = 'product-images-ext';
 const EXTERNAL_DB_BRIDGE = 'external-db-bridge';
@@ -279,6 +279,8 @@ export function useProductImageGallery({ images, onChange, folder, productId }: 
 
   const uploadFile = useCallback(async (file: File): Promise<string | null> => {
     if (!file.type.startsWith('image/')) { toast.error(`"${file.name}" não é uma imagem válida`); return null; }
+    const fileExt = file.name.split(FILE_EXTENSION_SEPARATOR).pop() ?? '';
+    if (!UPLOAD_EXTENSIONS.includes(fileExt.toLowerCase())) { toast.error(`"${file.name}" tem formato não aceito. Use: ${UPLOAD_EXTENSIONS.join(', ')}`); return null; }
     if (file.size > 5 * 1024 * 1024) { toast.error(`"${file.name}" excede 5MB`); return null; }
 
     // Validate minimum dimensions
@@ -293,7 +295,6 @@ export function useProductImageGallery({ images, onChange, folder, productId }: 
     });
     if (!minDim) { toast.error(`"${file.name}" tem resolução muito baixa (mínimo 200×200px)`); return null; }
 
-    const fileExt = file.name.split(FILE_EXTENSION_SEPARATOR).pop();
     const fileName = `${folder}/${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
     const { data, error } = await supabase.storage.from(IMAGE_STORAGE_BUCKET).upload(fileName, file, { cacheControl: '3600', upsert: false });
     if (error) { toast.error(`Erro ao enviar "${file.name}"`); return null; }

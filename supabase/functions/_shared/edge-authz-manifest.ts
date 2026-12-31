@@ -108,6 +108,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
+  "sicoob-document-orphans": { category: "service", rationale: "pg_cron 05:12 (PLA-T074) — recolhe arquivo orfao dos buckets sicoob-document-quarantine e sicoob-order-documents; so apaga o que nenhuma tabela cita", enforcedBy: "shared-authorize" },
   "cleanup-notifications": { category: "service", rationale: "Redundante: o unico efeito era supabase.rpc(cleanup_old_notifications), que o job cleanup-old-notifications ja executa direto no banco (medido: 0 funcoes no banco e 0 jobs citam o slug); fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
@@ -122,6 +123,8 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "monthly-health-report": { category: "service", rationale: "Relatório mensal protegido por segredo interno dedicado", enforcedBy: "custom" },
   "process-batch-export": { category: "service", rationale: "Processamento de exportações protegido por segredo interno dedicado", enforcedBy: "custom" },
   "send-scheduled-reports": { category: "service", rationale: "pg_cron (scheduled-reports-worker, */10) — envio em lote dos relatórios vencidos" },
+  "recheck-file-scans": { category: "service", rationale: "EDG-34 — pg_cron recheck-file-scans reverifica o scan antivirus do upload pendente; requireInternalService antes do service_role", enforcedBy: "custom" },
+  "outbound-event-worker": { category: "service", rationale: "EDG-18 — pg_cron drena outbound_event_queue para o webhook-dispatcher; requireInternalService(INTERNAL_FUNCTION_SECRET) antes do service_role", enforcedBy: "custom" },
   "dispatch-notification-queue": { category: "service", rationale: "pg_cron — despacha Não Perturbe e resumo diário", enforcedBy: "custom" },
   "send-digest": { category: "service", rationale: "pg_cron — digest semanal" },
   "quote-followup-reminders": { category: "service", rationale: "pg_cron — followup orçamentos" },
