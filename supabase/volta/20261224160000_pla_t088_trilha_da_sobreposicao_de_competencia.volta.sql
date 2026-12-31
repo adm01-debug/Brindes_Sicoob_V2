@@ -23,7 +23,7 @@ DECLARE
 BEGIN
     IF NOT public.is_admin((SELECT auth.uid())) THEN
         IF NOT (public.is_gestor_compras() AND public.user_can_access_pa(p_pa_id)) THEN
-            RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar compet?ncia.';
+            RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar competência.';
         END IF;
     END IF;
 
@@ -33,7 +33,7 @@ BEGIN
           FROM public.sicoob_budget_close_blockers(p_pa_id, p_ano, p_mes) b;
 
         IF v_bloqueios IS NOT NULL THEN
-            RAISE EXCEPTION 'Compet?ncia %/% n?o pode ser encerrada: %.', p_mes, p_ano, v_bloqueios
+            RAISE EXCEPTION 'Competência %/% não pode ser encerrada: %.', p_mes, p_ano, v_bloqueios
                 USING ERRCODE = '23514';
         END IF;
     END IF;
@@ -46,7 +46,7 @@ BEGIN
      RETURNING * INTO v_budget;
 
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Verba do PA % na compet?ncia %/% n?o existe.', p_pa_id, p_mes, p_ano;
+        RAISE EXCEPTION 'Verba do PA % na competência %/% não existe.', p_pa_id, p_mes, p_ano;
     END IF;
 
     RETURN v_budget;
