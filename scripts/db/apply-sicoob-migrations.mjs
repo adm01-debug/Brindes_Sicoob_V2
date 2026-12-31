@@ -1359,6 +1359,11 @@ const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
   "20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+  { file: "supabase/migrations/20261226013000_sic080_heranca_de_arte_aprovada_funciona.sql", sha256: "41832f2f6ee0ef526d0e147a088204b284c654f3c8e7fadb48ed1a1a1b9196ff" },
+  { file: "supabase/migrations/20261226014500_sic113_notificacoes_desconto_comentarios_no_servidor.sql", sha256: "1d290cb39a53a9cad7b9cb09b17309ce8bddb4eda8e547c9e2f5c897d5d29a7a" },
+  { file: "supabase/migrations/20261226130000_sic070_invalida_aprovacao_da_arte.sql", sha256: "9a17ba3bb419bf2feefabfb9e5e73e424df22ae79e0b4febf8b712dc86f7318a" },
+  { file: "supabase/migrations/20261226132000_edg34_upload_direto_no_storage_so_imagem.sql", sha256: "e359d506461fd045ba1968b7d9070d9d56b0543bb5544295806a08c394dd3b4b" },
+  { file: "supabase/migrations/20261226160000_validade_preco_escrita_supervisor.sql", sha256: "cf3698afc5cfae5d9fb847f4a9808e5a28db0bb2a8e6694829db8c1cb1088e14" },
 ];
 
 export function approvalWorkerMonitorBody() {

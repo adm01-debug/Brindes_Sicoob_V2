@@ -2840,6 +2840,36 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
+      "id": "legacy-qa-invalida-aprovacao-arte",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-invalida-aprovacao-arte.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-invalida-aprovacao-arte.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador SIC: prova em PostgreSQL descartavel que mudanca no item invalida a aprovacao da arte e que a prova aprovada fica protegida. Roda manualmente contra o container isolado (scripts/qa/postgres_ready.py)."
+    },
+    {
+      "id": "legacy-qa-notificacoes-sic113",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador SIC-113: prova em PostgreSQL descartavel que os avisos de desconto e de comentarios de orcamento e pedido sao gerados no banco. Roda manualmente contra o container isolado (scripts/qa/postgres_ready.py)."
+    },
+    {
       "id": "legacy-inventario-credenciais",
       "kind": "legacy",
       "files": [
