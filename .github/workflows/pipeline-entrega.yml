@@ -43,7 +43,7 @@ concurrency:
 jobs:
   dry-run:
     name: Pré-voo sem escrita (contratos versionados)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,7 +88,7 @@ jobs:
   validar-referencia:
     name: Recusar entrega fora da main
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:
       - name: Conferir confirmação e ref
@@ -106,7 +106,7 @@ jobs:
     name: Aplicar ledger e publicar funções
     needs: [dry-run, validar-referencia]
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: construction
     env:
@@ -161,7 +161,7 @@ jobs:
     name: Smoke do artefato de produção
     needs: [entrega]
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

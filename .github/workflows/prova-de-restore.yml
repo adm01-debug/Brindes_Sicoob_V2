@@ -24,7 +24,7 @@ jobs:
   restore:
     if: github.ref == 'refs/heads/main'
     name: Dump com hash e restore com contagens conferidas
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment: construction
     steps:
