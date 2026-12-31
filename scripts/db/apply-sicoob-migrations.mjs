@@ -1126,6 +1126,10 @@ const TARGETS = [
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
+  {
+    file: "supabase/migrations/20261222120000_pla_t074_coleta_orfaos_storage.sql",
+    sha256: "20fc5311a1cad21575b782faa67022bbc3114794c67c78b50d06f6c0c02c3933",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
