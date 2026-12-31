@@ -1,0 +1,14 @@
+name: probe call
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chamar:
+    needs: [dummy]
+    if: always()
+    uses: ./.github/workflows/probe-reusable.yml
+  dummy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
