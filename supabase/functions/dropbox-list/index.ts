@@ -2,6 +2,7 @@
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { authorize } from '../_shared/authorize.ts';
 import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
 
@@ -16,7 +17,7 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta
+  // PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota
   // vira proxy para esgotar a cota da conta.
   const protection = await runBotProtection(req, {
     endpoint: 'dropbox-list',
@@ -28,6 +29,10 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
   if (!protection.allowed) return protection.blockResponse!;
 
   try {
+    // A conta guarda arte de vários clientes: só a equipe interna navega.
+    const auth = await authorize(req, { requireRole: "supervisor" });
+    if (!auth.ok) return auth.response;
+
     // Parse & validate body (graceful fallback for empty body)
     let body: z.infer<typeof BodySchema>;
     try {
