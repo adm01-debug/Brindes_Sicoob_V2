@@ -17,6 +17,42 @@ const PROJECT_REF = "cfmzkthhgliqelozlmwu";
 const LEDGER_HASH_MARKER = /^sha256:([a-f0-9]{64}); executor:allowlisted-management-api$/;
 const TARGETS = [
   {
+    file: "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    sha256: "8c39362c2c261e7ded6efb9a6cfa6bc8645800dddc302558bc016646586a252d",
+  },
+  {
+    file: "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+    sha256: "871c491388a3a09a82dbc6de075e6ed7eab8b0e9446c7796bae49f25ed08e524",
+  },
+  {
+    file: "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
+    sha256: "f07b2e72146681314643a0a5f097e2b2a801bc38e8706176926380adfa462607",
+  },
+  {
+    file: "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
+    sha256: "935a3ec8b76f5f0cf152cff254454a4feca4b1c672c432b7dea2ca2edb83c76f",
+  },
+  {
+    file: "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
+    sha256: "281daff84e10230e6381358364aacfe711404f1de41f62b0b45613849dad1fee",
+  },
+  {
+    file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
+  },
+  {
+    file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
+  },
+  {
+    file: "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+    sha256: "553127a023b56ee7c7a80eec61e0a14b8a124efc56495dfb4962f4adcd10dead",
+  },
+  {
+    file: "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+    sha256: "0ec149693c42cf573349af694583a67148c44d63e4737b219a47b60c8ecf01d2",
+  },
+  {
     file: "supabase/migrations/20260827102000_guardrails_integration_secrets_mv_benchmark.sql",
     sha256: "ab113721356c5a643e72fd222410a1586b612406ac0b206a07984dcaaa6b000f",
   },
