@@ -198,7 +198,12 @@ test('toda funcao chamada por cron com segredo interno dispensa JWT no gateway',
   }
 
   assert.ok(despachantes.length > 0, 'deve haver ao menos um despachante de cron no repositorio');
-  for (const rota of new Set(despachantes)) {
+  // A migration e imutavel: ela continua citando funcoes que ja sairam do codigo
+  // (bitrix-sync, trocada pelo CRM nativo). So a funcao existente precisa do bloco.
+  const existentes = new Set(readDiretorio('supabase/functions'));
+  const vigentes = new Set(despachantes.filter((rota) => existentes.has(rota)));
+  assert.ok(vigentes.size > 0, 'deve haver ao menos um despachante com funcao no codigo');
+  for (const rota of vigentes) {
     const bloco = blocos.get(rota);
     assert.ok(
       bloco !== undefined,
