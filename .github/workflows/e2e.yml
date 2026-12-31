@@ -9,7 +9,11 @@ on:
   workflow_dispatch:
   schedule:
     # Rodada noturna completa (QA-39): a PR roda por shards para caber no
+<<<<<<< HEAD
     # orcamento; a madrugada roda a suite inteira numa passagem so.
+=======
+    # orçamento; a madrugada roda a suíte inteira numa passagem só.
+>>>>>>> 09751aea4 (infra(qa39): rodada E2E noturna e orcamento de minutos documentado)
     - cron: '17 6 * * *' # 06:17 UTC (03:17 BRT), fora do minuto 0 e dos outros crons do repo
 
 permissions:
@@ -405,6 +409,11 @@ jobs:
           echo "::error title=Regression failed::Algumas specs do shard ${{ matrix.shard }}/3 falharam — veja o resumo acima e os artifacts do shard (HTML, screenshots, vídeos e trace)."
           exit 1
 
+<<<<<<< HEAD
+=======
+  # QA-39: rodada noturna completa. A PR roda por shards para caber no limite
+  # hospedado; a madrugada roda tudo numa passagem, com a máquina inteira.
+>>>>>>> 09751aea4 (infra(qa39): rodada E2E noturna e orcamento de minutos documentado)
   e2e-noturno:
     name: E2E completo (noturno)
     if: ${{ github.event_name == 'schedule' }}
@@ -445,7 +454,17 @@ jobs:
       - name: Validar destino exclusivo de homologação
         run: node scripts/validate-e2e-target.mjs
 
+<<<<<<< HEAD
       - uses: ./.github/actions/setup-node-deps
+=======
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install deps
+        run: npm ci --no-audit --no-fund
+>>>>>>> 09751aea4 (infra(qa39): rodada E2E noturna e orcamento de minutos documentado)
 
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
@@ -459,11 +478,18 @@ jobs:
 
       # Sem --shard: a rodada noturna cobre a suíte inteira de uma vez, o que
       # a PR não pode fazer sem estourar o orçamento de minutos.
+<<<<<<< HEAD
       # QA-19: idem — suíte vazia falha em vez de passar em verde.
+=======
+>>>>>>> 09751aea4 (infra(qa39): rodada E2E noturna e orcamento de minutos documentado)
       - name: Run suíte E2E completa
         run: |
           npx playwright test \
             --workers=4 \
+<<<<<<< HEAD
+=======
+            --pass-with-no-tests \
+>>>>>>> 09751aea4 (infra(qa39): rodada E2E noturna e orcamento de minutos documentado)
             --reporter=github,line,html,json,junit
         env:
           PLAYWRIGHT_JSON_OUTPUT_NAME: playwright-report/results.json
