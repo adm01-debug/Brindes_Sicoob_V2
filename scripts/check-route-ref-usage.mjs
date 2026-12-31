@@ -226,7 +226,15 @@ function rulePagesNoForwardRef(file, source) {
 
 async function checkFile(file) {
   if (FILE_ALLOWLIST.has(path.relative(ROOT, file))) return;
-  const source = await fs.readFile(file, "utf8");
+  // `walk` lista antes e le depois: outro processo (build, teste, editor) pode
+  // remover o arquivo no meio da varredura. Sumir nao e violacao de ref.
+  let source;
+  try {
+    source = await fs.readFile(file, "utf8");
+  } catch (err) {
+    if (err.code === "ENOENT") return;
+    throw err;
+  }
   await ruleGuardsNoForwardRef(file, source);
   ruleNoRefProp(file, source);
   rulePagesNoForwardRef(file, source);

@@ -23,6 +23,9 @@ const SCRIPT = path.join(REPO_ROOT, "scripts/check-route-ref-usage.mjs");
 function runChecker(cwd: string): { code: number; stdout: string; stderr: string } {
   const env = { ...process.env, ROUTE_REF_ROOT: cwd };
   try {
+    // `execSync` espera o processo filho terminar, mas o checker e assincrono e
+    // devolve o controle ao event loop ao ler cada arquivo: sem serializar o
+    // fixture, o afterEach apaga o diretorio no meio da varredura.
     const stdout = execSync(`node ${SCRIPT}`, { cwd, encoding: "utf8", env });
     return { code: 0, stdout, stderr: "" };
   } catch (err) {
