@@ -21,7 +21,7 @@
 -- destino, prioridade e canal. Não substitui as tabelas de entrega: descreve o
 -- contrato para que um evento novo não nasça espalhado dentro de componente.
 
-BEGIN;
+-- [SICOOB] BEGIN; removido: o aplicador ja aplica tudo em transacao atomica
 
 -- 1. Catálogo -----------------------------------------------------------------
 
@@ -93,9 +93,9 @@ GRANT SELECT ON public.notification_event_catalog TO authenticated;
 GRANT ALL ON public.notification_event_catalog TO service_role;
 REVOKE INSERT, UPDATE, DELETE ON public.notification_event_catalog FROM anon, authenticated;
 
-COMMIT;
+-- [SICOOB] COMMIT; removido: o aplicador ja aplica tudo em transacao atomica
 
-BEGIN;
+-- [SICOOB] BEGIN; removido: o aplicador ja aplica tudo em transacao atomica
 
 -- 2. Conserto da resolucao de destinatario (SIC-114 nunca funcionou) ----------
 
@@ -173,4 +173,4 @@ REVOKE ALL ON FUNCTION public.notify_internal_event(TEXT, TEXT, TEXT, TEXT, INT,
 GRANT EXECUTE ON FUNCTION public.notify_internal_event(TEXT, TEXT, TEXT, TEXT, INT, TEXT[], TEXT, TEXT, TEXT, UUID, TEXT[])
   TO authenticated, service_role;
 
-COMMIT;
+-- [SICOOB] COMMIT; removido: o aplicador ja aplica tudo em transacao atomica
