@@ -34,7 +34,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
+    sha256: "33a9e4fb13cf4a611d9d558500139c5088dfc160dbf269c2e93692b24aaba615",
   },
   {
     file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
@@ -1293,6 +1293,41 @@ export function loadAuthorizedTargets() {
   return TARGETS.map(parseTarget);
 }
 
+// Dependencia declarada no proprio arquivo, uma versao por linha no cabecalho:
+//   -- requer: 20261227120000
+// Serve para `--so` recusar aplicar uma migration fora de ordem. Nao ha grafo
+// automatico: sem a linha, a versao e considerada independente.
+export function declaredRequirements(sql) {
+  const found = [];
+  for (const line of sql.split(/\r?\n/)) {
+    const marker = /^\s*--\s*requer:\s*(.+?)\s*$/i.exec(line);
+    if (marker) found.push(...marker[1].split(/[,\s]+/).filter(Boolean));
+  }
+  return found;
+}
+
+// Escolhe a versao pedida em `--so`, recusando versao inexistente ou que declare
+// dependencia ainda pendente no ledger remoto.
+export function selectSingleTarget(targets, applied, version) {
+  const normalized = (version ?? "").trim();
+  if (!/^\d{14}$/.test(normalized)) {
+    throw new Error(`--so exige a versao de 14 digitos da migration, recebeu "${normalized}".`);
+  }
+  const selected = targets.find((target) => target.version === normalized);
+  if (!selected) {
+    throw new Error(`--so: ${normalized} n?o est? na allowlist de migrations autorizadas.`);
+  }
+  if (applied.has(selected.version)) {
+    throw new Error(`--so: ${normalized} j? est? aplicada; nada a fazer.`);
+  }
+  const missing = declaredRequirements(selected.sql).filter((requirement) => !applied.has(requirement));
+  if (missing.length) {
+    throw new Error(`--so: ${normalized} requer ${missing.join(", ")} ainda pendente(s). Aplique na ordem, sem --so.`);
+  }
+  return [selected];
+}
+
+
 function validateEnvironment(connectionString) {
   if (!connectionString) throw new Error("SUPABASE_DB_URL não definida.");
   const parsed = new URL(connectionString);
@@ -2028,7 +2063,7 @@ async function validateContract(client, targets) {
   }
 }
 
-export function buildManagementApiBatch(targets, before) {
+export function buildManagementApiBatch(worklist, before) {
   const currentRows = targets
     .filter((target) => before.has(target.version))
     .map((target) => {
@@ -2643,9 +2678,12 @@ function reportFailingContractClauses(error, clauses) {
 
 async function main() {
   const mode = process.argv[2];
-  if (!new Set(["--verify-files", "--check", "--apply", "--require-applied"]).has(mode)) {
-    throw new Error("Uso: apply-sicoob-migrations.mjs --verify-files|--check|--apply|--require-applied");
+  const soIndex = process.argv.indexOf("--so");
+  const onlyVersion = soIndex > -1 ? process.argv[soIndex + 1] : null;
+  if (soIndex > -1 && mode !== "--apply" && mode !== "--check") {
+    throw new Error("--so s? acompanha --apply ou --check.");
   }
+
 
   const targets = loadAuthorizedTargets();
   if (mode === "--verify-files") {
@@ -2671,18 +2709,33 @@ async function main() {
   try {
     const before = await readApplied(client, targets);
     validateLedger(targets, before);
-    const pending = targets.filter((target) => !before.has(target.version));
+    const pendingAll = targets.filter((target) => !before.has(target.version));
+    let pending = pendingAll;
+    let worklist = targets;
+    if (onlyVersion) {
+      pending = selectSingleTarget(targets, before, onlyVersion);
+      worklist = pending;
+    }
     console.log(JSON.stringify({
       project_ref: PROJECT_REF,
       authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
       applied: [...before.keys()],
       pending: pending.map((target) => target.version),
       mutation: mode === "--apply",
+      ...(onlyVersion ? { only: onlyVersion, out_of_scope_pending: pendingAll.length - pending.length } : {}),
+    }, null, 2));
+    console.log(JSON.stringify({
+      project_ref: PROJECT_REF,
+      authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
+      applied: [...before.keys()],
+      pending: pending.map((target) => target.version),
+      mutation: mode === "--apply",
+      ...(onlyVersion ? { only: onlyVersion, out_of_scope_pending: pendingAll.length - pending.length } : {}),
     }, null, 2));
 
     if (mode === "--check") return;
     if (mode === "--require-applied") {
-      if (pending.length) throw new Error(`Migrations autorizadas ainda pendentes: ${pending.map((item) => item.version).join(", ")}`);
+      if (pendingAll.length) throw new Error(`Migrations autorizadas ainda pendentes: ${pending.map((item) => item.version).join(", ")}`);
       await validateContract(client, targets);
       console.log("Contrato e ledger das migrations autorizadas estão reconciliados.");
       return;
@@ -2690,7 +2743,7 @@ async function main() {
 
     if (client.transport === "management-api") {
       if (pending.length) {
-        const batch = buildManagementApiBatch(targets, before);
+        const batch = buildManagementApiBatch(worklist, before);
         const clauses = extractContractGuardClauses(batch);
         try {
           await client.query(batch);
@@ -2707,7 +2760,10 @@ async function main() {
         await client.query("SELECT pg_advisory_xact_lock(hashtext('sicoob-allowlisted-migrations'))");
         const current = await readApplied(client, targets);
         validateLedger(targets, current);
-        for (const target of targets) {
+        const inScope = onlyVersion
+          ? selectSingleTarget(targets, current, onlyVersion)
+          : targets;
+        for (const target of inScope) {
           if (current.has(target.version)) {
             console.log(`Migration ${target.version} já registrada; nenhuma escrita executada.`);
             continue;
