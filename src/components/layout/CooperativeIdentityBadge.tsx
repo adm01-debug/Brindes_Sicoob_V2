@@ -2,12 +2,24 @@ import { Building2, MapPin } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useCooperativeIdentity } from "@/hooks/sicoob/useCooperativeIdentity";
 
+/** Abaixo de 1536 px a etiqueta nao cabe no cabecalho: a cooperativa aparece no menu do usuario. */
+export function CooperativeIdentityMenuLine() {
+  const { identity } = useCooperativeIdentity();
+  if (!identity) return null;
+  return (
+    <span data-testid="cooperative-identity-menu" className="flex items-center gap-1.5 text-xs text-foreground 2xl:hidden">
+      <Building2 className="h-3 w-3 shrink-0 text-brand" strokeWidth={2} aria-hidden="true" />
+      {[identity.nome, identity.codigo].filter(Boolean).join(" · ")}
+    </span>
+  );
+}
+
 /** SIC-005: mostra a qual cooperativa o usuario logado pertence. */
 export function CooperativeIdentityBadge() {
   const { identity, isLoading } = useCooperativeIdentity();
 
   if (isLoading) {
-    return <span aria-hidden="true" className="hidden lg:block h-5 w-32 rounded bg-muted/40 animate-pulse" />;
+    return <span aria-hidden="true" className="hidden 2xl:block h-5 w-32 rounded bg-muted/40 animate-pulse" />;
   }
 
   if (!identity) return null;
@@ -19,7 +31,7 @@ export function CooperativeIdentityBadge() {
       <TooltipTrigger asChild>
         <div
           data-testid="cooperative-identity-badge"
-          className="hidden lg:flex items-center gap-1.5 rounded-full border border-brand/20 bg-brand/5 px-2.5 h-6 max-w-[190px]"
+          className="hidden 2xl:flex items-center gap-1.5 rounded-full border border-brand/20 bg-brand/5 px-2.5 h-6 max-w-[190px]"
         >
           <Building2 className="h-3 w-3 shrink-0 text-brand" strokeWidth={2} aria-hidden="true" />
           <span className="text-[11px] font-medium leading-none truncate text-foreground">

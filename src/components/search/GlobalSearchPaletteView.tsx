@@ -67,18 +67,18 @@ const quickActions: QuickAction[] = [
 
 function SearchTrigger({ search }: { search: GlobalSearchState }) {
   return (
-    <div className="flex w-full items-center gap-2 md:w-auto">
+    <div className="flex w-full min-w-0 items-center gap-2">
       <button
         onClick={() => search.setOpen(true)}
         data-testid="global-search-trigger"
-        className="group relative flex flex-1 items-center gap-2.5 overflow-hidden rounded-xl border px-3.5 py-2 text-sm transition-all duration-300 [background-color:hsl(var(--command-surface-raised))] [border-color:hsl(var(--command-border))] hover:[background-color:hsl(var(--command-surface-soft))] hover:[border-color:hsl(var(--command-border-strong))] md:w-64"
+        className="group relative flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden rounded-xl border px-3.5 py-2 text-sm transition-all duration-300 [background-color:hsl(var(--command-surface-raised))] [border-color:hsl(var(--command-border))] hover:[background-color:hsl(var(--command-surface-soft))] hover:[border-color:hsl(var(--command-border-strong))]"
       >
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/[0.03] to-primary/0 transition-all duration-500 group-hover:via-primary/[0.06]" />
         <div className="bg-primary/8 group-hover:bg-primary/12 relative flex h-6 w-6 shrink-0 items-center justify-center rounded-lg transition-colors duration-300">
           <Brain className="h-3.5 w-3.5 text-primary/60 transition-colors duration-300 group-hover:text-primary" />
           <div className="pointer-events-none absolute inset-0 animate-[brain-glow_3s_ease-in-out_infinite] rounded-lg bg-primary/10" />
         </div>
-        <span className="relative flex-1 text-left text-[13px] transition-colors duration-300 [color:hsl(var(--command-text-muted))] group-hover:text-foreground">
+        <span className="relative min-w-0 flex-1 truncate text-left text-[13px] transition-colors duration-300 [color:hsl(var(--command-text-muted))] group-hover:text-foreground">
           Busca inteligente...
         </span>
       </button>
