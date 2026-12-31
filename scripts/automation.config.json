@@ -2832,6 +2832,7 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
+<<<<<<< HEAD
       "id": "legacy-simular-notificacoes-sic113",
       "kind": "legacy",
       "files": [
@@ -2840,11 +2841,85 @@
       "manual": [
         "python3",
         "scripts/qa/simular-notificacoes-sic113.py"
+=======
+      "id": "legacy-qa-catalogo-eventos-notificacao",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-catalogo-eventos-notificacao.py"
+>>>>>>> origin/claude/feat-resgate-edg26-2912290700
       ],
       "triggers": [
         "manual"
       ],
+<<<<<<< HEAD
       "reason": "SIC-113: simulador dos avisos de desconto e de comentario gerados no servidor. Roda manualmente em PostgreSQL descartavel."
+=======
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-numeracao-anual",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-numeracao-anual.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-rascunho-por-unidade",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-rascunho-por-unidade.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-vendas-reais-sicoob",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-vendas-reais-sicoob.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+    },
+    {
+      "id": "legacy-qa-versionamento-kits",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-versionamento-kits.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
+>>>>>>> origin/claude/feat-resgate-edg26-2912290700
     },
     {
       "id": "legacy-inventario-credenciais",
