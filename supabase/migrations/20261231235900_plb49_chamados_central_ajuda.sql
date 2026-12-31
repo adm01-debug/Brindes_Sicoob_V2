@@ -22,7 +22,6 @@
 --
 -- Volta: supabase/volta/20261231235900_plb49_chamados_central_ajuda.volta.sql
 
-BEGIN;
 
 CREATE TABLE IF NOT EXISTS public.support_tickets (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -287,4 +286,3 @@ GRANT EXECUTE ON FUNCTION public.support_open_ticket(text,text,text,text,text,te
 GRANT EXECUTE ON FUNCTION public.support_reply_ticket(uuid,text,text) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.support_request_technical_analysis(text,text,text[],text) TO authenticated;
 
-COMMIT;

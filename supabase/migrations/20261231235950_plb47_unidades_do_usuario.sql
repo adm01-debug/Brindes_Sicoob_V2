@@ -20,7 +20,6 @@
 --
 -- Volta: supabase/volta/20261231235950_plb47_unidades_do_usuario.volta.sql
 
-BEGIN;
 
 CREATE TABLE IF NOT EXISTS public.user_unit_links (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -167,4 +166,3 @@ AS $function$
   );
 $function$;
 
-COMMIT;
