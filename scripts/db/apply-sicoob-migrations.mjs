@@ -1123,6 +1123,7 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
+  },{
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
