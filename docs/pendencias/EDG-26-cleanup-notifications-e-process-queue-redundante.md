@@ -20,7 +20,8 @@ Continua em aberto (decisão do dono): adotar o lease no `dispatch-notification-
 reaproveitar ou remover as funções de entrega não usadas em `process-queue/index.ts` e `contract.ts`.
 
 Desde a `20261231134500` (31/12/2026, pendente de aplicação) `cleanup_old_notifications()` não apaga mais nada:
-a regra do dono é guardar o histórico. A contagem de pendentes da `process-queue` segue igual.
+a regra do dono é guardar o histórico. A
+`process-queue` deixou de chamá-la e responde `cleanup_ran: false`; a contagem de pendentes segue igual.
 
 ## O que falta (auditoria)
 

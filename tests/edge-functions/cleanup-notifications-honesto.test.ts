@@ -22,5 +22,7 @@ describe('edges de notificacao nao mentem sobre o resultado', () => {
     expect(codigo).not.toContain('users_with_unread');
     expect(codigo).toContain('sem_fila');
     expect(codigo).toContain('total_nao_lidas');
+    expect(codigo).toContain('cleanup_ran: false');
+    expect(codigo).not.toMatch(/rpc\(\s*'cleanup_old_notifications'/);
   });
 });
