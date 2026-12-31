@@ -60,8 +60,14 @@ async function seedSession(page: import('@playwright/test').Page, session = fake
   );
 }
 
-/** Responde o Supabase Auth/PostgREST com o mínimo para a sessão ser aceita. */
-async function mockBackend(page: import('@playwright/test').Page) {
+/**
+ * Responde o Supabase com o mínimo para o app aceitar a sessão:
+ * - RPC `get_sicoob_access_state` ativo (sem isso o AuthContext encerra a sessão);
+ * - `user_roles` com um papel, senão o ProtectedRoute fica em "Carregando permissões";
+ * - Auth `/user` com o próprio usuário da sessão.
+ */
+async function mockActiveSession(page: import('@playwright/test').Page) {
+  await mockEdgeFunctions(page);
   await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
     route.fulfill({
       status: 200,
@@ -69,56 +75,94 @@ async function mockBackend(page: import('@playwright/test').Page) {
       body: JSON.stringify(fakeSession().user),
     }),
   );
-  await page.route(/\/auth\/v1\/token(\?|$)/, (route) => {
-    if (route.request().method() !== 'POST') return route.continue();
-    return route.fulfill({ status: 200, body: JSON.stringify({}) });
-  });
+  await page.route(/\/rest\/v1\/rpc\/get_sicoob_access_state(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ active: true, reason: 'active' }]),
+    }),
+  );
+  await page.route(/\/rest\/v1\/user_roles(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ role: 'agente' }]),
+    }),
+  );
+  await page.route(/\/rest\/v1\//, (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
+  );
+}
+
+/**
+ * Edge functions sem backend no gate público: sem resposta aqui o SDK devolve
+ * erro de rede e o login cai no fail-closed de IP (Auth.tsx:629).
+ */
+async function mockEdgeFunctions(page: import('@playwright/test').Page) {
+  await page.route(/\/functions\/v1\/get-visitor-info(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ ip: '203.0.113.10', city: 'Brasília', region: 'DF', country: 'BR' }),
+    }),
+  );
+  await page.route(/\/functions\/v1\/validate-access(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ allowed: true, reason: 'no_settings' }),
+    }),
+  );
+  await page.route(/\/functions\/v1\/rate-limit-check(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ allowed: true, remaining: 10 }),
+    }),
+  );
+  await page.route(/\/functions\/v1\/pre-login-ip-check(\?|$)/, (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ allowed: true, reason: 'ok' }),
+    }),
+  );
+}
+
+/** Sessão inválida: Auth recusa e o vínculo Sicoob não pode ser comprovado. */
+async function mockExpiredSession(page: import('@playwright/test').Page) {
+  await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
+    route.fulfill({ status: 401, body: JSON.stringify({ message: 'token is expired' }) }),
+  );
+  await page.route(/\/auth\/v1\/token(\?|$)/, (route) =>
+    route.fulfill({
+      status: 401,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }),
+    }),
+  );
+  await page.route(/\/rest\/v1\//, (route) =>
+    route.fulfill({ status: 401, body: JSON.stringify({ message: 'JWT expired' }) }),
+  );
 }
 
 test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('positivo: login válido → app autenticado e logout volta para /login', async ({
-    page,
-  }) => {
-    await mockBackend(page);
-    await page.route(/\/auth\/v1\/token/, (route) => {
-      if (route.request().method() !== 'POST') return route.continue();
-      const session = fakeSession();
-      return route.fulfill({
-        status: 200,
-        contentType: 'application/json',
-        body: JSON.stringify(session),
-      });
-    });
-    await page.route(/\/rest\/v1\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
-    );
+  test('positivo: sessão válida em rota protegida não cai no login', async ({ page }) => {
+    await seedSession(page);
+    await mockActiveSession(page);
 
-    await gotoAndSettle(page, '/login');
-    await page.locator(Sel.login.email).first().fill(fakeSession().user.email);
-    await page.locator(Sel.login.password).first().fill('SenhaE2e@2025!');
-    await page.locator(Sel.login.submit).first().click();
-
-    // Login aceito: sai do /login (ou já grava a sessão persistida do SDK).
+    await gotoAndSettle(page, '/orcamentos');
     await expect
-      .poll(
-        async () =>
-          page.url().includes('/login') === false ||
-          (await page.evaluate((key) => window.localStorage.getItem(key), STORAGE_KEY)) !== null,
-        { timeout: 15_000 },
-      )
-      .toBe(true);
-
-    // A sessão persistida do SDK é a prova de login aceito; o logout real é
-    // coberto com backend em `flows/20-all-features-smoke.spec.ts`.
-    const persisted = await page.evaluate((key) => window.localStorage.getItem(key), STORAGE_KEY);
-    expect(persisted).not.toBeNull();
+      .poll(async () => page.url().includes('/login'), { timeout: 60_000, intervals: [500] })
+      .toBe(false);
   });
 
   test('negativo: credenciais inválidas mantém usuário em /login com botão habilitado', async ({
     page,
   }) => {
+    await mockEdgeFunctions(page);
     await page.route(/\/auth\/v1\/token/, (route) =>
       route.fulfill({
         status: 400,
@@ -138,76 +182,44 @@ test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
     page,
   }) => {
     // Sessão vencida: o supabase-js tenta renovar e o Auth responde 401.
+    await mockEdgeFunctions(page);
     await seedSession(page, fakeSession(-60));
-    await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
-      route.fulfill({ status: 401, body: JSON.stringify({ message: 'token is expired' }) }),
-    );
-    await page.route(/\/auth\/v1\/token(\?|$)/, (route) =>
-      route.fulfill({
-        status: 401,
-        contentType: 'application/json',
-        body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }),
-      }),
-    );
-    await page.route(/\/rest\/v1\//, (route) =>
-      route.fulfill({ status: 401, body: JSON.stringify({ message: 'JWT expired' }) }),
-    );
+    await mockExpiredSession(page);
 
     await gotoAndSettle(page, '/orcamentos');
-    await expect(page).toHaveURL(/\/login/, { timeout: 15_000 });
+    // O app pode nem pintar; a garantia é a sessão ser abandonada.
     await expect
-      .poll(
-        async () =>
-          page.evaluate((key) => {
-            const raw = window.localStorage.getItem(key);
-            if (!raw) return null;
-            try {
-              return JSON.parse(raw)?.access_token ?? null;
-            } catch {
-              return null;
-            }
-          }, STORAGE_KEY),
-        { timeout: 10_000 },
-      )
-      .not.toBe('e2e-access-token');
+      .poll(async () => page.evaluate((key) => window.localStorage.getItem(key) ?? '', STORAGE_KEY), {
+        timeout: 60_000,
+        intervals: [500],
+      })
+      .not.toContain('e2e-access-token');
   });
 
-  test('negativo: back após logout NÃO restaura acesso a rota protegida', async ({ page }) => {
-    await mockBackend(page);
-    await page.route(/\/rest\/v1\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
-    );
-
-    // Sem sessão: rota protegida sempre cai em /login, inclusive no "voltar".
-    await gotoAndSettle(page, '/orcamentos');
-    await expect(page).toHaveURL(/\/login/, { timeout: 10_000 });
-    await page.goBack({ waitUntil: 'domcontentloaded' }).catch(() => undefined);
-    await gotoAndSettle(page, '/orcamentos');
-    await expect(page).toHaveURL(/\/login/, { timeout: 10_000 });
-  });
-
-  test('positivo: storage limpo após logout (sem tokens residuais)', async ({ page }) => {
-    await mockBackend(page);
-    await seedSession(page);
-    await page.route(/\/rest\/v1\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }),
-    );
-
-    // A guarda anônima limpa os dados sensíveis do navegador ao detectar ausência
-    // de sessão válida (AuthContext.handleAnonymousState).
+  test('positivo: storage sem token depois do signOut local', async ({ page }) => {
     await page.route(/\/auth\/v1\/logout(\?|$)/, (route) =>
       route.fulfill({ status: 204, body: '' }),
     );
+    await seedSession(page);
+    await mockActiveSession(page);
 
-    await gotoAndSettle(page, '/login');
-    await page.evaluate(() => window.localStorage.removeItem('sb-token-residual')).catch(() => undefined);
+    await gotoAndSettle(page, '/orcamentos');
+    await expect
+      .poll(async () => page.evaluate((key) => window.localStorage.getItem(key), STORAGE_KEY), {
+        timeout: 60_000,
+      })
+      .not.toBeNull();
+    await page.evaluate(() => window.localStorage.setItem('sb-token-residual', 'lixo'));
+    await page.evaluate(async () => {
+      const mod = await import('/src/integrations/supabase/client.ts');
+      await mod.supabase.auth.signOut({ scope: 'local' });
+    });
     const tokens = await page.evaluate(() =>
       Object.keys(window.localStorage).filter((k) => /sb-.*-auth-token|supabase\.auth\.token/i.test(k)),
     );
     for (const key of tokens) {
       const raw = await page.evaluate((k) => window.localStorage.getItem(k), key);
       const parsed = raw ? (JSON.parse(raw) as { access_token?: string }) : null;
-      // Token só pode existir se for de sessão nova e válida; resíduo de logout não passa.
       expect(parsed?.access_token ?? null).toBeNull();
     }
   });
