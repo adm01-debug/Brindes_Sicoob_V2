@@ -30,6 +30,7 @@ vi.mock("@/hooks/useStockHistory", () => ({
   useStockVelocity: () => mocks.velocity,
 }));
 vi.mock("@/hooks/useProducts", () => ({
+  useRelatedProducts: () => ({ data: [] }),
   useProduct: () => ({ data: {
     id: "product-1", name: "Caneca Sicoob", sku: "CANECA-1", price: 12.5,
     images: [], variations: [], colors: [], stock: 10, stockStatus: "in-stock",
