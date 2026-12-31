@@ -48,6 +48,7 @@ jobs:
       - name: "Publicar no Code scanning"
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
+<<<<<<< HEAD
           sarif_file: results.sarif
 
   # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
@@ -68,3 +69,6 @@ jobs:
       motivo: scorecard
       workflow_nome: scorecard
     secrets: inherit
+=======
+          sarif_file: results.sarif
+>>>>>>> f3d66b3a5 (feat(resgate): recupera trabalho t087 e completa libs da UI)

@@ -47,6 +47,15 @@ export function descartarTrabalhoDaRota(rota: string): void {
   sujoPorRota.get(rota)?.aoDescartar?.();
 }
 
+/**
+ * Alguma rota deixou trabalho sem salvar? Usado antes de trocar o contexto
+ * (unidade/cooperativa): a troca remonta as telas e o trabalho local se perde.
+ */
+export function haTrabalhoPendenteNoContexto(): boolean {
+  for (const estado of sujoPorRota.values()) if (estado.sujo) return true;
+  return false;
+}
+
 /** A tela saiu: volta a valer a regra antiga para essa rota. */
 export function esquecerRota(rota: string): void {
   sujoPorRota.delete(rota);

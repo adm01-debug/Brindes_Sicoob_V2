@@ -100,5 +100,8 @@ SELECT * FROM cron.job_run_details
 Vazio ou `failed` = monitoramento cego. Trate como P0: é a perda da observabilidade inteira.
 
 Ver também `RLS_INCIDENT.md` (o outro alerta do PLC-35), `MIGRATIONS.md` e `CI_VERMELHA.md`.
+<<<<<<< HEAD
 
 > Runbook relacionado: `PARTITION_MAINTENANCE.md`.
+=======
+>>>>>>> f3d66b3a5 (feat(resgate): recupera trabalho t087 e completa libs da UI)

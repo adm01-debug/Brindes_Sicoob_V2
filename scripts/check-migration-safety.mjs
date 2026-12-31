@@ -24,12 +24,15 @@
  *                          escalation.
  *   4. alter-column-type   ALTER COLUMN ... TYPE sem `USING` em tabela
  *                          existente: falha ou reescreve a tabela inteira.
+<<<<<<< HEAD
  *   5. rename-sem-expand   RENAME COLUMN / RENAME TO em tabela existente
  *                          (DOC-45, ADR 0009): código antigo que ainda roda no
  *                          deploy contínuo quebra no instante em que a coluna
  *                          muda de nome. O caminho é expand & contract: coluna
  *                          nova + trigger de sincronismo, deploy, e só depois
  *                          um PR de contrato remove a antiga.
+=======
+>>>>>>> f3d66b3a5 (feat(resgate): recupera trabalho t087 e completa libs da UI)
  *
  * Allowlist: comentário `-- migration-safety-allow: <razão>` na linha ou na
  * linha imediatamente acima.
@@ -48,10 +51,13 @@ const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*migration-safety-allow\s*:\s*\S+/;
 const RE_ADR = /--\s*ADR\s*:\s*\S+/;
+<<<<<<< HEAD
 // DOC-45 — ADR 0009. Aceita a forma direta e a quebra de linha do pg_dump/editor:
 //   ALTER TABLE x RENAME COLUMN a TO b;
 //   ALTER TABLE x (quebra de linha) RENAME TO y;
 const RE_RENAME = /\brename\s+(column\s+[\w".]+\s+to\s+[\w".]+|to\s+[\w".]+)/gi;
+=======
+>>>>>>> f3d66b3a5 (feat(resgate): recupera trabalho t087 e completa libs da UI)
 
 /**
  * @param {string} nome
@@ -127,6 +133,7 @@ export function analisarMigration(nome, sql) {
     });
   }
 
+<<<<<<< HEAD
   // 5 (DOC-45 / ADR 0009): RENAME em tabela que já existia.
   // Percorre o arquivo agrupando por ALTER TABLE: cada cláusula RENAME pertence
   // ao ALTER TABLE mais próximo acima.
@@ -144,6 +151,8 @@ export function analisarMigration(nome, sql) {
     achados.push({ rule: 'rename-sem-expand', line: i + 1, snippet: l.trim() });
   }
 
+=======
+>>>>>>> f3d66b3a5 (feat(resgate): recupera trabalho t087 e completa libs da UI)
   return achados.sort((a, b) => a.line - b.line);
 }
 
