@@ -3,6 +3,7 @@
     "entries": {
         "atribuir_pa_ao_vendedor": "Migration 20261225140000_sic014_carteira_do_vendedor.sql (SIC-014) (PR #1301) ainda nao aplicada em producao. Usada por src/hooks/sicoob/useCarteiraVendedor.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "cancel_sicoob_production_batch": "Migration lote de producao Sicoob (PR #1301) ainda nao aplicada em producao. Usada por src/hooks/sicoob/useProductionBatch.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
+        "central_visao_consolidada": "Migration 20261222210000_sic002_papel_central.sql (SIC-002), ja na main e ainda nao aplicada em producao. Usada por src/services/sicoob/centralService.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "claim_inbound_webhook_events": "EDG-17 - funcao criada em supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql, ainda nao aplicada em producao. Usada por supabase/functions/inbound-webhook-processor/index.ts. Remover assim que a migration rodar e o cache de inventario for renovado.",
         "claim_outbound_events": "Migration 20261231180000_edg18_fila_de_eventos_e_enriquecimento.sql (EDG-18) (PR #1301) ainda nao aplicada em producao. Usada por supabase/functions/outbound-event-worker/index.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "confirm_sicoob_production_batch_material": "Migration lote de producao Sicoob (PR #1301) ainda nao aplicada em producao. Usada por src/hooks/sicoob/useProductionBatch.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
@@ -46,9 +47,11 @@
         "sicoob_registrar_conferencia_fisica_do_kit": "Migration 20261224150000_sic090_capacidade_fisica_no_orcamento.sql (SIC-090) (PR #1301) ainda nao aplicada em producao. Usada por supabase/functions/sicoob-kit-quote/index.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sis027_remanejamentos": "Migration 20261225090000_sic027_remanejamento_de_verba_entre_pas.sql (SIC-027) (PR #1301) ainda nao aplicada em producao. Usada por src/hooks/sicoob/useRemanejamentoVerba.ts. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
         "sync_quote_to_crm": "RPC da migration 20261221120000 (PLC-42), pendente de aplicacao em producao - PR #1138. Remover desta allowlist apos aplicar a migration e renovar o cache de runtime refs.",
-        "central_visao_consolidada": "SIC-002 - funcao criada na migration 20261222210000 (papel e escopo da Central), que ficou fora da allowlist do aplicador e nunca chegou a producao. Usada por src/services/sicoob/centralService.ts. PR #1212 registra a migration em TARGETS; remover desta allowlist apos aplicar e renovar o cache de runtime refs.",
         "update_quote_atomic_idempotent_attested": "RPC da migration 20261212250000 (SIC-051), pendente de aplicação em produção",
         "verificar_evidencia_aprovacao": "DB-12 - funcao criada em supabase/migrations/20261216210000_db12_rotacao_chave_evidencia_e_travas_legadas.sql, ainda nao aplicada em producao. Usada por src/hooks/useQuoteEvidence.ts. Remover assim que a migration rodar e o cache de inventario for renovado.",
+<<<<<<< HEAD
         "vincular_usuario_central": "SIC-002 - funcao criada na migration 20261222210000, ainda nao aplicada em producao pelo mesmo motivo. Usada por src/services/sicoob/centralService.ts. PR #1212 registra a migration em TARGETS; remover desta allowlist apos aplicar e renovar o cache de runtime refs."
+=======
+>>>>>>> e294cb2b1 (fix(banco): allowlist das funcoes da central ja existentes na main)
     }
 }
