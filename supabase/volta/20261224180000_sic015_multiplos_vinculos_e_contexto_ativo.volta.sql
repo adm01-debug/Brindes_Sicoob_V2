@@ -5,19 +5,23 @@
 \set ON_ERROR_STOP on
 BEGIN;
 CREATE OR REPLACE FUNCTION public.current_user_cooperativa_id()
-RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
-  SELECT profile.cooperativa_id FROM public.profiles AS profile
+  SELECT profile.cooperativa_id
+    FROM public.profiles AS profile
    WHERE (profile.user_id = (SELECT auth.uid()) OR profile.id = (SELECT auth.uid()))
-     AND profile.is_active IS TRUE AND profile.deleted_at IS NULL
+     AND profile.is_active IS TRUE
+     AND profile.deleted_at IS NULL
    LIMIT 1;
 $$;
 CREATE OR REPLACE FUNCTION public.current_user_pa_id()
-RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
-  SELECT profile.pa_id FROM public.profiles AS profile
+  SELECT profile.pa_id
+    FROM public.profiles AS profile
    WHERE (profile.user_id = (SELECT auth.uid()) OR profile.id = (SELECT auth.uid()))
-     AND profile.is_active IS TRUE AND profile.deleted_at IS NULL
+     AND profile.is_active IS TRUE
+     AND profile.deleted_at IS NULL
    LIMIT 1;
 $$;
 DROP FUNCTION IF EXISTS public.switch_active_unit(uuid,uuid);
