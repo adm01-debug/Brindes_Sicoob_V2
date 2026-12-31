@@ -23,3 +23,9 @@ regexes = ['''tok-e2e-[a-z0-9-]+''']
 [[allowlists]]
 description = "Senha de teste do QuickTestLogin: o arquivo inteiro e REMOVIDO nesta branch (vem do commit que o criou, nao do codigo atual). A allowlist existe so para o scan do historico nao travar a remocao; depois do merge a entrada fica inofensiva porque o caminho nao existe mais"
 paths = ['''^src/components/auth/QuickTestLogin\.tsx$''']
+
+[[allowlists]]
+description = "Nome de funcao SQL dentro de EXECUTE format: o generic-api-key casa em authenticated + virgula + nome da funcao, em script de desfazer que revoga acesso. Nao e credencial: o valor casado e nome de objeto em schema public"
+paths = ['^supabase/voltas/.*\.sql$']
+regexTarget = "match"
+regexes = ['''(?i)authenticated',\s*'[a-z0-9_]+''']
