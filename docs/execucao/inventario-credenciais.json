@@ -3,17 +3,10 @@
   "aviso": "GERADO AUTOMATICAMENTE por scripts/security/inventario-credenciais.mjs — nao editar a mao.",
   "fonte": "Apenas fonte versionada (workflows, supabase/functions, src, .env*.example). Nenhum valor lido.",
   "resumo": {
-<<<<<<< HEAD
-    "total": 80,
-    "segredos": 31,
-    "publicas": 16,
-    "configuracoes": 33
-=======
-    "total": 84,
+    "total": 85,
     "segredos": 33,
     "publicas": 16,
-    "configuracoes": 35
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
+    "configuracoes": 36
   },
   "pendencias": {
     "segredo_sem_prazo_de_rotacao": [],
@@ -1005,9 +998,6 @@
       "rotacao_dias": 30
     },
     {
-<<<<<<< HEAD
-      "nome": "UPLOAD_SCAN_REQUIRED",
-=======
       "nome": "TWILIO_ACCOUNT_SID",
       "classe": "segredo",
       "ambientes": [
@@ -1033,17 +1023,24 @@
     },
     {
       "nome": "TWILIO_SMS_FROM",
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
       "classe": "configuracao",
       "ambientes": [
         "supabase_edge"
       ],
       "consumidores": [
-<<<<<<< HEAD
-        "supabase/functions/secure-upload"
-=======
         "supabase/functions/dispatch-notification-queue"
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
+      ],
+      "declarada_em_exemplo": false,
+      "rotacao_dias": null
+    },
+    {
+      "nome": "UPLOAD_SCAN_REQUIRED",
+      "classe": "configuracao",
+      "ambientes": [
+        "supabase_edge"
+      ],
+      "consumidores": [
+        "supabase/functions/secure-upload"
       ],
       "declarada_em_exemplo": false,
       "rotacao_dias": null

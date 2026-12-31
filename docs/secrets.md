@@ -95,13 +95,10 @@ Verificador: `node scripts/check-secrets-inventory.mjs` compara o que as Edge Fu
 | `SICOOB_TEST_EMAIL_GESTOR` / `SICOOB_TEST_EMAIL_PA` / `SICOOB_TEST_EMAIL_SINGULAR` | `sicoob-seed`; e-mails das personas de simulação Sicoob (mesmo papel de `SICOOB_TEST_EMAIL_*` acima) | **preencher** |
 | `SICOOB_QA_USER_PASSWORD` | `sicoob-seed-qa`; senha das personas criadas no ambiente de QA | **preencher — só no ambiente de QA** |
 | `SICOOB_MONTHLY_REPORT_RECIPIENTS` | `monthly-health-report`; lista de destinatários separada por vírgula | **preencher** |
-<<<<<<< HEAD
 | `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest` e `secure-upload`; scanner antimalware (endpoint e credencial). Assim que um dos dois existir, a `secure-upload` passa a exigir parecer limpo (falha fechada) — o scanner precisa aceitar qualquer tipo de arquivo, com `X-Document-Purpose: generic_upload` | **preencher** |
-=======
 | `SICOOB_MALWARE_SCANNER_URL` / `SICOOB_MALWARE_SCANNER_TOKEN` | `sicoob-document-ingest`; scanner de anexos do portal Sicoob (endpoint e credencial) | **preencher** |
 | `GITHUB_REPO` | `mcp-server`; repositório alvo das ferramentas de código (`owner/repo`). Sem ele as tools `list_repo_files`, `read_repo_file` e `write_repo_file` recusam a chamada | **configurar nas Edge Functions antes de publicar** |
 | `GITHUB_BRANCH_PADRAO` | `mcp-server`; branch usada por `read_repo_file` quando o pedido não informa `ref`. Padrão `main`. Escrita nunca aceita branch protegida | **opcional — padrão `main`** |
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
 | `GITHUB_FIX_REPO` | `github-fix-config`; repositório alvo do conserto automático (`owner/repo`), não é segredo, mas precisa existir por ambiente | **preencher** |
 | `TEST_USER_JWT` | testes de `external-db-bridge` (`lightweightSelect.e2e.test.ts`, `performance.test.ts`); JWT de usuário comum para medir latência por papel | **GitHub secret — só em teste** |
 | `ALLOW_HTTP_FETCH` | flag de dev (permite fetch não-HTTPS) | **confirmar que é `false`/ausente em produção** |
