@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a1fcc052c` · branch `main` · 2026-12-31 07:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ef393e845` · branch `main` · 2026-12-31 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -562,7 +562,6 @@
 | segurança | função `provision_qa_accounts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
 | segurança | função `seed_qa_scenario` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
 | segurança | função `sicoob_current_actor_approval_authority` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
-| segurança | função `reorder_sicoob_quote_as_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `reorder_sicoob_order_as_quote_legacy_20260927` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | webhook | edge function `magic-up-public-share` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/magic-up-public-share/index.ts` |
 | webhook | edge function `manage-users` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/manage-users/index.ts` |

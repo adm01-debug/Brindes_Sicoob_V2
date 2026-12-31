@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9a1fcc052c` · branch `main` · 2026-12-31 07:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ef393e845` · branch `main` · 2026-12-31 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -959,8 +959,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `vincular_usuario_central` | perfil inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `run_error_monitor_now` | apenas o papel dev pode disparar a verificacao | `supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
-| `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/schema-baseline.sql` |
-| `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/schema-baseline.sql` |
 | `apply_optimization_action` | forbidden | `supabase/schema-baseline.sql` |
 | `archive_sicoob_approval_deliveries` | Tamanho de lote inválido. | `supabase/schema-baseline.sql` |
 | `assert_aal2_for_privileged_write` | MFA obrigatorio: conceder papel ou alterar credencial tecnica exige segundo fator (aal2) | `supabase/schema-baseline.sql` |
@@ -1079,6 +1077,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pa_budget_validate_allocations` | Rateio do pedido % esta em % por cento; precisa fechar em 100. | `supabase/schema-baseline.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
+| `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql` |
+| `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -7289,4 +7289,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +708 linhas — lista completa em `context.json` | |
+| … +710 linhas — lista completa em `context.json` | |

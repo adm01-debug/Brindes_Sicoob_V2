@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
+  "commit": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
   "branch": "main",
-  "data_commit": "2026-12-31T07:02:41Z",
+  "data_commit": "2026-12-31T07:29:20Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7ef393e",
+    "data": "2026-12-31",
+    "assunto": "fix(orcamento): validade e expiracao no dia de Brasilia e SIC-056 aplicado (#1329)"
+   },
    {
     "sha": "9a1fcc0",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "a7a5f1c",
     "data": "2026-12-29",
     "assunto": "feat(busca): escolher o tipo de resultado na busca global (#1292)"
-   },
-   {
-    "sha": "e85a976",
-    "data": "2026-12-29",
-    "assunto": "test(e509): implementa os 3 casos P0 que eram so corpo vazio (#1313)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 466,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6387,
+  "arquivos_total": 6389,
   "arquivos_codigo": 3968,
   "linhas_codigo": 613998,
   "rotas": 172,
@@ -326,8 +326,8 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 765,
-  "cron_jobs": 59,
+  "migrations": 766,
+  "cron_jobs": 60,
   "testes": 1393,
   "workflows": 29,
   "scripts": 152,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
+  "sha": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 07:04 UTC",
-  "files_total": 6391,
-  "code_files": 4804,
-  "code_lines": 700429
+  "generated_at": "2026-12-31 07:41 UTC",
+  "files_total": 6393,
+  "code_files": 4806,
+  "code_lines": 701131
  },
  "version": "1.3.2",
- "facts_hash": "ab6c75f8e12cec73",
+ "facts_hash": "9a640dd8a382bab0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -465,7 +465,7 @@
   "languages": {
    ".ts": 1913,
    ".tsx": 1739,
-   ".sql": 888,
+   ".sql": 890,
    ".mjs": 209,
    ".py": 90,
    ".cjs": 10,
@@ -43595,7 +43595,7 @@
     "args": "_token text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_token_id uuid; v_payload jsonb; BEGIN SELECT t.id, jsonb_build_object( 'quote_number', q.quote_number, 'client_name', q.client_name, 'total', q.total, 'valid_until', q.valid_until, 'status', t.status, 'response', t.response, 'responded_at', t.responded_at, 'payment_terms', to_jsonb(q)->'payment_terms', 'delivery_time', to_jsonb(q)->'delivery_time', 'shipping_cost', to_jsonb(q)->'shipping_cost', 'notes', to_jsonb(q)->'notes', 'items', public.quote_approval_public_items(q.id), 'response_notes', t.response_notes, 'seller', CASE WHEN p.user_id IS NULL THEN NULL ELSE jsonb_build_object('name', COALESCE(p.full_name, p.email), 'email', p.email, 'phone', p.phone) END ) INTO v_token_id, v_p …",
@@ -44485,12 +44485,12 @@
     ]
    },
    "reorder_sicoob_quote_as_quote": {
-    "args": "\"p_quote_id\" \"uuid\", \"p_items\" \"jsonb\", \"p_idempotency_key\" \"text\", \"p_actor_id\" \"uuid\", \"p_request_hash\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
+    "args": "p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_source public.quotes%ROWTYPE; v_existing public.sicoob_quote_reorder_requests%ROWTYPE; v_item jsonb; v_source_item public.quote_items%ROWTYPE; v_quote_id uuid; v_quote_item_id uuid; v_personalization jsonb; v_total numeric(14,2) := 0; v_sort_order integer := 0; v_valid_until timestamptz; BEGIN IF p_actor_id IS NULL OR p_quote_id IS NULL OR length(trim(COALESCE(p_idempotency_key, ''))) NOT BETWEEN 8 AND 128 OR COALESCE(p_request_hash, '') !~ '^[0-9a-f]{64}$' THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Parâmetros de recompra inválidos.'; END IF; v_valid_until := public.sicoob_assert_current_reorder_items(p_items); SELECT * INTO v_source FROM public.quotes q WHERE q.id = …",
     "raises": [],
     "tables": [
@@ -47169,22 +47169,6 @@
      "v_snapshot"
     ]
    },
-   "expirar_orcamentos_vencidos": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_qtd integer; BEGIN PERFORM set_config('app.quote_governance_write', 'true', true); WITH alvo AS ( UPDATE public.quotes q SET status = 'expired', updated_at = now() WHERE q.valid_until IS NOT NULL AND q.valid_until::date < CURRENT_DATE AND q.deleted_at IS NULL AND COALESCE(q.is_latest_version, true) AND q.status::text IN ('sent', 'viewed', 'pending') RETURNING q.id, q.seller_id ), hist AS ( INSERT INTO public.quote_history (quote_id, user_id, action, description) SELECT a.id, a.seller_id, 'expired', 'Orçamento expirado automaticamente por atingir a data de validade.' FROM alvo a RETURNING 1 ) SELECT count(*) INTO v_qtd FROM alvo; RETURN COALESCE(v_qtd, 0); END;",
-    "raises": [],
-    "tables": [
-     "alvo",
-     "quote_history",
-     "quotes",
-     "v_qtd"
-    ]
-   },
    "get_user_central_id": {
     "args": "",
     "returns": "uuid",
@@ -47306,7 +47290,7 @@
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_token public.quote_approval_tokens%ROWTYPE; v_quote public.quotes%ROWTYPE; v_now timestamptz; v_evidence jsonb; v_key_id uuid; v_hmac_key text; v_quote_snapshot jsonb; v_quote_snapshot_sha256 text; BEGIN IF _response IS NULL OR _response NOT IN ('approved', 'rejected') OR length(_response_notes) > 2000 OR length(_signer_ip) > 64 OR length(_signer_user_agent) > 512 THEN RAISE EXCEPTION 'Resposta inválida.' USING ERRCODE = '22023'; END IF; SELECT q.* INTO v_quote FROM public.quotes q JOIN public.quote_approval_tokens t ON q.id::text = t.quote_id WHERE t.token = _token FOR UPDATE OF q; IF NOT FOUND THEN RETURN false; END IF; SELECT * INTO v_token FROM public.quote_approval_tokens WHER …",
@@ -53307,6 +53291,12 @@
     "schedule": "*/15 * * * *",
     "body": "SELECT public.run_process_scheduled_reports();",
     "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql"
+   },
+   {
+    "job": "expirar-orcamentos-vencidos",
+    "schedule": "15 3 * * *",
+    "body": "SELECT public.expirar_orcamentos_vencidos();",
+    "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
    }
   ],
   "views": {
@@ -54114,6 +54104,7 @@
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+   "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -54122,6 +54113,7 @@
    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
+   "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64546,6 +64538,22 @@
     "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -65149,16 +65157,6 @@
     "src": "supabase/schema-baseline.sql"
    },
    {
-    "function": "apply_local_quote_approval_response_core_20261013",
-    "msg": "Resposta inválida.",
-    "src": "supabase/schema-baseline.sql"
-   },
-   {
-    "function": "apply_local_quote_approval_response_core_20261013",
-    "msg": "Evidência de assinatura não configurada.",
-    "src": "supabase/schema-baseline.sql"
-   },
-   {
     "function": "apply_optimization_action",
     "msg": "forbidden",
     "src": "supabase/schema-baseline.sql"
@@ -65747,6 +65745,16 @@
     "function": "contar_como",
     "msg": "persona % nao encontrada",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
+   },
+   {
+    "function": "apply_local_quote_approval_response_core_20261013",
+    "msg": "Resposta inválida.",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+   },
+   {
+    "function": "apply_local_quote_approval_response_core_20261013",
+    "msg": "Evidência de assinatura não configurada.",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
    }
   ],
   "seed": [
@@ -79178,8 +79186,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 765,
-   "lines": 76695,
+   "files": 766,
+   "lines": 77078,
    "tables": [
     "products"
    ],
@@ -79298,8 +79306,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 5,
-   "lines": 230,
+   "files": 6,
+   "lines": 549,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79310,7 +79318,8 @@
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
-    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql"
+    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
+    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
    ]
   },
   {
@@ -99986,6 +99995,14 @@
    {
     "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     "text": "a regra \"RLS_VIOLATION\" das edges tambem nao: nada grava"
+   },
+   {
+    "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+    "text": "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
+   },
+   {
+    "file": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    "text": "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -191472,7 +191489,7 @@
     "args": "_token text",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_token_id uuid; v_payload jsonb; BEGIN SELECT t.id, jsonb_build_object( 'quote_number', q.quote_number, 'client_name', q.client_name, 'total', q.total, 'valid_until', q.valid_until, 'status', t.status, 'response', t.response, 'responded_at', t.responded_at, 'payment_terms', to_jsonb(q)->'payment_terms', 'delivery_time', to_jsonb(q)->'delivery_time', 'shipping_cost', to_jsonb(q)->'shipping_cost', 'notes', to_jsonb(q)->'notes', 'items', public.quote_approval_public_items(q.id), 'response_notes', t.response_notes, 'seller', CASE WHEN p.user_id IS NULL THEN NULL ELSE jsonb_build_object('name', COALESCE(p.full_name, p.email), 'email', p.email, 'phone', p.phone) END ) INTO v_token_id, v_p …",
@@ -192362,12 +192379,12 @@
     ]
    },
    "reorder_sicoob_quote_as_quote": {
-    "args": "\"p_quote_id\" \"uuid\", \"p_items\" \"jsonb\", \"p_idempotency_key\" \"text\", \"p_actor_id\" \"uuid\", \"p_request_hash\" \"text\"",
-    "returns": "?",
-    "lang": "",
-    "src": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
+    "args": "p_quote_id uuid, p_items jsonb, p_idempotency_key text, p_actor_id uuid, p_request_hash text",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
-    "search_path": false,
+    "search_path": true,
     "body": "DECLARE v_source public.quotes%ROWTYPE; v_existing public.sicoob_quote_reorder_requests%ROWTYPE; v_item jsonb; v_source_item public.quote_items%ROWTYPE; v_quote_id uuid; v_quote_item_id uuid; v_personalization jsonb; v_total numeric(14,2) := 0; v_sort_order integer := 0; v_valid_until timestamptz; BEGIN IF p_actor_id IS NULL OR p_quote_id IS NULL OR length(trim(COALESCE(p_idempotency_key, ''))) NOT BETWEEN 8 AND 128 OR COALESCE(p_request_hash, '') !~ '^[0-9a-f]{64}$' THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Parâmetros de recompra inválidos.'; END IF; v_valid_until := public.sicoob_assert_current_reorder_items(p_items); SELECT * INTO v_source FROM public.quotes q WHERE q.id = …",
     "raises": [],
     "tables": [
@@ -195046,22 +195063,6 @@
      "v_snapshot"
     ]
    },
-   "expirar_orcamentos_vencidos": {
-    "args": "",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_qtd integer; BEGIN PERFORM set_config('app.quote_governance_write', 'true', true); WITH alvo AS ( UPDATE public.quotes q SET status = 'expired', updated_at = now() WHERE q.valid_until IS NOT NULL AND q.valid_until::date < CURRENT_DATE AND q.deleted_at IS NULL AND COALESCE(q.is_latest_version, true) AND q.status::text IN ('sent', 'viewed', 'pending') RETURNING q.id, q.seller_id ), hist AS ( INSERT INTO public.quote_history (quote_id, user_id, action, description) SELECT a.id, a.seller_id, 'expired', 'Orçamento expirado automaticamente por atingir a data de validade.' FROM alvo a RETURNING 1 ) SELECT count(*) INTO v_qtd FROM alvo; RETURN COALESCE(v_qtd, 0); END;",
-    "raises": [],
-    "tables": [
-     "alvo",
-     "quote_history",
-     "quotes",
-     "v_qtd"
-    ]
-   },
    "get_user_central_id": {
     "args": "",
     "returns": "uuid",
@@ -195183,7 +195184,7 @@
     "args": "_token text, _response text, _response_notes text, _signer_name text, _signer_document text, _signature_data_url text, _signer_ip text, _signer_user_agent text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_token public.quote_approval_tokens%ROWTYPE; v_quote public.quotes%ROWTYPE; v_now timestamptz; v_evidence jsonb; v_key_id uuid; v_hmac_key text; v_quote_snapshot jsonb; v_quote_snapshot_sha256 text; BEGIN IF _response IS NULL OR _response NOT IN ('approved', 'rejected') OR length(_response_notes) > 2000 OR length(_signer_ip) > 64 OR length(_signer_user_agent) > 512 THEN RAISE EXCEPTION 'Resposta inválida.' USING ERRCODE = '22023'; END IF; SELECT q.* INTO v_quote FROM public.quotes q JOIN public.quote_approval_tokens t ON q.id::text = t.quote_id WHERE t.token = _token FOR UPDATE OF q; IF NOT FOUND THEN RETURN false; END IF; SELECT * INTO v_token FROM public.quote_approval_tokens WHER …",
@@ -196053,16 +196054,6 @@
     "src": "supabase/schema-baseline.sql"
    },
    {
-    "function": "apply_local_quote_approval_response_core_20261013",
-    "msg": "Resposta inválida.",
-    "src": "supabase/schema-baseline.sql"
-   },
-   {
-    "function": "apply_local_quote_approval_response_core_20261013",
-    "msg": "Evidência de assinatura não configurada.",
-    "src": "supabase/schema-baseline.sql"
-   },
-   {
     "function": "apply_optimization_action",
     "msg": "forbidden",
     "src": "supabase/schema-baseline.sql"
@@ -196651,6 +196642,16 @@
     "function": "contar_como",
     "msg": "persona % nao encontrada",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
+   },
+   {
+    "function": "apply_local_quote_approval_response_core_20261013",
+    "msg": "Resposta inválida.",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+   },
+   {
+    "function": "apply_local_quote_approval_response_core_20261013",
+    "msg": "Evidência de assinatura não configurada.",
+    "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
    }
   ],
   "db_generated": [],
@@ -205797,6 +205798,7 @@
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+   "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -206020,7 +206022,6 @@
    "ensure_default_favorite_list",
    "escalate_sicoob_order_above_board_ceiling",
    "execute_role_migration_batch",
-   "expirar_orcamentos_vencidos",
    "fill_integration_credential_metadata",
    "finish_inbound_webhook_event",
    "finish_scheduled_notification",
@@ -216470,6 +216471,22 @@
     "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -220379,13 +220396,6 @@
    {
     "kind": "segurança",
     "msg": "função `sicoob_current_actor_approval_authority` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
-    "where": [
-     "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql"
-    ]
-   },
-   {
-    "kind": "segurança",
-    "msg": "função `reorder_sicoob_quote_as_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação)",
     "where": [
      "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql"
     ]
@@ -299002,6 +299012,14 @@
    "lines": 108,
    "uses_service_role": true
   },
+  "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql": {
+   "path": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+   "lines": 383,
+   "rule_comments": [
+    "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299034,6 +299052,13 @@
   "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql": {
    "path": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "lines": 68
+  },
+  "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql": {
+   "path": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+   "lines": 319,
+   "rule_comments": [
+    "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
+   ]
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -319979,10 +320004,20 @@
   }
  },
  "git": {
-  "sha": "9a1fcc052cf7e6cb686ef2b2f2cdf88b19e919ab",
+  "sha": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7ef393e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): validade e expiracao no dia de Brasilia e SIC-056 aplicado (#1329)",
+    "files": [
+     "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+    ]
+   },
    {
     "sha": "9a1fcc0",
     "date": "2026-12-31",
@@ -320351,17 +320386,6 @@
      "docs/auditoria/migrations-fora-do-banco-2026-12-29.md",
      "docs/auditoria/objetos-faltantes-cruzamento-codigo-2026-12-29.md"
     ]
-   },
-   {
-    "sha": "3867b55",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ci): alerta de falha de CI em main abre issue rastreavel (PLC-10) (#1187)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/pendencias/_ordem.md",
-     "scripts/qa/simular-helper-vinculo-ativo.py"
-    ]
    }
   ],
   "hot_files": [
@@ -320414,6 +320438,14 @@
     2
    ],
    [
+    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    1
+   ],
+   [
     ".github/workflows/ci.yml",
     1
    ],
@@ -320435,14 +320467,6 @@
    ],
    [
     "src/lib/fetch-print-areas.ts",
-    1
-   ],
-   [
-    ".github/workflows/carga-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/codeql.yml",
     1
    ]
   ]

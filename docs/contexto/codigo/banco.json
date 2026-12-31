@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 765,
+ "migrations": 766,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -125,6 +125,7 @@
   "allocate_sicoob_consolidation_by_order_pa",
   "append_quote_history_note",
   "apply_local_quote_approval_response",
+  "apply_local_quote_approval_response_core_20261013",
   "apply_optimization_action",
   "approve_quote_with_pdf_atomic",
   "approve_sicoob_order",
@@ -2190,6 +2191,11 @@
    "nome": "expirar-orcamentos",
    "agenda": "10 5 * * *",
    "migration": "20261222203000_sic056_expiracao_automatica_orcamento.sql"
+  },
+  {
+   "nome": "expirar-orcamentos-vencidos",
+   "agenda": "15 3 * * *",
+   "migration": "20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
   },
   {
    "nome": "expurgo-cache-insights-ia",
