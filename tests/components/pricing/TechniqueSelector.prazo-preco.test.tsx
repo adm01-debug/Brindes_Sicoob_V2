@@ -79,6 +79,14 @@ describe('TechniqueSelector — prazo e preco', () => {
     expect(screen.getByText(/12 dias úteis/)).toBeTruthy();
   });
 
+  it('sem prazo em nenhuma técnica, não oferece "Menor prazo"', () => {
+    areas.dados = [{ componentName: 'Corpo', componentCode: 'CORPO', locations: [{ locationName: 'Frente', locationCode: 'FRENTE', techniques: [tecnica('A', 10, null), tecnica('B', 5, null)] }] }];
+    render(<TechniqueSelector productId="p1" onSelect={vi.fn()} selectedTechnique={null} />);
+    fireEvent.click(screen.getByRole('button', { name: /Corpo/ }));
+    expect(screen.getByRole('button', { name: 'Menor preço' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Menor prazo' })).toBeNull();
+  });
+
   it('nao mostra o ordenador quando o local tem uma unica tecnica', () => {
     areas.dados = [{ componentName: 'Corpo', componentCode: 'CORPO', locations: [{ locationName: 'Frente', locationCode: 'FRENTE', techniques: [tecnica('UNICA', 10, 2)] }] }];
     render(<TechniqueSelector productId="p1" onSelect={vi.fn()} selectedTechnique={null} />);
