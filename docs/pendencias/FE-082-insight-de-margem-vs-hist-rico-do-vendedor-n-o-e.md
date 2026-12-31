@@ -36,3 +36,4 @@ nada.
 
 - NAO INICIADO
 - FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): MarginInsightBadge.tsx e importado/usado em src/components/quotes/QuoteBuilderSummaryColumn.tsx (grep confirma match em ambos os arquivos).
+- CORRIGIDO em 2026-12-31: a conferência acima viu só o import. `QuoteBuilderPage.tsx` nunca passava `profit`/`marginPercent`, então o selo não aparecia. Ligado via `useInternalMargin` (vendedor, supervisor e dev), sem frete no lucro e com a mediana calculada sobre custo real.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { QuoteItem } from '@/hooks/quotes/useQuotes';
-import { calculateQuoteTotals, savedQuoteCost } from '@/utils/quote-calculations';
+import { calculateQuoteTotals, savedQuoteCost, savedQuoteMargin } from '@/utils/quote-calculations';
 
 function item(overrides: Partial<QuoteItem> = {}): QuoteItem {
   return {
@@ -63,6 +63,18 @@ describe('calculateQuoteTotals', () => {
     expect(totals.marginPercent).toBeCloseTo(40, 10);
   });
 
+  it('não conta o frete repassado como lucro', () => {
+    const totals = calculateQuoteTotals({
+      ...base,
+      items: [item({ unit_cost: 60, quantity: 2 })],
+      shippingType: 'fob',
+      shippingCost: 50,
+    });
+    expect(totals.total).toBe(250);
+    expect(totals.profit).toBe(80);
+    expect(totals.marginPercent).toBeCloseTo(40, 10);
+  });
+
   it('arredonda o total a centavos', () => {
     const totals = calculateQuoteTotals({
       ...base,
@@ -89,5 +101,27 @@ describe('savedQuoteCost — margem de orçamento já gravado', () => {
     ['total zerado sem os itens carregados', 0, undefined],
   ])('devolve nulo com %s', (_caso, total_cost, quote_items) => {
     expect(savedQuoteCost({ total_cost, quote_items })).toBeNull();
+  });
+});
+
+describe('savedQuoteMargin — histórico na mesma régua do editor', () => {
+  const quote_items = [{ unit_cost: 60 }];
+
+  it('desconta o custo e o frete repassado', () => {
+    expect(
+      savedQuoteMargin({ total: 250, total_cost: 120, quote_items, shipping_type: 'fob', shipping_cost: 50 }),
+    ).toBeCloseTo(40, 10);
+  });
+
+  it('frete por conta do fornecedor não está no total e não é descontado', () => {
+    expect(
+      savedQuoteMargin({ total: 200, total_cost: 120, quote_items, shipping_type: 'cif', shipping_cost: 50 }),
+    ).toBeCloseTo(40, 10);
+  });
+
+  it('devolve nulo quando falta custo em algum item', () => {
+    expect(
+      savedQuoteMargin({ total: 200, total_cost: 60, quote_items: [{ unit_cost: 60 }, { unit_cost: 0 }] }),
+    ).toBeNull();
   });
 });
