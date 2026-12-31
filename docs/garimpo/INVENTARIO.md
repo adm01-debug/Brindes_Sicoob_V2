@@ -1285,3 +1285,23 @@ Unico commit fora da main (`e453ded28`). A main ja tem tudo: `--brand: 175 100% 
 4 commits de competencia de marca separada da alcada financeira (PLB-19/SIC-071) seguem no ramo, fora da main.
 Ficam registrados como **C em espera de PR** (o trabalho existe e esta inteiro no ramo; precisa entrar por PR,
 nao por garimpo).
+
+### E408 — paleta de tela por sistema de cooperativa (ordem do dono, 04/12/2026; mural 10625) — **D, feito**
+
+A paleta foi decidida pelo dono: cor em 3 niveis e, por SISTEMA de cooperativa, neutras + verde em Sicoob,
+Sicredi e Unimed; neutras + laranja em Cresol, com a cor vinda do cadastro do Gifts. Nada disso existia no
+codigo da main (so existia Sicoob, turquesa 175 100% 24%). Entregue no ramo
+`copilot/feat-e408-paleta-cooperativa-311231-2000` (commit `bd495d692`):
+
+- migration `20261231220000_e408_paleta_por_sistema_de_cooperativa.sql`: coluna `sicoob_centrais.sistema`
+  (CHECK sicoob/sicredi/unimed/cresol, backfill Sicoob) + RPC `paleta_da_central(uuid)` que devolve o hex do
+  cadastro, o HSL da marca e o texto legivel; `REVOKE ALL` de PUBLIC e `GRANT EXECUTE` a authenticated;
+- `src/hooks/sicoob/useCooperativePalette.ts` + `CooperativePaletteBridge` no RootLayout do `App.tsx`: aplica
+  `--brand`, `--brand-hover`, `--brand-active`, `--brand-foreground`, `--interactive`, `--ring`, `--orange*`;
+  sem central cadastrada nao toca no DOM (portal igual ao de hoje);
+- `AdminCentraisPage`: seletor de Sistema de Cooperativa e coluna "Sistema / Paleta" na listagem;
+- prova: `tests/hooks/sicoob/useCooperativePalette.test.tsx` (6 casos verdes) e migration aplicada em banco
+  descartavel `pg-descartavel` — Cresol `#F58220` -> `28 91% 34%`, Sicredi `#3FA110` -> `101 82% 34%`,
+  Unimed `#00995D` -> `156 100% 34%`, Sicoob `#00AE9D` -> `174 100% 34%`, CHECK recusou `foo`, PUBLIC sem
+  EXECUTE, authenticated com EXECUTE.
+- `npx tsc --noEmit` limpo; lint so com os 2 warnings pre-existentes de tamanho em `AdminCentraisPage.tsx`.
