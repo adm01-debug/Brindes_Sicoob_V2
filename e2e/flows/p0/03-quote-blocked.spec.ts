@@ -15,14 +15,13 @@ import { gotoAndSettle } from '../../helpers/nav';
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
-import { mockCrmSyncFail, mockCrmBridgeOffline } from './_mocks';
+import { mockAuthenticatedSession, mockCrmSyncFail, mockCrmBridgeOffline } from './_mocks';
 
 test.describe('P0 — Orçamento bloqueado', () => {
-  // Exige sessão: `/orcamentos/:id` só abre autenticado, e o gate `e2e` do PR
-  // roda sem backend. Coberto por `flows/p0` autenticado quando houver credenciais.
-  test.skip('sync_quote_to_crm 502: orçamento continua salvo e o erro é acionável', async ({
+  test('sync_quote_to_crm 502: orçamento continua salvo e o erro é acionável', async ({
     page,
   }) => {
+    await mockAuthenticatedSession(page);
     await mockCrmSyncFail(page);
     await gotoAndSettle(page, '/orcamentos');
     await expect(page.locator(Sel.app.toast).or(page.locator(Sel.app.errorBanner))).toBeVisible();
@@ -41,7 +40,8 @@ test.describe('P0 — Orçamento bloqueado', () => {
   // que semeia o cache direto — aqui nao da para semear: a rota exige sessao e,
   // sem ela, `handleAnonymousState` limpa o armazenamento local no boot
   // (src/contexts/AuthContext.tsx:150-158).
-  test.skip('crm-db-bridge 503: seletor de empresa cai pra lista local sem travar', async ({ page }) => {
+  test('crm-db-bridge 503: seletor de empresa cai pra lista local sem travar', async ({ page }) => {
+    await mockAuthenticatedSession(page);
     let chamadas = 0;
     page.on('request', (req) => {
       if (req.url().includes('/functions/v1/crm-db-bridge')) chamadas += 1;

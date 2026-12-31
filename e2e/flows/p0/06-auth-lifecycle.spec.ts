@@ -130,6 +130,24 @@ async function mockActiveSession(page: import('@playwright/test').Page) {
   );
 }
 
+/** Sessão inválida: Auth recusa e o vínculo Sicoob não pode ser comprovado. */
+async function mockExpiredSession(page: import('@playwright/test').Page) {
+  await page.route(/\/auth\/v1\/user(\?|$)/, (route) =>
+    route.fulfill({ status: 401, headers: CORS, body: JSON.stringify({ message: 'token is expired' }) }),
+  );
+  await page.route(/\/auth\/v1\/token(\?|$)/, (route) =>
+    route.fulfill({
+      status: 401,
+      headers: CORS,
+      contentType: 'application/json',
+      body: JSON.stringify({ error: 'invalid_grant', error_description: 'Invalid Refresh Token' }),
+    }),
+  );
+  await page.route(/\/rest\/v1\//, (route) =>
+    route.fulfill({ status: 401, headers: CORS, body: JSON.stringify({ message: 'JWT expired' }) }),
+  );
+}
+
 test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -146,15 +164,14 @@ test.describe('P0 — Auth lifecycle (login/logout/refresh)', () => {
       .poll(
         async () =>
           page.evaluate(() => {
-            const el = document.querySelector('[data-route-pending]');
-            const pending = el && el.getAttribute('data-route-pending') !== 'false';
-            return !pending && window.location.pathname === '/orcamentos';
+            // `data-route-pending` só existe enquanto algo (rota/mfa/permite) bloqueia.
+            return !document.querySelector('[data-route-pending]') && window.location.pathname === '/orcamentos';
           }),
         { timeout: 30_000, intervals: [500] },
       )
       .toBe(true);
     expect(page.url()).not.toContain('/login');
-    expect(await page.evaluate(() => window.localStorage.getItem(STORAGE_KEY) !== null)).toBe(true);
+    expect(await page.evaluate((key) => window.localStorage.getItem(key) !== null, STORAGE_KEY)).toBe(true);
   });
 
   test('negativo: credenciais inválidas mantém usuário em /login com botão habilitado', async ({
