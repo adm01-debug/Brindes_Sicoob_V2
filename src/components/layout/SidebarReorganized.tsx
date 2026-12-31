@@ -327,6 +327,7 @@ export const navGroups: NavGroup[] = [
           { icon: Truck, label: 'Fornecedores', href: '/admin/cadastros?tab=suppliers' },
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
           { icon: Network, label: 'Ramos e segmentos', href: '/admin/cadastros?tab=ramos' },
+          { icon: Truck, label: 'Regras de frete', href: '/admin/frete' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           {
             icon: ClipboardCheck,
@@ -349,6 +350,7 @@ export const navGroups: NavGroup[] = [
           { icon: Building, label: 'Postos de Atendimento', href: '/admin/pas' },
           { icon: GitCompare, label: 'Estrutura legada', href: '/admin/estrutura-legada' },
           { icon: Users, label: 'Parceiros', href: '/admin/cooperativas' },
+          { icon: SlidersHorizontal, label: 'Parâmetros operacionais', href: '/admin/parametros-cooperativa' },
         ],
       },
       {

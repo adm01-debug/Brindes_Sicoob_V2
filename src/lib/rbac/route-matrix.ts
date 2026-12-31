@@ -132,6 +132,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   // ADM-13: rotas que existiam no roteador e ficavam fora da matriz.
   { path: "/admin/aprovacoes-desconto", label: "Aprovações de desconto (redireciona)", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Redireciona para /admin/usuarios?tab=discounts." },
   { path: "/admin/usuarios/promover", label: "Promover usuário", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Step-up de segurança aplicado no diálogo." },
+  { path: "/admin/frete", label: "Regras de frete", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Tabela fixa de frete por destino (PLB-09), somente leitura enquanto nao houver cotacao real." },
   { path: "/admin/cadastros", label: "Cadastros", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/cadastros/produtos/novo", label: "Cadastrar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Consulta ao catalogo mestre (somente leitura: mantido no Promo Gifts V4 e sincronizado)." },
   { path: "/admin/cadastros/produtos/:id", label: "Editar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Historico de auditoria, duplicar e exportar PDF do catalogo mestre (somente leitura)." },
@@ -143,6 +144,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/estrutura-legada", label: "Estrutura legada", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_supervisor_or_above", category: "admin", notes: "Somente leitura: RPC reconciliar_estrutura_legada compara singulares, pa_singularidades e pontos_atendimento com cooperativas/postos_atendimento." },
   { path: "/admin/evidencia-aceite", label: "Evidência de aceite", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Chave HMAC da evidência de aceite: verificar_evidencia_aprovacao (admin-only) e rotate_quote_approval_evidence_key. Histórico em quote_approval_evidence_key_rotations, deny-all para anon/authenticated." },
   { path: "/admin/cooperativas", label: "Cooperativas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/admin/parametros-cooperativa", label: "Parâmetros operacionais por cooperativa", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/permissoes", label: "Permissões", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },
   { path: "/admin/roles", label: "Papéis", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },
   { path: "/admin/role-permissoes", label: "Permissões de Papéis", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },

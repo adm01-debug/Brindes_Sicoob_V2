@@ -32,7 +32,40 @@ PR #231 (08/11/2026) confirmou o estado por leitura ao vivo da API: ver
 `docs/agentes/github-ci.md` para a tabela completa e os 10 nomes exatos dos
 checks obrigatórios.
 
+## Estado medido em 24/12/2026
+
+Tudo o que a ficha QA-58 pedia como "alvo" está configurado, exceto o ruleset, que foi
+**decidido não criar**:
+
+| Alvo | Estado |
+|---|---|
+| só squash | `allow_squash_merge: true`, `allow_merge_commit: false`, `allow_rebase_merge: false` |
+| apagar branch após merge | `delete_branch_on_merge: true` |
+| branch atualizada | `required_status_checks.strict: true` |
+| regra vale para admin | `enforce_admins: true` |
+| force push / exclusão | `false` / `false` |
+| ruleset com bypass do Lovable | **não existe** (`GET /rulesets` → `[]`) — decisão abaixo |
+
+### Por que não criar o ruleset
+
+Um ruleset com bypass para `lovable-dev[bot]` daria ao robô um caminho que nenhum outro autor tem,
+num repositório com `enforce_admins: true` e zero revisores humanos. O bypass nunca foi necessário:
+o Lovable entrega por pull request, e o branch protection clássico já cobre tudo o que o ruleset
+cobriria. Criar o ruleset só para acomodar o bot reintroduziria a exceção que a auditoria pediu
+para fechar. Se o Lovable precisar de status "pending" (o que é o caso de uso real de bypass),
+a solução é ajustar o job, não abrir a branch.
+
+Onde a lista de bots ainda importava — o `branch-protection-sentinel.yml` aceitava
+`lovable-dev[bot]`, `gpt-engineer-app[bot]` e `renovate[bot]` como autores legítimos de push em
+`main` — foi corrigido: agora só `github-actions[bot]` e `dependabot[bot]`, pelo mesmo motivo
+acima. Os outros passam pelo mesmo caminho de PR.
+
 ## Configuração alvo
+
+> **Superado em 24/12/2026.** A lista abaixo é o desenho que a ficha QA-58 pediu. Ele está
+> configurado; o que difere é a alíquota de revisão (0 e não 1 — o repositório tem um único
+> colaborador humano, então exigir 1 review tornaria todo PR estruturalmente não mesclável; ver
+> `github-ci.md`) e o ruleset (decidido não criar, ver acima).
 
 Em <https://github.com/adm01-debug/Brindes_Sicoob_V2/settings/branches>, a
 regra de `main` deve exigir:

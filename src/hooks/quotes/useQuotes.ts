@@ -9,6 +9,8 @@ import { useSalesScope } from "@/lib/auth/visibility-scope";
 import { createClientLogger } from "@/lib/telemetry/structuredLogger";
 import { toast } from "sonner";
 import { QuoteService } from "@/services/QuoteService";
+import { enqueueQuoteOutbox, isNetworkFailure } from "@/lib/quoteOutbox";
+import { useQuoteOutboxRetry } from "./useQuoteOutboxRetry";
 import { ensureQuoteMutationApplied, ensureQuotesAreAccessible } from "./quoteStatusMutationGuards";
 import type { Quote, QuoteItem, PersonalizationTechnique } from "./quoteTypes";
 // Re-export the canonical quote types so consumers can import them from this hook.
@@ -90,6 +92,16 @@ export function useQuotes() {
       fetchQuotes();
       return newQuote;
     } catch (err: unknown) {
+      // QA-29: sem conexão o trabalho do vendedor não pode sumir. A criação vai
+      // para a caixa de saída com a MESMA chave de idempotência, então o
+      // reenvio (useQuoteOutboxRetry) não duplica o orçamento.
+      if (isNetworkFailure(err)) {
+        enqueueQuoteOutbox({ idempotencyKey, quote, items, userId: user.id, orgId });
+        toast.warning("Sem conexão: orçamento guardado e será enviado sozinho", {
+          description: "Pode continuar trabalhando. O envio é repetido quando a conexão voltar.",
+        });
+        return null;
+      }
       const msg = err instanceof Error ? err.message : String(err);
       toast.error("Erro ao criar orçamento", { description: msg });
       return null;
@@ -310,6 +322,14 @@ export function useQuotes() {
       fetchTechniques();
     }
   }, [fetchQuotes, user]);
+
+  // QA-29: orçamento criado sem conexão é reenviado quando a rede volta.
+  useQuoteOutboxRetry({
+    enabled: Boolean(user),
+    userId: user?.id,
+    orgId,
+    onCreated: fetchQuotes,
+  });
 
   return {
     quotes, techniques, isLoading, error,

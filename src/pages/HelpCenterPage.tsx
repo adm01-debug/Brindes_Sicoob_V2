@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useAuth } from '@/contexts/AuthContext';
 import { filterByRoutePermission } from '@/lib/navigation/filter-restricted-items';
+import { SupportTicketPanel } from '@/components/support/SupportTicketPanel';
 
 const QUICK_PATHS = [
   {
@@ -217,6 +218,7 @@ export default function HelpCenterPage() {
           <QuickPathCards />
         </section>
         <HelpGuidance />
+        <SupportTicketPanel />
         <KeyboardShortcuts />
       </main>
     </>
