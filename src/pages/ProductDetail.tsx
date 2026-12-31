@@ -6,6 +6,7 @@ import { getCdnUrl } from "@/utils/image-utils";
 import { ProductStickyHeader } from "@/components/products/ProductStickyHeader";
 import { SimilarProducts } from "@/components/products/SimilarProducts";
 import { RelatedProducts } from "@/components/products/RelatedProducts";
+import type { Product } from "@/hooks/useProducts";
 import { SmartRecommendations } from "@/components/products/SmartRecommendations";
 import { useSimilarProducts } from "@/hooks/useSimilarProducts";
 import type { ProductForRecommendation } from "@/hooks/useAIRecommendations";
@@ -213,7 +214,6 @@ export default function ProductDetail() {
 
   const { data: product, isLoading, isError } = useProduct(routeProductId(id));
   const { data: similarItems = [] } = useSimilarProducts(product);
-  const { data: relatedItems = [] } = useRelatedProducts(product);
   const aiCandidates = useMemo<ProductForRecommendation[]>(
     () => similarItems.slice(0, 12).map((it) => ({
       id: it.id,
@@ -328,6 +328,16 @@ function PersonalizationTechniquesSection({ productId, quantity, selected, onSel
     </div>
   );
 }
+function RelatedProductsSection({ product }: { readonly product: Product }) {
+  const { data: relatedItems = [] } = useRelatedProducts(product);
+  if (relatedItems.length === 0) return null;
+  return (
+    <div id="sec-relacionados" className="pt-6 xl:pt-8 border-t border-border/60">
+      <RelatedProducts currentProduct={product} allProducts={relatedItems} />
+    </div>
+  );
+}
+
 function LoadedProductDetail({
   product, id, isFavorite, onFavorite, intelligenceBadges, turnoverScore,
   intelligenceIsError, intelligenceIsEmpty, intelligenceHasMarketData, intelligenceIsFetching, onRetryIntelligence,
@@ -386,11 +396,7 @@ function LoadedProductDetail({
           <SimilarProducts currentProduct={product} />
         </div>
 
-        {relatedItems.length > 0 && (
-          <div id="sec-relacionados" className="pt-6 xl:pt-8 border-t border-border/60">
-            <RelatedProducts currentProduct={product} allProducts={relatedItems} />
-          </div>
-        )}
+        <RelatedProductsSection product={product} />
 
         <ProductRecommendations productId={product.id} candidates={aiCandidates} navigate={navigate} />
 

@@ -56,7 +56,7 @@ function isSaveDisabled(isSaving: boolean, name: string) {
 
 export const PresetsBar = React.forwardRef<HTMLDivElement, PresetsBarProps>(
   function PresetsBar({ currentFilters, onApplyPreset, activePresetId }, ref) {
-    const { presets, isLoading, savePreset, updatePreset, deletePreset } = useFilterPresets();
+    const { presets, isLoading, savePreset, updatePreset, deletePreset, setDefault, getDefaultPreset } = useFilterPresets();
 
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isEditOpen, setIsEditOpen] = useState(false);
