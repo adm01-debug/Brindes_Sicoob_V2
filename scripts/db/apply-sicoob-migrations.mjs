@@ -1126,10 +1126,6 @@ const TARGETS = [
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
-  {
-    file: "supabase/migrations/20261223130000_sic002_central_escopo_singular.sql",
-    sha256: "fdc07210c636fbb2f2a775a9d658e32b7bcbcd33598e13fcf30612486e0c268e",
-  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1326,6 +1322,7 @@ const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
   "20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+  { file: "supabase/migrations/20261223130000_sic002_central_escopo_singular.sql", sha256: "fdc07210c636fbb2f2a775a9d658e32b7bcbcd33598e13fcf30612486e0c268e" },
 ];
 
 export function approvalWorkerMonitorBody() {
