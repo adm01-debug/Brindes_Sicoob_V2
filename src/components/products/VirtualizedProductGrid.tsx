@@ -6,6 +6,7 @@ import { Loader2, ArrowUp } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { ProductListItem } from "./ProductListItem";
 import { ProductCardSkeleton } from "./ProductCardSkeleton";
+import { useColunasPorLargura } from "@/hooks/useColunasPorLargura";
 import { InlineFilterBar } from "@/components/filters/StickyFilterBar";
 import type { Product } from "@/hooks/useProducts";
 import type { ActiveColorFilter } from "@/utils/color-image-resolver";
@@ -62,7 +63,7 @@ function ProductCell({ product, viewMode, actions }: { product: Product; viewMod
 }
 
 function rowStyle(viewMode: VirtualizedProductGridProps["viewMode"], effectiveColumns: number, columnGap: number, rowGap: number) {
-  const shared = { position: "absolute" as const, top: 0, left: 0, width: "100%", paddingLeft: "0.5rem", paddingRight: "1.5rem", paddingBottom: `${rowGap}px` };
+  const shared = { position: "absolute" as const, top: 0, left: 0, width: "100%", paddingLeft: "1rem", paddingRight: "1rem", paddingBottom: `${rowGap}px` };
   if (viewMode === "list") return { ...shared, display: "flex", flexDirection: "column" as const };
   return { ...shared, display: "grid", gridTemplateColumns: `repeat(${effectiveColumns}, minmax(0, 1fr))`, columnGap: `${columnGap}px`, isolation: "isolate" as const };
 }
@@ -82,7 +83,7 @@ function ProductVirtualRow({ row, rowCount, hasMore, products, effectiveColumns,
 
 function gridMetrics(columns: number, viewMode: VirtualizedProductGridProps["viewMode"]) {
   const effectiveColumns = viewMode === "list" ? 1 : columns;
-  const columnGap = effectiveColumns >= 8 ? 16 : effectiveColumns >= 6 ? 24 : 32;
+  const columnGap = 16;
   const rowGap = viewMode === "list" ? 8 : 32;
   const estimatedRowHeight = viewMode === "list" ? 88 : effectiveColumns >= 8 ? 420 : effectiveColumns >= 6 ? 460 : 520;
   return { effectiveColumns, columnGap, rowGap, estimatedRowHeight };
@@ -165,8 +166,9 @@ export function VirtualizedProductGrid(props: VirtualizedProductGridProps) {
   const { products, isLoading, hasMore, onLoadMore, columns, onProductClick, isFavorited, onToggleFavorite, isInCompare, onToggleCompare, canAddToCompare, onShare, activeFiltersCount, sortBy, onSortChange, onOpenFilters, onClearFilters, viewMode, onViewModeChange, showFilterBar, activeColorFilter, columnSelector, selectionMode, selectedIds, onToggleSelect } = normalizeGridProps(props);
   const { parentRef, showScrollTop, scrollToTop } = useVirtualScroll({ hasMore, isLoading, onLoadMore, productCount: products.length });
 
-  // In list mode, always 1 column; in grid mode use columns prop
-  const { effectiveColumns, columnGap, rowGap, estimatedRowHeight } = gridMetrics(columns, viewMode);
+  // In list mode, always 1 column; in grid mode the chosen number is the maximum that fits
+  const { medirRef, colunas } = useColunasPorLargura({ maximo: columns, recuo: 32 });
+  const { effectiveColumns, columnGap, rowGap, estimatedRowHeight } = gridMetrics(colunas, viewMode);
 
   // Calculate rows based on columns
   const rowCount = Math.ceil(products.length / effectiveColumns);
@@ -192,6 +194,7 @@ export function VirtualizedProductGrid(props: VirtualizedProductGridProps) {
         <VirtualFilterBar props={{ showFilterBar, onSortChange, onOpenFilters, onClearFilters, onViewModeChange, activeFiltersCount, products, sortBy, viewMode, columnSelector }} />
         
         <div
+          ref={medirRef}
           style={{
             height: `${virtualizer.getTotalSize()}px`,
             width: "100%",

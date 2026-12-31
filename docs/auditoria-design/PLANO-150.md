@@ -358,7 +358,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: Em /produtos, sem escolha salva de colunas: 2 colunas em 375 (hoje 3), 3 em 1366 (hoje 5) e 5 em 1920, com cartão ≥ 220 px em 1366 e 1920 (hoje 110 px em 1366), inclusive com barra de rolagem visível; em 375 o código do produto aparece inteiro (scrollWidth = clientWidth); `test -f src/hooks/useColunasPorLargura.ts` passa (hoje falha).
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E023 — Dar largura mínima aos cartões de Novidades, Reposição e Favoritos
 
