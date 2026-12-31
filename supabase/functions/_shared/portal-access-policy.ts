@@ -3,7 +3,6 @@
  * privilegiadas. As decisões usam o conjunto completo de papéis do usuário.
  */
 const CRM_READ_ROLES = new Set(['dev', 'supervisor', 'admin', 'manager']);
-const CRM_WRITE_ROLES = new Set(['dev', 'admin']);
 const CLIENT_CONTEXT_ROLES = new Set(['dev', 'supervisor', 'admin', 'manager']);
 const QUOTE_DIRECTORY_ROLES = new Set(['vendedor', 'agente']);
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -41,10 +40,6 @@ function hasAllowedRole(userRoles: readonly string[], allowedRoles: ReadonlySet<
 
 export function canReadCrm(userRoles: readonly string[]): boolean {
   return hasAllowedRole(userRoles, CRM_READ_ROLES);
-}
-
-export function canWriteCrm(userRoles: readonly string[]): boolean {
-  return hasAllowedRole(userRoles, CRM_WRITE_ROLES);
 }
 
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
@@ -145,14 +140,8 @@ export function canAccessCrmRequest(
       (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES))
     );
   }
-  if (
-    request.operation === 'insert' ||
-    request.operation === 'update' ||
-    request.operation === 'delete'
-  ) {
-    return canWriteCrm(userRoles);
-  }
   if (request.operation === 'batch') return canReadCrm(userRoles);
+  // Gravação não existe para papel nenhum: o cadastro pertence ao CRM.
   if (request.operation !== 'select' && request.operation !== 'search') return false;
   return canReadCrm(userRoles);
 }
