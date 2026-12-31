@@ -148,6 +148,18 @@ export function seededSession(expiresInSeconds = 3600) {
     email: "e2e.sicoob@example.com",
     app_metadata: { provider: "email", providers: ["email"] },
     user_metadata: { full_name: "Usuária E2E" },
+    // MFA já registrado: `listFactors()` monta `totp` a partir de `user.factors`
+    // (GoTrueClient._listFactors) e `AdminRoute` exige `hasMFA` para renderizar.
+    factors: [
+      {
+        id: "e2e-totp-factor",
+        friendly_name: "E2E",
+        factor_type: "totp",
+        status: "verified",
+        created_at: "2024-01-01T00:00:00.000Z",
+        updated_at: "2024-01-01T00:00:00.000Z",
+      },
+    ],
     created_at: "2024-01-01T00:00:00.000Z",
   };
   return {
