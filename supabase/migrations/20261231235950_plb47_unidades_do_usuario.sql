@@ -85,7 +85,7 @@ CREATE OR REPLACE FUNCTION public.switch_active_unit(
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = public
 AS $function$
 DECLARE
   v_uid uuid := (SELECT auth.uid());
@@ -134,7 +134,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = public
 AS $function$
   SELECT coalesce(
     (SELECT u.cooperativa_id FROM public.user_active_unit u
@@ -153,7 +153,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = pg_catalog, public
+SET search_path = public
 AS $function$
   SELECT coalesce(
     (SELECT u.pa_id FROM public.user_active_unit u
