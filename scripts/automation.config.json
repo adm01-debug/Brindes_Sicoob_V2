@@ -2832,6 +2832,7 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
+<<<<<<< HEAD
       "id": "legacy-inventario-credenciais",
       "kind": "legacy",
       "files": [
@@ -3300,6 +3301,14 @@
         "manual"
       ],
       "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+=======
+      "id": "legacy-qa-plc35-consulta-negada",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-plc35-consulta-negada.py"],
+      "manual": ["python3", "scripts/qa/simular-plc35-consulta-negada.py"],
+      "triggers": ["manual"],
+      "reason": "Simulador PLC-35: prova em PostgreSQL descartavel que consulta negada nao vaza dado. Resgatado sem registro no dispatcher; roda manualmente contra o container isolado (scripts/qa/postgres_ready.py)."
+>>>>>>> 543eae832 (ci(automacao): registra o simulador PLC-35 resgatado)
     }
   ],
   "ci": [
