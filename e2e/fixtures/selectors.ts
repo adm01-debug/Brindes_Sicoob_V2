@@ -184,6 +184,8 @@ export const Sel = {
     /** Itens do wizard são indexados: quote-item-0, quote-item-1, ... */
     items: TID_PREFIX("quote-item"),
     item: (index: number) => TID(`quote-item-${index}`),
+    /** Confirmação do diálogo "Converter Orçamento em Pedido?". */
+    convertConfirm: TID("quote-convert-confirm"),
   },
 
   // ---------- Pedidos ----------

@@ -25,6 +25,34 @@ Função `SECURITY DEFINER` precisa de `SET search_path` e de checagem de autori
 do corpo. Sem isso é escalada de privilégio — e é o padrão que o `PLC-35` segue para servir
 de exemplo.
 
+## 1b. O que o CI recusa em migration nova (QA-41)
+
+Dois gates rodam no PR, sobre arquivos **novos** em `supabase/migrations/`:
+
+| Gate | Script | O que barra |
+| --- | --- | --- |
+| Imutabilidade | `scripts/check-migration-immutability.mjs` | editar ou remover migration já mesclada |
+| Segurança | `scripts/check-migration-safety.mjs` | conteúdo perigoso na migration nova |
+
+Regras do gate de segurança e como passar por elas de forma legítima:
+
+| Achado | Por que é problema | Como resolver |
+| --- | --- | --- |
+| `drop-sem-adr` | `DROP TABLE`/`DROP COLUMN`/`TRUNCATE` sem registro de decisão é perda irreversível | Escreva a ADR (`docs/adr/`) e cite no arquivo: `-- ADR: docs/adr/<x>.md` |
+| `index-sem-concurrently` | `CREATE INDEX` comum trava escrita na tabela durante o build | Use `CREATE INDEX CONCURRENTLY` (fora de transação) ou justifique: `-- migration-safety-allow: <razão>` |
+| `security-definer-sem-search-path` | função `SECURITY DEFINER` sem `SET search_path` é escalada de privilégio | Acrescente `SET search_path = public, pg_temp` e a checagem de autorização no corpo |
+| `alter-column-type` | `ALTER COLUMN ... TYPE` sem `USING` falha ou reescreve a tabela inteira | Acrescente `USING <col>::<novo_tipo>` |
+
+Índice em tabela criada **no próprio arquivo** não é sinalizado: ela ainda não tem dados.
+Se você usou `CREATE INDEX` comum de propósito (tabela pequena, janela de manutenção), a
+allowlist por linha é o caminho — e a razão fica no SQL, não numa conversa.
+
+Rodar antes de abrir o PR:
+
+```bash
+node scripts/check-migration-safety.mjs
+```
+
 ## 2. Registrar na allowlist
 
 O aplicador **não descobre** arquivos: ele aplica somente o que está em `TARGETS`, em

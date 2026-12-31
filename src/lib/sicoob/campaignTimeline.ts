@@ -72,3 +72,110 @@ export function rotuloViabilidade(feasibility: CampaignFeasibility): string {
       return feasibility;
   }
 }
+/**
+ * PLC-62 / PLB-15: marcos encadeados da campanha, contados de tras para frente.
+ *
+ * A viabilidade acima responde "o prazo total cabe?". Nao responde "o que vence
+ * antes de que" -- e era isso que faltava: quando a arte atrasa, ninguem sabe
+ * qual etapa seguinte ja estourou, e o atraso so aparece quando o evento esta
+ * em cima. Cada marco tem duracao propria definida pelo responsavel da
+ * campanha; nao existe prazo fixo por categoria (mesmo motivo de PLB-58).
+ */
+export type MarcoCampanha = 'arte' | 'autorizacao' | 'producao' | 'transporte';
+
+export interface DuracaoDosMarcos {
+  arte: number;
+  autorizacao: number;
+  producao: number;
+  transporte: number;
+}
+
+export interface MarcoCalculado {
+  marco: MarcoCampanha;
+  /** Quando a etapa tem de comecar (YYYY-MM-DD). */
+  inicio: string;
+  /** Quando a etapa tem de terminar (YYYY-MM-DD). */
+  fim: string;
+  /**
+   * A etapa ja devia ter comecado. O atraso e do INICIO, nao do fim: producao
+   * comecar hoje para terminar depois da data limite continua inviavel mesmo
+   * que o fim esteja no futuro -- e o que o prazo total ja dizia (acima).
+   */
+  atrasado: boolean;
+}
+
+export interface CronogramaDaCampanha {
+  marcos: MarcoCalculado[];
+  /** Nenhuma etapa tem inicio futuro: comecar hoje nao entrega na data. */
+  inviavel: boolean;
+  /** Etapas cujo inicio ja passou. */
+  atrasados: MarcoCampanha[];
+  /** Primeira etapa ainda nao vencida -- a proxima acao. */
+  proximaAcao: MarcoCampanha | null;
+}
+
+const ORDEM_DOS_MARCOS: MarcoCampanha[] = ['transporte', 'producao', 'autorizacao', 'arte'];
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+function formatarData(data: Date): string {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, '0');
+  const dia = String(data.getDate()).padStart(2, '0');
+  return `${ano}-${mes}-${dia}`;
+}
+
+function somarDias(data: Date, dias: number): Date {
+  return new Date(data.getTime() + dias * MS_POR_DIA);
+}
+
+/** Marcos na ordem em que acontecem (arte -> transporte), contados a partir da data limite. */
+export function calcularCronogramaDaCampanha(
+  dataLimiteRecebimento: string | null,
+  duracoes: DuracaoDosMarcos,
+  hoje: Date = new Date(),
+): CronogramaDaCampanha {
+  if (!dataLimiteRecebimento) {
+    return { marcos: [], inviavel: false, atrasados: [], proximaAcao: null };
+  }
+
+  const limite = parseDataLocal(dataLimiteRecebimento);
+  const inicioHoje = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+
+  let fim = limite;
+  const invertido: MarcoCalculado[] = [];
+
+  for (const marco of ORDEM_DOS_MARCOS) {
+    const duracao = duracoes[marco];
+    const inicio = somarDias(fim, -duracao);
+    invertido.push({
+      marco,
+      inicio: formatarData(inicio),
+      fim: formatarData(fim),
+      atrasado: inicio.getTime() < inicioHoje.getTime(),
+    });
+    // A etapa anterior termina quando esta comeca.
+    fim = inicio;
+  }
+
+  const marcos = invertido.reverse();
+  const atrasados = marcos.filter((m) => m.atrasado).map((m) => m.marco);
+  const proximo = marcos.find((m) => !m.atrasado);
+
+  return {
+    marcos,
+    inviavel: atrasados.length === marcos.length,
+    atrasados,
+    proximaAcao: proximo?.marco ?? null,
+  };
+}
+
+/** Rotulo humano de cada marco, para tela e aviso. */
+export function rotuloMarco(marco: MarcoCampanha): string {
+  const rotulos: Record<MarcoCampanha, string> = {
+    arte: 'Arte e aprovação visual',
+    autorizacao: 'Autorização e verba',
+    producao: 'Produção',
+    transporte: 'Transporte e entrega',
+  };
+  return rotulos[marco];
+}

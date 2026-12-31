@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AlertTriangle, FileUp, Loader2, MapPinned, Plus, Trash2 } from 'lucide-react';
+import { AlertTriangle, Loader2, MapPinned, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -8,10 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import type { OrderStatus } from '@/types/sicoob/orders';
-import { canEditOrderDistribution, parseDistributionCsv } from '@/lib/sicoob/orderDistribution';
+import { canEditOrderDistribution, previewToDestinations, rowsToDestinationPayload, type DistributionPreview } from '@/lib/sicoob/orderDistribution';
 import { orderDistributionService, type OrderItemDestinationInput } from '@/services/sicoob/orderDistributionService';
+import { DistributionImportPanel } from './DistributionImportPanel';
 import { useCooperativaActivePas, useOrderItemDistributionBalance } from '@/hooks/sicoob/useOrderItemDistribution';
 
 interface OrderDestinationDistributionCardProps {
@@ -137,33 +137,30 @@ function DistributionRowEditor({ row, items, pas, editable, onChange, onRemove }
   );
 }
 
+function DistributionImportSection({
+  balance,
+  pas,
+  onApply,
+}: {
+  balance: ReturnType<typeof useOrderItemDistributionBalance>['data'];
+  pas: ReturnType<typeof useCooperativaActivePas>['data'];
+  onApply: (preview: DistributionPreview) => void;
+}) {
+  const items = (balance ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }));
+  return <DistributionImportPanel items={items} pas={pas ?? []} balance={balance ?? []} onApply={onApply} />;
+}
+
 export function OrderDestinationDistributionCard({ orderId, orderStatus, cooperativeId, canManage }: OrderDestinationDistributionCardProps) {
   const queryClient = useQueryClient();
   const balanceQuery = useOrderItemDistributionBalance(orderId);
   const pasQuery = useCooperativaActivePas(cooperativeId);
   const itemIds = useMemo(() => (balanceQuery.data ?? []).map(item => item.order_item_id), [balanceQuery.data]);
   const { rows, setRows, loaded } = useDistributionRows(orderId, itemIds);
-  const [csvText, setCsvText] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const editable = canManage && canEditOrderDistribution(orderStatus);
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      const pasById = new Map((pasQuery.data ?? []).map(pa => [pa.id, pa]));
-      const payload: OrderItemDestinationInput[] = rows
-        .filter(row => row.pa_id && row.order_item_id && row.quantity > 0)
-        .map(row => {
-          const pa = pasById.get(row.pa_id);
-          return {
-            order_item_id: row.order_item_id,
-            pa_id: row.pa_id,
-            destination_name: pa?.nome ?? 'Destino sem nome',
-            address_snapshot: pa ? { codigo: pa.codigo, endereco: pa.endereco, cidade: pa.cidade, uf: pa.uf } : {},
-            quantity: row.quantity,
-            required_date: row.required_date || null,
-            restrictions: row.restrictions.trim() || null,
-          };
-        });
+      const payload: OrderItemDestinationInput[] = rowsToDestinationPayload(rows, pasQuery.data ?? []);
       await orderDistributionService.distribute(orderId, payload);
     },
     onSuccess: () => {
@@ -173,22 +170,13 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
     onError: error => toast.error('Não foi possível salvar a distribuição.', { description: error instanceof Error ? error.message : undefined }),
   });
 
-  const handleImportCsv = () => {
-    const items = (balanceQuery.data ?? []).map(item => ({ order_item_id: item.order_item_id, product_name: item.product_name }));
-    const { rows: imported, errors } = parseDistributionCsv(csvText, items);
-    if (errors.length > 0) toast.warning(`${errors.length} linha(s) com problema na importação.`, { description: errors.slice(0, 3).join(' | ') });
-    if (imported.length === 0) return;
-    const pasByCodigo = new Map((pasQuery.data ?? []).map(pa => [pa.codigo, pa.id]));
+  const applyPreview = (preview: DistributionPreview) => {
+    const importaveis = previewToDestinations(preview);
     setRows(current => [
       ...current,
-      ...imported.flatMap(row => {
-        const paId = pasByCodigo.get(row.pa_codigo);
-        if (!paId) { toast.error(`PA "${row.pa_codigo}" não encontrado ou inativo nesta cooperativa.`); return []; }
-        return [{ key: emptyRow(row.order_item_id).key, order_item_id: row.order_item_id, pa_id: paId, quantity: row.quantity, required_date: row.required_date ?? '', restrictions: row.restrictions ?? '' }];
-      }),
+      ...importaveis.map(row => ({ ...row, key: emptyRow(row.order_item_id).key })),
     ]);
-    setCsvText('');
-    toast.success(`${imported.length} linha(s) importada(s). Revise e salve.`);
+    toast.success(`${importaveis.length} linha(s) importada(s). Revise e salve a distribuição.`);
   };
 
   if (balanceQuery.isLoading) {
@@ -230,21 +218,7 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
             </Button>
           </div>
         )}
-        {editable && (
-          <div className="space-y-2 rounded-lg border border-dashed p-3">
-            <Label className="text-xs flex items-center gap-2"><FileUp className="h-4 w-4" />Importar planilha (CSV com `;`): codigo_pa;produto;quantidade;data_necessaria;restricoes</Label>
-            <Textarea rows={3} value={csvText} onChange={event => setCsvText(event.target.value)} placeholder={'PA001;Caneta Sicoob;50;2027-03-01;Entregar pela manhã'} />
-            <div className="flex items-center gap-2">
-              <input ref={fileInputRef} type="file" accept=".csv,.txt" className="hidden" onChange={async event => {
-                const file = event.target.files?.[0];
-                if (file) setCsvText(await file.text());
-                event.target.value = '';
-              }} />
-              <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>Carregar arquivo</Button>
-              <Button variant="outline" size="sm" onClick={handleImportCsv} disabled={!csvText.trim()}>Importar linhas</Button>
-            </div>
-          </div>
-        )}
+        {editable && <DistributionImportSection balance={balanceQuery.data} pas={pasQuery.data} onApply={applyPreview} />}
         {!editable && <p className="text-xs text-muted-foreground">Pedido em separação ou além: distribuição não pode mais ser alterada.</p>}
       </CardContent>
     </Card>

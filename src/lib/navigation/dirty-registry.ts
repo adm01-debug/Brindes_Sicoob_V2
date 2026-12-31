@@ -130,12 +130,40 @@ export function limparAutorizacaoDeSaida(): void {
 }
 
 /**
+ * Troca de contexto (cooperativa/PA) não é navegação.
+ *
+ * O portão acima compara pathname: trocar de unidade recarrega os dados da
+ * mesma tela, sem mudar a URL, e por isso passava batido — o rascunho aberto ia
+ * embora ou, pior, era gravado na unidade errada, porque o banco já respondia
+ * pelo contexto novo. Aqui qualquer tela que tenha trabalho pendente se
+ * registra; o seletor de unidade pergunta antes de trocar.
+ */
+type HaTrabalhoPendente = () => boolean;
+const interessadosEmContexto = new Set<HaTrabalhoPendente>();
+
+/** Uma tela avisa que tem trabalho que não sobrevive à troca de unidade. */
+export function registrarTrabalhoPendente(consulta: HaTrabalhoPendente): () => void {
+  interessadosEmContexto.add(consulta);
+  return () => { interessadosEmContexto.delete(consulta); };
+}
+
+/** Alguma tela montada tem trabalho que a troca de unidade destruiria? */
+export function haTrabalhoPendenteNoContexto(): boolean {
+  let pendente = false;
+  interessadosEmContexto.forEach((consulta) => {
+    if (consulta()) pendente = true;
+  });
+  return pendente;
+}
+
+/**
  * Zera o registro. Chamado no logout: sem isto, o estado sujo de quem saiu
  * sobrevive à sessão e o próximo login é interrogado por trabalho que não é
  * dele. Também usado pelos testes.
  */
 export function limparRegistroDeRotas(): void {
   sujoPorRota.clear();
+  interessadosEmContexto.clear();
   limparAutorizacaoDeSaida();
   descartarAcoesAposSaida();
 }
