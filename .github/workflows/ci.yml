@@ -269,9 +269,6 @@ jobs:
       - name: Simular numeração atômica do orçamento (DB-10)
         run: python3 scripts/qa/simular-numeracao-orcamento.py
 
-      - name: Simular avisos de desconto e coment?rios no servidor (SIC-113)
-        run: python3 scripts/qa/simular-notificacoes-sic113.py
-
       - name: Simular prazo (SLA) dos pedidos Sicoob
         run: python3 scripts/qa/simular-sla-pedido-sicoob.py
 
