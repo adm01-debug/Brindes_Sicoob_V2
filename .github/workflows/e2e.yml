@@ -405,6 +405,8 @@ jobs:
           echo "::error title=Regression failed::Algumas specs do shard ${{ matrix.shard }}/3 falharam — veja o resumo acima e os artifacts do shard (HTML, screenshots, vídeos e trace)."
           exit 1
 
+  # QA-39: rodada noturna completa. A PR roda por shards para caber no limite
+  # hospedado; a madrugada roda tudo numa passagem, com a máquina inteira.
   e2e-noturno:
     name: E2E completo (noturno)
     if: ${{ github.event_name == 'schedule' }}
