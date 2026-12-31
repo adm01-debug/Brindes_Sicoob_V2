@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: db-audit-${{ github.workflow }}-${{ github.ref }}
@@ -20,8 +21,6 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -49,12 +48,21 @@ jobs:
           node scripts/db/check-live-api-inventory.mjs
           node scripts/db-performance-audit.mjs
 
+  # PLC-10: rotina agendada que quebra sem avisar e rotina que nao existe.
+  # Este workflow roda por schedule e nao tinha notificacao nenhuma — a falha
+  # ficava so na aba Actions.
   notificar-falha:
     name: Notificar falha (QA-43)
     needs:
       - performance-audit
     if: failure() || cancelled()
+    # O `issues: write` mora no job chamado; aqui a permissao tambem precisa
+    # existir, senao o GITHUB_TOKEN chega sem `issues` e a issue nao abre.
+    permissions:
+      contents: read
+      issues: write
     uses: ./.github/workflows/notificar-falha.yml
     with:
       motivo: db-performance-audit
+      workflow_nome: db-performance-audit
     secrets: inherit

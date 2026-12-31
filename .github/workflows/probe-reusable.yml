@@ -1,0 +1,13 @@
+name: probe reusable
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - run: echo ok
