@@ -3631,7 +3631,7 @@
       "triggers": [
         "manual"
       ],
-      "reason": "SIC-113: simulador dos avisos de desconto e de comentario gerados no servidor. Roda manualmente em PostgreSQL descartavel."
+      "reason": "Simulador do aviso de desconto SIC-113 em PostgreSQL descartavel; roda manualmente."
     },
     {
       "id": "legacy-qa-catalogo-eventos-notificacao",
