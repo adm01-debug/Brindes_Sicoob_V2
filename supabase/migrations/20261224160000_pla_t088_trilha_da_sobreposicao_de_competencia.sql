@@ -86,9 +86,7 @@ BEGIN
         'pa_id', p_pa_id,
         'ano', p_ano,
         'mes', p_mes,
-        'fechada_em', v_budget.fechada_em
-      ),
-      jsonb_build_object(
+        'fechada_em', v_budget.fechada_em,
         'fechar', p_fechar,
         'ignorar_divergencias', p_ignorar_divergencias,
         'motivo', NULLIF(btrim(COALESCE(p_motivo, '')), ''),

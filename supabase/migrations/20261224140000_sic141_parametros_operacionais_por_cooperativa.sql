@@ -109,7 +109,7 @@ BEGIN
     SELECT 1 FROM public.profiles
     WHERE profiles.id = v_uid
       AND profiles.deleted_at IS NULL
-      AND p.role_id IN (SELECT r.id FROM public.roles r WHERE r.name IN ('admin', 'manager'))
+      AND EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = v_uid AND ur.role::text IN ('admin', 'manager'))
   ) AND NOT public.user_can_access_cooperativa(p_cooperativa_id) THEN
     RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuario sem permissao para alterar parametros desta cooperativa.';
   END IF;
