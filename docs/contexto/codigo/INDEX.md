@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fdd3fce6c4758f11a949a030b0728ec8978bb30` (2026-12-31T08:09:23Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `debf36425e6f822053847bb78def74901041a2fd` (2026-12-31T09:14:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 6391 |
 | arquivos_codigo | 3968 |
-| linhas_codigo | 614002 |
+| linhas_codigo | 614034 |
 | rotas | 172 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -544,14 +544,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 46216 nós · 78812 arestas · 3163 comunidades · grafo do commit `2fdd3fce`
+- 46216 nós · 78812 arestas · 3163 comunidades · grafo do commit `debf3642`
 - comunidades maiores: ref_integrations (613), ref_lib (543), react (533), schema-baseline.sql (496), ref_hooks (447), ref_components (420), structured-logger.ts (383), ref_node_fs (329), ref_pages (262), react-router-dom (253), expert-chat/index.ts (192), ref_node_assert (190)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts), gotoAndSettle() (e2e/helpers/nav.ts), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (34)
-- scripts/db/apply-sicoob-migrations.mjs (31)
+- scripts/db/apply-sicoob-migrations.mjs (32)
 - scripts/automation.config.json (27)
 - docs/pendencias/_ordem.md (21)
 - package.json (15)
@@ -805,6 +805,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-31 `debf364` fix: simulacao do DB-10 aponta para a migration que existe (#1319)
+- 2026-12-31 `dcec991` fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)
 - 2026-12-31 `2fdd3fc` fix(sic056): expiracao de orcamento vencido sem tirar a protecao da guarda (#1341)
 - 2026-12-31 `7ef393e` fix(orcamento): validade e expiracao no dia de Brasilia e SIC-056 aplicado (#1329)
 - 2026-12-31 `9a1fcc0` fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)
@@ -818,8 +820,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `5558e17` fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)
 - 2026-12-30 `d10d3c9` fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)
 - 2026-12-30 `7703f32` fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)
-- 2026-12-30 `071f340` chore(inventario): renova contrato da Data API [auto] (#1326)
-- 2026-12-30 `0a64963` chore(e125): manifesto de migrations remedido contra producao (#1332)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

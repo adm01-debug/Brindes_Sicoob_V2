@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
+  "sha": "debf36425e6f822053847bb78def74901041a2fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 08:10 UTC",
+  "generated_at": "2026-12-31 09:16 UTC",
   "files_total": 6395,
   "code_files": 4808,
-  "code_lines": 701767
+  "code_lines": 701799
  },
  "version": "1.3.2",
- "facts_hash": "a7f2ae1fc379410e",
+ "facts_hash": "dcf5ac45a8cb2367",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -77178,7 +77178,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50834,
+   "lines": 50866,
    "tables": [
     "a",
     "admin_audit_log",
@@ -225952,7 +225952,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2718,
+   "lines": 2750,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -320051,10 +320051,26 @@
   }
  },
  "git": {
-  "sha": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
+  "sha": "debf36425e6f822053847bb78def74901041a2fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "debf364",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix: simulacao do DB-10 aponta para a migration que existe (#1319)",
+    "files": []
+   },
+   {
+    "sha": "dcec991",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
    {
     "sha": "2fdd3fc",
     "date": "2026-12-31",
@@ -320415,47 +320431,20 @@
     "author": "adm01-debug",
     "subject": "feat(precificacao): seletor de tecnica ordena por prazo e por preco (#1290)",
     "files": []
-   },
-   {
-    "sha": "5150328",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "chore(db): atualiza baseline do ledger com o passivo de 451 versoes revisado (#1315)",
-    "files": [
-     "scripts/db/migration-ledger-baseline.json"
-    ]
-   },
-   {
-    "sha": "b0e0dd2",
-    "date": "2026-12-29",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps-dev): bump marked (#1285)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    5
+   ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
     5
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    4
-   ],
-   [
     "scripts/automation.config.json",
     4
-   ],
-   [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
    ],
    [
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
@@ -320471,6 +320460,14 @@
    ],
    [
     "docs/execucao/inventario-credenciais.json",
+    2
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
     2
    ],
    [

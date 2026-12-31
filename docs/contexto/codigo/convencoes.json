@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: simulacao do DB-10 aponta para a migration que existe (#1319)",
+   "fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)",
    "fix(sic056): expiracao de orcamento vencido sem tirar a protecao da guarda (#1341)",
    "fix(orcamento): validade e expiracao no dia de Brasilia e SIC-056 aplicado (#1329)",
-   "fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)",
-   "fix(db10): numeracao de orcamento atomica, sem duplicata concorrente (#1192)",
-   "feat: porta 6 funcionalidades paradas em branches de agente para as telas vivas (#1299)"
+   "fix(banco): unifica o monitor de erros em SQL e fecha a forja de alerta (EDG-43) (#1280)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

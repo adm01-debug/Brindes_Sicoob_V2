@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
+  "commit": "debf36425e6f822053847bb78def74901041a2fd",
   "branch": "main",
-  "data_commit": "2026-12-31T08:09:23Z",
+  "data_commit": "2026-12-31T09:14:38Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "debf364",
+    "data": "2026-12-31",
+    "assunto": "fix: simulacao do DB-10 aponta para a migration que existe (#1319)"
+   },
+   {
+    "sha": "dcec991",
+    "data": "2026-12-31",
+    "assunto": "fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)"
+   },
    {
     "sha": "2fdd3fc",
     "data": "2026-12-31",
@@ -121,16 +131,6 @@
     "sha": "c0738c2",
     "data": "2026-12-29",
     "assunto": "fix(db): vigia de rotinas deixa de falhar por coluna inexistente (PLA-T074/EDG-43) (#1275)"
-   },
-   {
-    "sha": "e44ecea",
-    "data": "2026-12-29",
-    "assunto": "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)"
-   },
-   {
-    "sha": "529ac50",
-    "data": "2026-12-29",
-    "assunto": "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)"
    }
   ],
   "arquivos_mudados_7d": 461,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 6391,
   "arquivos_codigo": 3968,
-  "linhas_codigo": 614002,
+  "linhas_codigo": 614034,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5789
+   "linhas": 5821
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2718
+   "linhas": 2750
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
