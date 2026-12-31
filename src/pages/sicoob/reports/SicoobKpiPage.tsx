@@ -29,6 +29,8 @@ import {
   deduplicateCompletedOrders,
   formatMeasuredCurrency,
 } from '@/lib/sicoob/operationalMetrics';
+import { useIncidentFinancialSummary } from '@/hooks/sicoob/useIncidentFinancialSummary';
+import { taxaDevolucao, faixaDevolucao } from '@/lib/sicoob/incident-reconciliation';
 
 const COLORS = ['#003641', '#7DB61C', '#9DB7C3', '#E3E829'];
 
@@ -420,6 +422,114 @@ function ProductMixContent({ data }: { data: KpiStats['productMix'] }) {
   );
 }
 
+const CORES_FAIXA = {
+  critico: 'text-destructive',
+  atencao: 'text-status-production',
+  ok: 'text-sicoob-green',
+} as const;
+
+function IncidentMetric({
+  titulo,
+  valor,
+  detalhe,
+  classe,
+}: {
+  titulo: string;
+  valor: string | number;
+  detalhe: string;
+  classe?: string;
+}) {
+  return (
+    <div>
+      <p className="text-xs text-muted-foreground">{titulo}</p>
+      <p className={`text-2xl font-bold ${classe ?? ''}`}>{valor}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{detalhe}</p>
+    </div>
+  );
+}
+
+function IncidentBody({
+  isLoading,
+  resumo,
+  percentual,
+}: {
+  isLoading: boolean;
+  resumo: ReturnType<typeof useIncidentFinancialSummary>['data'];
+  percentual: number | null;
+}) {
+  if (isLoading) {
+    return <p className="text-sm text-muted-foreground">Carregando reconciliação…</p>;
+  }
+  if (!resumo || resumo.resumo.totalAfetado === 0) {
+    return <p className="text-sm text-muted-foreground">Nenhuma ocorrência com baixa registrada no período.</p>;
+  }
+  const { resumo: r } = resumo;
+  const taxa = percentual;
+
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <IncidentMetric
+        titulo="Devolvido em dinheiro"
+        valor={formatCurrency(r.devolucao)}
+        detalhe={
+          taxa === null
+            ? 'Sem faturamento no período para calcular a taxa'
+            : `${taxa.toFixed(2)}% do volume concluído`
+        }
+        classe={CORES_FAIXA[faixaDevolucao(taxa)]}
+      />
+      <IncidentMetric
+        titulo="Reposto em mercadoria"
+        valor={formatCurrency(r.reposicao)}
+        detalhe={`${r.unidades} unidade(s) em ${r.pedidos} pedido(s)`}
+      />
+      <IncidentMetric
+        titulo="Baixas revogadas"
+        valor={r.revogadas}
+        detalhe="Fora dos totais acima"
+      />
+    </div>
+  );
+}
+
+/**
+ * SIC-133: quanto das ocorrências do período voltou como dinheiro e quanto
+ * custou em mercadoria. Sem isso o gestor via o valor afetado só dentro do
+ * pedido, um por um, e o crédito concedido nunca chegava ao financeiro.
+ */
+function IncidentReconciliationCard({
+  from,
+  to,
+  faturamento,
+}: {
+  from: Date | null;
+  to: Date | null;
+  faturamento: number;
+}) {
+  const { data, isLoading, error } = useIncidentFinancialSummary(from, to);
+  const percentual = taxaDevolucao(data?.resumo.devolucao ?? 0, faturamento);
+
+  return (
+    <Card className="border-[1.5px]">
+      <CardHeader>
+        <CardTitle>Reconciliação de Ocorrências</CardTitle>
+        <CardDescription>
+          Valores das ocorrências registradas no período, por tipo de solução.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        {error ? (
+          <p className="text-sm text-destructive">
+            Não foi possível carregar a reconciliação: {error.message}
+          </p>
+        ) : (
+          <IncidentBody isLoading={isLoading} resumo={data} percentual={percentual} />
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function SicoobKpiPage() {
   const [date, setDate] = useState<DateRange | undefined>({
     from: subMonths(new Date(), 6),
@@ -443,6 +553,11 @@ export default function SicoobKpiPage() {
         <VolumeChart stats={stats} isLoading={isLoading} error={error} />
         <ProductMixChart stats={stats} isLoading={isLoading} error={error} />
       </div>
+      <IncidentReconciliationCard
+        from={date?.from ?? null}
+        to={date?.to ?? null}
+        faturamento={stats?.totalVolume ?? 0}
+      />
     </div>
   );
 }

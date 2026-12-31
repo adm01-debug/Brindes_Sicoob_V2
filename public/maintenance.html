@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#003641" />
+    <title>Portal Sicoob — em manutenção</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, system-ui, sans-serif; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f7f6; color: #003641; }
+      main { width: min(34rem, calc(100% - 2rem)); padding: 2.5rem; box-sizing: border-box; border: 1px solid #d9e5e1; border-radius: 1.25rem; background: #fff; box-shadow: 0 1rem 3rem rgba(0, 54, 65, .08); }
+      strong { color: #00a091; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+      h1 { margin: .75rem 0; font-size: clamp(1.75rem, 5vw, 2.4rem); }
+      p { line-height: 1.6; color: #48646a; }
+      .acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+      button { border: 0; border-radius: .75rem; padding: .8rem 1rem; background: #00a091; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    </style>
+  </head>
+  <!--
+    DOC-35. Página estática: não depende de JavaScript, Supabase nem build.
+    Serve para o aviso que tem de aparecer quando o banco está fora ou sendo
+    restaurado. O banner dentro do app é ReadonlyModeBanner; esta página é o
+    nível abaixo dele — o caso em que o app nem carrega.
+    Para usá-la: aponte a regra de rewrite/CDN para /maintenance.html durante o
+    incidente. Procedimento em docs/DR.md §4.1.
+  -->
+  <body>
+    <main data-testid="maintenance-fallback">
+      <strong>Portal de Brindes Sicoob</strong>
+      <h1>Estamos em manutenção</h1>
+      <p>
+        O sistema está passando por uma recuperação programada. Nenhum dado seu foi perdido:
+        o que você já havia solicitado continua registrado.
+      </p>
+      <p>Assim que o serviço voltar, recarregue esta página.</p>
+      <div class="acoes">
+        <button type="button" onclick="location.reload()">Tentar novamente</button>
+      </div>
+    </main>
+  </body>
+</html>

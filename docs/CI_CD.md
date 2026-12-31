@@ -1,11 +1,45 @@
 # CI e entrega — Brindes Sicoob V2
 
-## Estado comprovado em 22/09/2026
+## Estado comprovado em 24/12/2026
 
-O repositório possui validação contínua, mas ainda não possui uma entrega em
-produção comprovada. O orçamento do GitHub Actions está bloqueando a execução
-remota dos jobs; por isso, resultado local não deve ser apresentado como CI
-verde.
+> Esta seção foi corrigida na auditoria de 24/12/2026 (PLC-11). O texto anterior,
+> de 22/09/2026, dizia que o orçamento de Actions bloqueava a execução remota e
+> que não havia entrega em produção comprovada. **Os dois pontos deixaram de ser
+> verdade**: a CI roda em todo push e existe pipeline de entrega com gate de
+> deploy. Quem lia o documento concluía que a CI era decorativa.
+
+O repositório tem **25 workflows**. O que roda em todo push é a CI; o que roda por
+`schedule` é vigia; o resto é operação sob demanda e só roda quando alguém dispara.
+
+### Rotinas agendadas
+
+| Workflow | Cron | O que vigia |
+|---|---|---|
+| `contexto.yml` | `7 * * * *` | Estado do repositório: código, banco, regras, publicação |
+| `edge-published-drift.yml` | `0 5 * * *` | Função publicada em produção divergindo do código |
+| `schema-baseline-drift.yml` | `17 7 * * 2` | Schema de produção contra `supabase/schema-baseline.sql` |
+| `inventario-runtime-semanal.yml` | `23 9 * * 3` | Runtime das funções em produção |
+| `inventario-estado-semanal.yml` | `41 10 * * 1` | Inventário de estado do repositório |
+| `scorecard.yml` | `25 5 * * 1` | OpenSSF Scorecard da postura de segurança |
+| `branch-protection-sentinel.yml` | `30 6 * * 1` | Push em `main` fora do fluxo de PR |
+| `prova-de-restore.yml` | `0 4 1 1,7 *` | Prova de que o backup restaura (janeiro e julho) |
+
+**Toda rotina agendada avisa quando quebra**: chama `notificar-falha.yml`, que abre
+uma issue por `workflow + motivo`. Um gate (`scripts/check-workflow-alertas.mjs`)
+reprova o build se um workflow com `schedule:` deixar de chamar o notificador —
+vigia que para em silêncio é pior que vigia nenhum. Ver `docs/RUNBOOKS/CI_VERMELHA.md`.
+
+### Workflows sob demanda
+
+| Workflow | Gatilho | Serve para |
+|---|---|---|
+| `apply-sicoob-migrations.yml` | dispatch | Aplicar migration no banco de produção pelo caminho oficial |
+| `deploy-sicoob-functions.yml` | dispatch | Publicar edge functions |
+| `despublicar-funcoes-inertes.yml` | dispatch | Retirar de produção função sem uso |
+| `automation-local.yml` | PR, push, dispatch | Automação de repo local |
+| `dependency-review.yml` | PR | Bloquear dependência com vulnerabilidade conhecida |
+| `pipeline-entrega.yml` | PR, dispatch | Esteira de entrega |
+| `notificar-falha.yml` | workflow_call | Abrir issue quando outra rotina falha (QA-43) |
 
 | Workflow | Responsabilidade |
 |---|---|

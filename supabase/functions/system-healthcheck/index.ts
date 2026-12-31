@@ -6,6 +6,44 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : "erro_desconhecido";
 
+/**
+ * Checa um bridge pelo contrato real: `?op=ping` devolve `{ ok: true }`.
+ * Um HTTP 200 não basta — o corpo precisa confirmar `ok`, senão um gateway
+ * respondendo 200 com HTML contaria como saudável.
+ */
+async function checkBridge(
+  key: 'bridge_external' | 'bridge_crm',
+  url: string,
+  logEvent: string,
+  health: { services: Record<string, { status: string; latency?: number; error?: string }> },
+  anonKey: string,
+) {
+  const start = Date.now();
+  try {
+    const res = await fetch(url, {
+      headers: anonKey ? { apikey: anonKey, Authorization: `Bearer ${anonKey}` } : {},
+      signal: AbortSignal.timeout(3000),
+    });
+    const body = await res.json().catch(() => null) as { ok?: boolean; status?: string } | null;
+    const ok = res.ok && body?.ok === true;
+    health.services[key].status = ok ? 'healthy' : 'unhealthy';
+    health.services[key].latency = Date.now() - start;
+    if (!ok) {
+      health.services[key].error = `http_${res.status}${body?.ok === true ? '' : '_sem_ok'}`;
+    }
+  } catch (e) {
+    health.services[key].status = 'unhealthy';
+    health.services[key].latency = Date.now() - start;
+    health.services[key].error = errorMessage(e);
+  }
+  if (health.services[key].status !== 'healthy') {
+    createStructuredLogger({ fn: 'system-healthcheck', requestId: 'bridge-check' }).warn(logEvent, {
+      err: health.services[key].error,
+      latency: health.services[key].latency,
+    });
+  }
+}
+
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') {
@@ -84,41 +122,21 @@ Deno.serve(async (req) => {
     }
 
     // 3. Check External DB Bridge
-    const bridgeUrl = Deno.env.get('VITE_EXTERNAL_DB_URL');
+    // O bridge expõe saúde pública em `?op=ping`. Antes era `VITE_EXTERNAL_DB_URL/health`:
+    // a variável não existe em nenhum outro ponto do projeto e o path `/health` não é
+    // servido pelo bridge, então a checagem caía em `skipped` e o painel ficava verde.
+    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+    const bridgeUrl = supabaseUrl ? `${supabaseUrl}/functions/v1/external-db-bridge` : '';
     if (bridgeUrl) {
-      try {
-        const start = Date.now()
-        const bridgeRes = await fetch(`${bridgeUrl}/health`, { 
-          signal: AbortSignal.timeout(3000) 
-        })
-        health.services.bridge_external.status = bridgeRes.ok ? 'healthy' : 'unhealthy'
-        health.services.bridge_external.latency = Date.now() - start
-      } catch (e) {
-        const message = errorMessage(e);
-        health.services.bridge_external.status = 'unhealthy'
-        health.services.bridge_external.error = message
-        log.warn('external_bridge_check_failed', { err: message });
-      }
+      await checkBridge('bridge_external', `${bridgeUrl}?op=ping`, 'external_bridge_check_failed', health, Deno.env.get('SUPABASE_ANON_KEY') ?? '');
     } else {
       health.services.bridge_external.status = 'skipped'
     }
 
     // 4. Check CRM Bridge
-    const crmUrl = Deno.env.get('VITE_CRM_BRIDGE_URL');
+    const crmUrl = supabaseUrl ? `${supabaseUrl}/functions/v1/crm-db-bridge` : '';
     if (crmUrl) {
-      try {
-        const start = Date.now()
-        const crmRes = await fetch(`${crmUrl}/health`, { 
-          signal: AbortSignal.timeout(3000) 
-        })
-        health.services.bridge_crm.status = crmRes.ok ? 'healthy' : 'unhealthy'
-        health.services.bridge_crm.latency = Date.now() - start
-      } catch (e) {
-        const message = errorMessage(e);
-        health.services.bridge_crm.status = 'unhealthy'
-        health.services.bridge_crm.error = message
-        log.warn('crm_bridge_check_failed', { err: message });
-      }
+      await checkBridge('bridge_crm', `${crmUrl}?op=ping`, 'crm_bridge_check_failed', health, Deno.env.get('SUPABASE_ANON_KEY') ?? '');
     } else {
       health.services.bridge_crm.status = 'skipped'
     }

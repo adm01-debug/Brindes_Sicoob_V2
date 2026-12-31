@@ -10,6 +10,7 @@
  */
 import { useState, useCallback, useRef } from "react";
 import { getSupabaseFunctionUrl, supabase, supabasePublishableKey } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 import { toast } from "sonner";
 
 // ============================================
@@ -153,6 +154,29 @@ function isAbortError(error: unknown): boolean {
 // HOOK
 // ============================================
 
+/**
+ * EDG-02: registra quando a recomendacao entregue nao veio da IA.
+ * Sem esta linha ninguem mede quantas vezes o vendedor recebeu a ordem da lista.
+ */
+function logFallback(
+  result: { fallback?: boolean; recommendations?: unknown[] },
+  products: ProductForRecommendation[],
+  client: ClientProfile,
+  fromCache = false,
+) {
+  if (result.fallback !== true) return;
+  const payload = {
+    products: products.length,
+    client: client.name,
+    recommendations: result.recommendations?.length ?? 0,
+  };
+  if (fromCache) {
+    logger.debug("[useAIRecommendations] cache servindo resposta em fallback", payload);
+    return;
+  }
+  logger.warn("[useAIRecommendations] resposta em fallback determinístico (IA não rodou)", payload);
+}
+
 export function useAIRecommendations() {
   const [data, setData] = useState<AIRecommendationsResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -179,12 +203,14 @@ export function useAIRecommendations() {
         const cached = cacheRef.current.get(key);
         if (cached) {
           setData(cached);
+          logFallback(cached, products, client, true);
           return cached;
         }
 
         const token = await getAccessToken();
         const result = await requestRecommendationsWithRetry(client, products, token, controller.signal);
         cacheRef.current.set(key, result);
+        logFallback(result, products, client);
         setData(result);
         return result;
       } catch (err) {
