@@ -16,6 +16,7 @@ import {
 } from "react-router-dom";
 
 import { AuthProvider } from "@/contexts/AuthContext";
+import { CooperativePaletteBridge } from "@/components/sicoob/CooperativePaletteBridge";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
 import { AdminRoute } from "@/components/layout/AdminRoute";
@@ -84,6 +85,7 @@ const MainLayout = lazyWithRetry(() => import("@/components/layout/MainLayout").
  */
 const RootLayout = () => (
   <AuthProvider>
+    <CooperativePaletteBridge />
     <Toaster />
     <Sonner />
     <RouteScrollReset />
