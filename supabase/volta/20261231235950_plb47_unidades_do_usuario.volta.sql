@@ -34,6 +34,20 @@ AS $function$
 $function$;
 
 DROP FUNCTION IF EXISTS public.switch_active_unit(uuid,uuid);
-DROP TABLE IF EXISTS public.user_active_unit;
-DROP TABLE IF EXISTS public.user_unit_links;
+DO $g$
+BEGIN
+  IF to_regclass('public.user_active_unit') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.user_active_unit) THEN
+      RAISE EXCEPTION 'desfazer recusado: user_active_unit tem dado';
+    END IF;
+    DROP TABLE public.user_active_unit;
+  END IF;
+  IF to_regclass('public.user_unit_links') IS NOT NULL THEN
+    IF EXISTS (SELECT 1 FROM public.user_unit_links) THEN
+      RAISE EXCEPTION 'desfazer recusado: user_unit_links tem dado';
+    END IF;
+    DROP TABLE public.user_unit_links;
+  END IF;
+END
+$g$;
 COMMIT;
