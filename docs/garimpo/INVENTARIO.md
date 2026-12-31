@@ -1210,3 +1210,66 @@ REVOKE/GRANT das 3 funcoes (so `postgres` + `authenticated`). Prova em `pg-desca
 ao fim): antes, comum trocava o proprio `central_id`; depois, comum -> `42501`, comum edita `full_name`
 ok, admin direto ok, admin via `vincular_usuario_central` ok. A #1356 foi avisada (comentarios
 `8264673273` e `8264916105`); a branch dela nao foi tocada.
+
+## Correcao de vereditos (31/12, ramo copilot/garimpo-inventario-311231-1445)
+
+### G701 / ADM-18 — de "SUPERADA" para **B (substituido)**
+
+A linha `| G701 | F1 | #701 | SUPERADA | commit do ramo sumiu; nada a recuperar |` esta **errada**. O commit
+nao sumiu: vive em `refs/arquivo/branch-local/2026-12-14/Brindes_Sicoob_V2/claude-feat-adm18-historico-de-cupom-261205-1537`
+e no orfao `746fdf8f1`. `git cherry origin/main` = `+` (fora da main), mas a main faz tudo por caminho melhor:
+
+| O que o ramo faz (`be10290bb` / `746fdf8f1`) | Substituto na main |
+|---|---|
+| migration `20261205140000_historico_de_uso_de_cupom.sql`: tabela `coupon_redemptions`, RLS admin/le o proprio, RPC `redeem_coupon` SECURITY DEFINER com FOR UPDATE | `supabase/migrations/20261207120000_cupom_resgate_atomico.sql` — tabela mais completa (`coupon_code`, `purchase_amount`, `source`, `redeemed_at`), policies `coupon_redemptions_admin_le` / `_proprio_le`, `redeem_coupon(p_code, p_purchase_amount, p_quote_id, p_order_id, p_source)` jsonb |
+| `CouponUsageHistory.tsx` + `useCouponRedemptions.ts` (aba Historico) | `src/components/admin/CouponRedemptionsPanel.tsx` montado em `CouponManager.tsx:207`; busca por cupom **ou** origem, `totalDiscount` e estado vazio ("Nenhum resgate corresponde a ...") |
+| `CouponInput.tsx` devolvendo desconto (`onDiscountChange`) | `src/components/cart/CouponInput.tsx` com `onApplied`; `CartHeaderButton.tsx:319-361` aplica cupom, mostra "Cupom − R$" e "Total com desconto" e leva `couponCode`/`discountAmount` para `/orcamentos/novo` (`useQuoteInitialization.ts:504-518`) |
+| alcada sobre o valor com desconto | `CartApprovalThresholdNotice.tsx:163` — `needsApproval(Math.max(0, subtotal - discountAmount))` |
+| `tests/components/CouponInput.desconto.test.tsx` | `tests/components/cart/CouponInput.test.tsx`, `tests/components/admin/CouponRedemptionsPanel.test.tsx`, `tests/rls/redeem-coupon-execute.test.ts` |
+| filtro por cupom e origem (`486bd8a48`) | ja na main (`git cherry` = `-`) |
+
+Ponta solta, **veredito C menor**: `src/components/cart/MiniCart.tsx` (main) ainda chama `<CouponInput />` sem
+`onApplied` e exibe `subtotal`. O arquivo **nao tem importador** (`git grep -l MiniCart origin/main -- src` = ele
+mesmo), entao nao ha regressao hoje; se o MiniCart voltar a ser montado, o desconto nao aparece. Fica registrado
+para a limpeza ou o religamento.
+
+Nao vale trazer para a main os outros dois commits do ramo: `354412fe6` so inclui `coupon_redemptions` e
+`redeem_coupon` na allowlist do gate de runtime refs (pendencia de migration nao aplicada, ja resolvida pela
+migration de 07/12) e `661a5dfbe` so muda `docs/execucao/.../indice-lacunas.csv` para um estado anterior ao da main.
+
+### Commits orfaos (`git fsck --no-reflogs`, 2029 unreachable)
+
+Metodo: `git fsck` -> 2029 commits inalcancaveis; `git cherry origin/main` **um a um** (em lote o comando devolve
+vazio) -> 1687 com patch proprio, 342 com equivalente na main; 294 sem diff (155 merges, 72 WIP/index de stash,
+61 snapshots `x`). Os 1687 tocam 6434 arquivos; 5950 existem na main e **484 sumiram** — 164 de codigo.
+
+| Situacao dos 164 arquivos de codigo que sumiram | Quantos | Veredito |
+|---|---|---|
+| vivem em branches abertas de resgate | 163 | trabalho preservado; nao e orfao |
+| `src/hooks/admin/useCouponRedemptions.ts` (orfao `746fdf8f1`) | 1 | B — o painel da main le `coupon_redemptions` direto |
+
+Branches que carregam o resgate (nao perdidas, apenas nao mergeadas): `claude/fix-edg26-publica-edges-do-cron-27121635`
+(48), `claude/feat-resgate-t087-2712291540` (29), `claude/feat-resgate-edg26-2912290700` (28),
+`resgate/20261223/stash5-a2474bd` (17), `ci/resgate-workflows-1303` (8),
+`claude/resgate-resgate20261223-271223-1545` (6), `copilot/feat-pla-t074-orfaos-31010500` (3),
+`claude/chore-consolida-migrations-pendentes-2912291550` (1).
+
+**Nenhum item de codigo orfao ficou no veredito C** (exceto o MiniCart acima). Os 321 arquivos restantes sem
+branch sao docs de resgate (`_resgate-agentes/20261224/**`, snapshot de 24/12 — o conteudo dos planos vive em
+`docs/pendencias/`), relatorios de auditoria em `public/reports/` e `reports/` (regenerados para `public/`, ver
+`tests/scripts/check-*`), scripts `scripts/revisao/` e `scripts/qa/simular-*` (ferramenta de analise, nao produto),
+migrations antigas ja aplicadas ou arquivadas (`supabase/voltas/**`, `20241231000000`, `20250102000000`) e testes
+que foram movidos para `tests/e2e/` ou substituidos (`QuoteHistoryTimeline.test` -> `QuoteHistoryPanel.tsx`,
+`SellerBitrixMapPanel.test` -> Bitrix desligado, `useFavorites-*` -> `src/hooks/useFavorites.ts` na main).
+
+### Snapshots `x` (61) — vereditos com a ordem citada
+
+| Item | Veredito | Ordem |
+|---|---|---|
+| `SimulationOption`, `useSimulation`, `ScenarioComparison`, `TechniqueCard` | E | `560062a49 chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)` |
+| `BitrixSyncPanel`, `bitrixSyncService`, `quote-sync`, `sync-quote-bitrix` | E | `c5f72f8bf feat(crm): CRM nativo substitui o Bitrix24 (PLC-42)` + `docs/audits/AUDITORIA_10_10_2026-11-28.md` secao 8 |
+| `20241231000000_saved_filters.sql`, `20250102000000_gifts_production.sql` | E | `3932422ab chore(etapa9)` |
+| `src/integrations/lovable/index.ts` | E | `f3e66c11a chore(orfaos): remove codigo morto dupli` |
+| `scripts/revisao/*`, `reports/AUDIT_REPORT_*`, `public/reports/*`, `sicoob_rls_validation.sql`, `e2e pwa-performance.spec.ts` | A/B | ferramenta de analise e relatorio; nada de produto |
+
+Correspondencia testada com conteudo (`git show <orfao>:<path>` comparado arquivo a arquivo), nao com titulo de commit.
