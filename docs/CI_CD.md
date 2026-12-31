@@ -23,6 +23,24 @@ Os workflows que acessam o ambiente exigem os secrets inventariados em
 [`secrets.md`](./secrets.md). Ausência de credenciais em gates remotos deve
 falhar fechado; os testes locais explicitamente opcionais registram `skip`.
 
+## Orçamento de minutos do GitHub Actions (QA-39)
+
+O plano gratuito de repositório privado oferece 2.000 minutos/mês. O valor de
+referência medido em 23 execuções verdes (13/12/2026) era ~38 min por passagem
+de PR — `ci.yml` 17,0 · `sicoob-ci` 6,6 · `e2e` 4,2 · `lighthouse` 3,7 ·
+`codeql` 3,4 —, o que dava ~54 passagens/mês, ou 13 a 18 PRs antes do bloqueio.
+
+| Medida | Efeito no orçamento |
+|---|---|
+| Gate de escopo (`scripts/ci/escopo-codigo.mjs`) em 5 workflows | PR só de documentação devolve os checks obrigatórios em ~1 min |
+| E2E por 3 shards, serializados (`max-parallel: 1`) | mantém cada lote abaixo do limite hospedado de 40 min |
+| E2E noturno (`e2e-noturno`, cron 06:17 UTC) | a suíte inteira roda uma vez por dia fora do caminho da PR |
+| `paths-ignore` e `concurrency: cancel-in-progress` | push novo cancela a execução anterior em vez de somar |
+
+Regra de decisão: se o consumo mensal passar de 1.400 minutos (70% do plano),
+o primeiro corte é o `lighthouse.yml` em PR (passa a rodar só no noturno e por
+label), o segundo é o CodeQL sair do `push` e ficar só semanal.
+
 ## Fluxo de mudança
 
 1. Criar branch/worktree isolado.
