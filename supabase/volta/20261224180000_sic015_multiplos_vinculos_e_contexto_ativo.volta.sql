@@ -5,6 +5,24 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
+-- current_user_* voltam a ler so profiles: sem user_active_unit, que sai depois.
+CREATE OR REPLACE FUNCTION public.current_user_cooperativa_id()
+RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT profile.cooperativa_id FROM public.profiles AS profile
+   WHERE (profile.user_id = (SELECT auth.uid()) OR profile.id = (SELECT auth.uid()))
+     AND profile.is_active IS TRUE AND profile.deleted_at IS NULL
+   LIMIT 1;
+$$;
+CREATE OR REPLACE FUNCTION public.current_user_pa_id()
+RETURNS uuid LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public
+AS $$
+  SELECT profile.pa_id FROM public.profiles AS profile
+   WHERE (profile.user_id = (SELECT auth.uid()) OR profile.id = (SELECT auth.uid()))
+     AND profile.is_active IS TRUE AND profile.deleted_at IS NULL
+   LIMIT 1;
+$$;
+
 DROP TRIGGER IF EXISTS "support_tickets_before_write" ON public.support_tickets;
 DROP POLICY IF EXISTS "sicoob_parametros_select" ON public.sicoob_parametros_cooperativa;
 DROP POLICY IF EXISTS "Eventos de chamado visivel" ON public.support_ticket_events;
