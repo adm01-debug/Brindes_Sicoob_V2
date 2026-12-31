@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
+  "sha": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 07:41 UTC",
-  "files_total": 6393,
-  "code_files": 4806,
-  "code_lines": 701131
+  "generated_at": "2026-12-31 08:10 UTC",
+  "files_total": 6395,
+  "code_files": 4808,
+  "code_lines": 701767
  },
  "version": "1.3.2",
- "facts_hash": "9a640dd8a382bab0",
+ "facts_hash": "a7f2ae1fc379410e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -465,7 +465,7 @@
   "languages": {
    ".ts": 1913,
    ".tsx": 1739,
-   ".sql": 890,
+   ".sql": 892,
    ".mjs": 209,
    ".py": 90,
    ".cjs": 10,
@@ -44222,7 +44222,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_keys constant text[] := ARRAY[ 'quote_number', 'client_id', 'client_name', 'client_email', 'client_phone', 'client_company', 'client_cnpj', 'subtotal', 'discount_percent', 'discount_amount', 'total', 'notes', 'payment_terms', 'delivery_time', 'shipping_type', 'shipping_cost', 'internal_notes', 'valid_until', 'negotiation_markup_percent', 'real_subtotal', 'real_discount_percent', 'suggested_modifications', 'tags', 'total_cost', 'row_version' ]; v_old_commercial jsonb; v_new_commercial jsonb; v_call_context text; v_table_owner name := pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )); BEGIN GET DIAGN …",
@@ -54105,6 +54105,7 @@
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+   "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -54114,6 +54115,7 @@
    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+   "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64552,6 +64554,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
    },
    {
     "kind": "grant",
@@ -77160,7 +77178,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50830,
+   "lines": 50834,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79186,8 +79204,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 766,
-   "lines": 77078,
+   "files": 767,
+   "lines": 77431,
    "tables": [
     "products"
    ],
@@ -79306,8 +79324,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 6,
-   "lines": 549,
+   "files": 7,
+   "lines": 828,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79319,7 +79337,8 @@
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
-    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql"
    ]
   },
   {
@@ -192116,7 +192135,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_keys constant text[] := ARRAY[ 'quote_number', 'client_id', 'client_name', 'client_email', 'client_phone', 'client_company', 'client_cnpj', 'subtotal', 'discount_percent', 'discount_amount', 'total', 'notes', 'payment_terms', 'delivery_time', 'shipping_type', 'shipping_cost', 'internal_notes', 'valid_until', 'negotiation_markup_percent', 'real_subtotal', 'real_discount_percent', 'suggested_modifications', 'tags', 'total_cost', 'row_version' ]; v_old_commercial jsonb; v_new_commercial jsonb; v_call_context text; v_table_owner name := pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )); BEGIN GET DIAGN …",
@@ -205799,7 +205818,9 @@
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+   "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
+   "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
@@ -216487,6 +216508,22 @@
     "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -225915,7 +225952,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2714,
+   "lines": 2718,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -299020,6 +299057,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql": {
+   "path": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+   "lines": 353,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299059,6 +299101,11 @@
    "rule_comments": [
     "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
    ]
+  },
+  "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql": {
+   "path": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+   "lines": 279,
+   "uses_service_role": true
   },
   "tests/StockFilterToolbar.test.tsx": {
    "path": "tests/StockFilterToolbar.test.tsx",
@@ -320004,10 +320051,21 @@
   }
  },
  "git": {
-  "sha": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
+  "sha": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2fdd3fc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(sic056): expiracao de orcamento vencido sem tirar a protecao da guarda (#1341)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+     "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql"
+    ]
+   },
    {
     "sha": "7ef393e",
     "date": "2026-12-31",
@@ -320376,16 +320434,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "c037ba5",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): relatório objeto a objeto das 451 migrations fora do registro do banco (#1314)",
-    "files": [
-     "docs/auditoria/migrations-fora-do-banco-2026-12-29.md",
-     "docs/auditoria/objetos-faltantes-cruzamento-codigo-2026-12-29.md"
-    ]
    }
   ],
   "hot_files": [
@@ -320394,12 +320442,12 @@
     5
    ],
    [
-    "scripts/automation.config.json",
+    "scripts/db/apply-sicoob-migrations.mjs",
     4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
+    "scripts/automation.config.json",
+    4
    ],
    [
     "package-lock.json",
@@ -320438,6 +320486,14 @@
     2
    ],
    [
+    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
     1
    ],
@@ -320459,14 +320515,6 @@
    ],
    [
     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
-    1
-   ],
-   [
-    "src/hooks/useExternalSimulator.ts",
-    1
-   ],
-   [
-    "src/lib/fetch-print-areas.ts",
     1
    ]
   ]

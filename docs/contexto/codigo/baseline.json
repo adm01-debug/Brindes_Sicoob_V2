@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ef393e845f3b6b659e354ae4ce624fdf4657fc7",
+  "commit": "2fdd3fce6c4758f11a949a030b0728ec8978bb30",
   "branch": "main",
-  "data_commit": "2026-12-31T07:29:20Z",
+  "data_commit": "2026-12-31T08:09:23Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2fdd3fc",
+    "data": "2026-12-31",
+    "assunto": "fix(sic056): expiracao de orcamento vencido sem tirar a protecao da guarda (#1341)"
+   },
    {
     "sha": "7ef393e",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "529ac50",
     "data": "2026-12-29",
     "assunto": "fix(security): remove o QuickTestLogin que expoe senha de teste no bundle (#1310)"
-   },
-   {
-    "sha": "a7a5f1c",
-    "data": "2026-12-29",
-    "assunto": "feat(busca): escolher o tipo de resultado na busca global (#1292)"
    }
   ],
-  "arquivos_mudados_7d": 466,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6389,
+  "arquivos_total": 6391,
   "arquivos_codigo": 3968,
-  "linhas_codigo": 613998,
+  "linhas_codigo": 614002,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 766,
+  "migrations": 767,
   "cron_jobs": 60,
   "testes": 1393,
   "workflows": 29,
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5785
+   "linhas": 5789
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2714
+   "linhas": 2718
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

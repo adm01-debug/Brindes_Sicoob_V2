@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 766,
+ "migrations": 767,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2190,7 +2190,7 @@
   {
    "nome": "expirar-orcamentos",
    "agenda": "10 5 * * *",
-   "migration": "20261222203000_sic056_expiracao_automatica_orcamento.sql"
+   "migration": "20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
   },
   {
    "nome": "expirar-orcamentos-vencidos",
