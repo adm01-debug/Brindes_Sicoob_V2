@@ -113,6 +113,30 @@ const E2E_CORS = {
   "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
 };
 
+/**
+ * JWT sintético para a sessão semeada.
+ *
+ * O supabase-js lê o nível de garantia (`aal`) só decodificando o access_token
+ * (`GoTrueClient._getAuthenticatorAssuranceLevel`). Com um token opaco
+ * `currentLevel` fica `null`, `mfaRequired` nunca é verdadeiro e as guardas de
+ * MFA (`AdminRoute`) desmontam a árvore. Assinatura não é verificada no cliente.
+ */
+function seededAccessToken(userId: string, expiresInSeconds: number): string {
+  const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const header = { alg: "HS256", typ: "JWT" };
+  const payload = {
+    sub: userId,
+    aud: "authenticated",
+    role: "authenticated",
+    aal: "aal1",
+    session_id: "e2e-seeded-session",
+    iat: now,
+    exp: now + expiresInSeconds,
+  };
+  return `${encode(header)}.${encode(payload)}.e2e-signature`;
+}
+
 export function seededSession(expiresInSeconds = 3600) {
   const supabaseUrl = process.env.VITE_SUPABASE_URL ?? "https://e2e-public.invalid";
   const ref = new URL(supabaseUrl).hostname.split(".")[0];
@@ -129,7 +153,7 @@ export function seededSession(expiresInSeconds = 3600) {
   return {
     storageKey: `sb-${ref}-auth-token`,
     session: {
-      access_token: "e2e-access-token",
+      access_token: seededAccessToken(SEEDED_USER_ID, expiresInSeconds),
       refresh_token: "e2e-refresh-token",
       token_type: "bearer",
       expires_in: expiresInSeconds,
@@ -176,6 +200,7 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
         return json([{ active: true, reason: "active" }]);
       }
       if (pathname === "/rest/v1/user_roles") return json([{ role }]);
+      if (pathname === "/rest/v1/role_permissions") return json([]);
       if (pathname === "/rest/v1/profiles") {
         if (method === "PATCH") return route.fulfill({ status: 204, headers: E2E_CORS });
         if (method === "GET") {

@@ -5,40 +5,57 @@ import { gotoAndSettle } from '../../helpers/nav';
  */
 import { test, expect } from '../../fixtures/test-base';
 import { Sel } from '../../fixtures/selectors';
-import { mockEdgeFunctionFailure, mockAllEdgeFunctions5xx } from './_mocks';
+import { mockEdgeFunctionFailure, mockAllEdgeFunctions5xx, mockAuthenticatedSession } from './_mocks';
+
+/**
+ * A rota `/admin/diagnostico` citada na origem deste cenário nunca existiu
+ * (`docs/execucao/lacunas-funcionalidades-2026-11-29`, VAR-161). O painel de
+ * `full-op-diagnostics` mora na aba "Diagnóstico" de `/admin/seguranca/chaves`.
+ */
+const DIAGNOSTICS_PATH = '/admin/seguranca/chaves';
+
+async function openDiagnosticsTab(page: import('@playwright/test').Page) {
+  // A guarda de MFA do `AdminRoute` desmonta a aba ativa: o painel só monta
+  // quando clicamos na aba de novo, com a página já estável.
+  const tab = page.getByRole('tab', { name: /Diagnóstico/i }).first();
+  await expect(tab).toBeVisible({ timeout: 15_000 });
+  await tab.click();
+  const run = page.getByRole('button', { name: /Executar diagnóstico/i }).first();
+  await expect(run).toBeVisible({ timeout: 10_000 });
+  return run;
+}
 
 test.describe('P0 — Admin down', () => {
-  test.skip('full-op-diagnostics 500: tela de diagnóstico mostra retry, não tela branca', async ({
-    page,
-  }) => {
+  test('full-op-diagnostics 500: tela de diagnóstico mostra erro, não fica muda', async ({ page }) => {
+    await mockAuthenticatedSession(page, { role: 'dev' });
     await mockEdgeFunctionFailure(page, 'full-op-diagnostics', 500, { error: 'boom' });
-    await gotoAndSettle(page, '/admin/diagnostico');
-    await expect(page.locator(Sel.app.errorBanner)).toBeVisible();
+    await gotoAndSettle(page, DIAGNOSTICS_PATH);
+    const run = await openDiagnosticsTab(page);
+    await run.click();
+    // O painel não escreve resultado: o erro precisa aparecer como feedback.
+    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible({ timeout: 10_000 });
   });
 
-  test.skip('connections-hub: MCP 401 marca conexão como erro com CTA reconectar', async ({
-    page,
-  }) => {
+  test('connections-hub: MCP 401 marca conexão como erro com feedback visível', async ({ page }) => {
+    await mockAuthenticatedSession(page, { role: 'dev' });
     await mockEdgeFunctionFailure(page, 'connection-tester', 401, { error: 'auth' });
     await gotoAndSettle(page, '/admin/conexoes');
-    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible();
+    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible({ timeout: 10_000 });
   });
 
-  test.skip('todas edge functions 503: admin não fica em loop infinito de loading', async ({
-    page,
-  }) => {
+  test('todas edge functions 503: admin não fica em loop infinito de loading', async ({ page }) => {
+    await mockAuthenticatedSession(page, { role: 'dev' });
     await mockAllEdgeFunctions5xx(page);
-    await gotoAndSettle(page, '/admin');
+    await gotoAndSettle(page, '/admin/conexoes');
     await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible({
-      timeout: 8000,
+      timeout: 10_000,
     });
   });
 
   // Revogacao de chave MCP: quando a chave e revogada no servidor, a lista
   // de conexoes precisa refletir o novo estado sem recarregar a pagina.
-  test.skip('MCP keys: revoga??o autom?tica refletida na UI sem F5', async ({
-    page,
-  }) => {
+  test('MCP keys: revogação automática refletida na UI sem F5', async ({ page }) => {
+    await mockAuthenticatedSession(page, { role: 'dev' });
     let listagens = 0;
     // Primeira leitura: chave ativa. Depois da revogacao o servidor passa a
     // devolver 401 para a mesma chave e a UI tem de mostrar o estado novo.
@@ -61,9 +78,7 @@ test.describe('P0 — Admin down', () => {
     if (await cartao.count()) {
       await cartao.click({ trial: true }).catch(() => undefined);
     }
-    await expect
-      .poll(() => listagens, { timeout: 8000 })
-      .toBeGreaterThan(antes);
+    await expect.poll(() => listagens, { timeout: 10_000 }).toBeGreaterThan(antes);
     await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible();
   });
 });

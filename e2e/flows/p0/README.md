@@ -25,7 +25,7 @@ em `src/routes` (`/produtos`, `/reset-password`, `/favoritos`).
 | `02-catalog-degraded.spec.ts`  | DB externo offline → tela de erro, sem branco   | 3 |
 | `03-quote-blocked.spec.ts`     | CRM nativo/catálogo offline durante criação de orçamento (sessão semeada) | 0 |
 | `04-checkout-blocked.spec.ts`  | RPC `convert_quote_to_sicoob_order` com 5xx (sessão semeada) | 0 |
-| `05-admin-down.spec.ts`        | full-op-diagnostics ou MCP fora do ar           | 3 |
+| `05-admin-down.spec.ts`        | full-op-diagnostics ou MCP fora do ar (sessão `dev` semeada) | 0 |
 | `06-auth-lifecycle.spec.ts`    | Login, refresh e logout (sessão semeada, sem backend) | 0 |
 | `07-rls-enforcement.spec.ts`   | Isolamento remoto entre personas                | 2 |
 | `08-password-recovery.spec.ts` | Recuperação, validações e anti-enumeração       | 0 |
