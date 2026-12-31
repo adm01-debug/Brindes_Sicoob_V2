@@ -17,6 +17,38 @@ const PROJECT_REF = "cfmzkthhgliqelozlmwu";
 const LEDGER_HASH_MARKER = /^sha256:([a-f0-9]{64}); executor:allowlisted-management-api$/;
 const TARGETS = [
   {
+    file: "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
+    sha256: "8c39362c2c261e7ded6efb9a6cfa6bc8645800dddc302558bc016646586a252d",
+  },
+  {
+    file: "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
+    sha256: "871c491388a3a09a82dbc6de075e6ed7eab8b0e9446c7796bae49f25ed08e524",
+  },
+  {
+    file: "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
+    sha256: "f07b2e72146681314643a0a5f097e2b2a801bc38e8706176926380adfa462607",
+  },
+  {
+    file: "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
+    sha256: "935a3ec8b76f5f0cf152cff254454a4feca4b1c672c432b7dea2ca2edb83c76f",
+  },
+  {
+    file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
+    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
+  },
+  {
+    file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
+    sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
+  },
+  {
+    file: "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
+    sha256: "553127a023b56ee7c7a80eec61e0a14b8a124efc56495dfb4962f4adcd10dead",
+  },
+  {
+    file: "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+    sha256: "0ec149693c42cf573349af694583a67148c44d63e4737b219a47b60c8ecf01d2",
+  },
+  {
     file: "supabase/migrations/20260827102000_guardrails_integration_secrets_mv_benchmark.sql",
     sha256: "ab113721356c5a643e72fd222410a1586b612406ac0b206a07984dcaaa6b000f",
   },
@@ -1123,9 +1155,15 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
+  },{
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
+  {
+    file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+    sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
+  },
+{ file: "supabase/migrations/20261231230000_edg26_remove_cron_da_edge_redundante.sql", sha256: "8ae3fdea0941fb378c59bf8f70b215b0709577727736428903d9f3a9e85e2543" },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1322,15 +1360,6 @@ const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
   "20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
-  { file: "supabase/migrations/20261221180000_sic114_notificacoes_arte_documento_remessa_avaria.sql", sha256: "791811b9925123e4c466daabf801b58c5ad20c82433a5a6e0a379530ff00cca4" },
-  { file: "supabase/migrations/20261221190000_sic133_reconciliacao_financeira_ocorrencias.sql", sha256: "52ae1b61314f7eddf32468fe3ef90603608ee1721fec323ce6d1a5a7b3a9ef32" },
-  { file: "supabase/migrations/20261224120000_plb49_canal_de_suporte_com_protocolo.sql", sha256: "96be3d2d08f9cde72ae840d5869b743ff1fc33452f16d1e789ac7679ede5bad6" },
-  { file: "supabase/migrations/20261224140000_sic141_parametros_operacionais_por_cooperativa.sql", sha256: "a2ed3f67210bd42845a20192da777043c1423ee88c66d9d15696a01ea481398b" },
-  { file: "supabase/migrations/20261224150000_sic090_capacidade_fisica_no_orcamento.sql", sha256: "f8cdaf1e0ae19d96019a077b4f79f7819fd854e1f812d960c3ea78db1bc68251" },
-  { file: "supabase/migrations/20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql", sha256: "ea71ce82d91bb8c4fdc2568e54023e4fe501d79593a01ae31b1afdb2f0e64d54" },
-  { file: "supabase/migrations/20261224170000_plb12_analise_tecnica_de_produto_sem_ficha.sql", sha256: "eee7e0af73393ef8b1a564d6a80372cb8f9538e219180fc29d23ea5c1cb07dde" },
-  { file: "supabase/migrations/20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql", sha256: "3440d11f249f57d3dd7bb9ac60473901def3522c3df90a1380ff4d35093bfa74" },
-  { file: "supabase/migrations/20261231230000_edg26_remove_cron_da_edge_redundante.sql", sha256: "8ae3fdea0941fb378c59bf8f70b215b0709577727736428903d9f3a9e85e2543" },
 ];
 
 export function approvalWorkerMonitorBody() {

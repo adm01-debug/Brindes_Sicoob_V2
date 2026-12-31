@@ -19,7 +19,3 @@
 - [ ] Migrations são imutáveis (não edita arquivo já mergeado)
 - [ ] Secrets/credenciais não estão hardcoded no código
 - [ ] PRs de banco/migrations deixei **sem** squash-merge automático
-
----
-
-🤖 Gerado com apoio de agente de IA — preencha "Evidência verificada" com o que foi realmente executado.
