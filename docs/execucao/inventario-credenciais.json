@@ -1108,6 +1108,7 @@
         "github_actions"
       ],
       "consumidores": [
+        ".github/workflows/carga-semanal.yml",
         ".github/workflows/edge-published-drift.yml"
       ],
       "declarada_em_exemplo": false,
@@ -1160,6 +1161,7 @@
         "supabase_edge"
       ],
       "consumidores": [
+        ".github/workflows/carga-semanal.yml",
         ".github/workflows/db-performance-audit.yml",
         ".github/workflows/edge-published-drift.yml",
         ".github/workflows/inventario-runtime-semanal.yml",

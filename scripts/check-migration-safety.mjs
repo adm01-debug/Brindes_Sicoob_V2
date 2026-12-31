@@ -24,6 +24,12 @@
  *                          escalation.
  *   4. alter-column-type   ALTER COLUMN ... TYPE sem `USING` em tabela
  *                          existente: falha ou reescreve a tabela inteira.
+ *   5. rename-sem-expand   RENAME COLUMN / RENAME TO em tabela existente
+ *                          (DOC-45, ADR 0009): código antigo que ainda roda no
+ *                          deploy contínuo quebra no instante em que a coluna
+ *                          muda de nome. O caminho é expand & contract: coluna
+ *                          nova + trigger de sincronismo, deploy, e só depois
+ *                          um PR de contrato remove a antiga.
  *
  * Allowlist: comentário `-- migration-safety-allow: <razão>` na linha ou na
  * linha imediatamente acima.
@@ -42,6 +48,10 @@ const MIGRATIONS_DIR = 'supabase/migrations';
 const BASE_REF = process.env.MIGRATION_BASE_REF || 'origin/main';
 const RE_ALLOW = /--\s*migration-safety-allow\s*:\s*\S+/;
 const RE_ADR = /--\s*ADR\s*:\s*\S+/;
+// DOC-45 — ADR 0009. Aceita a forma direta e a quebra de linha do pg_dump/editor:
+//   ALTER TABLE x RENAME COLUMN a TO b;
+//   ALTER TABLE x (quebra de linha) RENAME TO y;
+const RE_RENAME = /\brename\s+(column\s+[\w".]+\s+to\s+[\w".]+|to\s+[\w".]+)/gi;
 
 /**
  * @param {string} nome
@@ -115,6 +125,23 @@ export function analisarMigration(nome, sql) {
       line: linha,
       snippet: `create function ${m[2]} … security definer (sem SET search_path)`,
     });
+  }
+
+  // 5 (DOC-45 / ADR 0009): RENAME em tabela que já existia.
+  // Percorre o arquivo agrupando por ALTER TABLE: cada cláusula RENAME pertence
+  // ao ALTER TABLE mais próximo acima.
+  let tabelaCorrente = null;
+  for (let i = 0; i < linhas.length; i++) {
+    const l = linhas[i].replace(/--.*$/, '');
+    const mAlter = l.match(/alter\s+table\s+(?:if\s+exists\s+)?([\w."]+)/i);
+    if (mAlter) tabelaCorrente = mAlter[1].replace(/"/g, '').split('.').pop().toLowerCase();
+    else if (/^\s*(create|drop|comment|insert|update|grant|revoke)\b/i.test(l)) tabelaCorrente = null;
+
+    if (!RE_RENAME.test(l)) continue;
+    RE_RENAME.lastIndex = 0;
+    if (!tabelaCorrente || tabelasNovas.has(tabelaCorrente)) continue;
+    if (permitido(i)) continue;
+    achados.push({ rule: 'rename-sem-expand', line: i + 1, snippet: l.trim() });
   }
 
   return achados.sort((a, b) => a.line - b.line);

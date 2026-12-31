@@ -1322,6 +1322,14 @@ const MONITOR_PATCHES = [
   "20261015102000_fix_pg_net_recycled_request_ids.sql",
   "20261127153000_fix_approval_dispatch_response_skew.sql",
   "20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+  { file: "supabase/migrations/20261221180000_sic114_notificacoes_arte_documento_remessa_avaria.sql", sha256: "791811b9925123e4c466daabf801b58c5ad20c82433a5a6e0a379530ff00cca4" },
+  { file: "supabase/migrations/20261221190000_sic133_reconciliacao_financeira_ocorrencias.sql", sha256: "52ae1b61314f7eddf32468fe3ef90603608ee1721fec323ce6d1a5a7b3a9ef32" },
+  { file: "supabase/migrations/20261224120000_plb49_canal_de_suporte_com_protocolo.sql", sha256: "96be3d2d08f9cde72ae840d5869b743ff1fc33452f16d1e789ac7679ede5bad6" },
+  { file: "supabase/migrations/20261224140000_sic141_parametros_operacionais_por_cooperativa.sql", sha256: "a2ed3f67210bd42845a20192da777043c1423ee88c66d9d15696a01ea481398b" },
+  { file: "supabase/migrations/20261224150000_sic090_capacidade_fisica_no_orcamento.sql", sha256: "f8cdaf1e0ae19d96019a077b4f79f7819fd854e1f812d960c3ea78db1bc68251" },
+  { file: "supabase/migrations/20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql", sha256: "ea71ce82d91bb8c4fdc2568e54023e4fe501d79593a01ae31b1afdb2f0e64d54" },
+  { file: "supabase/migrations/20261224170000_plb12_analise_tecnica_de_produto_sem_ficha.sql", sha256: "eee7e0af73393ef8b1a564d6a80372cb8f9538e219180fc29d23ea5c1cb07dde" },
+  { file: "supabase/migrations/20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql", sha256: "3440d11f249f57d3dd7bb9ac60473901def3522c3df90a1380ff4d35093bfa74" },
 ];
 
 export function approvalWorkerMonitorBody() {
