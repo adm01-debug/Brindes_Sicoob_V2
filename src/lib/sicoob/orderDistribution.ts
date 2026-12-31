@@ -94,3 +94,226 @@ export function parseDistributionCsv(text: string, items: DistributionItem[]): D
   });
   return { rows, errors };
 }
+export interface DistributionPreviewPa {
+  id: string;
+  codigo: string;
+  nome: string;
+  endereco?: string;
+  cidade?: string;
+  uf?: string;
+}
+
+export interface DistributionPreviewBalance {
+  order_item_id: string;
+  product_name: string;
+  quantity: number;
+  /** Ja distribuido antes desta importacao. */
+  distributed?: number;
+}
+
+export interface DistributionPreviewRow {
+  line: number;
+  /** Codigo como veio na planilha: aparece na tabela antes do nome. */
+  pa_codigo: string;
+  pa_id: string | null;
+  pa_nome: string | null;
+  order_item_id: string;
+  quantity: number;
+  required_date: string | null;
+  restrictions: string | null;
+  status: 'ok' | 'erro';
+  problemas: string[];
+}
+
+export interface DistributionPreviewSaldo {
+  order_item_id: string;
+  product_name: string;
+  quantity: number;
+  distributed: number;
+  saldo: number;
+  excedido: boolean;
+}
+
+export interface DistributionPreview {
+  rows: DistributionPreviewRow[];
+  descartadas: string[];
+  saldoPorItem: DistributionPreviewSaldo[];
+  okCount: number;
+  erroCount: number;
+  /** Alguma linha valida passou do saldo do item? Trava o aplicar. */
+  temExcesso: boolean;
+}
+
+const CABECALHO_DISTRIBUICAO = ['codigo_pa', 'produto', 'quantidade', 'data_necessaria', 'restricoes'];
+
+/** Cabecalho + uma linha de exemplo com o primeiro item real do pedido. */
+export function distributionTemplateRows(items: DistributionItem[]): string[][] {
+  const primeiro = items[0]?.product_name;
+  return [
+    CABECALHO_DISTRIBUICAO,
+    ['', primeiro ?? 'Nome exato do produto no pedido', '', '', ''],
+  ];
+}
+
+function diaLocal(instante: Date): string {
+  const ano = instante.getFullYear();
+  const mes = String(instante.getMonth() + 1).padStart(2, '0');
+  const dia = String(instante.getDate()).padStart(2, '0');
+  return `${ano}-${mes}-${dia}`;
+}
+
+/**
+ * Veredito da importacao: cada linha do CSV vira ok/erro mostrando o motivo.
+ * O saldo so conta linhas validas, senao uma linha com PA errado "gastaria"
+ * quantidade que na verdade vai ser importada.
+ */
+export function previewDistributionImport(entrada: {
+  parsed: DistributionCsvResult;
+  pas: DistributionPreviewPa[];
+  balance: DistributionPreviewBalance[];
+  agora?: Date;
+}): DistributionPreview {
+  const { parsed, pas, balance } = entrada;
+  const hoje = diaLocal(entrada.agora ?? new Date());
+  const paPorCodigo = new Map(pas.map(pa => [pa.codigo.trim().toLowerCase(), pa]));
+  const saldoPorItem: DistributionPreviewSaldo[] = balance.map(item => {
+    const distributed = Number(item.distributed ?? 0);
+    const saldo = Number(item.quantity) - distributed;
+    return {
+      order_item_id: item.order_item_id,
+      product_name: item.product_name,
+      quantity: Number(item.quantity),
+      distributed,
+      saldo,
+      excedido: saldo < 0,
+    };
+  });
+  const validoPorItem = new Map<string, number>();
+  const rows: DistributionPreviewRow[] = parsed.rows.map((row, index) => {
+    const problemas: string[] = [];
+    const pa = paPorCodigo.get(row.pa_codigo.trim().toLowerCase());
+    if (!pa) problemas.push(`PA ${row.pa_codigo} não existe nesta cooperativa.`);
+    if (row.required_date && row.required_date < hoje) {
+      problemas.push(`Data necessária ${row.required_date} já passou.`);
+    }
+    if (problemas.length > 0) {
+      return {
+        line: index + 2,
+        pa_codigo: row.pa_codigo,
+        pa_id: null,
+        pa_nome: null,
+        order_item_id: row.order_item_id,
+        quantity: row.quantity,
+        required_date: row.required_date,
+        restrictions: row.restrictions,
+        status: 'erro',
+        problemas,
+      };
+    }
+    validoPorItem.set(row.order_item_id, (validoPorItem.get(row.order_item_id) ?? 0) + row.quantity);
+    return {
+      line: index + 2,
+      pa_codigo: row.pa_codigo,
+      pa_id: pa!.id,
+      pa_nome: pa!.nome,
+      order_item_id: row.order_item_id,
+      quantity: row.quantity,
+      required_date: row.required_date,
+      restrictions: row.restrictions,
+      status: 'ok',
+      problemas,
+    };
+  });
+  for (const item of saldoPorItem) {
+    const importado = validoPorItem.get(item.order_item_id) ?? 0;
+    item.saldo = item.saldo - importado;
+    item.excedido = item.saldo < 0;
+  }
+  const okCount = rows.filter(row => row.status === 'ok').length;
+  return {
+    rows,
+    descartadas: parsed.errors,
+    saldoPorItem,
+    okCount,
+    erroCount: rows.length - okCount,
+    temExcesso: saldoPorItem.some(item => item.excedido),
+  };
+}
+
+export interface DistributionDestinationRow {
+  pa_id: string;
+  pa_nome: string | null;
+  order_item_id: string;
+  quantity: number;
+  required_date: string;
+  restrictions: string;
+}
+
+/** Somente linhas aprovadas viram destino; linha reprovada fica na previa. */
+export function previewToDestinations(preview: DistributionPreview): DistributionDestinationRow[] {
+  return preview.rows
+    .filter(row => row.status === 'ok' && row.pa_id)
+    .map(row => ({
+      pa_id: row.pa_id as string,
+      pa_nome: row.pa_nome,
+      order_item_id: row.order_item_id,
+      quantity: row.quantity,
+      required_date: row.required_date ?? '',
+      restrictions: row.restrictions ?? '',
+    }));
+}
+
+export interface DistributionDraftRow {
+  key: string;
+  order_item_id: string;
+  pa_id: string;
+  quantity: number;
+  required_date?: string;
+  restrictions?: string;
+}
+
+export interface DistributionDestinationPayload {
+  order_item_id: string;
+  quantity: number;
+  destination_name: string;
+  address_snapshot: Record<string, string>;
+  required_date: string | null;
+  restrictions: string | null;
+}
+
+/** Congela o endereco que o vendedor viu: mudar o cadastro depois nao altera o pedido. */
+function congelarEndereco(pa: DistributionPreviewPa | undefined): Record<string, string> {
+  if (!pa) return {};
+  const snapshot: Record<string, string> = {};
+  if (pa.codigo) snapshot.codigo = pa.codigo;
+  if (pa.endereco) snapshot.endereco = pa.endereco;
+  if (pa.cidade) snapshot.cidade = pa.cidade;
+  if (pa.uf) snapshot.uf = pa.uf;
+  return snapshot;
+}
+
+function rascunhoPreenchido(row: DistributionDraftRow): boolean {
+  return Boolean(row.pa_id) && Boolean(row.order_item_id) && row.quantity > 0;
+}
+
+/**
+ * Converte o rascunho da tela no que vai para o banco. Linha em branco ou
+ * abandonada fica de fora: o que nao foi preenchido nao vira destino.
+ */
+export function rowsToDestinationPayload(
+  rows: DistributionDraftRow[],
+  pas: DistributionPreviewPa[],
+): DistributionDestinationPayload[] {
+  const paPorId = new Map(pas.map(pa => [pa.id, pa]));
+  return rows.filter(rascunhoPreenchido).map(row => {
+    const pa = paPorId.get(row.pa_id);
+    return {
+      order_item_id: row.order_item_id,
+      quantity: row.quantity,
+      destination_name: pa?.nome ?? 'Destino sem nome',
+      address_snapshot: congelarEndereco(pa),
+      required_date: row.required_date || null,
+      restrictions: row.restrictions?.trim() || null,
+    };
+  });
+}

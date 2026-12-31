@@ -47,6 +47,36 @@ export function descartarTrabalhoDaRota(rota: string): void {
   sujoPorRota.get(rota)?.aoDescartar?.();
 }
 
+/**
+ * Telas que se inscrevem para dizer, na hora, se tem trabalho pendente.
+ * A inscricao e viva (funcao), nao um booleano gravado: a tela muda de
+ * estado sem redesenhar o registro.
+ */
+const consultasDeTrabalhoPendente = new Set<() => boolean>();
+
+/** A tela se inscreve; a funcao devolvida cancela a inscricao no unmount. */
+export function registrarTrabalhoPendente(consulta: () => boolean): () => void {
+  consultasDeTrabalhoPendente.add(consulta);
+  return () => {
+    consultasDeTrabalhoPendente.delete(consulta);
+  };
+}
+
+/**
+ * Alguma tela tem trabalho sem salvar? Usado antes de trocar o contexto
+ * (unidade/cooperativa): a troca remonta as telas e o trabalho local se perde.
+ */
+export function haTrabalhoPendenteNoContexto(): boolean {
+  for (const consulta of consultasDeTrabalhoPendente) {
+    try {
+      if (consulta()) return true;
+    } catch {
+      // Consulta quebrada nao pode travar a troca de contexto em si.
+    }
+  }
+  return false;
+}
+
 /** A tela saiu: volta a valer a regra antiga para essa rota. */
 export function esquecerRota(rota: string): void {
   sujoPorRota.delete(rota);
@@ -136,6 +166,7 @@ export function limparAutorizacaoDeSaida(): void {
  */
 export function limparRegistroDeRotas(): void {
   sujoPorRota.clear();
+  consultasDeTrabalhoPendente.clear();
   limparAutorizacaoDeSaida();
   descartarAcoesAposSaida();
 }
