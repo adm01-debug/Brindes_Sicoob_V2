@@ -43,4 +43,46 @@ describe('DropboxBrowserPage', () => {
     fireEvent.click(screen.getByRole('button', { name: /voltar/i }));
     await waitFor(() => expect(screen.queryByRole('button', { name: /voltar/i })).toBeNull());
   });
+
+  describe('arquivos', () => {
+    const arquivo = (id: string) => ({ '.tag': 'file', id, name: `${id}.pdf`, path_lower: `/artes/${id}.pdf`, path_display: '' });
+    const servidor = (link: () => unknown) =>
+      invoke.mockImplementation(async (_nome: string, { body }: { body: { action: string; cursor?: string } }) => {
+        if (body.action === 'check') return { data: { connected: true }, error: null };
+        if (body.action === 'link') return link();
+        return body.cursor
+          ? { data: { entries: [arquivo('b')], path: '', root: '/Artes', cursor: 'fim', has_more: false }, error: null }
+          : { data: { entries: [arquivo('a')], path: '', root: '/Artes', cursor: 'c1', has_more: true }, error: null };
+      });
+
+    it('abre o arquivo em nova aba', async () => {
+      const aba = { opener: {}, location: { href: '' }, close: vi.fn() };
+      vi.spyOn(window, 'open').mockReturnValue(aba as unknown as Window);
+      servidor(() => ({ data: { link: 'https://dl.test/a' }, error: null }));
+      render(<DropboxBrowserPage />);
+      fireEvent.click(await screen.findByRole('button', { name: 'Abrir a.pdf' }));
+      await waitFor(() => expect(aba.location.href).toBe('https://dl.test/a'));
+      expect(aba.opener).toBeNull();
+      expect(invoke).toHaveBeenLastCalledWith('dropbox-list', { body: { path: '/artes/a.pdf', action: 'link' } });
+    });
+
+    it('fecha a aba se o link falhar', async () => {
+      const aba = { opener: {}, location: { href: '' }, close: vi.fn() };
+      vi.spyOn(window, 'open').mockReturnValue(aba as unknown as Window);
+      servidor(() => negado(500));
+      render(<DropboxBrowserPage />);
+      fireEvent.click(await screen.findByRole('button', { name: 'Abrir a.pdf' }));
+      await waitFor(() => expect(aba.close).toHaveBeenCalled());
+      expect(aba.location.href).toBe('');
+    });
+
+    it('carrega o restante de uma pasta grande', async () => {
+      servidor(() => null);
+      render(<DropboxBrowserPage />);
+      fireEvent.click(await screen.findByRole('button', { name: 'Carregar mais' }));
+      expect(await screen.findByText('b.pdf')).toBeInTheDocument();
+      expect(screen.getByText('a.pdf')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Carregar mais' })).toBeNull();
+    });
+  });
 });

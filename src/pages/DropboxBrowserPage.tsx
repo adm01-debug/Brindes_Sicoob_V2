@@ -3,14 +3,15 @@ import { useDropboxFiles } from "@/hooks/useDropboxFiles";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Folder, File, ArrowUp, Image, RefreshCw, CloudOff, Cloud } from "lucide-react";
+import { Folder, File, ArrowUp, Image, RefreshCw, CloudOff, Cloud, ExternalLink, Loader2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PageSEO } from "@/components/seo/PageSEO";
 
 export default function DropboxBrowserPage() {
   const {
     entries, isLoading, isConnected, isRestricted, currentPath, rootPath,
-    checkConnection, listFiles, navigateToFolder, navigateUp,
+    hasMore, isLoadingMore, openingId,
+    checkConnection, listFiles, loadMore, openFile, navigateToFolder, navigateUp,
   } = useDropboxFiles();
 
   useEffect(() => {
@@ -117,7 +118,7 @@ export default function DropboxBrowserPage() {
                 .map((entry) => (
                   <div
                     key={entry.id}
-                    className="flex items-center gap-3 py-3 px-2 hover:bg-muted/50 rounded-lg cursor-pointer transition-colors"
+                    className={`flex items-center gap-3 py-3 px-2 hover:bg-muted/50 rounded-lg transition-colors ${entry[".tag"] === "folder" ? "cursor-pointer" : ""}`}
                     onClick={() => {
                       if (entry[".tag"] === "folder") navigateToFolder(entry.path_lower);
                     }}
@@ -147,8 +148,30 @@ export default function DropboxBrowserPage() {
                         {formatSize(entry.size)}
                       </Badge>
                     )}
+                    {entry[".tag"] === "file" && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="shrink-0"
+                        aria-label={`Abrir ${entry.name}`}
+                        disabled={openingId === entry.id}
+                        onClick={() => openFile(entry)}
+                      >
+                        {openingId === entry.id
+                          ? <Loader2 className="h-4 w-4 animate-spin" />
+                          : <ExternalLink className="h-4 w-4" />}
+                      </Button>
+                    )}
                   </div>
                 ))}
+            </div>
+          )}
+          {hasMore && !isLoading && (
+            <div className="flex justify-center pt-4">
+              <Button variant="outline" size="sm" onClick={loadMore} disabled={isLoadingMore}>
+                {isLoadingMore && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
+                Carregar mais
+              </Button>
             </div>
           )}
         </CardContent>

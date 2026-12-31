@@ -10,7 +10,8 @@ import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_sha
 
 const BodySchema = z.object({
   path: z.string().max(1000).default(''),
-  action: z.enum(['list', 'check']).default('list'),
+  action: z.enum(['list', 'check', 'link']).default('list'),
+  cursor: z.string().max(5000).optional(),
 });
 
 Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
@@ -51,7 +52,7 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
       body = { path: '', action: 'list' };
     }
 
-    const { path, action } = body;
+    const { path, action, cursor } = body;
     const rootPath = Deno.env.get("DROPBOX_ROOT_PATH");
 
     // Check if Dropbox is configured
@@ -80,14 +81,34 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
 
     const accessToken = await obterToken(fetchWithBreaker);
 
+    const consultar = (rota: string, corpo: unknown) =>
+      fetchWithBreaker("dropbox", `https://api.dropboxapi.com/2/files/${rota}`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(corpo),
+      });
+
+    // Endereço temporário do arquivo: o Dropbox o invalida em 4 horas.
+    if (action === "link") {
+      const resposta = await consultar("get_temporary_link", { path: pasta });
+      const dados = await resposta.json();
+      if (!resposta.ok || !dados.link) {
+        console.error("Dropbox não gerou o link do arquivo:", resposta.status);
+        throw new Error("Não foi possível abrir o arquivo no Dropbox");
+      }
+      return new Response(
+        JSON.stringify({ link: dados.link }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     // List files from Dropbox
-    const dropboxResponse = await fetchWithBreaker("dropbox", "https://api.dropboxapi.com/2/files/list_folder", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    const dropboxResponse = cursor
+      ? await consultar("list_folder/continue", { cursor })
+      : await consultar("list_folder", {
         path: pasta,
         recursive: false,
         include_media_info: true,
@@ -95,8 +116,7 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
         include_has_explicit_shared_members: false,
         include_mounted_folders: true,
         include_non_downloadable_files: false,
-      }),
-    });
+      });
 
     if (!dropboxResponse.ok) {
       const errorData = await dropboxResponse.json();
@@ -105,10 +125,14 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     }
 
     const data = await dropboxResponse.json();
+    // O cursor carrega a própria pasta: a continuação passa pelo mesmo limite.
+    const itens = (data.entries as Record<string, unknown>[]).filter(
+      (item) => !cursor || String(item.path_lower).startsWith(`${raiz.toLowerCase()}/`),
+    );
 
     // Get thumbnails for images
     const entriesWithThumbnails = await Promise.all(
-      data.entries.map(async (entry: Record<string, unknown>) => {
+      itens.map(async (entry) => {
         const tag = entry[".tag"] as string;
         const name = entry.name as string;
         const pathLower = entry.path_lower as string;

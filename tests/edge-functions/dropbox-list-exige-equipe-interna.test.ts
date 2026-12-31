@@ -49,7 +49,7 @@ describe('dropbox-list', () => {
   });
 
   it.each([401, 403])('repassa a recusa %s sem ler a credencial nem consultar o Dropbox', async (status) => {
-    for (const action of ['list', 'check']) {
+    for (const action of ['list', 'check', 'link']) {
       authorize.mockResolvedValueOnce({ ok: false, response: new Response(null, { status }) });
       expect((await pedir({ action })).status).toBe(status);
     }
@@ -73,6 +73,29 @@ describe('dropbox-list', () => {
     expect((await pedir({ action: 'list' })).status).toBe(400);
     expect(await (await pedir({ action: 'check' })).json()).toEqual({ connected: false });
     expect(fetchWithBreaker).not.toHaveBeenCalled();
+  });
+
+  it('gera o link só de arquivo dentro da pasta liberada', async () => {
+    authorize.mockResolvedValue({ ok: true });
+    expect((await pedir({ action: 'link', path: '/financeiro/folha.pdf' })).status).toBe(403);
+    expect(fetchWithBreaker).not.toHaveBeenCalled();
+
+    fetchWithBreaker.mockResolvedValueOnce(Response.json({ link: 'https://dl.test/arte' }));
+    expect(await (await pedir({ action: 'link', path: '/artes/arte.pdf' })).json()).toEqual({ link: 'https://dl.test/arte' });
+    expect(fetchWithBreaker.mock.calls[0][1]).toMatch(/get_temporary_link$/);
+    expect(JSON.parse(fetchWithBreaker.mock.calls[0][2].body)).toEqual({ path: '/artes/arte.pdf' });
+  });
+
+  it('continua pasta grande pelo cursor, sem devolver item de fora da pasta liberada', async () => {
+    authorize.mockResolvedValue({ ok: true });
+    const item = (path_lower: string) => ({ '.tag': 'file', name: 'a.pdf', path_lower });
+    fetchWithBreaker.mockResolvedValueOnce(
+      Response.json({ entries: [item('/artes/a.pdf'), item('/financeiro/a.pdf')], cursor: 'c2', has_more: false }),
+    );
+    const { entries } = await (await pedir({ action: 'list', path: '/artes', cursor: 'c1' })).json();
+    expect(entries.map((e: { path_lower: string }) => e.path_lower)).toEqual(['/artes/a.pdf']);
+    expect(fetchWithBreaker.mock.calls[0][1]).toMatch(/list_folder\/continue$/);
+    expect(JSON.parse(fetchWithBreaker.mock.calls[0][2].body)).toEqual({ cursor: 'c1' });
   });
 
   it('informa a pasta listada: vazio na raiz, caminho completo abaixo dela', async () => {
