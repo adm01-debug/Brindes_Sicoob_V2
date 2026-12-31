@@ -1173,7 +1173,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261224120000_plb49_canal_de_suporte_com_protocolo.sql",
-    sha256: "44b7828c7f27cdc4daba72d36dabc7b65dc6570373fc6f98c3f76d3be9ca127a",
+    sha256: "48aafd2ab22addf10c24f682993b84014301f2101e36d6f9afdcc21cb937959c",
   },
   {
     file: "supabase/migrations/20261224140000_sic141_parametros_operacionais_por_cooperativa.sql",
@@ -1181,7 +1181,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261224150000_sic090_capacidade_fisica_no_orcamento.sql",
-    sha256: "4e20e9667681c3810be69a015114f58ce6ccbbe9ca9f72facbc2115fd3756adb",
+    sha256: "64d7816c0be1ff79daa9d97089eaba9ea9b01736e2dce77a49f00b747d012e9b",
   },
   {
     file: "supabase/migrations/20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql",
@@ -1193,7 +1193,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql",
-    sha256: "3440d11f249f57d3dd7bb9ac60473901def3522c3df90a1380ff4d35093bfa74",
+    sha256: "edd85cbef371241fb7c0ca718a2a8b0e36f7b36d4d91dbe67fa17fe36b6b3a2c",
   },
   {
     file: "supabase/migrations/20261231235900_plb49_chamados_central_ajuda.sql",
@@ -1201,7 +1201,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261231235950_plb47_unidades_do_usuario.sql",
-    sha256: "f04ea382f0931ca848bdc710fa8661af4f879379ee239075aa2cca3d2c8350c1",
+    sha256: "c8498c277b0ddeea631b74498c64cad742804b42ba56f07e80bd328f0e5dbbbe",
   },
   {
     file: "supabase/migrations/20261231235990_sic114_avisos_internos.sql",

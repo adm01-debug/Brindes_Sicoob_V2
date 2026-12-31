@@ -78,7 +78,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = ''
 AS $function$
   SELECT COALESCE(
     (SELECT u.cooperativa_id FROM public.user_active_unit u WHERE u.user_id = auth.uid()),
@@ -91,7 +91,7 @@ RETURNS uuid
 LANGUAGE sql
 STABLE
 SECURITY DEFINER
-SET search_path = public
+SET search_path = ''
 AS $function$
   SELECT COALESCE(
     (SELECT u.pa_id FROM public.user_active_unit u WHERE u.user_id = auth.uid()),

@@ -121,7 +121,7 @@ $$;
 COMMENT ON FUNCTION public.sicoob_conferir_caixa_do_kit(jsonb, jsonb) IS
   'SIC-090: confere ocupacao e peso do kit contra a caixa. Sem dado fisico devolve revisao_tecnica em vez de presumir que cabe.';
 
-REVOKE ALL ON FUNCTION public.sicoob_conferir_caixa_do_kit(jsonb, jsonb) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.sicoob_conferir_caixa_do_kit(jsonb, jsonb) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.sicoob_conferir_caixa_do_kit(jsonb, jsonb) TO authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
