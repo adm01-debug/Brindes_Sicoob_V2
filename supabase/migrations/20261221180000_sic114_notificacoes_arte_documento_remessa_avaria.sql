@@ -48,7 +48,7 @@ BEGIN
     SELECT DISTINCT p.id AS user_id
     FROM public.profiles p
     JOIN public.user_roles r ON r.user_id = p.id
-    WHERE r.role = ANY (p_roles)
+    WHERE r.role::text = ANY (p_roles)
       AND p.id <> v_caller
       AND p.deleted_at IS NULL
   ), inseridos AS (
