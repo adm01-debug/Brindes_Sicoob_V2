@@ -3544,21 +3544,6 @@
       "reason": "Valida a mensagem de commit (tipo, escopo, PT-BR) no hook commit-msg. Chamado direto pelo workflow correspondente; o dispatcher nao executa esta operacao."
     },
     {
-      "id": "qa-transacoes-var020-vinculo-ativo",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-helper-vinculo-ativo.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-helper-vinculo-ativo.py"
-      ],
-      "triggers": [
-        "manual"
-      ],
-      "reason": "Simulador VAR-020: prova que can_manage_connections exige vinculo ativo do supervisor. Referencia literal: .github/workflows/sicoob-ci.yml (job transacoes, linha do python3 simular-helper-vinculo-ativo.py)."
-    },
-    {
       "id": "legacy-validate-commit-msg",
       "kind": "legacy",
       "files": [
