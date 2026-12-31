@@ -3,7 +3,6 @@ import {
   canAccessCrmRequest,
   canReadCrm,
   canUseClientContext,
-  canWriteCrm,
   hasActivePortalMembership,
 } from '../../supabase/functions/_shared/portal-access-policy';
 
@@ -16,7 +15,6 @@ const quoteCompanyRequest = {
 describe('política de acesso privilegiado do portal', () => {
   it('falha fechado quando o usuário não possui papel', () => {
     expect(canReadCrm([])).toBe(false);
-    expect(canWriteCrm([])).toBe(false);
     expect(canUseClientContext([])).toBe(false);
     expect(hasActivePortalMembership({ is_active: true, deleted_at: null }, [])).toBe(false);
   });
@@ -25,13 +23,11 @@ describe('política de acesso privilegiado do portal', () => {
     const roles = ['vendedor', 'supervisor'];
 
     expect(canReadCrm(roles)).toBe(true);
-    expect(canWriteCrm(roles)).toBe(false);
     expect(canUseClientContext(roles)).toBe(true);
   });
 
   it('nega CRM e clientId para vendedor', () => {
     expect(canReadCrm(['vendedor'])).toBe(false);
-    expect(canWriteCrm(['vendedor'])).toBe(false);
     expect(canUseClientContext(['vendedor'])).toBe(false);
   });
 
@@ -137,11 +133,10 @@ describe('política de acesso privilegiado do portal', () => {
     expect(canAccessCrmRequest(['vendedor'], arbitraryRead)).toBe(false);
   });
 
-  it('permite escrita somente a dev/admin', () => {
-    expect(canWriteCrm(['dev'])).toBe(true);
-    expect(canWriteCrm(['admin'])).toBe(true);
-    expect(canWriteCrm(['supervisor'])).toBe(false);
-    expect(canWriteCrm(['manager'])).toBe(false);
+  it('não permite escrita no CRM nem a dev/admin', () => {
+    for (const operation of ['insert', 'update', 'delete']) {
+      expect(canAccessCrmRequest(['dev', 'admin'], { operation, table: 'companies' })).toBe(false);
+    }
   });
 
   it('nega vínculo ausente, inativo ou excluído', () => {
