@@ -23,7 +23,7 @@ DECLARE
 BEGIN
     IF NOT public.is_admin((SELECT auth.uid())) THEN
         IF NOT (public.is_gestor_compras() AND public.user_can_access_pa(p_pa_id)) THEN
-            RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar competencia.';
+            RAISE EXCEPTION 'Apenas admin ou gestor de compras do PA pode fechar compet?ncia.';
         END IF;
     END IF;
 
