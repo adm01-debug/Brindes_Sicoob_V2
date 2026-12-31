@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3657)",
+   "TypeScript (3656)",
    "Markdown (1052)",
    "SQL (892)",
    "JSON (302)",
@@ -2226,6 +2226,10 @@
    },
    {
     "host": "content.dropboxapi.com",
+    "arquivos": 1
+   },
+   {
+    "host": "crm.exemplo.test",
     "arquivos": 1
    },
    {

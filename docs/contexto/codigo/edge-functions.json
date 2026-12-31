@@ -907,7 +907,7 @@
    "nome": "crm-db-bridge",
    "entrada": "supabase/functions/crm-db-bridge/index.ts",
    "arquivos": 2,
-   "linhas": 1415,
+   "linhas": 1121,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -921,7 +921,6 @@
     "contact_phones",
     "contacts",
     "profiles",
-    "quotes",
     "user_roles"
    ],
    "rpcs": [],
@@ -939,6 +938,7 @@
     "circuit-breaker.ts",
     "cors.ts",
     "credentials.ts",
+    "external-read-only.ts",
     "ilike-pattern.ts",
     "portal-access-policy.ts",
     "request-id.ts",
@@ -950,7 +950,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 10
+   "testes": 8
   },
   {
    "nome": "detect-new-device",

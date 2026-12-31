@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3ba179c36` · branch `main` · 2026-12-31 16:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d14312fbf8` · branch `main` · 2026-12-31 20:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1760,7 +1760,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CanalModelo | app \| email \| whatsapp \| push \| sms | `supabase/functions/_shared/notification-template.ts` |
 | LogLevel | debug \| info \| warn \| error | `supabase/functions/_shared/structured-logger.ts` |
 | AUTO_TESTABLE_CONNECTION_STATUSES | "active", "degraded", "error", | `supabase/functions/connections-auto-test/index.ts` |
-| InsertResultShape | rows \| empty-array \| null \| generic-string-error \| single-object \| primitive \| unknown | `supabase/functions/crm-db-bridge/index.ts` |
 | NotificationChannel | app \| email \| whatsapp | `supabase/functions/dispatch-notification-queue/notification-channels.ts` |
 | ARQUIVOS_CONFERIDOS | 'tsconfig.node.json', 'package.json' | `supabase/functions/github-fix-config/verificacoes.ts` |
 | LoginAttemptMode | log \| check | `supabase/functions/log-login-attempt/contract.ts` |
@@ -1925,7 +1924,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **CrmRequestSchema** (`supabase/functions/crm-db-bridge/index.ts`, z.object):
   ```ts
-  { operation: z.enum(["select", "search", "insert", "update", "delete", "batch", "quote_directory"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum(["title", "nome_fantasia", "razao_social", "cnpj", "cidade"])).max(5).optional(), term: z.string() …
+  { operation: z.enum(["select", "search", "batch", "quote_directory"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum(["title", "nome_fantasia", "razao_social", "cnpj", "cidade"])).max(5).optional(), term: z.string().max(200), }).refine((search) …
   ```
   - Regras cruzadas (refine): “contacts”
 - **DeviceInfoSchema** (`supabase/functions/detect-new-device/index.ts`, z.object):
@@ -4956,13 +4955,9 @@ _nenhum item encontrado_
   ```
   return hasAllowedRole(userRoles, CRM_READ_ROLES);
   ```
-- **canWriteCrm(userRoles: readonly string[])** — `supabase/functions/_shared/portal-access-policy.ts`
-  ```
-  return hasAllowedRole(userRoles, CRM_WRITE_ROLES);
-  ```
 - **canAccessCrmRequest(userRoles: readonly string[], request: CrmAccessRequest,)** — `supabase/functions/_shared/portal-access-policy.ts`
   ```
-  const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if ( request.operation === 'insert' || request.operation === 'update' || request.operation === 'delete' ) { return canWriteCrm(userRoles); } if (request.operation === 'batch') return canReadCrm(userRoles); if (request.operation !== 's …
+  const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if (request.operation === 'batch') return canReadCrm(userRoles); // Gravação não existe para papel nenhum: o cadastro pertence ao CRM. if (request.operation !== 'select' && request.operation !== 'search') return false; return canReadC …
   ```
 - **canUseClientContext(userRoles: readonly string[])** — `supabase/functions/_shared/portal-access-policy.ts`
   ```
@@ -4995,10 +4990,6 @@ _nenhum item encontrado_
 - **applySearch(query: any, search: NonNullable<CrmQuery["search"]>)** — `supabase/functions/crm-db-bridge/index.ts`
   ```
   if (!search.term) return query; if (search.columns?.length) { return query.or(buildCompanySearchOr(search.columns, search.term)); } if (search.column) return query.ilike(search.column, `%${escapeIlikeSearchTerm(search.term)}%`); throw new Error("Search requires a column or a non-empty columns list");
-  ```
-- **generateQuoteNumber(crm: SupabaseClient, data: Record<string, unknown> | Record<string, unknown>[])** — `supabase/functions/crm-db-bridge/index.ts`
-  ```
-  const now = new Date(); const yearShort = String(now.getFullYear()).slice(-2); const { data: lastQuotes } = await crm .from("quotes") .select("quote_number") .ilike("quote_number", `%/${yearShort}`) .order("quote_number", { ascending: false }) .limit(50); let maxNum = 10000; if (lastQuotes?.length) { for (const row of lastQuotes) { const parsed = parseInt((row.quote_number || "").replace(/\s+/g, "").split("/")[0] || "0", 10); if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed; } } const gene …
   ```
 - **canaisHabilitados(prefs: NotificationPreferences | null)** — `supabase/functions/dispatch-notification-queue/notification-channels.ts`
   ```
@@ -5587,7 +5578,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +423 linhas — lista completa em `context.json` | | |
+| … +422 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6015,7 +6006,6 @@ _nenhum item encontrado_
 | 50 | `supabase/functions/connection-tester/index.ts` |
 | 1 | `supabase/functions/connections-health-check/index.ts` |
 | 1 | `supabase/functions/crm-db-bridge/index.ts` |
-| 50 | `supabase/functions/crm-db-bridge/index.ts` |
 | 10 | `supabase/functions/expert-chat/index.ts` |
 | 1000 | `supabase/functions/expert-chat/index.ts` |
 | 120 | `supabase/functions/expert-chat/index.ts` |
@@ -6350,7 +6340,7 @@ _nenhum item encontrado_
 | Atualização parcial | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha ao atualizar do banco | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
 | Falha na auditoria: ${(error as Error).message} | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
-| … +1247 linhas — lista completa em `context.json` | |
+| … +1248 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6471,7 +6461,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9843 testes em 1147 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9824 testes em 1146 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6523,7 +6513,6 @@ _nenhum item encontrado_
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
 | `tests/lib/product-types.test.ts` | 25 | getProductImageUrl · should prefer primary_image_url · should fallback to image_url · should fallback to first image in images array … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
-| `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |
 | `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 23 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `supabase/functions/external-db-bridge/callerSelectIsHeavy.test.ts` | 23 | extractBaseColumn: nome simples · extractBaseColumn: alias PostgREST  · extractBaseColumn: operadores JSON  · extractBaseColumn: alias + JSON op combinados … |
@@ -6537,7 +6526,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.copyAssertions.test.tsx` | 22 | PriceFreshnessBadge — cópia pt-BR exata por variant · variant=inline (PDP / Quick View) · fresh:  · aging:  … |
 | `tests/e2e/ui-components.test.tsx` | 22 | E2E UI — Button Variants · renders  · default variant renders · E2E UI — Button Sizes … |
 | `tests/edge-functions/qa-block-monitor.test.ts` | 22 | qa-block-monitor — regras de bloqueio · sem erro, sem RLS e com telemetria recente não há bloco · erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE · qualquer violação de RLS vira RLS_VIOLATION com a contagem … |
-| `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura e escrita do CRM · não dá leitura genérica a vendedor nem a agente · restringe escrita a dev e admin · nega tudo para quem não tem papel … |
+| `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura do CRM · não dá leitura genérica a vendedor nem a agente · nega %s no CRM para todos os papéis · nega tudo para quem não tem papel … |
 | `tests/hooks/useSearch.test.ts` | 22 | useSearch · Histórico · isola o histórico por escopo de usuário e cooperativa · adiciona termo ao histórico … |
 | `tests/hooks/useSimulatorWizard.test.ts` | 22 | WIZARD_STEPS · has exactly 4 steps in correct order · getStepIndex · returns correct indices … |
 | `tests/rls/telemetry-logs-connections-access.test.ts` | 22 | Helpers semânticos — alinhamento com gates primitivos · can_view_audit_logs(${r}) === is_dev(${r}) · can_view_telemetry(${r}) === is_supervisor_or_above(${r}) · can_view_connections(${r}) === is_supervisor_or_above(${r}) … |
@@ -6551,6 +6540,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/credentials.test.ts` | 20 | resolveCredential: integration_credentials preenchida → has_value=true, source= · resolveCredential: linha ausente + env canônica presente → source= · resolveCredential: alias legado (EXTERNAL_SUPABASE_URL) → resolve com source= · resolveCredential: nada configurado → source= … |
 | `supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts` | 20 | applyFilters: nunca chama .select() (filtro vazio) · applyFilters: nunca chama .select() (filtros simples eq) · applyFilters: nunca chama .select() (operadores PostgREST string) · applyFilters: nunca chama .select() (sufixos _gte/_lte/_isnull/_notnull) … |
 | `tests/lib/component-media-api.test.ts` | 20 | fetchComponentMedia · lê de component_media filtrando por component_id e ordenando por sort_order, sem external-db-bridge · propaga o erro do banco · validateComponentMediaFile … |
+| `tests/lib/crm-db-fixed.test.ts` | 20 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/external-db-invoke.test.ts` | 20 | extractFunctionErrorMessage · returns message from Error instance · returns generic message for non-Error · extracts detailed message from Response context … |
 | `tests/lib/navigation-dirty-registry.test.ts` | 20 | registro de trabalho não salvo por rota · rota que nao declarou nada continua sem estado — a regra antiga vale · tela limpa declara que nao ha o que perder · tela com trabalho pendente declara sujo … |
 | `tests/lib/private-storage.test.ts` | 20 | resolvePrivateStorageUrlSafe e cache de assinaturas · devolve null em vez de rejeitar quando o objeto nao pode ser assinado · nao derruba as imagens validas do mesmo lote · compartilha a mesma requisicao entre resolucoes simultaneas do mesmo objeto … |
@@ -6688,7 +6678,6 @@ _nenhum item encontrado_
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
 | `e2e/routes/sicoob/fluxos-por-papel.spec.ts` | 11 | Portal Sicoob — verba por PA · agente PA ve a Gestao de Verba · agente PA nao entra na tela de gravacao de verba do gestor · admin ve a tela de gravacao de verba do gestor … |
-| `supabase/functions/crm-db-bridge/inspectInsertResult.test.ts` | 11 | inspectInsertResult: normal rows array → shape=rows · inspectInsertResult: empty array → shape=empty-array · inspectInsertResult: null → shape=null · inspectInsertResult: GenericStringError as bare object … |
 | `supabase/functions/external-db-bridge/resolveProductsSelect.test.ts` | 11 | non-products table: never forces lightweight · products + id present: keeps caller select even at large limit · products + limit === threshold (50): NOT forced (boundary) · products + limit = 51 + select= … |
 | `supabase/functions/webhook-inbound/inbound-policy.test.ts` | 11 | slug aceita formato do portal e recusa injeção · normalizeSignature aceita header com e sem prefixo · timingSafeEqual compara hex e recusa tamanho diferente · assinatura correta em evento permitido e aceita … |
 | `tests/StockStatCard.test.tsx` | 11 | StockStatCard · renders title and value · applies success variant styles · applies warning variant styles … |
@@ -6754,7 +6743,7 @@ _nenhum item encontrado_
 | `tests/lib/sicoob/sla-cycle.test.ts` | 10 | getSlaCycleStartedAt · usa o início da escalada atual, sem reaproveitar o ciclo anterior · usa a transição mais recente para aprovação pendente · com o status repetido, usa a transição mais recente — não a primeira da lista … |
 | `tests/migrations/plc35-alertas-operacionais.test.ts` | 10 | PLC-35 alertas operacionais · esta registrada na allowlist do aplicador oficial · expõe apenas service_role, nunca PUBLIC ou anon · fixa search_path nas duas funcoes SECURITY DEFINER … |
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
-| `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
+| `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: não tem operação de escrita no CRM … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
 | `tests/pages/filters-page-helpers.test.ts` | 10 | desserialização dos filtros do catálogo · não modifica o array de fornecedores do estado padrão · aplicação dos filtros do catálogo · aplica a opção rápida %s … |
 | `tests/rls/component-media.test.ts` | 10 | migration de component_media · mantém a RLS ligada e não mexe nas policies existentes · garante 1 capa por componente e capa só de imagem · revoga tudo de PUBLIC e anon; authenticated só DML … |
@@ -6775,7 +6764,8 @@ _nenhum item encontrado_
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
-| … +847 linhas — lista completa em `context.json` | | |
+| `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
+| … +846 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f3ba179c36` · branch `main` · 2026-12-31 16:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d14312fbf8` · branch `main` · 2026-12-31 20:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `telemetry_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `telemetry_query_performance` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `template_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| … +266 linhas — lista completa em `context.json` | | | |
+| … +265 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -538,7 +538,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/OrderService.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/sicoob/managerNotificationConfigService.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/sicoob/orderReceiptService.ts` |
-| dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/crm-db-bridge/index.ts` |
+| dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/crm-db-bridge/index.ts` |
 | dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/e2e-cleanup/index.ts` |
 | dinâmico | 14 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-inspect/index.ts` |

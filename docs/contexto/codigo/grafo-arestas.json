@@ -14067,6 +14067,7 @@
    "supabase/functions/_shared/circuit-breaker.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/external-read-only.ts",
    "supabase/functions/_shared/ilike-pattern.ts",
    "supabase/functions/_shared/portal-access-policy.ts",
    "supabase/functions/_shared/request-id.ts",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1393,
+ "total": 1392,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 70,
-  "unit": 1133
+  "unit": 1132
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1093
+   "arquivos": 1094
   },
   {
    "padrao": "e2e/",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 60
+   "arquivos": 58
   }
  ],
  "arquivos": [
@@ -1990,24 +1990,6 @@
    "linhas": 53,
    "testa": [],
    "casos": 2
-  },
-  {
-   "arquivo": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-   "tipo": "unit",
-   "linhas": 45,
-   "testa": [
-    "supabase/functions/crm-db-bridge/index.ts"
-   ],
-   "casos": 7
-  },
-  {
-   "arquivo": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-   "tipo": "unit",
-   "linhas": 106,
-   "testa": [
-    "supabase/functions/crm-db-bridge/index.ts"
-   ],
-   "casos": 11
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/ping.test.ts",
@@ -5451,7 +5433,7 @@
   {
    "arquivo": "tests/edge-functions/cors-por-requisicao.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 130,
    "testa": [],
    "casos": 9
   },
@@ -5485,6 +5467,15 @@
    "tipo": "unit",
    "linhas": 26,
    "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/crm-somente-leitura.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "supabase/functions/_shared/external-read-only.ts"
+   ],
    "casos": 2
   },
   {
@@ -5846,7 +5837,7 @@
   {
    "arquivo": "tests/functions/portal-access-policy.test.ts",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 187,
    "testa": [
     "supabase/functions/_shared/portal-access-policy.ts"
    ],
@@ -8297,11 +8288,11 @@
   {
    "arquivo": "tests/lib/crm-db-fixed.test.ts",
    "tipo": "unit",
-   "linhas": 172,
+   "linhas": 151,
    "testa": [
     "src/lib/crm-db.ts"
    ],
-   "casos": 16
+   "casos": 15
   },
   {
    "arquivo": "tests/lib/crm-sync-queue.test.ts",
@@ -11317,7 +11308,7 @@
   {
    "arquivo": "tests/security/portal-access-policy.test.ts",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 150,
    "testa": [
     "supabase/functions/_shared/portal-access-policy.ts"
    ],
@@ -11326,7 +11317,7 @@
   {
    "arquivo": "tests/security/privileged-client-data-guards.test.ts",
    "tipo": "unit",
-   "linhas": 348,
+   "linhas": 347,
    "testa": [],
    "casos": 11
   },
@@ -13109,7 +13100,7 @@
   "supabase/functions/_shared/external-db-telemetry.ts": 1,
   "supabase/functions/_shared/external-fetch.ts": 1,
   "supabase/functions/_shared/external-product-contract.ts": 2,
-  "supabase/functions/_shared/external-read-only.ts": 3,
+  "supabase/functions/_shared/external-read-only.ts": 4,
   "supabase/functions/_shared/ilike-pattern.ts": 1,
   "supabase/functions/_shared/internal-service-auth.ts": 1,
   "supabase/functions/_shared/jwt-structure.ts": 1,
@@ -13133,7 +13124,7 @@
   "supabase/functions/connections-auto-test/index.ts": 3,
   "supabase/functions/connections-health-check/health-core.ts": 1,
   "supabase/functions/connections-hub-audit/audit-core.ts": 2,
-  "supabase/functions/crm-db-bridge/index.ts": 4,
+  "supabase/functions/crm-db-bridge/index.ts": 2,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,

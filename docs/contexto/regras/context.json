@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
+  "sha": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 16:58 UTC",
-  "files_total": 6396,
-  "code_files": 4808,
-  "code_lines": 701799
+  "generated_at": "2026-12-31 20:33 UTC",
+  "files_total": 6395,
+  "code_files": 4807,
+  "code_lines": 701258
  },
  "version": "1.3.2",
- "facts_hash": "dcf5ac45a8cb2367",
+ "facts_hash": "f56d7af1899de4a5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,7 +463,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1913,
+   ".ts": 1912,
    ".tsx": 1739,
    ".sql": 892,
    ".mjs": 209,
@@ -69846,7 +69846,6 @@
      "contacts",
      "integration_credentials",
      "profiles",
-     "quotes",
      "user_roles"
     ],
     "env": [
@@ -78070,7 +78069,7 @@
   {
    "module": "src/lib",
    "files": 211,
-   "lines": 27411,
+   "lines": 27326,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78932,8 +78931,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 287,
-   "lines": 49100,
+   "files": 285,
+   "lines": 48655,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -79086,7 +79085,7 @@
     "external-db-telemetry.ts: SLOW_QUERY_THRESHOLD_MS, VERY_SLOW_QUERY_THRESHOLD_MS, ErrorKind, TelemetryMeta, detectPlatformFailure, classifyErrorKind",
     "external-fetch.ts: CircuitOpenError, InsecureUrlError, ExternalFetchTimeoutError, assertExternalUrl, fetchExternal, fetchWithBreaker",
     "external-product-contract.ts: EXTERNAL_PRODUCT_CORE_COLUMNS, EXTERNAL_PRODUCT_CORE_SELECT, EXTERNAL_PRODUCT_REORDER_SELECT, EXTERNAL_PRODUCT_LIGHTWEIGHT_SELECT, EXTERNAL_ACTIVE_PRODUCT_FILTER",
-    "external-read-only.ts: CATALOG_ORIGIN, isReadOnlyCatalogRequest, createReadOnlyCatalogFetch",
+    "external-read-only.ts: CATALOG_ORIGIN, isReadOnlyCatalogRequest, createReadOnlyCatalogFetch, createReadOnlyCrmFetch",
     "ilike-pattern.ts: escapeIlikeSearchTerm",
     "internal-service-auth.ts: secretsMatch, requireInternalService",
     "jwt-structure.ts: hasJwtStructure",
@@ -79343,8 +79342,8 @@
   },
   {
    "module": "tests",
-   "files": 1120,
-   "lines": 134560,
+   "files": 1121,
+   "lines": 134549,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -81599,7 +81598,6 @@
      "src/utils/quoteExportUtils.ts",
      "src/utils/quotePdfUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
-     "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/e2e-cleanup/index.ts",
      "supabase/functions/expert-chat/index.ts",
      "supabase/functions/market-intelligence-insights/index.ts",
@@ -81630,8 +81628,7 @@
     "update": [
      "scripts/test-rls-compliance.mjs",
      "src/lib/security/rls-denial-logger.ts",
-     "src/services/sicoob/campaignService.ts",
-     "supabase/functions/crm-db-bridge/index.ts"
+     "src/services/sicoob/campaignService.ts"
     ],
     "ref": [
      "scripts/inventario/gerar-banco.unit.mjs"
@@ -86409,7 +86406,7 @@
    },
    {
     "file": "supabase/functions/crm-db-bridge/index.ts",
-    "count": 6
+    "count": 3
    },
    {
     "file": "supabase/functions/e2e-cleanup/index.ts",
@@ -87321,7 +87318,7 @@
     "file": "supabase/functions/crm-db-bridge/index.ts",
     "name": "CrmRequestSchema",
     "kind": "object",
-    "body": "{ operation: z.enum([\"select\", \"search\", \"insert\", \"update\", \"delete\", \"batch\", \"quote_directory\"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum([\"title\", \"nome_fantasia\", \"razao_social\", \"cnpj\", \"cidade\"])).max(5).optional(), term: z.string() …",
+    "body": "{ operation: z.enum([\"select\", \"search\", \"batch\", \"quote_directory\"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum([\"title\", \"nome_fantasia\", \"razao_social\", \"cnpj\", \"cidade\"])).max(5).optional(), term: z.string().max(200), }).refine((search) …",
     "refines": [
      "contacts"
     ],
@@ -89428,11 +89425,6 @@
     "file": "supabase/functions/connections-auto-test/index.ts",
     "name": "AUTO_TESTABLE_CONNECTION_STATUSES",
     "values": "\"active\", \"degraded\", \"error\","
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/index.ts",
-    "name": "InsertResultShape",
-    "values": "rows | empty-array | null | generic-string-error | single-object | primitive | unknown"
    },
    {
     "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
@@ -94934,6 +94926,10 @@
    {
     "file": "supabase/functions/_shared/external-read-only.ts",
     "msg": "CATALOG_READ_ONLY: acesso externo fora do contrato de consulta"
+   },
+   {
+    "file": "supabase/functions/_shared/external-read-only.ts",
+    "msg": "CRM_READ_ONLY: o portal só consulta o CRM"
    },
    {
     "file": "supabase/functions/_shared/notification-template.ts",
@@ -115415,11 +115411,6 @@
    },
    {
     "file": "supabase/functions/crm-db-bridge/index.ts",
-    "name": "PREVIEW_MAX",
-    "value": "400"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/index.ts",
     "name": "QUOTE_COMPANY_ORDER_COLUMN",
     "value": "\"razao_social\""
    },
@@ -133490,15 +133481,9 @@
    },
    {
     "file": "supabase/functions/_shared/portal-access-policy.ts",
-    "name": "canWriteCrm",
-    "params": "userRoles: readonly string[]",
-    "body": "return hasAllowedRole(userRoles, CRM_WRITE_ROLES);"
-   },
-   {
-    "file": "supabase/functions/_shared/portal-access-policy.ts",
     "name": "canAccessCrmRequest",
     "params": "userRoles: readonly string[], request: CrmAccessRequest,",
-    "body": "const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if ( request.operation === 'insert' || request.operation === 'update' || request.operation === 'delete' ) { return canWriteCrm(userRoles); } if (request.operation === 'batch') return canReadCrm(userRoles); if (request.operation !== 's …"
+    "body": "const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if (request.operation === 'batch') return canReadCrm(userRoles); // Gravação não existe para papel nenhum: o cadastro pertence ao CRM. if (request.operation !== 'select' && request.operation !== 'search') return false; return canReadC …"
    },
    {
     "file": "supabase/functions/_shared/portal-access-policy.ts",
@@ -133547,12 +133532,6 @@
     "name": "applySearch",
     "params": "query: any, search: NonNullable<CrmQuery[\"search\"]>",
     "body": "if (!search.term) return query; if (search.columns?.length) { return query.or(buildCompanySearchOr(search.columns, search.term)); } if (search.column) return query.ilike(search.column, `%${escapeIlikeSearchTerm(search.term)}%`); throw new Error(\"Search requires a column or a non-empty columns list\");"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/index.ts",
-    "name": "generateQuoteNumber",
-    "params": "crm: SupabaseClient, data: Record<string, unknown> | Record<string, unknown>[]",
-    "body": "const now = new Date(); const yearShort = String(now.getFullYear()).slice(-2); const { data: lastQuotes } = await crm .from(\"quotes\") .select(\"quote_number\") .ilike(\"quote_number\", `%/${yearShort}`) .order(\"quote_number\", { ascending: false }) .limit(50); let maxNum = 10000; if (lastQuotes?.length) { for (const row of lastQuotes) { const parsed = parseInt((row.quote_number || \"\").replace(/\\s+/g, \"\").split(\"/\")[0] || \"0\", 10); if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed; } } const gene …"
    },
    {
     "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
@@ -138117,78 +138096,6 @@
    {
     "file": "supabase/functions/connections-hub-audit/audit-core.test.ts",
     "name": "probe usa OPTIONS e não executa operação da função"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "toRecord: returns null for null/undefined/primitives/arrays"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "toRecord: returns null for GenericStringError-like payload"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "toRecord: returns the object itself for a plain row"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "firstRowAsRecord: null for non-array/empty inputs"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "firstRowAsRecord: returns first row when present"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "firstRowAsRecord: ignores GenericStringError as first element"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-    "name": "firstRowAsRecord: ignores primitives at index 0"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: normal rows array → shape=rows"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: empty array → shape=empty-array"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: null → shape=null"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: GenericStringError as bare object"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: GenericStringError wrapped in array"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: single-object (e.g. .single())"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: primitive payload"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "inspectInsertResult: preview is truncated for huge payloads"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "logInsertResultIfAnomalous: returns false for rows"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "logInsertResultIfAnomalous: emits structured log for GenericStringError"
-   },
-   {
-    "file": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-    "name": "logInsertResultIfAnomalous: emits log for empty-array as well"
    },
    {
     "file": "supabase/functions/crm-db-bridge/quote-directory-mapping.test.ts",
@@ -151311,6 +151218,18 @@
     "name": "external-db-bridge expõe o snapshot do Promobrind"
    },
    {
+    "file": "tests/edge-functions/crm-somente-leitura.test.ts",
+    "name": "conexão do portal com o CRM"
+   },
+   {
+    "file": "tests/edge-functions/crm-somente-leitura.test.ts",
+    "name": "recusa %s antes de sair para a rede"
+   },
+   {
+    "file": "tests/edge-functions/crm-somente-leitura.test.ts",
+    "name": "repassa leitura (%s) sem alterar a requisição"
+   },
+   {
     "file": "tests/edge-functions/digest-notificacoes.test.ts",
     "name": "geracao de digest de notificacoes"
    },
@@ -152948,7 +152867,7 @@
    },
    {
     "file": "tests/functions/portal-access-policy.test.ts",
-    "name": "papéis de leitura e escrita do CRM"
+    "name": "papéis de leitura do CRM"
    },
    {
     "file": "tests/functions/portal-access-policy.test.ts",
@@ -152956,7 +152875,7 @@
    },
    {
     "file": "tests/functions/portal-access-policy.test.ts",
-    "name": "restringe escrita a dev e admin"
+    "name": "nega %s no CRM para todos os papéis"
    },
    {
     "file": "tests/functions/portal-access-policy.test.ts",
@@ -160364,27 +160283,11 @@
    },
    {
     "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "insertCrm"
+    "name": "gravação no CRM"
    },
    {
     "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "returns inserted records"
-   },
-   {
-    "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "updateCrm"
-   },
-   {
-    "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "passes id and data"
-   },
-   {
-    "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "deleteCrm"
-   },
-   {
-    "file": "tests/lib/crm-db-fixed.test.ts",
-    "name": "calls with delete operation"
+    "name": "não oferece função de gravação ao portal"
    },
    {
     "file": "tests/lib/crm-db-fixed.test.ts",
@@ -166504,7 +166407,7 @@
    },
    {
     "file": "tests/p0/edge-functions-failing.test.ts",
-    "name": "crm-db-bridge: impede escrita quando o módulo opcional não está disponível"
+    "name": "crm-db-bridge: não tem operação de escrita no CRM"
    },
    {
     "file": "tests/p0/edge-functions-failing.test.ts",
@@ -171824,7 +171727,7 @@
    },
    {
     "file": "tests/security/portal-access-policy.test.ts",
-    "name": "permite escrita somente a dev/admin"
+    "name": "não permite escrita no CRM nem a dev/admin"
    },
    {
     "file": "tests/security/portal-access-policy.test.ts",
@@ -197178,10 +197081,6 @@
     "limit": "1"
    },
    {
-    "file": "supabase/functions/crm-db-bridge/index.ts",
-    "limit": "50"
-   },
-   {
     "file": "supabase/functions/expert-chat/index.ts",
     "limit": "10"
    },
@@ -220271,7 +220170,7 @@
    },
    {
     "kind": "dinâmico",
-    "msg": "6 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/crm-db-bridge/index.ts"
     ]
@@ -264656,7 +264555,7 @@
   },
   "src/lib/crm-db.ts": {
    "path": "src/lib/crm-db.ts",
-   "lines": 628,
+   "lines": 543,
    "exports": [
     "interface CrmQuery",
     "interface CrmResponse",
@@ -264675,12 +264574,7 @@
     "function selectCrmById",
     "function selectCrmPage",
     "function selectCrmStrict",
-    "function searchCrm",
-    "function insertCrm",
-    "function updateCrm",
-    "function updateCrmByFilter",
-    "function deleteCrm",
-    "function deleteCrmByFilter"
+    "function searchCrm"
    ],
    "errors": [
     "CRM DB: max retries exceeded",
@@ -284095,14 +283989,16 @@
   },
   "supabase/functions/_shared/external-read-only.ts": {
    "path": "supabase/functions/_shared/external-read-only.ts",
-   "lines": 27,
+   "lines": 38,
    "exports": [
     "const CATALOG_ORIGIN",
     "function isReadOnlyCatalogRequest",
-    "function createReadOnlyCatalogFetch"
+    "function createReadOnlyCatalogFetch",
+    "function createReadOnlyCrmFetch"
    ],
    "errors": [
-    "CATALOG_READ_ONLY: acesso externo fora do contrato de consulta"
+    "CATALOG_READ_ONLY: acesso externo fora do contrato de consulta",
+    "CRM_READ_ONLY: o portal só consulta o CRM"
    ],
    "params": [
     {
@@ -284431,12 +284327,11 @@
   },
   "supabase/functions/_shared/portal-access-policy.ts": {
    "path": "supabase/functions/_shared/portal-access-policy.ts",
-   "lines": 177,
+   "lines": 166,
    "exports": [
     "interface CrmAccessRequest",
     "interface PortalMembershipProfile",
     "function canReadCrm",
-    "function canWriteCrm",
     "function isQuoteDirectoryRequest",
     "function canAccessCrmRequest",
     "function canUseClientContext",
@@ -284453,14 +284348,9 @@
      "body": "return hasAllowedRole(userRoles, CRM_READ_ROLES);"
     },
     {
-     "name": "canWriteCrm",
-     "params": "userRoles: readonly string[]",
-     "body": "return hasAllowedRole(userRoles, CRM_WRITE_ROLES);"
-    },
-    {
      "name": "canAccessCrmRequest",
      "params": "userRoles: readonly string[], request: CrmAccessRequest,",
-     "body": "const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if ( request.operation === 'insert' || request.operation === 'update' || request.operation === 'delete' ) { return canWriteCrm(userRoles); } if (request.operation === 'batch') return canReadCrm(userRoles); if (request.operation !== 's …"
+     "body": "const isDev = userRoles.includes('dev'); if (!isDev && usesRelations(request)) return false; if (request.operation === 'quote_directory') { return ( isQuoteDirectoryRequest(request) && (canReadCrm(userRoles) || hasAllowedRole(userRoles, QUOTE_DIRECTORY_ROLES)) ); } if (request.operation === 'batch') return canReadCrm(userRoles); // Gravação não existe para papel nenhum: o cadastro pertence ao CRM. if (request.operation !== 'select' && request.operation !== 'search') return false; return canReadC …"
     },
     {
      "name": "canUseClientContext",
@@ -286555,32 +286445,12 @@
     "VITE_SUPABASE_URL"
    ]
   },
-  "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts": {
-   "path": "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
-   "lines": 45,
-   "is_test": true,
-   "tests": [
-    "toRecord: returns null for null/undefined/primitives/arrays",
-    "toRecord: returns null for GenericStringError-like payload",
-    "toRecord: returns the object itself for a plain row",
-    "firstRowAsRecord: null for non-array/empty inputs",
-    "firstRowAsRecord: returns first row when present",
-    "firstRowAsRecord: ignores GenericStringError as first element",
-    "firstRowAsRecord: ignores primitives at index 0"
-   ]
-  },
   "supabase/functions/crm-db-bridge/index.ts": {
    "path": "supabase/functions/crm-db-bridge/index.ts",
-   "lines": 1389,
+   "lines": 1095,
    "exports": [
     "function getCrmClient",
     "function __getClientBootStateForTests",
-    "function toRecord",
-    "function firstRowAsRecord",
-    "type InsertResultShape",
-    "interface InsertResultDiagnostic",
-    "function inspectInsertResult",
-    "function logInsertResultIfAnomalous",
     "function mapQuoteCompanyRow"
    ],
    "tables": [
@@ -286595,14 +286465,6 @@
     {
      "table": "profiles",
      "op": "select"
-    },
-    {
-     "table": "quotes",
-     "op": "select"
-    },
-    {
-     "table": "quotes",
-     "op": "update"
     },
     {
      "table": "company_addresses",
@@ -286649,10 +286511,6 @@
      "is_active",
      "user_id"
     ],
-    "quotes": [
-     "id",
-     "quote_number"
-    ],
     "company_addresses": [
      "cidade",
      "company_id",
@@ -286675,7 +286533,7 @@
      "numero"
     ]
    },
-   "dyn_from": 6,
+   "dyn_from": 3,
    "env": [
     "LOG_CRM_BRIDGE_VERBOSE",
     "SUPABASE_ANON_KEY",
@@ -286689,24 +286547,14 @@
     {
      "name": "CrmRequestSchema",
      "kind": "object",
-     "body": "{ operation: z.enum([\"select\", \"search\", \"insert\", \"update\", \"delete\", \"batch\", \"quote_directory\"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum([\"title\", \"nome_fantasia\", \"razao_social\", \"cnpj\", \"cidade\"])).max(5).optional(), term: z.string() …",
+     "body": "{ operation: z.enum([\"select\", \"search\", \"batch\", \"quote_directory\"]), table: z.string().trim().min(1).max(100).regex(/^[a-z_][a-z0-9_]*$/i).optional(), id: z.string().uuid().optional(), filters: z.record(z.unknown()).optional(), select: z.string().max(2000).optional(), orderBy: z.union([ z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() }), z.array(z.union([z.string(), z.object({ column: z.string(), ascending: z.boolean().optional() })])).min(1).max(3), ]).optional(), limit: z.number().int().min(1).max(1000).optional(), offset: z.number().int().min(0).optional(), search: z.object({ column: z.string().optional(), columns: z.array(z.enum([\"title\", \"nome_fantasia\", \"razao_social\", \"cnpj\", \"cidade\"])).max(5).optional(), term: z.string().max(200), }).refine((search) …",
      "refines": [
       "contacts"
      ],
      "chain": []
     }
    ],
-   "enums": [
-    {
-     "name": "InsertResultShape",
-     "values": "rows | empty-array | null | generic-string-error | single-object | primitive | unknown"
-    }
-   ],
    "params": [
-    {
-     "name": "PREVIEW_MAX",
-     "value": "400"
-    },
     {
      "name": "QUOTE_COMPANY_ORDER_COLUMN",
      "value": "\"razao_social\""
@@ -286753,11 +286601,6 @@
      "name": "applySearch",
      "params": "query: any, search: NonNullable<CrmQuery[\"search\"]>",
      "body": "if (!search.term) return query; if (search.columns?.length) { return query.or(buildCompanySearchOr(search.columns, search.term)); } if (search.column) return query.ilike(search.column, `%${escapeIlikeSearchTerm(search.term)}%`); throw new Error(\"Search requires a column or a non-empty columns list\");"
-    },
-    {
-     "name": "generateQuoteNumber",
-     "params": "crm: SupabaseClient, data: Record<string, unknown> | Record<string, unknown>[]",
-     "body": "const now = new Date(); const yearShort = String(now.getFullYear()).slice(-2); const { data: lastQuotes } = await crm .from(\"quotes\") .select(\"quote_number\") .ilike(\"quote_number\", `%/${yearShort}`) .order(\"quote_number\", { ascending: false }) .limit(50); let maxNum = 10000; if (lastQuotes?.length) { for (const row of lastQuotes) { const parsed = parseInt((row.quote_number || \"\").replace(/\\s+/g, \"\").split(\"/\")[0] || \"0\", 10); if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed; } } const gene …"
     }
    ],
    "webhook_events": [
@@ -286766,28 +286609,9 @@
     "industry_peers"
    ],
    "pagination": [
-    "1",
-    "50"
+    "1"
    ],
    "uses_service_role": true
-  },
-  "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts": {
-   "path": "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
-   "lines": 106,
-   "is_test": true,
-   "tests": [
-    "inspectInsertResult: normal rows array → shape=rows",
-    "inspectInsertResult: empty array → shape=empty-array",
-    "inspectInsertResult: null → shape=null",
-    "inspectInsertResult: GenericStringError as bare object",
-    "inspectInsertResult: GenericStringError wrapped in array",
-    "inspectInsertResult: single-object (e.g. .single())",
-    "inspectInsertResult: primitive payload",
-    "inspectInsertResult: preview is truncated for huge payloads",
-    "logInsertResultIfAnomalous: returns false for rows",
-    "logInsertResultIfAnomalous: emits structured log for GenericStringError",
-    "logInsertResultIfAnomalous: emits log for empty-array as well"
-   ]
   },
   "supabase/functions/crm-db-bridge/ping.test.ts": {
    "path": "supabase/functions/crm-db-bridge/ping.test.ts",
@@ -305962,7 +305786,7 @@
   },
   "tests/edge-functions/cors-por-requisicao.test.ts": {
    "path": "tests/edge-functions/cors-por-requisicao.test.ts",
-   "lines": 134,
+   "lines": 130,
    "is_test": true,
    "tests": [
     "$nome: cabeçalho de CORS por requisição",
@@ -306037,6 +305861,16 @@
     "external-db-bridge expõe o snapshot do Promobrind"
    ],
    "uses_service_role": true
+  },
+  "tests/edge-functions/crm-somente-leitura.test.ts": {
+   "path": "tests/edge-functions/crm-somente-leitura.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "conexão do portal com o CRM",
+    "recusa %s antes de sair para a rede",
+    "repassa leitura (%s) sem alterar a requisição"
+   ]
   },
   "tests/edge-functions/digest-notificacoes.test.ts": {
    "path": "tests/edge-functions/digest-notificacoes.test.ts",
@@ -306868,16 +306702,16 @@
   },
   "tests/functions/portal-access-policy.test.ts": {
    "path": "tests/functions/portal-access-policy.test.ts",
-   "lines": 189,
+   "lines": 187,
    "is_test": true,
    "rule_comments": [
     "quebrou o seletor de empresa do carrinho quando ele pedia `limit: 500`."
    ],
    "doc": "Contrato da política de acesso ao CRM pelo portal. Este módulo decide 403 para os papéis `vendedor` e `agente` e entrou no repositório sem nenhum teste. A forma da request é validada ANTES do papel: uma request malformada é negada até para `dev`, e foi exatamente isso que quebrou o seletor de empres …",
    "tests": [
-    "papéis de leitura e escrita do CRM",
+    "papéis de leitura do CRM",
     "não dá leitura genérica a vendedor nem a agente",
-    "restringe escrita a dev e admin",
+    "nega %s no CRM para todos os papéis",
     "nega tudo para quem não tem papel",
     "forma da request do contrato fechado",
     "aceita companies até 100 e nega 101",
@@ -311095,7 +310929,7 @@
   },
   "tests/lib/crm-db-fixed.test.ts": {
    "path": "tests/lib/crm-db-fixed.test.ts",
-   "lines": 172,
+   "lines": 151,
    "is_test": true,
    "doc": "Fixed CRM-DB tests — uses vi.hoisted for proper mock hoisting.",
    "tests": [
@@ -311112,12 +310946,8 @@
     "returns null on 404",
     "searchCrm",
     "passes search params correctly",
-    "insertCrm",
-    "returns inserted records",
-    "updateCrm",
-    "passes id and data",
-    "deleteCrm",
-    "calls with delete operation",
+    "gravação no CRM",
+    "não oferece função de gravação ao portal",
     "invokeCrmBatch",
     "returns batch results",
     "throws on batch failure",
@@ -313894,7 +313724,7 @@
     "P0 — Edge Functions críticas",
     "full-op-diagnostics: autentica e produz exatamente os quatro checks declarados",
     "crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável",
-    "crm-db-bridge: impede escrita quando o módulo opcional não está disponível",
+    "crm-db-bridge: não tem operação de escrita no CRM",
     "external-db-bridge: exige usuário autenticado e bloqueia dados sensíveis",
     "external-db-bridge: repete somente falhas transitórias e degrada para 503",
     "connections-auto-test: limita lotes, testa em paralelo e persiste só o resultado final",
@@ -318203,7 +318033,7 @@
   },
   "tests/security/portal-access-policy.test.ts": {
    "path": "tests/security/portal-access-policy.test.ts",
-   "lines": 155,
+   "lines": 150,
    "is_test": true,
    "tests": [
     "política de acesso privilegiado do portal",
@@ -318214,13 +318044,13 @@
     "libera contatos somente pela operação dedicada e por company UUID",
     "bloqueia relações e projeções relacionais para qualquer papel não-dev, inclusive batch",
     "mantém leitura ampla somente para gestão",
-    "permite escrita somente a dev/admin",
+    "não permite escrita no CRM nem a dev/admin",
     "nega vínculo ausente, inativo ou excluído"
    ]
   },
   "tests/security/privileged-client-data-guards.test.ts": {
    "path": "tests/security/privileged-client-data-guards.test.ts",
-   "lines": 348,
+   "lines": 347,
    "is_test": true,
    "tables": [
     {
@@ -320051,10 +319881,32 @@
   }
  },
  "git": {
-  "sha": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
+  "sha": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d14312f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(crm): deixa a ponte do CRM somente leitura (#1358)",
+    "files": [
+     "docs/agentes/banco.md",
+     "src/lib/crm-db.ts",
+     "supabase/functions/_shared/external-read-only.ts",
+     "supabase/functions/_shared/portal-access-policy.ts",
+     "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
+     "supabase/functions/crm-db-bridge/index.ts",
+     "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
+     "tests/edge-functions/cors-por-requisicao.test.ts",
+     "tests/edge-functions/crm-somente-leitura.test.ts",
+     "tests/functions/portal-access-policy.test.ts",
+     "tests/lib/crm-db-fixed.test.ts",
+     "tests/p0/edge-functions-failing.test.ts",
+     "tests/security/portal-access-policy.test.ts",
+     "tests/security/privileged-client-data-guards.test.ts"
+    ]
+   },
    {
     "sha": "f3ba179",
     "date": "2026-12-31",
@@ -320416,15 +320268,6 @@
      "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
      "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
     ]
-   },
-   {
-    "sha": "e44ecea",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(admin): ApprovalCard aceita ref para o popLayout do framer-motion (#1316)",
-    "files": [
-     "src/components/admin/DiscountManagementPanel.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -320465,47 +320308,47 @@
     2
    ],
    [
-    "graphify-out/GRAPH_REPORT.md",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "graphify-out/manifest.json",
+    "src/lib/crm-db.ts",
     1
    ],
    [
-    ".github/workflows/e2e.yml",
+    "supabase/functions/_shared/external-read-only.ts",
     1
    ],
    [
-    "docs/CI_CD.md",
+    "supabase/functions/_shared/portal-access-policy.ts",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "supabase/functions/crm-db-bridge/firstRowAsRecord.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+    "supabase/functions/crm-db-bridge/index.ts",
     1
    ],
    [
-    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    "supabase/functions/crm-db-bridge/inspectInsertResult.test.ts",
     1
    ],
    [
-    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+    "tests/edge-functions/cors-por-requisicao.test.ts",
     1
    ],
    [
-    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    "tests/edge-functions/crm-somente-leitura.test.ts",
     1
    ],
    [
-    ".github/workflows/ci.yml",
+    "tests/functions/portal-access-policy.test.ts",
     1
    ],
    [
-    "scripts/qa/simular-numeracao-orcamento.py",
+    "tests/lib/crm-db-fixed.test.ts",
     1
    ]
   ]

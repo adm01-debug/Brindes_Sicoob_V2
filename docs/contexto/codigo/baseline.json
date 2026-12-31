@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f3ba179c3681f15d5d1bbc7932f1c5379202d90c",
+  "commit": "d14312fbf828a250338b1ac702bc3e30f5277fc7",
   "branch": "main",
-  "data_commit": "2026-12-31T14:04:40Z",
+  "data_commit": "2026-12-31T16:24:23Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d14312f",
+    "data": "2026-12-31",
+    "assunto": "fix(crm): deixa a ponte do CRM somente leitura (#1358)"
+   },
    {
     "sha": "f3ba179",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "464488e",
     "data": "2026-12-30",
     "assunto": "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)"
-   },
-   {
-    "sha": "80cc7ca",
-    "data": "2026-12-30",
-    "assunto": "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 477,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 110
+    "mudancas": 112
    },
    {
     "pasta": "src/pages/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6392,
-  "arquivos_codigo": 3968,
-  "linhas_codigo": 614034,
+  "arquivos_total": 6391,
+  "arquivos_codigo": 3967,
+  "linhas_codigo": 613493,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 767,
   "cron_jobs": 60,
-  "testes": 1393,
+  "testes": 1392,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -912,7 +912,7 @@
   },
   "src/lib": {
    "arquivos": 211,
-   "linhas": 27411
+   "linhas": 27326
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -947,8 +947,8 @@
    "linhas": 5251
   },
   "supabase/functions": {
-   "arquivos": 287,
-   "linhas": 49100
+   "arquivos": 285,
+   "linhas": 48655
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1019,8 +1019,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 52,
-   "linhas": 4537
+   "arquivos": 53,
+   "linhas": 4555
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "tests/functions": {
    "arquivos": 4,
-   "linhas": 551
+   "linhas": 549
   },
   "tests/helpers": {
    "arquivos": 2,
@@ -1052,7 +1052,7 @@
   },
   "tests/lib": {
    "arquivos": 140,
-   "linhas": 14353
+   "linhas": 14332
   },
   "tests/load": {
    "arquivos": 1,
@@ -1108,7 +1108,7 @@
   },
   "tests/security": {
    "arquivos": 12,
-   "linhas": 1759
+   "linhas": 1753
   },
   "tests/services": {
    "arquivos": 28,
@@ -1217,12 +1217,12 @@
    "linhas": 1416
   },
   {
-   "arquivo": "supabase/functions/crm-db-bridge/index.ts",
-   "linhas": 1389
-  },
-  {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
    "linhas": 1240
+  },
+  {
+   "arquivo": "supabase/functions/crm-db-bridge/index.ts",
+   "linhas": 1095
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1294,7 +1294,7 @@
   }
  ],
  "qualidade": {
-  "any": 485,
+  "any": 483,
   "console_log": 582,
   "ts_ignore": 6,
   "eslint_disable": 4,
