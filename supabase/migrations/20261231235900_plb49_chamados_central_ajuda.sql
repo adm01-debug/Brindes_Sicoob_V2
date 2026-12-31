@@ -131,6 +131,7 @@ $function$;
 -- nao faz nada e o CREATE segue normalmente.
 DROP FUNCTION IF EXISTS public.support_open_ticket(text,text,text,text,text,text);
 DROP FUNCTION IF EXISTS public.support_reply_ticket(uuid,text);
+DROP FUNCTION IF EXISTS public.support_request_technical_analysis(text,text,text[],text);
 
 CREATE OR REPLACE FUNCTION public.support_open_ticket(
   p_assunto text,
