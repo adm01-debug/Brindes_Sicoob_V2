@@ -18,7 +18,6 @@
 --
 -- Volta: supabase/volta/20261231235990_sic114_avisos_internos.volta.sql
 
-BEGIN;
 
 CREATE OR REPLACE FUNCTION public.notify_internal_event(
   p_title text,
@@ -89,4 +88,3 @@ $function$;
 REVOKE ALL ON FUNCTION public.notify_internal_event(text,text,text,text,integer,text[],text,text,text,uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.notify_internal_event(text,text,text,text,integer,text[],text,text,text,uuid) TO authenticated;
 
-COMMIT;
