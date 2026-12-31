@@ -2832,16 +2832,6 @@
       "reason": "Simulador de views security_invoker e escopo de notificacoes recuperado da PR #119; roda manualmente em PostgreSQL descartavel."
     },
     {
-<<<<<<< HEAD
-      "id": "legacy-simular-notificacoes-sic113",
-      "kind": "legacy",
-      "files": [
-        "scripts/qa/simular-notificacoes-sic113.py"
-      ],
-      "manual": [
-        "python3",
-        "scripts/qa/simular-notificacoes-sic113.py"
-=======
       "id": "legacy-qa-catalogo-eventos-notificacao",
       "kind": "legacy",
       "files": [
@@ -2850,14 +2840,10 @@
       "manual": [
         "python3",
         "scripts/qa/simular-catalogo-eventos-notificacao.py"
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
       ],
       "triggers": [
         "manual"
       ],
-<<<<<<< HEAD
-      "reason": "SIC-113: simulador dos avisos de desconto e de comentario gerados no servidor. Roda manualmente em PostgreSQL descartavel."
-=======
       "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
     },
     {
@@ -2919,7 +2905,6 @@
         "manual"
       ],
       "reason": "Simulador QA resgatado da branch de origem sem registro no dispatcher: prova em PostgreSQL descartavel contra o container isolado (scripts/qa/postgres_ready.py). Roda manualmente."
->>>>>>> origin/claude/feat-resgate-edg26-2912290700
     },
     {
       "id": "legacy-inventario-credenciais",
@@ -3390,6 +3375,21 @@
         "manual"
       ],
       "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-simular-notificacoes-sic113",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "manual": [
+        "python3",
+        "scripts/qa/simular-notificacoes-sic113.py"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Simulador do aviso de desconto SIC-113 em PostgreSQL descartavel; roda manualmente."
     }
   ],
   "ci": [
