@@ -1,7 +1,7 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-31)
 
 ## Corpus Check
-- 5763 files · ~4,483,084 words
+- 5763 files · ~4,483,613 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 43 file(s) not represented in the graph (top: (none) 14, .csv 9, .toml 6)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1325d9a6`
+- Built from commit: `a12761ef`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -4353,7 +4353,7 @@ Nodes (11): makeRow(), makeRows(), mockUseAuth, mockUseCloudStatus, createManyRo
 
 ### Community 410 - "OrderLogisticsTab.tsx"
 Cohesion: 0.13
-Nodes (21): Achados fora do escopo (não corrigidos), ATIVAS (34), Auditoria de branches remotas — 31/12/2026, Como foi provado, EXCLUÍDAS (19), MANTIDAS (13), Movimento durante a auditoria, DELIVERY_IMAGE_EXTENSIONS (+13 more)
+Nodes (21): Achados fora do escopo (não corrigidos), ATIVAS (33), Auditoria de branches remotas — 31/12/2026, Como foi provado, EXCLUÍDAS (19), MANTIDAS (14), Movimento durante a auditoria, DELIVERY_IMAGE_EXTENSIONS (+13 more)
 
 ### Community 411 - "QuotesConfigurableList.tsx"
 Cohesion: 0.15

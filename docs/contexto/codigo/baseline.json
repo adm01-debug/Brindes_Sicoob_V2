@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
+  "commit": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
   "branch": "main",
-  "data_commit": "2026-12-31T12:12:58Z",
+  "data_commit": "2026-12-31T12:43:29Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a12761e",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): revisa vereditos e prova das branches ativas de 31/12/2026 (#1354)"
+   },
    {
     "sha": "1325d9a",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "05db4a2",
     "data": "2026-12-30",
     "assunto": "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)"
-   },
-   {
-    "sha": "f1aaa66",
-    "data": "2026-12-30",
-    "assunto": "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)"
    }
   ],
   "arquivos_mudados_7d": 463,
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 7
+    "mudancas": 6
    },
    {
     "arquivo": "src/hooks/quotes/quoteHelpers.ts",

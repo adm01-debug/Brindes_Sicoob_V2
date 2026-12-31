@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
+  "sha": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 12:41 UTC",
+  "generated_at": "2026-12-31 14:46 UTC",
   "files_total": 6396,
   "code_files": 4808,
   "code_lines": 701799
@@ -320051,10 +320051,19 @@
   }
  },
  "git": {
-  "sha": "1325d9a668a46cab59be5214ffd2a36b619b9f5a",
+  "sha": "a12761effcfdcfb53fb63152f7df9dd32cde6904",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a12761e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): revisa vereditos e prova das branches ativas de 31/12/2026 (#1354)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "1325d9a",
     "date": "2026-12-31",
@@ -320424,16 +320433,6 @@
      "src/components/auth/QuickTestLogin.tsx",
      "tests/scripts/inventario-credenciais.test.ts"
     ]
-   },
-   {
-    "sha": "a7a5f1c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(busca): escolher o tipo de resultado na busca global (#1292)",
-    "files": [
-     "src/components/search/GlobalSearchPaletteView.tsx",
-     "tests/components/search/GlobalSearchPaletteView.tipo-resultado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -320448,6 +320447,10 @@
    [
     "scripts/automation.config.json",
     4
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    2
    ],
    [
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
@@ -320484,10 +320487,6 @@
    [
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     2
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
-    1
    ],
    [
     ".github/workflows/e2e.yml",

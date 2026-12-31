@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): revisa vereditos e prova das branches ativas de 31/12/2026 (#1354)",
    "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1352)",
    "infra(qa39): rodada E2E noturna e orcamento de minutos documentado (#1184)",
    "fix: simulacao do DB-10 aponta para a migration que existe (#1319)",
-   "fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)",
-   "fix(sic056): expiracao de orcamento vencido sem tirar a protecao da guarda (#1341)"
+   "fix(banco): registra no aplicador as 9 migrations de dezembro que nunca subiam (#1347)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
