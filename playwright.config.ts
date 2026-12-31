@@ -286,7 +286,9 @@ export default defineConfig({
       name: "chromium-p0",
       use: { ...CHROMIUM_DESKTOP },
       testMatch: /flows\/p0\/.*\.spec\.ts/,
-      testIgnore: /flows\/p0\/(06-auth-lifecycle|07-rls-enforcement)\.spec\.ts/,
+      // 06 monta a sessao no localStorage e responde o Supabase Auth com
+      // `page.route`, entao roda aqui sem backend. 07 ainda depende de conta real.
+      testIgnore: /flows\/p0\/(07-rls-enforcement)\.spec\.ts/,
       grepInvert: /@smoke/,
     },
     {
