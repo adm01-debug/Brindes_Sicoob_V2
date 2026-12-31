@@ -17,6 +17,10 @@ const PROJECT_REF = "cfmzkthhgliqelozlmwu";
 const LEDGER_HASH_MARKER = /^sha256:([a-f0-9]{64}); executor:allowlisted-management-api$/;
 const TARGETS = [
   {
+    file: "supabase/migrations/20261226013000_sic080_heranca_de_arte_aprovada_funciona.sql",
+    sha256: "41832f2f6ee0ef526d0e147a088204b284c654f3c8e7fadb48ed1a1a1b9196ff",
+  },
+  {
     file: "supabase/migrations/20260827102000_guardrails_integration_secrets_mv_benchmark.sql",
     sha256: "ab113721356c5a643e72fd222410a1586b612406ac0b206a07984dcaaa6b000f",
   },
@@ -1123,7 +1127,6 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
     sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
-  },{
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
   },
