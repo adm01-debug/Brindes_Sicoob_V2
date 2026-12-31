@@ -16,7 +16,7 @@ RETURNS public.pa_budgets
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
-AS $$
+AS $function$
 DECLARE
     v_budget public.pa_budgets%ROWTYPE;
     v_bloqueios text;
@@ -51,7 +51,7 @@ BEGIN
 
     RETURN v_budget;
 END;
-$$;
+$function$;
 
 COMMENT ON FUNCTION public.pa_budget_close_competence(uuid, int, int, boolean, boolean) IS
     'PLB-43 - encerra/reencerra a competencia da verba. Recusa encerrar com divergencia de conciliacao tripla, salvo p_ignorar_divergencias (auditado).';
