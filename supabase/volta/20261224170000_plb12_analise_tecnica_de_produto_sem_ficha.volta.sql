@@ -5,6 +5,9 @@
 \set ON_ERROR_STOP on
 BEGIN;
 
+-- Funcao que devolve o TIPO da tabela: sai antes do DROP TABLE.
+DROP FUNCTION IF EXISTS public.support_request_technical_analysis(text,text,text[],text);
+
 DROP TRIGGER IF EXISTS "support_tickets_before_write" ON public.support_tickets;
 DROP POLICY IF EXISTS "sicoob_parametros_select" ON public.sicoob_parametros_cooperativa;
 DROP POLICY IF EXISTS "Eventos de chamado visivel" ON public.support_ticket_events;
