@@ -1121,8 +1121,46 @@ const TARGETS = [
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
   {
+    file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+    sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
+  },
+  {
+    file: "supabase/migrations/20261221180000_sic114_notificacoes_arte_documento_remessa_avaria.sql",
+    sha256: "791811b9925123e4c466daabf801b58c5ad20c82433a5a6e0a379530ff00cca4",
+  },
+  {
+    file: "supabase/migrations/20261221190000_sic133_reconciliacao_financeira_ocorrencias.sql",
+    sha256: "52ae1b61314f7eddf32468fe3ef90603608ee1721fec323ce6d1a5a7b3a9ef32",
+  },
+  {
+    file: "supabase/migrations/20261224120000_plb49_canal_de_suporte_com_protocolo.sql",
+    sha256: "96be3d2d08f9cde72ae840d5869b743ff1fc33452f16d1e789ac7679ede5bad6",
+  },
+  {
+    file: "supabase/migrations/20261224140000_sic141_parametros_operacionais_por_cooperativa.sql",
+    sha256: "a2ed3f67210bd42845a20192da777043c1423ee88c66d9d15696a01ea481398b",
+  },
+  {
+    file: "supabase/migrations/20261224150000_sic090_capacidade_fisica_no_orcamento.sql",
+    sha256: "f8cdaf1e0ae19d96019a077b4f79f7819fd854e1f812d960c3ea78db1bc68251",
+  },
+  {
+    file: "supabase/migrations/20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql",
+    sha256: "ea71ce82d91bb8c4fdc2568e54023e4fe501d79593a01ae31b1afdb2f0e64d54",
+  },
+  {
+    file: "supabase/migrations/20261224170000_plb12_analise_tecnica_de_produto_sem_ficha.sql",
+    sha256: "eee7e0af73393ef8b1a564d6a80372cb8f9538e219180fc29d23ea5c1cb07dde",
+  },
+  {
+    file: "supabase/migrations/20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql",
+    sha256: "3440d11f249f57d3dd7bb9ac60473901def3522c3df90a1380ff4d35093bfa74",
+  },
+  {
+    file: "supabase/migrations/20261231230000_edg26_remove_cron_da_edge_redundante.sql",
+    sha256: "8ae3fdea0941fb378c59bf8f70b215b0709577727736428903d9f3a9e85e2543",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
