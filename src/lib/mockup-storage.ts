@@ -22,6 +22,29 @@ function decodeBase64Image(base64Data: string): { blob: Blob; extension: string;
   return { blob: new Blob([byteArray], { type: mimeType }), extension, mimeType };
 }
 
+/** Formatos que a policy de `mockup-art-files` aceita no upload direto (EDG-34). */
+const DIRECT_UPLOAD_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+
+/** SVG, GIF, BMP ou AVIF viram PNG no navegador, para o logo não se perder. */
+function toUploadableDataUrl(dataUrl: string): Promise<string> {
+  const mimeType = dataUrl.match(/data:([^;]+);/)?.[1];
+  if (!mimeType || DIRECT_UPLOAD_TYPES.includes(mimeType)) return Promise.resolve(dataUrl);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || 1024;
+      canvas.height = img.naturalHeight || 1024;
+      const context = canvas.getContext('2d');
+      if (!context) return reject(new Error('Canvas indisponível'));
+      context.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => reject(new Error('Falha ao converter o logo para PNG'));
+    img.src = dataUrl;
+  });
+}
+
 /**
  * Upload a base64 image to the mockup-art-files bucket.
  * Retorna uma referência estável; a interface assina o objeto na leitura.
@@ -32,7 +55,7 @@ export async function uploadLogoToStorage(
   fileName?: string
 ): Promise<string | null> {
   try {
-    const decoded = decodeBase64Image(base64Data);
+    const decoded = decodeBase64Image(await toUploadableDataUrl(base64Data));
     if (!decoded) return null;
     const { blob, extension, mimeType } = decoded;
 

@@ -6,6 +6,8 @@ import { Star, ImageIcon, ZoomIn, Eye, Layers, Package, Film, Type } from 'lucid
 
 const PRIMARY_TEXT = 'text-primary';
 
+export { UPLOAD_EXTENSIONS } from '@/lib/upload-extensions';
+
 export interface ExternalImage {
   id: string;
   product_id: string;
