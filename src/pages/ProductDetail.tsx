@@ -5,6 +5,7 @@ import { getCdnUrl } from "@/utils/image-utils";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { ProductStickyHeader } from "@/components/products/ProductStickyHeader";
 import { SimilarProducts } from "@/components/products/SimilarProducts";
+import { RelatedProducts } from "@/components/products/RelatedProducts";
 import { SmartRecommendations } from "@/components/products/SmartRecommendations";
 import { useSimilarProducts } from "@/hooks/useSimilarProducts";
 import type { ProductForRecommendation } from "@/hooks/useAIRecommendations";
@@ -18,7 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { showUndoToast } from "@/utils/undoToast";
 
 import { useProductAnalytics } from "@/hooks/useProductAnalytics";
-import { useProduct } from "@/hooks/useProducts";
+import { useProduct, useRelatedProducts } from "@/hooks/useProducts";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { ProductDetailSkeleton } from "@/components/products/ProductDetailSkeleton";
@@ -212,6 +213,7 @@ export default function ProductDetail() {
 
   const { data: product, isLoading, isError } = useProduct(routeProductId(id));
   const { data: similarItems = [] } = useSimilarProducts(product);
+  const { data: relatedItems = [] } = useRelatedProducts(product);
   const aiCandidates = useMemo<ProductForRecommendation[]>(
     () => similarItems.slice(0, 12).map((it) => ({
       id: it.id,
@@ -383,6 +385,12 @@ function LoadedProductDetail({
         <div id="sec-similares" className="pt-6 xl:pt-8 border-t border-border/60">
           <SimilarProducts currentProduct={product} />
         </div>
+
+        {relatedItems.length > 0 && (
+          <div id="sec-relacionados" className="pt-6 xl:pt-8 border-t border-border/60">
+            <RelatedProducts currentProduct={product} allProducts={relatedItems} />
+          </div>
+        )}
 
         <ProductRecommendations productId={product.id} candidates={aiCandidates} navigate={navigate} />
 

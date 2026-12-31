@@ -12,6 +12,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
+import { ExportButton } from '@/components/admin/connections/ExportButton';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/format';
 import { format } from 'date-fns';
@@ -160,6 +161,32 @@ const HISTORY_FILTERS: { key: HistoryFilter; label: string }[] = [
   { key: 'rejected', label: 'Rejeitadas' },
 ];
 
+/** Colunas do CSV/JSON do hist?rico: as mesmas da tabela. O valor ? o de
+ * `amount_at_request` e o limite ? o vigente NA ?POCA, nunca o de hoje. */
+const HISTORY_EXPORT_COLUMNS = [
+  { key: 'posto', header: 'Posto de atendimento' },
+  { key: 'decisao', header: 'Decis?o' },
+  { key: 'valor_solicitado', header: 'Valor solicitado (R$)' },
+  { key: 'limite_na_epoca', header: 'Limite na ?poca (R$)' },
+  { key: 'solicitante', header: 'Solicitante' },
+  { key: 'motivo', header: 'Motivo da rejei??o' },
+  { key: 'aprovador', header: 'Aprovador' },
+  { key: 'decidido_em', header: 'Decidido em' },
+];
+
+function historyToExportRow(r: ApprovalHistoryRow) {
+  return {
+    posto: r.sicoob_orders?.postos_atendimento?.nome ?? '',
+    decisao: r.status === 'approved' ? 'Aprovada' : 'Rejeitada',
+    valor_solicitado: r.amount_at_request,
+    limite_na_epoca: r.threshold_at_request,
+    solicitante: r.requester_name ?? '',
+    motivo: r.rejection_reason ?? '',
+    aprovador: r.approver_name ?? '',
+    decidido_em: format(new Date(r.updated_at), 'dd/MM/yyyy HH:mm'),
+  };
+}
+
 /**
  * Histórico de alçadas: decisões já tomadas, com o valor e o limite vigente NA
  * ÉPOCA (`amount_at_request`/`threshold_at_request`). O limite de hoje não
@@ -226,6 +253,7 @@ function ApprovalHistoryCard() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex gap-2" role="group" aria-label="Filtrar histórico de aprovações">
+          <div className="flex flex-1 flex-wrap gap-2">
           {HISTORY_FILTERS.map(({ key, label }) => (
             <Button
               key={key}
@@ -237,6 +265,17 @@ function ApprovalHistoryCard() {
               {label}
             </Button>
           ))}
+          </div>
+          <ExportButton
+            filename="sicoob-aprovacoes-historico"
+            rows={rows.map(historyToExportRow)}
+            columns={HISTORY_EXPORT_COLUMNS}
+            formats={["csv", "json"]}
+            size="sm"
+            variant="outline"
+            label="Exportar"
+            disabled={rows.length === 0}
+          />
         </div>
 
         {isError ? (
