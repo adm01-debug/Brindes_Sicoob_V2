@@ -1163,6 +1163,10 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
+  {
+    file: "supabase/migrations/20261231180000_central_id_na_guarda_do_perfil.sql",
+    sha256: "8ed7a4dd39354d645e04b67a3a1450f9dd5ea5a7fd3a5602873b1105ccfdf9a4",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
