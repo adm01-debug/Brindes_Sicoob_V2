@@ -37,6 +37,7 @@ import { useCatalogStats } from "./catalog/useCatalogStats";
 import { defaultFilters } from "@/components/filters/FilterPanel";
 import { useAuth } from "@/contexts/AuthContext";
 import { canApplyCatalogFilter } from "@/lib/catalog-filter-state";
+import { filtrarCoresDaPaleta } from "@/lib/paleta-cooperativa";
 
 export type { ViewMode, SortOption };
 
@@ -83,7 +84,13 @@ function addColorEnrichment(
     image: enrichment.image || undefined,
     images: enrichment.image ? [enrichment.image] : undefined,
   }] : product.colors;
-  return { ...product, ...imageFields, stock: enrichment.stock, stockStatus: enrichment.stockStatus, colors };
+  return {
+    ...product,
+    ...imageFields,
+    stock: enrichment.stock,
+    stockStatus: enrichment.stockStatus,
+    colors: filtrarCoresDaPaleta(colors),
+  };
 }
 
 function enrichCatalogProducts(
@@ -93,10 +100,13 @@ function enrichCatalogProducts(
   ...colors: [colorGroups?: string[], colorVariations?: string[]]
 ): Product[] {
   const [colorGroups, colorVariations] = colors;
-  if (!enrichmentMap || enrichmentMap.size === 0 || !hasColorFilter) return products;
+  if (!enrichmentMap || enrichmentMap.size === 0 || !hasColorFilter) {
+    return products.map(product => ({ ...product, colors: filtrarCoresDaPaleta(product.colors) }));
+  }
   return products.map(product => {
     const enrichment = enrichmentMap.get(product.id);
-    return enrichment ? addColorEnrichment(product, enrichment, colorGroups, colorVariations) : product;
+    const base = { ...product, colors: filtrarCoresDaPaleta(product.colors) };
+    return enrichment ? addColorEnrichment(base, enrichment, colorGroups, colorVariations) : base;
   });
 }
 

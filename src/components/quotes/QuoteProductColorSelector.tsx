@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Package, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useExternalVariantStock, type ExternalVariantStock } from '@/hooks/useExternalVariantStock';
+import { filtrarCoresDaPaleta } from '@/lib/paleta-cooperativa';
 
 interface QuoteProductColorSelectorProps {
   product: {
@@ -87,7 +88,10 @@ export function QuoteProductColorSelector({ product, onSelect, onBack }: QuotePr
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
-    return [...variants].sort((a, b) => {
+    const permitidas = filtrarCoresDaPaleta(
+      variants.map((variant) => ({ ...variant, name: variant.color_name, hex: variant.color_hex })),
+    );
+    return permitidas.sort((a, b) => {
       const aStock = a.stock_quantity ?? 0;
       const bStock = b.stock_quantity ?? 0;
       if (aStock > 0 && bStock === 0) return -1;

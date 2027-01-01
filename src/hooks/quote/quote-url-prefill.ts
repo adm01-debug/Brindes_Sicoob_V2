@@ -1,4 +1,5 @@
 import type { QuoteItem } from '@/hooks/quotes/quoteTypes';
+import { corDoItemNaPaleta } from '@/lib/paleta-cooperativa';
 
 export interface QuotePrefillProduct {
   id: string;
@@ -12,6 +13,7 @@ export interface QuotePrefillProduct {
   stock?: number | null;
   priceUpdatedAt?: string | null;
   priceFreshnessThresholdDays?: number | null;
+  colors?: { name: string; hex?: string | null; group?: string; groupSlug?: string }[] | null;
 }
 
 export interface QuoteUrlPrefillResult {
@@ -134,6 +136,12 @@ function toQuoteItem(
 ): QuoteItem {
   const minimumQuantity = getMinimumQuantity(product);
 
+  const { colorName, colorHex } = corDoItemNaPaleta(
+    hint.colorName,
+    hint.colorHex,
+    product.colors?.map((color) => ({ name: color.name, hex: color.hex ?? undefined, group: color.group })),
+  );
+
   return {
     product_id: product.id,
     product_name: product.name,
@@ -142,8 +150,8 @@ function toQuoteItem(
     quantity: Math.max(minimumQuantity, hint.quantity ?? minimumQuantity),
     unit_price: getCanonicalPrice(product),
     unit_cost: product.costPrice ?? undefined,
-    color_name: hint.colorName,
-    color_hex: hint.colorHex,
+    color_name: colorName,
+    color_hex: colorHex,
     size_code: hint.sizeCode,
     stock_available: product.stock,
     catalog_available_stock: product.stock,
