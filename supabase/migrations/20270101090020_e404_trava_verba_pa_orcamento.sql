@@ -1,14 +1,22 @@
 -- E404: trava da verba do PA durante a conferência e o consumo.
 --
 -- pa_verba_estado_para_orcamento passa a receber p_travar_verba boolean. Quando
--- verdadeiro, a verba do PA no mês é travada (EXCLUSIVE) até o fim da transação:
--- uma segunda gravação simultânea do mesmo PA espera o commit da primeira e relê
--- o saldo já consumido. O parâmetro tem padrão false, então as chamadas de leitura
--- atuais continuam iguais e sem espera. Assinatura, retorno, permissões e regra de
--- competência (E650) inalterados.
+-- verdadeiro, a linha da verba do PA no mês é travada (FOR UPDATE) até o fim da
+-- transação: uma segunda gravação simultânea do mesmo PA espera o commit da
+-- primeira e relê o saldo já consumido. O parâmetro tem padrão false e a
+-- sobrecarga de 3 argumentos continua existindo, então as chamadas de leitura
+-- atuais seguem iguais e sem espera. Retorno, permissões e regra de competência
+-- (E650) inalterados. A função passa a VOLATILE porque lê com trava.
 --
--- quote_respects_pa_alcada só passa a pedir a trava da verba na chamada
--- (p_travar_verba = true); régua e assinatura iguais.
+-- As sobrecargas nascem como o Postgres cria função nova: o dono é o criador e o
+-- ACL novo dá EXECUTE a PUBLIC. As permissões originais (só service_role e
+-- authenticated, com o helper sendo chamado pelo gatilho SECURITY INVOKER) são
+-- reaplicadas logo abaixo, inclusive para PUBLIC e anon.
+--
+-- quote_respects_pa_alcada não muda de régua: só passa a pedir a trava na chamada
+-- da verba (p_travar_verba = true).
+--
+-- Desfazer: supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql
 
 CREATE OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(
   p_pa_id uuid,
@@ -74,6 +82,13 @@ BEGIN
     ), 0);
 END;
 $function$;
+
+REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) TO service_role, authenticated;
+REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean) TO service_role, authenticated;
+
+
 CREATE OR REPLACE FUNCTION public.quote_respects_pa_alcada()
 RETURNS trigger
 LANGUAGE plpgsql

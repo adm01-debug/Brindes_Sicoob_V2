@@ -1,5 +1,7 @@
--- Volta da E404: restaura as tres funcoes exatamente como estavam na main antes da migration
--- 20270101090000_e404_consolida_validacoes_orcamento.sql (pg_get_functiondef antes da aplicacao).
+-- Volta da E404: restaura as tres funcoes exatamente como estavam na main antes da
+-- migration 20270101090000_e404_consolida_validacoes_orcamento.sql e da
+-- 20270101090020_e404_trava_verba_pa_orcamento.sql (pg_get_functiondef antes da aplicacao).
+-- Remove a sobrecarga de pa_verba_estado_para_orcamento criada pela trava.
 \set ON_ERROR_STOP on
 BEGIN;
 
@@ -36,28 +38,31 @@ BEGIN
     THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2)
     ELSE 0
   END;
+
   NEW.real_subtotal := ROUND(v_real_sub, 2);
   NEW.real_discount_percent := v_real_pct;
+
   -- E404: a gravação direta (fora das RPCs de governança, que cercam a escrita
-  -- com app.quote_governance_write=true) não pode alterar status nem desconto de
-  -- orçamento já enviado. As alçadas e a aprovação vigente continuam sendo
+  -- com app.quote_governance_write=true) não pode alterar desconto ou status de
+  -- orçamento enviado. As alçadas e a aprovação vigente continuam sendo
   -- conferidas abaixo para qualquer ator.
   IF TG_OP = 'UPDATE'
      AND current_setting('app.quote_governance_write', true) IS DISTINCT FROM 'true'
      AND current_user NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
-     AND auth.uid() IS NOT NULL
-     AND OLD.status::text NOT IN ('draft', 'revision') THEN
-    IF NEW.status IS DISTINCT FROM OLD.status THEN
-      RAISE EXCEPTION USING
-        ERRCODE = '42501',
-        MESSAGE = 'A transição de status do orçamento exige as funções próprias do fluxo.';
-    END IF;
-    IF NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
-       OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
-       OR NEW.negotiation_markup_percent IS DISTINCT FROM OLD.negotiation_markup_percent THEN
+     AND auth.uid() IS NOT NULL THEN
+    IF OLD.status::text NOT IN ('draft', 'revision')
+       AND (NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
+            OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
+            OR NEW.negotiation_markup_percent IS DISTINCT FROM OLD.negotiation_markup_percent) THEN
       RAISE EXCEPTION USING
         ERRCODE = '42501',
         MESSAGE = 'Os descontos de um orçamento já enviado não podem ser alterados por gravação direta.';
+    END IF;
+    IF OLD.status::text NOT IN ('draft', 'revision', 'rejected', 'rejected_singular', 'expired')
+       AND NEW.status IS DISTINCT FROM OLD.status THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'A mudança de status deste orçamento exige as funções próprias do fluxo.';
     END IF;
   END IF;
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
@@ -71,11 +76,14 @@ BEGIN
       SELECT 1 FROM public.user_roles
       WHERE user_id = NEW.seller_id AND role = 'admin'
     ) INTO v_is_admin;
+
     IF NOT v_is_admin THEN
       SELECT max_discount_percent INTO v_max_allowed
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
+
       v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
+
       IF v_real_pct > v_max_allowed
          AND NOT EXISTS (
            SELECT 1
@@ -95,6 +103,7 @@ BEGIN
         END IF;
     END IF;
   END IF;
+
   RETURN NEW;
 END;
 $function$;
@@ -161,6 +170,7 @@ BEGIN
         to_char(v_verba.limite_alcada, 'FM9999999990D00')
       );
   END IF;
+
   -- Verba planejada <= 0 significa competência sem teto definido: o navegador
   -- também libera nesse caso (`budget.verba_total <= 0`).
   IF COALESCE(v_verba.planejada, 0) > 0
@@ -231,5 +241,23 @@ BEGIN
     ), 0);
 END;
 $function$;
+
+-- Remove a sobrecarga criada pela trava da verba (se ainda existir).
+DROP FUNCTION IF EXISTS public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean);
+
+-- Permissões, volatilidade e proprietário das funções originais.
+REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) TO service_role, authenticated;
+ALTER FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) SECURITY INVOKER;
+ALTER FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) STABLE;
+
+REVOKE ALL ON FUNCTION public.quote_respects_pa_alcada() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.quote_respects_pa_alcada() TO service_role;
+ALTER FUNCTION public.quote_respects_pa_alcada() SECURITY INVOKER;
+ALTER FUNCTION public.quote_respects_pa_alcada() SET search_path TO 'pg_catalog', 'public';
+
+REVOKE ALL ON FUNCTION public.validate_quote_real_discount() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.validate_quote_real_discount() TO service_role;
+ALTER FUNCTION public.validate_quote_real_discount() SECURITY DEFINER;
 
 COMMIT;
