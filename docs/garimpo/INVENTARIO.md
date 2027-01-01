@@ -1317,3 +1317,20 @@ erros sumiram. Prova no `pg-descartavel conf-brindes-sicoob-v2`: migration aplic
 funcao), Cresol #F58220 -> `28 91% 34%`, Sicredi #3FA110 -> `101 82% 34%`, CHECK rejeitou `banco-x`, anon sem
 EXECUTE, `paleta_da_central` respondeu como comum via RLS. Vitest do hook: 6/6. DDL (coluna + funcao) ->
 aguarda liberacao de banco do dono. **PR propria ainda nao aberta** (fila 30 PRs abertas > limite 20).
+
+### Ramo de entrega proprio (copilot/52fb59f4) — central_id + E408 (31/12 23:55)
+
+Ramo `copilot/garimpo-central-id-311231-2330`, enviado ao GitHub com 3 commits:
+
+| Commit | Conteudo | Prova |
+|---|---|---|
+| `04b072c85` | `supabase/migrations/20261231180000_central_id_na_guarda_do_perfil.sql` — guarda com `central_id` no INSERT/UPDATE + revoke/grants das 3 funcoes | pg-descartavel `conf-brindes-sicoob-v2`: comum UPDATE central_id -> 42501; admin via `vincular_usuario_central` -> `aaaaaaaa-…`; anon -> denied; ACL 3 funcoes = postgres+authenticated+service_role |
+| `4362d86e3` | `tests/migrations/central-id-na-guarda-do-perfil.test.ts` (catraca, 5 casos) | `vitest run` 5/5 |
+| `86a721c15` | E408 (hook paleta + bridge + AdminCentraisPage + migration 20261231220000 + `types.ts` com `sistema`/`paleta_da_central`) | pg-descartavel: cresol `#F58220` -> `28 91%`; sicredi `#3FA110` -> `101 82%`; CHECK barra invalido; anon sem EXECUTE; vitest hook 6/6; zero erro TS nos arquivos do E408 |
+
+Nota de bloqueio: `check-migration-immutability` recusa editar migration que ja esta na main; por isso a
+guarda nova e ARQUIVO NOVO (`20261231180000`) e a `20261222210000` nao foi tocada. O SHA do aplicador foi
+revertido para o original (`a202ca61…`) e a allowlist so ganhou a entrada nova.
+
+Fila > 20 PRs (30 abertas em 31/12 23:55): por ordem do coordenador nao se abre PR nova — entrega empilhada
+no ramo, pronta para agrupar no lote.
