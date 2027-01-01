@@ -25,11 +25,12 @@ export const DEV_ONLY_ROUTE_PREFIXES = [
   "/admin/qa",
 ] as const;
 
-/** Prefixos `/admin/*` administrativos (não técnicos) — exigem `admin` ou `dev`. */
+/** Prefixos administrativos ou da equipe interna (não técnicos) — exigem `admin` ou `dev`. */
 export const ADMIN_ONLY_ROUTE_PREFIXES = [
   "/admin/usuarios",
   "/admin/cadastros",
   "/admin/sicoob",
+  "/dropbox",
 ] as const;
 
 /** Rotas sob `/admin` que guardam preferências pessoais e aceitam qualquer autenticado. */
