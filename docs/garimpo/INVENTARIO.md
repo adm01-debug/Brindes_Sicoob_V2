@@ -1334,3 +1334,39 @@ revertido para o original (`a202ca61…`) e a allowlist so ganhou a entrada nova
 
 Fila > 20 PRs (30 abertas em 31/12 23:55): por ordem do coordenador nao se abre PR nova — entrega empilhada
 no ramo, pronta para agrupar no lote.
+
+### E125 — reconciliacao do registro de migrations (01/01/2027, ramo copilot/garimpo-inventario-311231-1445)
+
+Medido com o proprio gate (`node scripts/db/check-migration-ledger-drift.mjs --baseline-file ...`),
+token de gestao em variavel de ambiente (somente leitura; a ferramenta nunca aplica nem grava ledger):
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Ledger do banco / arquivos no repo | 309 / 817 | 309 / 817 |
+| Pendencias no baseline | 480 | 487 |
+| Deriva nova contra baseline | **7** (exit 1) | **0** (exit 0) |
+| Invalidas | 0 | 0 |
+
+As 7 pendentes eram as migrations que entraram na main depois da fotografia de 29/12:
+
+| Versao | Nome | Status no ledger |
+|---|---|---|
+| 20261222193000 | DB-26 log de acesso a dado pessoal (LGPD) | local_sem_ledger |
+| 20261226005800 | cron_job_health (PLC-35) | local_sem_ledger |
+| 20261226131000 | SIC-131 conferencia de recebimento | local_sem_ledger |
+| 20261226134300 | EDG-43 monitor unico de erros | local_sem_ledger |
+| 20261227120000 | DB-10 numeracao de orcamento atomica | local_sem_ledger |
+| 20261230103000 | E650 validade no fuso de Brasilia | local_sem_ledger |
+| 20261231010000 | SIC-056 guarda vigente | local_sem_ledger |
+
+Nenhuma foi reaplicada nem inserida no ledger (politica do baseline). Baseline recebeu as 7
+impressoes digitais (480 -> 487), contagem `local_count` 810 -> 817, `captured_at` 2027-01-01.
+Receita conferida: os 480 fingerprints antigos sao reproduzidos exatamente pela funcao
+`findingDigest` do gate -> 480/480 iguais.
+
+Conferencia em producao (somente leitura, `pg_proc`/`to_regclass`): DB-10 (tabela
+`quote_number_counters`, indice unico, `expirar_orcamentos_vencidos`) **nao existe ainda**;
+SIC-056 e E650 tem as funcoes mas nao o efeito. Resultado: o trabalho de banco dessas 7
+continua na fila do dono/coordenador (marca de liberacao), nao no garimpo.
+
+Testes: `node --test tests/scenarios/migration-ledger.mjs` -> 16/16 verdes.
