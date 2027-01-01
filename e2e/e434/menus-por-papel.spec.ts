@@ -92,45 +92,45 @@ async function concluirLogin(page: Page, cred: Credencial): Promise<void> {
   await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
 
   if (cred.mfa && cred.totp_secret) {
-    // Primeira entrada (aal1) nao basta: o app reabre o pedido de codigo e a
-    // sessao e encerrada ate o TOTP ser aceito. O codigo e verificado aqui,
-    // uma vez; a sessao elevada (aal2) vale para a navegacao inteira do papel.
-    await elevarAal2(page, cred);
-    await concluirLogin(page, cred);
+    // Login real via GoTrue local; a sessao nasce em aal1. Quem tem fator TOTP
+    // verificado precisa do segundo fator: o app abre o desafio de codigo e
+    // encerra a sessao em aal1. A prova tenta a rota protegida, apresenta o
+    // TOTP e so segue com a sessao elevada (aal2).
+    // Rota que exige aal2 para este papel (as que o app realmente protege
+    // com MfaGate/MfaChallenge ou que checam AAL internamente).
+    const alvo = cred.papel === 'dev'
+      ? '/admin/telemetria'
+      : cred.papel === 'supervisor'
+        ? '/admin/usuarios'
+        : cred.papel === 'comprador_singular'
+          ? '/gestor/orcamentos'
+          : '/gestor/verbas';
+    await page.goto(alvo, { waitUntil: 'domcontentloaded' });
+    const challenge = page.getByRole('dialog', { name: 'VerificaÃ§Ã£o em duas etapas' });
+    const apareceu = await challenge.waitFor({ state: 'visible', timeout: 8_000 }).then(() => true).catch(() => false);
+    if (apareceu) {
+      const input = challenge.getByLabel('CÃ³digo de autenticaÃ§Ã£o em duas etapas');
+      const submit = challenge.getByRole('button', { name: 'Verificar', exact: true });
+      let verificado = false;
+      for (let tentativa = 0; tentativa < 3 && !verificado; tentativa += 1) {
+        const code = await freshTotp(cred.totp_secret, ultimoTotp);
+        ultimoTotp = code;
+        await input.fill(code);
+        await expect(submit).toBeEnabled({ timeout: 10_000 });
+        await submit.evaluate((b: HTMLButtonElement) => b.click());
+        verificado = await challenge.waitFor({ state: 'hidden', timeout: 8_000 }).then(() => true).catch(() => false);
+      }
+      expect(verificado, 'TOTP deveria elevar ' + cred.papel + ' para aal2').toBe(true);
+    }
+    // A sessao elevada precisa sobreviver a recarga: se cair, o papel nao
+    // navegou de verdade com as permissoes dele.
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(3000);
+    await page.locator('[data-tour="sidebar"]').waitFor({ state: 'visible', timeout: 20_000 });
     await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
     console.log('E434 LOGIN-MFA', cred.papel, 'sessao em aal2 confirmada em', page.url());
   }
 }
-
-async function elevarAal2(page: Page, cred: Credencial): Promise<void> {
-  // Abre a rota que dispara o challenge de MFA do app: DevRoute para dev,
-  // AdminRoute para supervisor, MfaGate (/gestor/verbas) para gestor_compras
-  // e comprador_singular (nao passam por AdminRoute).
-  const alvo = cred.papel === 'dev'
-    ? '/admin/telemetria'
-    : cred.papel === 'supervisor'
-      ? '/admin/usuarios'
-      : '/gestor/verbas';
-  await page.goto(alvo, { waitUntil: 'domcontentloaded' });
-  const challenge = page.getByRole('dialog', { name: 'VerificaÃ§Ã£o em duas etapas' });
-  const apareceu = await challenge.waitFor({ state: 'visible', timeout: 10_000 }).then(() => true).catch(() => false);
-  if (!apareceu) return;
-
-  const input = challenge.getByLabel('CÃ³digo de autenticaÃ§Ã£o em duas etapas');
-  const submit = challenge.getByRole('button', { name: 'Verificar', exact: true });
-  let verificado = false;
-  for (let tentativa = 0; tentativa < 3 && !verificado; tentativa += 1) {
-    const code = await freshTotp(cred.totp_secret!, ultimoTotp);
-    ultimoTotp = code;
-    await input.fill(code);
-    await expect(submit).toBeEnabled({ timeout: 10_000 });
-    await submit.evaluate((b: HTMLButtonElement) => b.click());
-    verificado = await challenge.waitFor({ state: 'hidden', timeout: 8_000 }).then(() => true).catch(() => false);
-  }
-  expect(verificado, `TOTP deveria elevar ${cred.papel} para aal2`).toBe(true);
-  await page.locator('[data-tour="sidebar"]').waitFor({ state: 'visible', timeout: 10_000 }).catch(() => undefined);
-}
-
 function monitorarDados(page: Page, papel: string): Contagem {
   const contagem = novoContagem();
   const registrar = (res: Response) => {
