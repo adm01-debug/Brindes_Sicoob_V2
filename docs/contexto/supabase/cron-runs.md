@@ -14,18 +14,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 09:00:00 | succeeded | 0.07 | 1 row |
 | 2027-01-01 08:00:00 | succeeded | 0.10 | 1 row |
 | 2027-01-01 07:00:00 | succeeded | 0.08 | 1 row |
-| 2027-01-01 06:00:00 | succeeded | 0.09 | 1 row |
 
 
 ## 3 · cleanup-expired-step-up
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 5 · cleanup-expired-collection-trash
@@ -95,18 +95,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 08:19:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 08:18:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:17:00 | succeeded | 0.05 | 1 row |
+| 2027-01-01 09:16:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.07 | 1 row |
 
 
 ## 18 · sicoob-materialize-overdue-payments
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 09:17:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 08:17:00 | succeeded | 0.03 | 1 row |
 | 2027-01-01 07:17:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 06:17:00 | succeeded | 0.03 | 1 row |
 
 
 ## 19 · sicoob-approval-outbox-retention
@@ -122,36 +122,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 1.02 | 1 row |
-| 2027-01-01 08:18:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 08:16:00 | succeeded | 0.08 | 1 row |
+| 2027-01-01 09:16:00 | succeeded | 0.11 | 1 row |
+| 2027-01-01 09:14:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 09:12:00 | succeeded | 1.37 | 1 row |
 
 
 ## 23 · process-export-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:19:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 08:18:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:17:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:16:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.04 | 1 row |
 
 
 ## 26 · external-db-bridge-keepalive
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 08:16:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:12:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:16:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:12:00 | succeeded | 0.13 | 1 row |
+| 2027-01-01 09:08:00 | succeeded | 0.01 | 1 row |
 
 
 ## 27 · connections-auto-test
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 37 · prune-cron-job-run-details
@@ -167,36 +167,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.09 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 39 · connections-health-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:07:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 07:52:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 07:37:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 09:07:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 08:52:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 08:37:00 | succeeded | 0.02 | 1 row |
 
 
 ## 41 · scheduled-reports-worker
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 08:10:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 09:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.05 | 1 row |
+| 2027-01-01 08:50:00 | succeeded | 0.04 | 1 row |
 
 
 ## 42 · notification-queue-dispatch
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 08:15:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 09:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 09:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 43 · sicoob-price-watchers
@@ -230,9 +230,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 08:10:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.12 | 1 row |
+| 2027-01-01 09:10:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.12 | 1 row |
+| 2027-01-01 08:50:00 | succeeded | 0.11 | 1 row |
 
 
 ## 62 · workspace-notification-alert-retention
@@ -291,27 +291,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:20:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 08:15:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 08:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 09:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:05:00 | succeeded | 0.05 | 1 row |
 
 
 ## 71 · sicoob-portal-health-collect
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:17:00 | succeeded | 0.12 | 1 row |
-| 2027-01-01 08:12:00 | succeeded | 0.09 | 1 row |
-| 2027-01-01 08:07:00 | succeeded | 0.10 | 1 row |
+| 2027-01-01 09:17:00 | succeeded | 0.13 | 1 row |
+| 2027-01-01 09:12:00 | succeeded | 0.20 | 1 row |
+| 2027-01-01 09:07:00 | succeeded | 0.14 | 1 row |
 
 
 ## 72 · sicoob-webhook-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.09 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.09 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 79 · expurgo-cache-insights-ia
@@ -327,9 +327,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 09:17:00 | succeeded | 0.01 | 1 row |
 | 2027-01-01 08:17:00 | succeeded | 0.02 | 1 row |
 | 2027-01-01 07:17:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 06:17:00 | succeeded | 0.02 | 1 row |
 
 
 ## 82 · inbound-webhook-processor
@@ -354,18 +354,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.08 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.03 | 1 row |
 
 
 ## 87 · sicoob-cron-job-health
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 09:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
 | 2027-01-01 08:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
 | 2027-01-01 07:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
-| 2027-01-01 06:07:00 | failed | 0.02 | ERROR:  column d.jobname does not exist LINE 1: SELECT d.jobname, count(*), max(d.start_time), max(d.return_...                ^ QUERY:  SELECT d.jobname, count(*), max(d.start_time), max(d.return_message)       FROM cron.job_run_details d      WHERE d.start_time > now() - v_janela        AND d.stat |
 
 
 ## 88 · snapshot-hardening-daily
@@ -390,15 +390,15 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.23 | 1 row |
-| 2027-01-01 08:00:00 | succeeded | 0.19 | 1 row |
-| 2027-01-01 07:45:00 | succeeded | 0.19 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.20 | 1 row |
+| 2027-01-01 09:00:00 | succeeded | 0.23 | 1 row |
+| 2027-01-01 08:45:00 | succeeded | 0.14 | 1 row |
 
 
 ## 91 · sicoob-cron-dispatch-collect
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 08:15:00 | succeeded | 0.04 | 1 row |
-| 2027-01-01 08:09:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 08:03:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:15:00 | succeeded | 0.09 | 1 row |
+| 2027-01-01 09:09:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 09:03:00 | succeeded | 0.03 | 1 row |

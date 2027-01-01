@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 09:17 UTC
+
+- **functions** alterado (1): `public.audit_empty_rls_policies()`
+
 ## 2027-01-01 04:18 UTC
 
 - **colunas** adicionado (18): `public.admin_audit_log_y2027_m04.action`, `public.admin_audit_log_y2027_m04.created_at`, `public.admin_audit_log_y2027_m04.current_hash`, `public.admin_audit_log_y2027_m04.details`, `public.admin_audit_log_y2027_m04.duration_ms`, `public.admin_audit_log_y2027_m04.finished_at`, `public.admin_audit_log_y2027_m04.id`, `public.admin_audit_log_y2027_m04.ip_address`, `public.admin_audit_log_y2027_m04.payload_summary`, `public.admin_audit_log_y2027_m04.previous_hash`, `public.admin_audit_log_y2027_m04.request_id`, `public.admin_audit_log_y2027_m04.resource_id`, `public.admin_audit_log_y2027_m04.resource_type`, `public.admin_audit_log_y2027_m04.source`, `public.admin_audit_log_y2027_m04.started_at`, `public.admin_audit_log_y2027_m04.status`, `public.admin_audit_log_y2027_m04.user_agent`, `public.admin_audit_log_y2027_m04.user_id`
