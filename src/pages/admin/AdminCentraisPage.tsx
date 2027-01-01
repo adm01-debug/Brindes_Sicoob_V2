@@ -9,16 +9,31 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Tables } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 
 type Central = Tables<"sicoob_centrais">;
+type SistemaCooperativa = "sicoob" | "sicredi" | "unimed" | "cresol";
 interface CentralFormData {
   name: string;
   code: string;
   region: string;
   logo_url: string;
   primary_color: string;
+  sistema: SistemaCooperativa;
+}
+
+/** E408: a paleta de tela e por SISTEMA de cooperativa, decidida pelo dono em 04/12/2026. */
+const SISTEMAS: Array<{ valor: SistemaCooperativa; rotulo: string; corBase: string }> = [
+  { valor: 'sicoob', rotulo: 'Sicoob', corBase: '#00AE9D' },
+  { valor: 'sicredi', rotulo: 'Sicredi', corBase: '#3FA110' },
+  { valor: 'unimed', rotulo: 'Unimed', corBase: '#00995D' },
+  { valor: 'cresol', rotulo: 'Cresol', corBase: '#F58220' },
+];
+
+function rotuloDoSistema(sistema: string | null | undefined) {
+  return SISTEMAS.find((s) => s.valor === (sistema ?? 'sicoob'))?.rotulo ?? 'Sicoob';
 }
 
 interface CentralFormDialogProps {
@@ -34,6 +49,7 @@ const EMPTY_CENTRAL_FORM: CentralFormData = {
   region: "",
   logo_url: "",
   primary_color: "#003641",
+  sistema: "sicoob",
 };
 
 export default function AdminCentraisPage() {
@@ -144,7 +160,7 @@ export default function AdminCentraisPage() {
                   <TableRow>
                     <TableHead>Central / Identificação</TableHead>
                     <TableHead>Região Atuação</TableHead>
-                    <TableHead>Identidade Visual</TableHead>
+                    <TableHead>Sistema / Paleta</TableHead>
                     <TableHead className="text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
@@ -168,7 +184,10 @@ export default function AdminCentraisPage() {
                         <TableCell>
                            <div className="flex items-center gap-2">
                               <div className="h-6 w-6 rounded-full border border-border/60 shadow-inner" style={{ backgroundColor: c.primary_color || '#003641' }} />
-                              <span className="text-[10px] font-mono uppercase text-muted-foreground">{c.primary_color || "#003641"}</span>
+                              <div className="leading-tight">
+                                <div className="text-sm font-medium">{rotuloDoSistema(c.sistema)}</div>
+                                <span className="text-[10px] font-mono uppercase text-muted-foreground">{c.primary_color || "#003641"}</span>
+                              </div>
                            </div>
                         </TableCell>
                         <TableCell className="text-right">
@@ -205,6 +224,7 @@ function CentralFormDialog({ open, onOpenChange, central, onSave }: CentralFormD
         region: central.region ?? "",
         logo_url: central.logo_url ?? "",
         primary_color: central.primary_color ?? "#003641",
+        sistema: (central.sistema as SistemaCooperativa | null) ?? "sicoob",
       });
     } else {
       setFormData(EMPTY_CENTRAL_FORM);
@@ -260,6 +280,35 @@ function CentralFormDialog({ open, onOpenChange, central, onSave }: CentralFormD
               </Label>
               <Input id="color" type="color" value={formData.primary_color || '#003641'} onChange={(e) => setFormData({ ...formData, primary_color: e.target.value })} className="rounded-xl h-11 cursor-pointer" />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="sistema" className="text-xs font-bold uppercase">Sistema de Cooperativa</Label>
+            <Select
+              value={formData.sistema}
+              onValueChange={(valor) =>
+                setFormData((atual) => ({
+                  ...atual,
+                  sistema: valor as SistemaCooperativa,
+                  primary_color: SISTEMAS.find((s) => s.valor === valor)?.corBase ?? atual.primary_color,
+                }))
+              }
+            >
+              <SelectTrigger id="sistema" className="rounded-xl h-11"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {SISTEMAS.map((s) => (
+                  <SelectItem key={s.valor} value={s.valor}>
+                    <span className="flex items-center gap-2">
+                      <span className="h-3 w-3 rounded-full border border-border" style={{ backgroundColor: s.corBase }} />
+                      {s.rotulo}
+                    </span>
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <p className="text-xs text-muted-foreground">
+              Define a paleta de tela: neutras + verde em Sicoob, Sicredi e Unimed; neutras + laranja em Cresol.
+            </p>
           </div>
 
           <DialogFooter>

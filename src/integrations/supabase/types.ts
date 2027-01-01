@@ -10052,6 +10052,7 @@ export type Database = {
           name: string
           primary_color: string | null
           region: string | null
+          sistema: string | null
           updated_at: string | null
         }
         Insert: {
@@ -10062,6 +10063,7 @@ export type Database = {
           name: string
           primary_color?: string | null
           region?: string | null
+          sistema?: string | null
           updated_at?: string | null
         }
         Update: {
@@ -10072,6 +10074,7 @@ export type Database = {
           name?: string
           primary_color?: string | null
           region?: string | null
+          sistema?: string | null
           updated_at?: string | null
         }
         Relationships: []
@@ -12446,6 +12449,17 @@ export type Database = {
           p_quote_id: string
         }
         Returns: string
+      }
+      paleta_da_central: {
+        Args: { p_central_id: string }
+        Returns: {
+          brand_active_hsl: string | null
+          brand_foreground_hsl: string | null
+          brand_hover_hsl: string | null
+          brand_hsl: string | null
+          cor_base: string | null
+          sistema: string | null
+        }[]
       }
       pa_budget_close_competence: {
         Args: {
