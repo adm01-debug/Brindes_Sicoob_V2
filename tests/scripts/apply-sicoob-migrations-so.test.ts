@@ -30,13 +30,13 @@ describe('selectSingleTarget — --so aplica uma versao so', () => {
 
   it('recusa versao fora da allowlist', () => {
     expect(() => selectSingleTarget([target('20261227120000')], new Set(), '20261227999999'))
-      .toThrow(/nao esta na allowlist/);
+      .toThrow(/n.o est. na allowlist/);
   });
 
   it('recusa versao ja aplicada', () => {
     const versao = '20261227120000';
     expect(() => selectSingleTarget([target(versao)], new Set([versao]), versao))
-      .toThrow(/ja esta aplicada/);
+      .toThrow(/j. est. aplicada/);
   });
 
   it('recusa quando a dependencia declarada ainda esta pendente', () => {

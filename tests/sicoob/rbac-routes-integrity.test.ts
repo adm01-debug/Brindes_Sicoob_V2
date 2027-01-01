@@ -67,6 +67,14 @@ describe('SICOOB RBAC Routes Integrity', () => {
     expect(grupoPai[0]?.adminOnly ?? false).toBe(true);
   });
 
+  it('Dropbox só aparece no menu para a equipe interna', () => {
+    const item = navGroups.flatMap((grupo) => grupo.items).find((candidato) => candidato.href === '/dropbox')!;
+    const enxerga = (papel: string) => hasDeclaredAccess(item, papel === 'dev', [papel])
+      && hasRouteAccess('/dropbox', papel === 'dev', [papel]);
+    expect(['dev', 'supervisor'].every(enxerga)).toBe(true);
+    expect(['gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac', 'vendedor', 'agente'].filter(enxerga)).toEqual([]);
+  });
+
   it('nenhum item de menu leva a /403: a visibilidade segue a guarda de rota', () => {
     // O menu usava `isSupervisorOrAbove` (que inclui gestor_compras) para decidir
     // quem vê /admin/*, mas o AdminRoute exige dev|supervisor. Resultado: gestor

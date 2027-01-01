@@ -2,12 +2,16 @@
 import { withStructuredLogging } from '../_shared/structured-logger.ts';
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { authorize } from '../_shared/authorize.ts';
+import { resolverPasta } from './pasta-autorizada.ts';
+import { obterToken, temCredencial } from './credencial.ts';
 import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
 
 const BodySchema = z.object({
   path: z.string().max(1000).default(''),
-  action: z.enum(['list', 'check']).default('list'),
+  action: z.enum(['list', 'check', 'link']).default('list'),
+  cursor: z.string().max(5000).optional(),
 });
 
 Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
@@ -16,7 +20,7 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
-  // PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta
+  // PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota
   // vira proxy para esgotar a cota da conta.
   const protection = await runBotProtection(req, {
     endpoint: 'dropbox-list',
@@ -28,6 +32,10 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
   if (!protection.allowed) return protection.blockResponse!;
 
   try {
+    // A conta guarda arte de vários clientes: só a equipe interna navega.
+    const auth = await authorize(req, { requireRole: "supervisor" });
+    if (!auth.ok) return auth.response;
+
     // Parse & validate body (graceful fallback for empty body)
     let body: z.infer<typeof BodySchema>;
     try {
@@ -44,41 +52,71 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
       body = { path: '', action: 'list' };
     }
 
-    const { path, action } = body;
-    const accessToken = Deno.env.get("DROPBOX_ACCESS_TOKEN");
+    const { path, action, cursor } = body;
+    const rootPath = Deno.env.get("DROPBOX_ROOT_PATH");
 
     // Check if Dropbox is configured
     if (action === "check") {
       return new Response(
-        JSON.stringify({ connected: !!accessToken }),
+        JSON.stringify({ connected: temCredencial() && !!rootPath }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
-    if (!accessToken) {
+    if (!temCredencial() || !rootPath) {
       return new Response(
-        JSON.stringify({ error: "DROPBOX_ACCESS_TOKEN não configurado", entries: [] }),
+        JSON.stringify({ error: "Dropbox não configurado", entries: [] }),
         { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }
 
+    const raiz = rootPath.trim().replace(/\/+$/, "");
+    const pasta = resolverPasta(raiz, path);
+    if (!pasta) {
+      return new Response(
+        JSON.stringify({ error: "Pasta não autorizada", entries: [] }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
+    const accessToken = await obterToken(fetchWithBreaker);
+
+    const consultar = (rota: string, corpo: unknown) =>
+      fetchWithBreaker("dropbox", `https://api.dropboxapi.com/2/files/${rota}`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(corpo),
+      });
+
+    // Endereço temporário do arquivo: o Dropbox o invalida em 4 horas.
+    if (action === "link") {
+      const resposta = await consultar("get_temporary_link", { path: pasta });
+      const dados = await resposta.json();
+      if (!resposta.ok || !dados.link) {
+        console.error("Dropbox não gerou o link do arquivo:", resposta.status);
+        throw new Error("Não foi possível abrir o arquivo no Dropbox");
+      }
+      return new Response(
+        JSON.stringify({ link: dados.link }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" } }
+      );
+    }
+
     // List files from Dropbox
-    const dropboxResponse = await fetchWithBreaker("dropbox", "https://api.dropboxapi.com/2/files/list_folder", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${accessToken}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        path: path || "",
+    const dropboxResponse = cursor
+      ? await consultar("list_folder/continue", { cursor })
+      : await consultar("list_folder", {
+        path: pasta,
         recursive: false,
         include_media_info: true,
         include_deleted: false,
         include_has_explicit_shared_members: false,
         include_mounted_folders: true,
         include_non_downloadable_files: false,
-      }),
-    });
+      });
 
     if (!dropboxResponse.ok) {
       const errorData = await dropboxResponse.json();
@@ -87,10 +125,14 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     }
 
     const data = await dropboxResponse.json();
+    // O cursor carrega a própria pasta: a continuação passa pelo mesmo limite.
+    const itens = (data.entries as Record<string, unknown>[]).filter(
+      (item) => !cursor || String(item.path_lower).startsWith(`${raiz.toLowerCase()}/`),
+    );
 
     // Get thumbnails for images
     const entriesWithThumbnails = await Promise.all(
-      data.entries.map(async (entry: Record<string, unknown>) => {
+      itens.map(async (entry) => {
         const tag = entry[".tag"] as string;
         const name = entry.name as string;
         const pathLower = entry.path_lower as string;
@@ -128,6 +170,10 @@ Deno.serve(withStructuredLogging("dropbox-list", async (req) => {
     return new Response(
       JSON.stringify({
         entries: entriesWithThumbnails,
+        // Caminho de fato listado: vazio quando é a pasta liberada, para a tela
+        // não oferecer níveis acima dela.
+        path: pasta.toLowerCase() === raiz.toLowerCase() ? "" : pasta,
+        root: raiz,
         cursor: data.cursor,
         has_more: data.has_more,
       }),
