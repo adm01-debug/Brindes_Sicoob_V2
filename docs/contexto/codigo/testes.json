@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1397,
+ "total": 1400,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 70,
-  "unit": 1137
+  "unit": 1140
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1099
+   "arquivos": 1102
   },
   {
    "padrao": "e2e/",
@@ -10529,6 +10529,13 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 569,
+   "testa": [],
+   "casos": 16
+  },
+  {
    "arquivo": "tests/scenarios/edge-aprovacao-publica.mjs",
    "tipo": "unit",
    "linhas": 117,
@@ -10737,6 +10744,13 @@
    "casos": 10
   },
   {
+   "arquivo": "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/scenarios/runtime-references.mjs",
    "tipo": "unit",
    "linhas": 58,
@@ -10807,6 +10821,15 @@
    "linhas": 42,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
@@ -12337,7 +12360,7 @@
   "scripts/ci/edge-published-drift-gate.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
   "scripts/db-performance-audit.lib.mjs": 1,
-  "scripts/db/apply-sicoob-migrations.mjs": 10,
+  "scripts/db/apply-sicoob-migrations.mjs": 11,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,

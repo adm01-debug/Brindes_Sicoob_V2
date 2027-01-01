@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9a0f90e82` · branch `main` · 2027-01-01 11:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6576305d9f` · branch `main` · 2027-01-01 13:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -925,7 +925,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `process_export_queue_v3` | process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export. | `supabase/migrations/20261207180000_desativar_export_queue_v3.sql` |
 | `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
 | `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
-| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql` |
 | `registrar_test_suite_run` | test_type invalido: % | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `registrar_test_suite_run` | results deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `registrar_test_suite_run` | metadata deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
@@ -1079,6 +1078,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Resposta inválida. | `supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql` |
 | `apply_local_quote_approval_response_core_20261013` | Evidência de assinatura não configurada. | `supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql` |
+| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -5271,6 +5271,12 @@ _nenhum item encontrado_
 | `// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas).` | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s` | `tests/load/basic-smoke.js` |
 | `http_req_failed: ['rate<0.01'], // Error rate below 1%` | `tests/load/basic-smoke.js` |
+| `// 12% de 5.000 = 600 em reais, com discount_percent = 0.` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
+| `// Vendedor com teto próprio de 20%: o mesmo desconto passa.` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
+| `// markup acima de 50% e desconto acima de 100% já são recusados por` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
+| `assert.match(error.message, /\(8\.00%\)/);` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
+| `recusa("23514", /Desconto real \(12\.00%\) excede o limite do vendedor/),` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
+| `recusa("23514", /\(12\.00%\)/),` | `tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5578,7 +5584,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +423 linhas — lista completa em `context.json` | | |
+| … +427 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6461,7 +6467,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9861 testes em 1151 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9865 testes em 1152 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6765,7 +6771,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
-| … +851 linhas — lista completa em `context.json` | | |
+| … +852 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7280,4 +7286,4 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
-| … +711 linhas — lista completa em `context.json` | |
+| … +720 linhas — lista completa em `context.json` | |

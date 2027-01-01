@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f9a0f90e82657bc1176de12448830bdcaeb18565",
+  "sha": "6576305d9fabb6481fb731af86b178e9e9dca902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-01 11:26 UTC",
-  "files_total": 6409,
-  "code_files": 4821,
-  "code_lines": 702261
+  "generated_at": "2027-01-01 13:01 UTC",
+  "files_total": 6416,
+  "code_files": 4828,
+  "code_lines": 703849
  },
  "version": "1.3.2",
- "facts_hash": "de83114c2ab72dcd",
+ "facts_hash": "bbbbd5bbafbc937a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,10 +463,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1918,
+   ".ts": 1919,
    ".tsx": 1740,
-   ".sql": 899,
-   ".mjs": 209,
+   ".sql": 903,
+   ".mjs": 211,
    ".py": 90,
    ".cjs": 10,
    ".js": 6
@@ -40443,7 +40443,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_default_limit constant numeric := 5; v_markup numeric := COALESCE(NEW.negotiation_markup_percent, 0); v_apparent_pct numeric := COALESCE(NEW.discount_percent, 0); v_presented numeric := COALESCE(NEW.subtotal, 0); v_discount numeric; v_real_sub numeric; v_final numeric; v_real_pct numeric; v_max_allowed numeric; v_is_admin boolean; BEGIN v_real_sub := CASE WHEN v_markup > 0 THEN v_presented / (1 + v_markup / 100) ELSE v_presented END; v_discount := GREATEST( COALESCE(NEW.discount_amount, 0), ROUND(v_presented * v_apparent_pct / 100, 2) ); v_final := v_presented - v_discount; v_real_pct := CASE WHEN v_real_sub > 0 THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2) ELSE 0 END; …",
@@ -46776,7 +46776,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_competence timestamptz; v_verba record; v_total numeric; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_i …",
@@ -47032,21 +47032,6 @@
      "v_request_id",
      "v_secret",
      "vault"
-    ]
-   },
-   "pa_verba_estado_para_orcamento": {
-    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
-    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
-    "raises": [],
-    "tables": [
-     "pa_budgets",
-     "quotes",
-     "v_budget"
     ]
    },
    "seller_crm_map_fill_user_id": {
@@ -47382,6 +47367,21 @@
      "t_ids",
      "v_total",
      "v_uid"
+    ]
+   },
+   "pa_verba_estado_para_orcamento": {
+    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
+    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
+    "raises": [],
+    "tables": [
+     "pa_budgets",
+     "quotes",
+     "v_budget"
     ]
    },
    "consultar_dado_pessoal": {
@@ -53998,6 +53998,8 @@
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
    "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+   "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+   "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -54013,6 +54015,8 @@
    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+   "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+   "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64517,6 +64521,38 @@
     "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validate_quote_real_discount",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_quote_real_discount",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "service_role, authenticated",
+    "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -64571,6 +64607,54 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
    }
   ],
   "raises": [
@@ -64948,11 +65032,6 @@
     "function": "salvar_verba_pa",
     "msg": "Verba nao encontrada para este posto e competencia.",
     "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
-   },
-   {
-    "function": "validate_quote_real_discount",
-    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
-    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
    },
    {
     "function": "registrar_test_suite_run",
@@ -65718,6 +65797,11 @@
     "function": "apply_local_quote_approval_response_core_20261013",
     "msg": "Evidência de assinatura não configurada.",
     "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+   },
+   {
+    "function": "validate_quote_real_discount",
+    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
    }
   ],
   "seed": [
@@ -77138,7 +77222,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50928,
+   "lines": 50932,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79164,8 +79248,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 769,
-   "lines": 77618,
+   "files": 771,
+   "lines": 77982,
    "tables": [
     "products"
    ],
@@ -79284,8 +79368,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 12,
-   "lines": 945,
+   "files": 14,
+   "lines": 1389,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79303,13 +79387,15 @@
     "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
-    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql"
+    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 1126,
-   "lines": 134956,
+   "files": 1129,
+   "lines": 135732,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84777,6 +84863,7 @@
     "tests/scenarios/aud10-06-storage-personalization.scenario.mjs",
     "tests/scenarios/audit-log-particoes-initplan.scenario.mjs",
     "tests/scenarios/contract-guard-postgres.scenario.mjs",
+    "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
     "tests/scenarios/f01-verba-move-order.scenario.mjs",
     "tests/scenarios/industry-top-products-acl.scenario.mjs",
     "tests/scenarios/notification-guard-postgres.scenario.mjs",
@@ -84786,6 +84873,7 @@
     "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
     "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
     "tests/scenarios/quote-pa-alcada.scenario.mjs",
+    "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
     "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
     "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs"
    ],
@@ -100088,6 +100176,42 @@
    {
     "file": "tests/scenarios/alcada-orcamento-unificada.scenario.mjs",
     "text": "envio acima da alcada: recusa pela regra, nao por erro de tipo"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "// Prova da E404: o servidor recusa preço, verba e alçada fora da regra sem passar pela tela."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "* 20270101090000 consolida validate_quote_real_discount: desconto em reais acima do"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "(fora das RPCs de governança) de desconto ou status de orçamento já enviado."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "Sem a trava padrão o teste mediria o banco, não a regra: cada caso parte do"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "Vendedor com teto próprio de 20%: o mesmo desconto passa."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "markup acima de 50% e desconto acima de 100% já são recusados por"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "save_quote_atomic; o gatilho também não pode dar cálculo negativo."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "Na versão da main o desconto em reais ainda passa como rascunho e o"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "text": "A funcao da verba nao pode continuar executavel por anonimo."
    },
    {
     "file": "tests/scenarios/edge-authorization.mjs",
@@ -115864,6 +115988,21 @@
     "value": "\"personalization-images\""
    },
    {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "name": "VENDEDOR",
+    "value": "\"11111111-1111-1111-1111-111111111111\""
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "name": "OUTRO_VENDEDOR",
+    "value": "\"33333333-3333-3333-3333-333333333333\""
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "name": "COMPETENCIA",
+    "value": "\"2026-12-10T12:00:00-03:00\""
+   },
+   {
     "file": "tests/scenarios/edge-runtime-contract.scenario.mjs",
     "name": "MANIFEST",
     "value": "'supabase/functions/_shared/edge-authz-manifest.ts'"
@@ -115987,6 +116126,11 @@
     "file": "tests/scenarios/quote-pa-alcada.scenario.mjs",
     "name": "SELLER_SEM_PA",
     "value": "\"33333333-3333-3333-3333-333333333333\""
+   },
+   {
+    "file": "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
+    "name": "TABELA",
+    "value": "\"public._backup_quotes_bitrix_legado_20261221\""
    },
    {
     "file": "tests/scenarios/sic054-aprovacao-singular.scenario.mjs",
@@ -136241,6 +136385,30 @@
    {
     "file": "tests/load/basic-smoke.js",
     "line": "http_req_failed: ['rate<0.01'], // Error rate below 1%"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "// 12% de 5.000 = 600 em reais, com discount_percent = 0."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "// Vendedor com teto próprio de 20%: o mesmo desconto passa."
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "// markup acima de 50% e desconto acima de 100% já são recusados por"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "assert.match(error.message, /\\(8\\.00%\\)/);"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "recusa(\"23514\", /Desconto real \\(12\\.00%\\) excede o limite do vendedor/),"
+   },
+   {
+    "file": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    "line": "recusa(\"23514\", /\\(12\\.00%\\)/),"
    }
   ],
   "tests": [
@@ -169377,6 +169545,22 @@
     "name": "quem não é dono do orçamento recebe 403"
    },
    {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+    "name": "allowlist do aplicador: migration de RLS do backup Bitrix"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+    "name": "a versao autorizada existe e carrega o hash do arquivo da main"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+    "name": "entra na ordem cronologica entre as vizinhas de dezembro"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+    "name": "o lote do aplicador carrega a policy de negacao da tabela"
+   },
+   {
     "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
     "name": "hasTransactionControl — scanner de controle transacional"
    },
@@ -188434,7 +188618,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_default_limit constant numeric := 5; v_markup numeric := COALESCE(NEW.negotiation_markup_percent, 0); v_apparent_pct numeric := COALESCE(NEW.discount_percent, 0); v_presented numeric := COALESCE(NEW.subtotal, 0); v_discount numeric; v_real_sub numeric; v_final numeric; v_real_pct numeric; v_max_allowed numeric; v_is_admin boolean; BEGIN v_real_sub := CASE WHEN v_markup > 0 THEN v_presented / (1 + v_markup / 100) ELSE v_presented END; v_discount := GREATEST( COALESCE(NEW.discount_amount, 0), ROUND(v_presented * v_apparent_pct / 100, 2) ); v_final := v_presented - v_discount; v_real_pct := CASE WHEN v_real_sub > 0 THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2) ELSE 0 END; …",
@@ -194767,7 +194951,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval' ]; v_entering boolean := false; v_seller uuid; v_pa_id uuid; v_competence timestamptz; v_verba record; v_total numeric; BEGIN IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN RETURN NEW; END IF; IF TG_OP = 'INSERT' THEN v_entering := NEW.status::text = ANY (v_commercial_statuses); ELSE v_entering := NEW.status::text = ANY (v_commercial_statuses) AND ( OLD.status::text <> ALL (v_commercial_statuses) OR NEW.total IS DISTINCT FROM OLD.total ); END IF; IF NOT v_entering THEN RETURN NEW; END IF; v_seller := COALESCE(NEW.seller_i …",
@@ -195023,21 +195207,6 @@
      "v_request_id",
      "v_secret",
      "vault"
-    ]
-   },
-   "pa_verba_estado_para_orcamento": {
-    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
-    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
-    "raises": [],
-    "tables": [
-     "pa_budgets",
-     "quotes",
-     "v_budget"
     ]
    },
    "seller_crm_map_fill_user_id": {
@@ -195373,6 +195542,21 @@
      "t_ids",
      "v_total",
      "v_uid"
+    ]
+   },
+   "pa_verba_estado_para_orcamento": {
+    "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
+    "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_em_voo_statuses constant text[] := ARRAY[ 'pending', 'sent', 'pending_approval', 'pending_singular_approval', 'approved', 'approved_singular' ]; v_ano integer := EXTRACT(YEAR FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_mes integer := EXTRACT(MONTH FROM (p_competencia AT TIME ZONE 'America/Sao_Paulo'))::integer; v_budget public.pa_budgets%ROWTYPE; v_planejada numeric; BEGIN IF p_pa_id IS NULL THEN RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric; RETURN; END IF; SELECT * INTO v_budget FROM public.pa_budgets b WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes; IF NOT FOUND THEN RETURN QUERY SELECT false, NULL::numeric …",
+    "raises": [],
+    "tables": [
+     "pa_budgets",
+     "quotes",
+     "v_budget"
     ]
    },
    "consultar_dado_pessoal": {
@@ -195861,11 +196045,6 @@
     "function": "salvar_verba_pa",
     "msg": "Verba nao encontrada para este posto e competencia.",
     "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
-   },
-   {
-    "function": "validate_quote_real_discount",
-    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
-    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
    },
    {
     "function": "registrar_test_suite_run",
@@ -196631,6 +196810,11 @@
     "function": "apply_local_quote_approval_response_core_20261013",
     "msg": "Evidência de assinatura não configurada.",
     "src": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql"
+   },
+   {
+    "function": "validate_quote_real_discount",
+    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
    }
   ],
   "db_generated": [],
@@ -205776,9 +205960,13 @@
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+   "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+   "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+   "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+   "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
@@ -205821,6 +206009,7 @@
    "tests/scenarios/pa-budget-autoridade.scenario.mjs",
    "tests/scenarios/plb27-baixa-ocorrencia-por-item.scenario.mjs",
    "tests/scenarios/relatorios-agendados-cron.mjs",
+   "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
    "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs",
    "tests/scenarios/sql/access-log-marketing-acl-fixture.sql",
    "tests/scenarios/sql/audit-controls-fixture.sql",
@@ -205842,6 +206031,7 @@
    "tests/scenarios/view-notification-hardening.scenario.mjs",
    "tests/scenarios/watchers-preco-cron.mjs",
    "tests/scenarios/workers-internos-seguros.mjs",
+   "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
    "tests/scripts/audit-scripts.test.ts",
    "tests/scripts/e2e-cleanup.test.ts",
    "tests/scripts/e2e-destination-guards.test.ts",
@@ -216522,6 +216712,38 @@
     "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "validate_quote_real_discount",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "validate_quote_real_discount",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "service_role, authenticated",
+    "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -216576,6 +216798,54 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pa_verba_estado_para_orcamento",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
    }
   ],
   "guards": [
@@ -225950,7 +226220,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2810,
+   "lines": 2814,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -299041,6 +299311,16 @@
    "path": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
    "lines": 168
   },
+  "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql": {
+   "path": "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+   "lines": 138,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql": {
+   "path": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+   "lines": 226,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299108,6 +299388,16 @@
   "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql": {
    "path": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
    "lines": 279,
+   "uses_service_role": true
+  },
+  "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql": {
+   "path": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+   "lines": 263,
+   "uses_service_role": true
+  },
+  "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql": {
+   "path": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+   "lines": 181,
    "uses_service_role": true
   },
   "tests/StockFilterToolbar.test.tsx": {
@@ -316020,6 +316310,47 @@
    "path": "tests/scenarios/e2e-workflow-trust.scenario.mjs",
    "lines": 42
   },
+  "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs": {
+   "path": "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+   "lines": 569,
+   "env": [
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "VENDEDOR",
+     "value": "\"11111111-1111-1111-1111-111111111111\""
+    },
+    {
+     "name": "OUTRO_VENDEDOR",
+     "value": "\"33333333-3333-3333-3333-333333333333\""
+    },
+    {
+     "name": "COMPETENCIA",
+     "value": "\"2026-12-10T12:00:00-03:00\""
+    }
+   ],
+   "rule_comments": [
+    "// Prova da E404: o servidor recusa preço, verba e alçada fora da regra sem passar pela tela.",
+    "* 20270101090000 consolida validate_quote_real_discount: desconto em reais acima do",
+    "(fora das RPCs de governança) de desconto ou status de orçamento já enviado.",
+    "Sem a trava padrão o teste mediria o banco, não a regra: cada caso parte do",
+    "Vendedor com teto próprio de 20%: o mesmo desconto passa.",
+    "markup acima de 50% e desconto acima de 100% já são recusados por",
+    "save_quote_atomic; o gatilho também não pode dar cálculo negativo.",
+    "Na versão da main o desconto em reais ainda passa como rascunho e o",
+    "A funcao da verba nao pode continuar executavel por anonimo."
+   ],
+   "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável o caso é pulado, para não exigir servidor de banco no runner padrão. Prova da E404: o servidor recusa preço, verba e alçada fora da regra sem passar pela tela. * 20270101090000 consolida valida …",
+   "percents": [
+    "// 12% de 5.000 = 600 em reais, com discount_percent = 0.",
+    "// Vendedor com teto próprio de 20%: o mesmo desconto passa.",
+    "// markup acima de 50% e desconto acima de 100% já são recusados por",
+    "assert.match(error.message, /\\(8\\.00%\\)/);",
+    "recusa(\"23514\", /Desconto real \\(12\\.00%\\) excede o limite do vendedor/),",
+    "recusa(\"23514\", /\\(12\\.00%\\)/),"
+   ]
+  },
   "tests/scenarios/edge-aprovacao-publica.mjs": {
    "path": "tests/scenarios/edge-aprovacao-publica.mjs",
    "lines": 117,
@@ -316495,6 +316826,20 @@
    ],
    "uses_service_role": true
   },
+  "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs": {
+   "path": "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
+   "lines": 165,
+   "env": [
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TABELA",
+     "value": "\"public._backup_quotes_bitrix_legado_20261221\""
+    }
+   ],
+   "uses_service_role": true
+  },
   "tests/scenarios/runtime-references.mjs": {
    "path": "tests/scenarios/runtime-references.mjs",
    "lines": 58
@@ -316772,6 +317117,28 @@
   "tests/scenarios/sql/view-notification-hardening-fixture.sql": {
    "path": "tests/scenarios/sql/view-notification-hardening-fixture.sql",
    "lines": 37
+  },
+  "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts": {
+   "path": "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "params": [
+    {
+     "name": "VERSAO",
+     "value": "'20261227000000'"
+    },
+    {
+     "name": "TABELA",
+     "value": "'public._backup_quotes_bitrix_legado_20261221'"
+    }
+   ],
+   "tests": [
+    "allowlist do aplicador: migration de RLS do backup Bitrix",
+    "a versao autorizada existe e carrega o hash do arquivo da main",
+    "entra na ordem cronologica entre as vizinhas de dezembro",
+    "o lote do aplicador carrega a policy de negacao da tabela"
+   ],
+   "uses_service_role": true
   },
   "tests/scripts/apply-sicoob-migrations-scanner.test.ts": {
    "path": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
@@ -320153,10 +320520,27 @@
   }
  },
  "git": {
-  "sha": "f9a0f90e82657bc1176de12448830bdcaeb18565",
+  "sha": "6576305d9fabb6481fb731af86b178e9e9dca902",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6576305",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+     "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+     "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+     "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+     "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+     "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+     "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
+     "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts"
+    ]
+   },
    {
     "sha": "f9a0f90",
     "date": "2027-01-01",
@@ -320526,28 +320910,6 @@
     "files": [
      ".github/workflows/deploy-sicoob-functions.yml"
     ]
-   },
-   {
-    "sha": "05db4a2",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(sic131): comprovante de outro pedido recusado na conferencia (#1323)",
-    "files": [
-     "docs/pendencias/SIC-131-recebimento-e-confer-ncia-de-pedido-avulso.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-     "src/components/sicoob/orders/OrderReceiptCard.tsx",
-     "src/hooks/sicoob/useOrderReceipt.ts",
-     "src/lib/sicoob/orderReceipt.ts",
-     "src/services/sicoob/orderReceiptService.ts",
-     "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
-     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
-     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-     "tests/components/sicoob/OrderReceiptCard.test.tsx",
-     "tests/lib/sicoob/orderReceipt.test.ts",
-     "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -320557,7 +320919,7 @@
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    4
+    3
    ],
    [
     "docs/execucao/inventario-credenciais.json",
@@ -320584,6 +320946,38 @@
     2
    ],
    [
+    "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+    1
+   ],
+   [
+    "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
+    1
+   ],
+   [
+    "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
+    1
+   ],
+   [
+    "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
+    1
+   ],
+   [
+    "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
     1
    ],
@@ -320597,38 +320991,6 @@
    ],
    [
     "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
-    1
-   ],
-   [
-    "tests/scripts/apply-sicoob-migrations-so.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
-    1
-   ],
-   [
-    "tests/migrations/rls-backup-bitrix-legado.test.ts",
-    1
-   ],
-   [
-    "docs/agentes/servicos.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-35-dropbox-list-credencial-ausente-sem-renova-o-e-s.md",
-    1
-   ],
-   [
-    "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
     1
    ]
   ]

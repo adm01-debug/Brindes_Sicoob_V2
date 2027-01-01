@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f9a0f90e82657bc1176de12448830bdcaeb18565",
+  "commit": "6576305d9fabb6481fb731af86b178e9e9dca902",
   "branch": "main",
-  "data_commit": "2027-01-01T11:26:09Z",
+  "data_commit": "2027-01-01T13:01:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6576305",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)"
+   },
    {
     "sha": "f9a0f90",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "071f340",
     "data": "2026-12-30",
     "assunto": "chore(inventario): renova contrato da Data API [auto] (#1326)"
-   },
-   {
-    "sha": "0a64963",
-    "data": "2026-12-30",
-    "assunto": "chore(e125): manifesto de migrations remedido contra producao (#1332)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 475,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6405,
-  "arquivos_codigo": 3974,
-  "linhas_codigo": 614192,
+  "arquivos_total": 6412,
+  "arquivos_codigo": 3977,
+  "linhas_codigo": 614972,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 769,
+  "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1397,
+  "testes": 1400,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5881
+   "linhas": 5885
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1095,12 +1095,12 @@
    "linhas": 291
   },
   "tests/scenarios": {
-   "arquivos": 55,
-   "linhas": 6366
+   "arquivos": 57,
+   "linhas": 7100
   },
   "tests/scripts": {
-   "arquivos": 57,
-   "linhas": 5817
+   "arquivos": 58,
+   "linhas": 5859
   },
   "tests/search": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2810
+   "linhas": 2814
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
