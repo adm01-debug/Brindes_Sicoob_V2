@@ -176,6 +176,9 @@ export default defineConfig({
     },
     {
       name: "chromium-public",
+      // E434 navega 8 papeis x ~25 destinos no Vite dev (o 1o boot de cada spec custa ~1 min
+      // em runner de 2 nucleos; os goto seguintes reaproveitam o cache de modulos).
+      timeout: 300_000,
       use: { ...CHROMIUM_DESKTOP },
       // A resiliência PWA exige build/preview de produção e possui config
       // dedicada (`playwright.pwa.config.ts`). O servidor deste projeto é o

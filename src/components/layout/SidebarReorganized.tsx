@@ -144,9 +144,9 @@ export const navGroups: NavGroup[] = [
         href: '/gestor/marketing/competencias',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
-      { icon: Building, label: 'Painel PA', href: '/dashboard-pa' },
-      { icon: Users, label: 'Minha Carteira', href: '/vendedor/dashboard' },
-      { icon: LayoutDashboard, label: 'Painel do vendedor', href: '/sicoob/vendas' },
+      { icon: Building, label: 'Painel PA', href: '/dashboard-pa', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac'] },
+      { icon: Users, label: 'Minha Carteira', href: '/vendedor/dashboard', allowedRoles: ['dev', 'supervisor', 'vendedor'] },
+      { icon: LayoutDashboard, label: 'Painel do vendedor', href: '/sicoob/vendas', allowedRoles: ['dev', 'supervisor', 'vendedor'] },
     ],
   },
   {
@@ -156,9 +156,9 @@ export const navGroups: NavGroup[] = [
     icon: Truck,
     defaultOpen: true,
     items: [
-      { icon: Package, label: 'Pedidos', href: '/sicoob/pedidos' },
-      { icon: LayoutGrid, label: 'Acompanhamento', href: '/sicoob/pedidos/kanban' },
-      { icon: Truck, label: 'Logística & POD', href: '/sicoob/logistica' },
+      { icon: Package, label: 'Pedidos', href: '/sicoob/pedidos', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac', 'vendedor'] },
+      { icon: LayoutGrid, label: 'Acompanhamento', href: '/sicoob/pedidos/kanban', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac', 'vendedor'] },
+      { icon: Truck, label: 'Logística & POD', href: '/sicoob/logistica', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'] },
       {
         icon: Layers,
         label: 'Agregados e recebimentos',
@@ -278,8 +278,8 @@ export const navGroups: NavGroup[] = [
       { icon: Brain, label: 'Inteligência de Mercado', href: '/inteligencia-comercial' },
       { icon: Sparkles, label: 'Business Analytic', href: '/ferramentas/bi' },
       { icon: Activity, label: 'Tendências', href: '/tendencias' },
-      { icon: BarChart3, label: 'Relatórios SICOOB', href: '/relatorios/sicoob' },
-      { icon: Gauge, label: 'Analytics SICOOB', href: '/kpis/sicoob' },
+      { icon: BarChart3, label: 'Relatórios SICOOB', href: '/relatorios/sicoob', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'] },
+      { icon: Gauge, label: 'Analytics SICOOB', href: '/kpis/sicoob', allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'] },
     ],
   },
   {
