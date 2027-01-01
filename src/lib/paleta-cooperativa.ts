@@ -122,11 +122,12 @@ function detectarGrupo(texto: string): string {
 
 function hexParaRgb(normalizado: string): [number, number, number] | null {
   if (!/^[\da-f]{3,8}$/.test(normalizado)) return null;
-  const partes = normalizado.length <= 4
+  const partes = (normalizado.length <= 4
     ? normalizado.slice(0, 3).split('').map((c) => parseInt(c + c, 16))
-    : (normalizado.slice(0, 6).match(/.{2}/g) ?? []).map((c) => parseInt(c, 16));
+    : (normalizado.slice(0, 6).match(/.{2}/g) ?? []).map((c) => parseInt(c, 16))
+  ).filter((n) => !Number.isNaN(n));
   if (partes.length < 3) return null;
-  return [partes[0], partes[1], partes[2]];
+  return [partes[0] ?? 0, partes[1] ?? 0, partes[2] ?? 0];
 }
 
 function detectarGrupoPorHex(hex: string): string {
@@ -182,13 +183,21 @@ function grupoForaEhNeutra(classificada: ReturnType<typeof classificarCor>, nome
 
 /** Grupo igual à cor principal: nome composto só passa se o acompanhamento é neutro. */
 function passaPelaCorPrincipal(nome: string, paleta: PaletaDaCooperativa): boolean {
-  if (!contemNeutra(nome)) return true;
   const outra = GRUPOS.find((g) => g !== paleta.principal && contemTermo(nome, g));
-  return !outra || nomeEhNeutra(nome);
+  if (!outra) return true;
+  if (!contemNeutra(nome)) return false;
+  return nomeEhNeutra(nome) || palavras(nome).every((p) => p !== outra);
 }
 
-/** Sem grupo conhecido: o nome decide. Neutra só acompanha a cor principal. */
+/**
+ * Sem grupo conhecido: o nome decide.
+ * - o nome traz a cor principal (ex.: "Verde" sem cadastro) → mesma regra da cor principal;
+ * - nome neutro (prata, dourado...) → passa;
+ * - nome de outro grupo → não passa;
+ * - nome sem classificação → nunca é aprovado em silêncio.
+ */
 function passaPeloNome(nome: string, nuance: string | null, paleta: PaletaDaCooperativa): boolean {
+  if (contemTermo(nome, paleta.principal)) return passaPelaCorPrincipal(nome, paleta);
   if (!contemNeutra(nome) && !isNeutra(nuance)) return false;
   if (!contemCorDeOutroGrupo(nome, paleta.principal)) return true;
   if (!contemTermo(nome, paleta.principal)) return false;

@@ -49,6 +49,14 @@ describe('E408 — paleta aprovada por sistema de cooperativa', () => {
     expect(filtrarCoresDaPaleta(null, 'sicoob')).toEqual([]);
   });
 
+  it('Cor sem grupo no cadastro: o nome decide, e cor desconhecida não passa', () => {
+    expect(filtrarCoresDaPaleta([{ name: 'Verde', hex: '#008000' }], 'sicoob').map((c) => c.name)).toEqual(['Verde']);
+    expect(filtrarCoresDaPaleta([{ name: 'Vermelho', hex: '#FF0000' }], 'sicoob')).toEqual([]);
+    expect(filtrarCoresDaPaleta([{ name: 'Vermelho com clipe prata' }], 'sicoob')).toEqual([]);
+    expect(filtrarCoresDaPaleta([{ name: 'Verde com clipe vermelho' }], 'sicoob')).toEqual([]);
+    expect(filtrarCoresDaPaleta([{ name: 'Prata', hex: '#C0C0C0' }], 'sicoob').map((c) => c.name)).toEqual(['Prata']);
+  });
+
   it('Vazio: cor sem classificação nunca é aprovada em silêncio', () => {
     expect(corDentroDaPaleta({ name: 'Cor Especial', hex: '#123456' }, 'sicoob')).toBe(false);
     expect(corDentroDaPaleta({ name: '', hex: '' }, 'sicoob')).toBe(false);
