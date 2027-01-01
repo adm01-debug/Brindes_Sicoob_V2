@@ -109,14 +109,17 @@ BEGIN
   IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
     RETURN NEW;
   END IF;
+  -- `NEW.status` já em `v_commercial_statuses` e apenas com o `total` alterado
+  -- também consome verba: antes a condição só olhava a ENTRADA no fluxo
+  -- comercial e a troca `draft` -> `pending_singular_approval` (as duas pontas
+  -- dentro da lista) passava sem conferir alçada nem saldo do PA.
   IF TG_OP = 'INSERT' THEN
     v_entering := NEW.status::text = ANY (v_commercial_statuses);
   ELSE
-    v_entering := NEW.status::text = ANY (v_commercial_statuses)
-      AND (
-        OLD.status::text <> ALL (v_commercial_statuses)
-        OR NEW.total IS DISTINCT FROM OLD.total
-      );
+    v_entering := (NEW.status::text = ANY (v_commercial_statuses)
+                   AND OLD.status::text <> ALL (v_commercial_statuses))
+                  OR (NEW.status::text = ANY (v_commercial_statuses)
+                      AND NEW.total IS DISTINCT FROM OLD.total);
   END IF;
   IF NOT v_entering THEN
     RETURN NEW;
