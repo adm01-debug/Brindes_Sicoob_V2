@@ -17,6 +17,9 @@ export const sicoobRbacRoutes = [
   // Módulo Gestor Singular
   defineRoute({ path: "/gestor/compras", component: lazyWithRetry(() => import("@/pages/GestorCompras")) }),
   defineRoute({ path: "/gestor", component: lazyWithRetry(() => import("@/pages/sicoob/GestorDashboardPage")) }),
+
+  // Módulo Central (SIC-002): consolidado das Singulares da própria Central
+  defineRoute({ path: "/central", component: lazyWithRetry(() => import("@/pages/sicoob/CentralDashboardPage")) }),
   defineRoute({ path: "/gestor/agregados", component: lazyWithRetry(() => import("@/pages/sicoob/GestorConsolidatedOrdersPage")) }),
   defineRoute({ path: "/gestor/convites", component: lazyWithRetry(() => import("@/pages/sicoob/SicoobInvitationsPage")) }),
   defineRoute({ path: "/gestor/aprovacoes", component: lazyWithRetry(() => import("@/pages/sicoob/GestorApprovalsPage")) }),

@@ -6,11 +6,14 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+IMPLEMENTADO na main (PR #1183, migration 20261222210000) e com UI nesta entrega.
+A RPC original referenciava `cooperativas.singular_id`, coluna que nao existe — corrigida para
+`cooperativas.id` (a linha de `cooperativas` E a Singular; ver `v_sicoob_hierarchy` em 20260517131757).
 
 ## O que falta (auditoria)
 
-tabela de vínculo Central↔usuário com autorização explícita, papel, RLS de leitura agregada, dashboard consolidado e testes de negação.
+- Aplicar a migration em producao pelo dispatch `apply-sicoob-migrations` (entrou no allowlist nesta entrega).
+- Vincular os usuarios das Centrais em `profiles.central_id` (admin/dev) para a visao deixar de vir vazia.
 
 ## Camadas afetadas
 
@@ -34,4 +37,7 @@ tabela de vínculo Central↔usuário com autorização explícita, papel, RLS d
 
 ## Estado final
 
-- NAO INICIADO
+- Backend: `profiles.central_id`, `get_user_central_id()`, `vincular_usuario_central()`, `central_visao_consolidada()`.
+- UI: rota `/central` (`src/pages/sicoob/CentralDashboardPage.tsx`), servico `src/services/sicoob/centralService.ts`,
+  item "Visao da Central" no menu (dev/supervisor).
+- Pendente: dispatch em producao + vinculo dos usuarios.
