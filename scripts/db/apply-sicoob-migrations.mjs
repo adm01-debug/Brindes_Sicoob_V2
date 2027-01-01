@@ -41,6 +41,10 @@ const TARGETS = [
     sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
   },
   {
+    file: "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
+    sha256: "3bd8b0fbdc979e29c55bd428eab107f5f42f84a754a32bef4374ad531126fb27",
+  },
+  {
     file: "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
     sha256: "553127a023b56ee7c7a80eec61e0a14b8a124efc56495dfb4962f4adcd10dead",
   },
