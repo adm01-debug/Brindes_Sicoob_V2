@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
+  "sha": "f9a0f90e82657bc1176de12448830bdcaeb18565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-01 08:51 UTC",
-  "files_total": 6403,
-  "code_files": 4815,
-  "code_lines": 701861
+  "generated_at": "2027-01-01 11:26 UTC",
+  "files_total": 6409,
+  "code_files": 4821,
+  "code_lines": 702261
  },
  "version": "1.3.2",
- "facts_hash": "2e91d3dea5af9c01",
+ "facts_hash": "de83114c2ab72dcd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,9 +463,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1917,
+   ".ts": 1918,
    ".tsx": 1740,
-   ".sql": 894,
+   ".sql": 899,
    ".mjs": 209,
    ".py": 90,
    ".cjs": 10,
@@ -47034,72 +47034,6 @@
      "vault"
     ]
    },
-   "run_collections_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('collections-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_favorites_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('favorites-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_comparison_price_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('comparison-price-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_cleanup_notifications": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('cleanup-notifications', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_process_queue": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('process-queue', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_process_scheduled_reports": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('process-scheduled-reports', '{\"action\":\"process\",\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
    "pa_verba_estado_para_orcamento": {
     "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
     "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
@@ -47167,58 +47101,6 @@
      "v_seller_color",
      "v_seller_email",
      "v_snapshot"
-    ]
-   },
-   "get_user_central_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
-    "raises": [],
-    "tables": [
-     "profiles"
-    ]
-   },
-   "vincular_usuario_central": {
-    "args": "_user_id uuid, _central_id uuid",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'operacao exige usuario autenticado' USING ERRCODE = '28000'; END IF; IF NOT (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)) THEN RAISE EXCEPTION 'somente administrador pode vincular Central' USING ERRCODE = '42501'; END IF; IF _central_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.sicoob_centrais WHERE id = _central_id ) THEN RAISE EXCEPTION 'central inexistente' USING ERRCODE = '23503'; END IF; UPDATE public.profiles SET central_id = _central_id, updated_at = now() WHERE user_id = _user_id OR id = _user_id; IF NOT FOUND THEN RAISE EXCEPTION 'perfil inexistente' USING ERRCODE = 'P0002'; END IF; END;",
-    "raises": [
-     "operacao exige usuario autenticado",
-     "somente administrador pode vincular Central",
-     "central inexistente",
-     "perfil inexistente"
-    ],
-    "tables": [
-     "profiles",
-     "sicoob_centrais"
-    ]
-   },
-   "central_visao_consolidada": {
-    "args": "_dias integer DEFAULT 90",
-    "returns": "TABLE (\n  central_id uuid,\n  central_name text,\n  singular_id uuid,\n  singular_name text,\n  orcamentos bigint,\n  orcamentos_aprovados bigint,\n  valor_aprovado numeric,\n  pedidos bigint\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "WITH escopo AS ( SELECT s.id AS singular_id, s.nome AS singular_name, s.central_id FROM public.cooperativas s WHERE s.central_id IS NOT NULL AND (s.singular_id IS NULL OR s.singular_id = s.id) AND ( s.central_id = public.get_user_central_id() OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) ) ), q AS ( SELECT e.singular_id, count(*) FILTER (WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1))) AS orcamentos, count(*) FILTER ( WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1)) AND o.status::text = 'approved' ) AS aprovados, COALESCE(sum(o.total) FILTER ( WHERE o.created_at >= now() - make_in …",
-    "raises": [],
-    "tables": [
-     "cooperativas",
-     "escopo",
-     "p",
-     "postos_atendimento",
-     "q",
-     "quotes",
-     "sicoob_centrais",
-     "sicoob_orders"
     ]
    },
    "carry_reorder_approved_art": {
@@ -53157,6 +53039,14 @@
     "unique": true,
     "where": "WHERE quote_number IS NOT NULL AND quote_number <> ''",
     "src": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql"
+   },
+   {
+    "name": "idx_profiles_central_id",
+    "table": "profiles",
+    "columns": "central_id",
+    "unique": false,
+    "where": "WHERE central_id IS NOT NULL",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    }
   ],
   "cron_jobs": [
@@ -54107,10 +53997,15 @@
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+   "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
+   "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
+   "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
+   "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
    "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
+   "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
@@ -64574,6 +64469,54 @@
     "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -65147,29 +65090,29 @@
     "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
    },
    {
+    "function": "run_error_monitor_now",
+    "msg": "apenas o papel dev pode disparar a verificacao",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
     "function": "vincular_usuario_central",
     "msg": "operacao exige usuario autenticado",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "somente administrador pode vincular Central",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "central inexistente",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "perfil inexistente",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
-   },
-   {
-    "function": "run_error_monitor_now",
-    "msg": "apenas o papel dev pode disparar a verificacao",
-    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -77195,7 +77138,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50868,
+   "lines": 50928,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77250,7 +77193,7 @@
     "edge-published-drift-gate.mjs: SEVERIDADE, severidadeDe, classificar, montarResumo",
     "falha-rotina.mjs: chaveDeFalha, corpoDaIssue, tituloDaIssue",
     "verify-supabase-functions-published.mjs: requiredFunctions, verifyPublishedFunctions",
-    "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, approvalWorkerMonitorBody, validateLedger, buildManagementApiBatch, sanitizeContractChain",
+    "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, declaredRequirements, selectSingleTarget, approvalWorkerMonitorBody, validateLedger",
     "atualizar-inventario-api.mjs: CACHE_PATH, idadeEmDias, mudancasRelevantes",
     "audit-core-rls.mjs: isUnrestrictedPermissivePolicy",
     "check-live-api-inventory.mjs: PROJECT_REF, hasBlockingDifferences, compareInventorySnapshots, collectLiveInventory",
@@ -79221,8 +79164,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 768,
-   "lines": 77450,
+   "files": 769,
+   "lines": 77618,
    "tables": [
     "products"
    ],
@@ -79341,15 +79284,19 @@
   },
   {
    "module": "supabase/volta",
-   "files": 8,
-   "lines": 844,
+   "files": 12,
+   "lines": 945,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
+    "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
+    "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
+    "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
@@ -79361,8 +79308,8 @@
   },
   {
    "module": "tests",
-   "files": 1125,
-   "lines": 134885,
+   "files": 1126,
+   "lines": 134956,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -89852,6 +89799,26 @@
    },
    {
     "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "--so exige a versao de 14 digitos da migration, recebeu "
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "--so s? acompanha --apply ou --check."
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "--so: ${normalized} j? est? aplicada; nada a fazer."
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "--so: ${normalized} n?o est? na allowlist de migrations autorizadas."
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "--so: ${normalized} requer ${missing.join("
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
     "msg": "Allowlist incompleta para montar a validação transacional."
    },
    {
@@ -89933,10 +89900,6 @@
    {
     "file": "scripts/db/apply-sicoob-migrations.mjs",
     "msg": "Statements ausentes no ledger para ${target.version}."
-   },
-   {
-    "file": "scripts/db/apply-sicoob-migrations.mjs",
-    "msg": "Uso: apply-sicoob-migrations.mjs --verify-files|--check|--apply|--require-applied"
    },
    {
     "file": "scripts/db/atualizar-inventario-api.mjs",
@@ -169438,6 +169401,46 @@
     "name": "aplica a janela de -5s na correlação da resposta"
    },
    {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "selectSingleTarget — --so aplica uma versao so"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "devolve apenas a versao pedida"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "recusa versao que nao tem 14 digitos"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "recusa versao fora da allowlist"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "recusa versao ja aplicada"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "recusa quando a dependencia declarada ainda esta pendente"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "declaredRequirements — leitura do cabecalho"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "aceita uma ou varias versoes, separadas por virgula ou espaco"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "devolve vazio quando nao ha linha -- requer:"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    "name": "nao confunde comentario que apenas cita a palavra"
+   },
+   {
     "file": "tests/scripts/audit-scripts.test.ts",
     "name": "inventário de evidências de auditoria"
    },
@@ -176459,6 +176462,10 @@
    },
    {
     "file": "supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql",
+    "call": "notify_hardening_regression"
+   },
+   {
+    "file": "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
     "call": "notify_hardening_regression"
    },
    {
@@ -195018,72 +195025,6 @@
      "vault"
     ]
    },
-   "run_collections_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('collections-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_favorites_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('favorites-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_comparison_price_watcher": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('comparison-price-watcher', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_cleanup_notifications": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('cleanup-notifications', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_process_queue": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('process-queue', '{\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
-   "run_process_scheduled_reports": {
-    "args": "",
-    "returns": "bigint",
-    "lang": "sql",
-    "src": "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT public.dispatch_internal_edge('process-scheduled-reports', '{\"action\":\"process\",\"origem\":\"cron-var102\"}'::jsonb);",
-    "raises": [],
-    "tables": []
-   },
    "pa_verba_estado_para_orcamento": {
     "args": "p_pa_id uuid, p_competencia timestamptz, p_quote_id uuid",
     "returns": "TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)",
@@ -195151,58 +195092,6 @@
      "v_seller_color",
      "v_seller_email",
      "v_snapshot"
-    ]
-   },
-   "get_user_central_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
-    "raises": [],
-    "tables": [
-     "profiles"
-    ]
-   },
-   "vincular_usuario_central": {
-    "args": "_user_id uuid, _central_id uuid",
-    "returns": "void",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION 'operacao exige usuario autenticado' USING ERRCODE = '28000'; END IF; IF NOT (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)) THEN RAISE EXCEPTION 'somente administrador pode vincular Central' USING ERRCODE = '42501'; END IF; IF _central_id IS NOT NULL AND NOT EXISTS ( SELECT 1 FROM public.sicoob_centrais WHERE id = _central_id ) THEN RAISE EXCEPTION 'central inexistente' USING ERRCODE = '23503'; END IF; UPDATE public.profiles SET central_id = _central_id, updated_at = now() WHERE user_id = _user_id OR id = _user_id; IF NOT FOUND THEN RAISE EXCEPTION 'perfil inexistente' USING ERRCODE = 'P0002'; END IF; END;",
-    "raises": [
-     "operacao exige usuario autenticado",
-     "somente administrador pode vincular Central",
-     "central inexistente",
-     "perfil inexistente"
-    ],
-    "tables": [
-     "profiles",
-     "sicoob_centrais"
-    ]
-   },
-   "central_visao_consolidada": {
-    "args": "_dias integer DEFAULT 90",
-    "returns": "TABLE (\n  central_id uuid,\n  central_name text,\n  singular_id uuid,\n  singular_name text,\n  orcamentos bigint,\n  orcamentos_aprovados bigint,\n  valor_aprovado numeric,\n  pedidos bigint\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "WITH escopo AS ( SELECT s.id AS singular_id, s.nome AS singular_name, s.central_id FROM public.cooperativas s WHERE s.central_id IS NOT NULL AND (s.singular_id IS NULL OR s.singular_id = s.id) AND ( s.central_id = public.get_user_central_id() OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) ) ), q AS ( SELECT e.singular_id, count(*) FILTER (WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1))) AS orcamentos, count(*) FILTER ( WHERE o.created_at >= now() - make_interval(days => GREATEST(COALESCE(_dias, 90), 1)) AND o.status::text = 'approved' ) AS aprovados, COALESCE(sum(o.total) FILTER ( WHERE o.created_at >= now() - make_in …",
-    "raises": [],
-    "tables": [
-     "cooperativas",
-     "escopo",
-     "p",
-     "postos_atendimento",
-     "q",
-     "quotes",
-     "sicoob_centrais",
-     "sicoob_orders"
     ]
    },
    "carry_reorder_approved_art": {
@@ -196114,29 +196003,29 @@
     "src": "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql"
    },
    {
+    "function": "run_error_monitor_now",
+    "msg": "apenas o papel dev pode disparar a verificacao",
+    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+   },
+   {
     "function": "vincular_usuario_central",
     "msg": "operacao exige usuario autenticado",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "somente administrador pode vincular Central",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "central inexistente",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "vincular_usuario_central",
     "msg": "perfil inexistente",
-    "src": "supabase/migrations/20261222210000_sic002_papel_central.sql"
-   },
-   {
-    "function": "run_error_monitor_now",
-    "msg": "apenas o papel dev pode disparar a verificacao",
-    "src": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql"
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
    },
    {
     "function": "acquire_ai_quota",
@@ -206017,7 +205906,6 @@
    "can_view_telemetry",
    "capture_sicoob_order_approval_policy",
    "carry_reorder_approved_art",
-   "central_visao_consolidada",
    "checar_rotacao_chave_evidencia",
    "check_ai_quota",
    "check_budget_availability",
@@ -206163,7 +206051,6 @@
    "get_top_compared_products",
    "get_top_favorited_products",
    "get_unread_count",
-   "get_user_central_id",
    "get_user_cooperative_id",
    "get_user_org_ids",
    "get_user_pa_id",
@@ -206313,12 +206200,6 @@
    "revoke_sicoob_invitation",
    "revoke_sicoob_user_access",
    "rotate_quote_approval_evidence_key",
-   "run_cleanup_notifications",
-   "run_collections_watcher",
-   "run_comparison_price_watcher",
-   "run_favorites_watcher",
-   "run_process_queue",
-   "run_process_scheduled_reports",
    "search_products_semantic",
    "search_records_rerank",
    "seed_discount_test_users",
@@ -206403,8 +206284,7 @@
    "verificar_acesso_por_ip",
    "verificar_evidencia_aprovacao",
    "verify_quote_approval_signature",
-   "verify_step_up_otp",
-   "vincular_usuario_central"
+   "verify_step_up_otp"
   ],
   "public_functions": [
    "expert-chat",
@@ -216594,6 +216474,54 @@
     "src": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_user_central_id",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_usuario_central",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "central_visao_consolidada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -226022,10 +225950,12 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2750,
+   "lines": 2810,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
+    "function declaredRequirements",
+    "function selectSingleTarget",
     "function approvalWorkerMonitorBody",
     "function validateLedger",
     "function buildManagementApiBatch",
@@ -226041,6 +225971,11 @@
    ],
    "errors": [
     "${filename} contém controle transacional incompatível com aplicação atômica.",
+    "--so exige a versao de 14 digitos da migration, recebeu ",
+    "--so s? acompanha --apply ou --check.",
+    "--so: ${normalized} j? est? aplicada; nada a fazer.",
+    "--so: ${normalized} n?o est? na allowlist de migrations autorizadas.",
+    "--so: ${normalized} requer ${missing.join(",
     "Allowlist incompleta para montar a validação transacional.",
     "Allowlist incompleta para validar os corpos das funções críticas.",
     "Bloco $${marker}$ não encontrado no patch do monitor.",
@@ -226061,8 +225996,7 @@
     "Patch ${marker} não encontrado no corpo do monitor.",
     "SUPABASE_DB_URL deve apontar ao projeto ${PROJECT_REF}, banco postgres, porta 5432 e TLS verificado.",
     "SUPABASE_DB_URL não definida.",
-    "Statements ausentes no ledger para ${target.version}.",
-    "Uso: apply-sicoob-migrations.mjs --verify-files|--check|--apply|--require-applied"
+    "Statements ausentes no ledger para ${target.version}."
    ],
    "params": [
     {
@@ -299103,6 +299037,10 @@
    "lines": 353,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql": {
+   "path": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+   "lines": 168
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -299113,9 +299051,28 @@
    "lines": 147,
    "is_test": true
   },
+  "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql": {
+   "path": "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
+   "lines": 33
+  },
+  "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql": {
+   "path": "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
+   "lines": 14,
+   "side_effects": [
+    "notify_hardening_regression"
+   ]
+  },
+  "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql": {
+   "path": "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
+   "lines": 25
+  },
   "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql": {
    "path": "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
    "lines": 26
+  },
+  "supabase/volta/20261222210000_sic002_papel_central.volta.sql": {
+   "path": "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
+   "lines": 29
   },
   "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql": {
    "path": "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
@@ -316835,6 +316792,23 @@
     "aplica a janela de -5s na correlação da resposta"
    ]
   },
+  "tests/scripts/apply-sicoob-migrations-so.test.ts": {
+   "path": "tests/scripts/apply-sicoob-migrations-so.test.ts",
+   "lines": 71,
+   "is_test": true,
+   "tests": [
+    "selectSingleTarget — --so aplica uma versao so",
+    "devolve apenas a versao pedida",
+    "recusa versao que nao tem 14 digitos",
+    "recusa versao fora da allowlist",
+    "recusa versao ja aplicada",
+    "recusa quando a dependencia declarada ainda esta pendente",
+    "declaredRequirements — leitura do cabecalho",
+    "aceita uma ou varias versoes, separadas por virgula ou espaco",
+    "devolve vazio quando nao ha linha -- requer:",
+    "nao confunde comentario que apenas cita a palavra"
+   ]
+  },
   "tests/scripts/audit-scripts.test.ts": {
    "path": "tests/scripts/audit-scripts.test.ts",
    "lines": 378,
@@ -320179,10 +320153,25 @@
   }
  },
  "git": {
-  "sha": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
+  "sha": "f9a0f90e82657bc1176de12448830bdcaeb18565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f9a0f90",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+     "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
+     "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
+     "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
+     "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
+     "tests/scripts/apply-sicoob-migrations-so.test.ts"
+    ]
+   },
    {
     "sha": "7287978",
     "date": "2027-01-01",
@@ -320559,43 +320548,16 @@
      "tests/lib/sicoob/orderReceipt.test.ts",
      "tests/scenarios/sic131-conferencia-recebimento.scenario.mjs"
     ]
-   },
-   {
-    "sha": "f1aaa66",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(lgpd): resumo de acesso a dado pessoal passa a exigir admin ou dev (42501) (#1322)",
-    "files": [
-     "docs/ROUTES.md",
-     "scripts/automation.config.json",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminLgpdAcessoPage.tsx",
-     "src/routes/config/dev.ts",
-     "src/services/crmDealsService.ts",
-     "src/services/lgpdAuditoriaService.ts",
-     "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
-     "supabase/volta/20261222193000_db26_log_acesso_dado_pessoal_lgpd.volta.sql",
-     "tests/rls/critical-tables-rls.test.ts",
-     "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    5
+    6
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    5
-   ],
-   [
-    "scripts/automation.config.json",
-    3
+    4
    ],
    [
     "docs/execucao/inventario-credenciais.json",
@@ -320614,12 +320576,36 @@
     2
    ],
    [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "package-lock.json",
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261222210000_sic002_papel_central.volta.sql",
+    1
+   ],
+   [
+    "tests/scripts/apply-sicoob-migrations-so.test.ts",
+    1
    ],
    [
     "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
@@ -320643,26 +320629,6 @@
    ],
    [
     "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
-    1
-   ],
-   [
-    "docs/pendencias/FE-190-navegador-dropbox-depende-de-token-s-lista-e-n-o.md",
-    1
-   ],
-   [
-    "docs/secrets.md",
-    1
-   ],
-   [
-    "scripts/security/inventario-credenciais.mjs",
-    1
-   ],
-   [
-    "src/hooks/useDropboxFiles.ts",
-    1
-   ],
-   [
-    "src/lib/navigation/restricted-routes.ts",
     1
    ]
   ]

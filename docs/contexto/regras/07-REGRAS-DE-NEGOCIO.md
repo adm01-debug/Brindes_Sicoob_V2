@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7287978fd5` · branch `main` · 2027-01-01 08:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f9a0f90e82` · branch `main` · 2027-01-01 11:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -953,11 +953,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `consultar_dado_pessoal` | consulta exige usuario autenticado | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
 | `consultar_dado_pessoal` | recurso obrigatorio | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
 | `lgpd_resumo_acesso` | DB-26: resumo de acesso a dado pessoal e restrito a admin e dev | `supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql` |
-| `vincular_usuario_central` | operacao exige usuario autenticado | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
-| `vincular_usuario_central` | somente administrador pode vincular Central | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
-| `vincular_usuario_central` | central inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
-| `vincular_usuario_central` | perfil inexistente | `supabase/migrations/20261222210000_sic002_papel_central.sql` |
 | `run_error_monitor_now` | apenas o papel dev pode disparar a verificacao | `supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql` |
+| `vincular_usuario_central` | operacao exige usuario autenticado | `supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql` |
+| `vincular_usuario_central` | somente administrador pode vincular Central | `supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql` |
+| `vincular_usuario_central` | central inexistente | `supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql` |
+| `vincular_usuario_central` | perfil inexistente | `supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql` |
 | `acquire_ai_quota` | ai_quota_service_only | `supabase/schema-baseline.sql` |
 | `apply_optimization_action` | forbidden | `supabase/schema-baseline.sql` |
 | `archive_sicoob_approval_deliveries` | Tamanho de lote inválido. | `supabase/schema-baseline.sql` |
@@ -6124,6 +6124,11 @@ _nenhum item encontrado_
 | Uso: node verify-supabase-functions-published.mjs <antes.json> <depois.json> | `scripts/ci/verify-supabase-functions-published.mjs` |
 | Versão anterior inválida para ${slug}; não é seguro comparar a publicação. | `scripts/ci/verify-supabase-functions-published.mjs` |
 | ${filename} contém controle transacional incompatível com aplicação atômica. | `scripts/db/apply-sicoob-migrations.mjs` |
+| --so exige a versao de 14 digitos da migration, recebeu  | `scripts/db/apply-sicoob-migrations.mjs` |
+| --so s? acompanha --apply ou --check. | `scripts/db/apply-sicoob-migrations.mjs` |
+| --so: ${normalized} j? est? aplicada; nada a fazer. | `scripts/db/apply-sicoob-migrations.mjs` |
+| --so: ${normalized} n?o est? na allowlist de migrations autorizadas. | `scripts/db/apply-sicoob-migrations.mjs` |
+| --so: ${normalized} requer ${missing.join( | `scripts/db/apply-sicoob-migrations.mjs` |
 | Allowlist incompleta para montar a validação transacional. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Allowlist incompleta para validar os corpos das funções críticas. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Bloco $${marker}$ não encontrado no patch do monitor. | `scripts/db/apply-sicoob-migrations.mjs` |
@@ -6145,7 +6150,6 @@ _nenhum item encontrado_
 | SUPABASE_DB_URL deve apontar ao projeto ${PROJECT_REF}, banco postgres, porta 5432 e TLS verificado. | `scripts/db/apply-sicoob-migrations.mjs` |
 | SUPABASE_DB_URL não definida. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Statements ausentes no ledger para ${target.version}. | `scripts/db/apply-sicoob-migrations.mjs` |
-| Uso: apply-sicoob-migrations.mjs --verify-files\|--check\|--apply\|--require-applied | `scripts/db/apply-sicoob-migrations.mjs` |
 | Projeto inesperado no snapshot: ${vivo.project_ref}. | `scripts/db/atualizar-inventario-api.mjs` |
 | A conexão deve apontar ao banco postgres do projeto ${PROJECT_REF}. | `scripts/db/audit-core-rls.mjs` |
 | O contrato RLS das tabelas centrais possui achados críticos. | `scripts/db/audit-core-rls.mjs` |
@@ -6336,11 +6340,7 @@ _nenhum item encontrado_
 | Não foi possível abrir a PR | `src/components/admin/connections/GitHubConfigDriftPanel.tsx` |
 | Erro ao testar credenciais | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
 | Falha na validação | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
-| Resposta inválida do servidor | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
-| Atualização parcial | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
-| Falha ao atualizar do banco | `src/components/admin/connections/GlobalRefreshFromDbButton.tsx` |
-| Falha na auditoria: ${(error as Error).message} | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
-| … +1252 linhas — lista completa em `context.json` | |
+| … +1256 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6461,7 +6461,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9851 testes em 1150 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9861 testes em 1151 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6748,6 +6748,7 @@ _nenhum item encontrado_
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
 | `tests/pages/filters-page-helpers.test.ts` | 10 | desserialização dos filtros do catálogo · não modifica o array de fornecedores do estado padrão · aplicação dos filtros do catálogo · aplica a opção rápida %s … |
 | `tests/rls/component-media.test.ts` | 10 | migration de component_media · mantém a RLS ligada e não mexe nas policies existentes · garante 1 capa por componente e capa só de imagem · revoga tudo de PUBLIC e anon; authenticated só DML … |
+| `tests/scripts/apply-sicoob-migrations-so.test.ts` | 10 | selectSingleTarget — --so aplica uma versao so · devolve apenas a versao pedida · recusa versao que nao tem 14 digitos · recusa versao fora da allowlist … |
 | `tests/scripts/check-dr-claims.test.ts` | 10 | QA-66 — alegacoes de DR contra a evidencia do banco · archive_mode desligado contradiz o PITR · archive_mode on sem archive_command contradiz o PITR · mecanismo funcionando fica INDETERMINADA porque a janela exige o painel … |
 | `tests/scripts/check-migration-immutability.test.ts` | 10 | check-migration-immutability · migration nova passa · editar migration existente reprova · remover migration existente reprova … |
 | `tests/scripts/test-suite-run-recorder.test.ts` | 10 | recordTestSuiteRun · sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede · sem chave service_role avisa e não grava · chama a RPC registrar_test_suite_run com a chave só nos headers … |
@@ -6764,8 +6765,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
-| `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
-| … +850 linhas — lista completa em `context.json` | | |
+| … +851 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6969,6 +6969,7 @@ _nenhum item encontrado_
 | `notify_hardening_regression` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261223110000_db32_crons_hardening_em_producao.sql` |
+| `notify_hardening_regression` | `supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql` |
 | `notify_hardening_regression` | `tests/scenarios/business-realtime-contract.scenario.mjs` |
 | `slack.com` | `tests/scenarios/notificacoes-aprovacao.mjs` |
 | `notify_approval_request` | `tests/scenarios/sql/sicoob-approval-policy-fixture.sql` |

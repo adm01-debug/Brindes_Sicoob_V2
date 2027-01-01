@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
+  "commit": "f9a0f90e82657bc1176de12448830bdcaeb18565",
   "branch": "main",
-  "data_commit": "2027-01-01T05:50:36-03:00",
+  "data_commit": "2027-01-01T11:26:09Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f9a0f90",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)"
+   },
    {
     "sha": "7287978",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "0a64963",
     "data": "2026-12-30",
     "assunto": "chore(e125): manifesto de migrations remedido contra producao (#1332)"
-   },
-   {
-    "sha": "dc523c8",
-    "data": "2026-12-30",
-    "assunto": "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)"
    }
   ],
-  "arquivos_mudados_7d": 461,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6399,
-  "arquivos_codigo": 3973,
-  "linhas_codigo": 614061,
+  "arquivos_total": 6405,
+  "arquivos_codigo": 3974,
+  "linhas_codigo": 614192,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 768,
+  "migrations": 769,
   "cron_jobs": 60,
-  "testes": 1396,
+  "testes": 1397,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5821
+   "linhas": 5881
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1099,8 +1099,8 @@
    "linhas": 6366
   },
   "tests/scripts": {
-   "arquivos": 56,
-   "linhas": 5746
+   "arquivos": 57,
+   "linhas": 5817
   },
   "tests/search": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2750
+   "linhas": 2810
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1295,7 +1295,7 @@
  ],
  "qualidade": {
   "any": 483,
-  "console_log": 582,
+  "console_log": 583,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,
