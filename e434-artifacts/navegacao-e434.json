@@ -1,6 +1,109 @@
 {
   "resumo": {
-    "comprador_pac": "0/0 ok, 404=0, 403=0, dados403=0, dados404=0"
+    "dev": "17/17 ok, 404=0, 403=0, dados403=0, dados404=0"
   },
-  "linhas": []
+  "linhas": [
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/dashboard",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/compras",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/convites",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/delegacoes",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/verbas",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/metas",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/alertas",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/marketing/artes",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/marketing/competencias",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/dashboard-pa",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/vendedor/dashboard",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/sicoob/vendas",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/sicoob/pedidos",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/sicoob/pedidos/kanban",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/sicoob/logistica",
+      "resultado": "ok"
+    },
+    {
+      "papel": "dev",
+      "origem": "menu lateral",
+      "destino": "/gestor/agregados",
+      "resultado": "ok"
+    }
+  ]
 }

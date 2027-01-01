@@ -22,9 +22,11 @@ import {
   type PapelSimulado,
 } from '../support/backend-simulado';
 
-const SUPABASE_URL = 'https://e434.invalid';
+// O supabase-js le a sessao de `sb-<ref do build>-auth-token`: no config proprio (e434.playwright.config.ts) e `e434`; no config principal do CI o build recebe VITE_SUPABASE_URL de `e2e-public.invalid`.
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://e434.invalid';
 const ARQUIVO_RESUMO = path.join(process.cwd(), 'e434-artifacts', 'navegacao-e434.json');
-const PAPEIS: readonly PapelSimulado[] = [
+const PAPEIS: readonly PapelSimulado[] = [ 'dev' ];
+const PAPEIS_TODOS: readonly PapelSimulado[] = [
   'dev', 'supervisor', 'gestor_compras', 'comprador_singular',
   'gerente_pa', 'comprador_pac', 'vendedor', 'agente',
 ];
@@ -58,19 +60,7 @@ async function entrarComo(page: Page, papel: PapelSimulado): Promise<void> {
   const sessao = JSON.stringify(comoSessaoParaStorage(papel));
   await page.addInitScript(([k, v]) => window.localStorage.setItem(k, v), [chave, sessao] as const);
   await page.goto('/');
-  const t0 = Date.now();
-  try {
-    await expect(page.locator('[data-tour="sidebar"]')).toBeVisible({ timeout: 15000 });
-    console.log('PROBE_OK_MS', Date.now() - t0, 'url=' + page.url());
-  } catch (e) {
-    console.log('PROBE_FAIL_MS', Date.now() - t0, 'url=' + page.url(), 'count=' + await page.locator('[data-tour="sidebar"]').count());
-    for (const sel of ['aside', 'nav', '[role="navigation"]', '[data-tour]', '#root > *']) console.log('SEL', sel, await page.locator(sel).count());
-    const txt = (await page.locator('body').innerText()).slice(0, 420).replace(/\n+/g, ' | ');
-    console.log('BODY', txt);
-    const html = await page.content();
-    console.log('HTMLLEN', html.length, 'hasSidebarMarkup', html.includes('data-tour="sidebar"'), 'rootHtmlLen', await page.evaluate(() => document.getElementById('root')?.innerHTML.length ?? -1));
-    throw e;
-  }
+  await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
 }
 
 function respostasDeDados(page: Page, contagem: Contagem): void {
@@ -130,6 +120,7 @@ const CONTAGENS = new Map<string, Contagem>();
 for (const papel of PAPEIS) {
   test.describe(papel, () => {
     test('abre todos os itens do menu sem 404 nem 403', async ({ page }, testInfo) => {
+      const T0 = Date.now();
       const contagem = novoContagem();
       CONTAGENS.set(papel, contagem);
       respostasDeDados(page, contagem);
@@ -147,10 +138,16 @@ for (const papel of PAPEIS) {
           linha.detalhe = String(error).slice(0, 200);
         }
         RELATORIO.push(linha);
+        fs.appendFileSync(path.join(process.cwd(), 'probe-progress.txt'), `${papel} ${destino} ${linha.resultado} ${Date.now()-T0}\n`);
         acumular(contagem, linha);
         // Volta ao app para o proximo item partir do menu completo.
         await page.goto('/');
-        await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
+        const t0 = Date.now();
+        try { await expect(page.locator('[data-tour="sidebar"]')).toBeVisible({ timeout: 15000 }); } catch (e) {
+          const txt = (await page.locator('body').innerText()).slice(0, 200).replace(/\s+/g, ' ');
+          fs.writeFileSync(path.join(process.cwd(), 'probe-fail.txt'), JSON.stringify({ papel, destino, url: page.url(), ms: Date.now() - t0, texto: txt, links: RELATORIO.filter(r => r.papel === papel).map(r => r.destino + '=' + r.resultado) }, null, 1));
+          throw e;
+        }
       }
 
       expect(contagem.nf404, `404 em ${papel}: ${JSON.stringify(RELATORIO.filter((r) => r.papel === papel && r.resultado === '404'))}`).toBe(0);

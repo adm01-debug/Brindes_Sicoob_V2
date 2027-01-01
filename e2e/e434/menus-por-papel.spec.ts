@@ -22,7 +22,8 @@ import {
   type PapelSimulado,
 } from '../support/backend-simulado';
 
-const SUPABASE_URL = 'https://e434.invalid';
+// O supabase-js le a sessao de `sb-<ref do build>-auth-token`: no config proprio (e434.playwright.config.ts) e `e434`; no config principal do CI o build recebe VITE_SUPABASE_URL de `e2e-public.invalid`.
+const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://e434.invalid';
 const ARQUIVO_RESUMO = path.join(process.cwd(), 'e434-artifacts', 'navegacao-e434.json');
 const PAPEIS: readonly PapelSimulado[] = [
   'dev', 'supervisor', 'gestor_compras', 'comprador_singular',
