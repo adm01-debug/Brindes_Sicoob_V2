@@ -1370,3 +1370,19 @@ SIC-056 e E650 tem as funcoes mas nao o efeito. Resultado: o trabalho de banco d
 continua na fila do dono/coordenador (marca de liberacao), nao no garimpo.
 
 Testes: `node --test tests/scenarios/migration-ledger.mjs` -> 16/16 verdes.
+
+Cruzamento completo de 01/01/2027 (alarme 12354): `ledger 309 linhas x main 817 arquivos x objetos em
+producao`, somente leitura. Resultado do gate com baseline: exit 0, `expected_count 517, unexpected 0,
+resolved 0, invalid 0`. Itens: 280 alinhadas, 48 arquivadas sem ledger (aceitas pelo gate), 458 locais
+sem ledger (446 anteriores a baseline consolidada + 12 posteriores: 9 aplicadas por SQL direto e sem
+objeto pendente, 3 novas do lote), 20 sem statements, 9 nome divergente (name NULL no ledger, 1
+statement cada, fingerprint confere). As 30 versoes arquivadas que faltavam no baseline (29 superadas
+curadas + 20260915160000, baseline de corte) foram acrescentadas em `scripts/db/migration-ledger-baseline.json`
+(487 -> 517 fingerprints; `status_counts` ganhou `arquivada_sem_ledger: 48`), com o ajuste no gate para
+nao conta-las como "resolvidas" em falso (`comparePendingBaseline` inclui `arquivada_sem_ledger` no
+conjunto esperado; teste novo em `tests/scenarios/migration-ledger.mjs`, 17/17 verdes). Equivalencias
+documentadas: `51503286a` (#1315), `0a6496328` (#1332), `dcec99176` (#1347), `22578f316` e este.
+Objetos das 8 pendencias acima da baseline conferidos ausentes em producao (`to_regprocedure`/`to_regclass`/
+`cron.job`: `expirar_orcamentos_vencidos` ausente, `quote_number_counters` ausente, `sicoob_order_receipts`
+ausente, `record_error_monitor_run` ausente, `consultar_dado_pessoal` ausente, `get_user_central_id` ausente,
+`dispatch_internal_edge` ausente, `crons_expirar = 0`).
