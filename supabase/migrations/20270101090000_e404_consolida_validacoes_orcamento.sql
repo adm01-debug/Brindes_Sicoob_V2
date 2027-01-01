@@ -14,8 +14,9 @@
 --     simultâneas não gastem o mesmo saldo.
 -- O comportamento do desconto em reais (EXT-AUD10-01), do padrão de 5% e da
 -- aprovação vigente por approved_quote_row_version continua idêntico.
--- quote_respects_pa_alcada não muda; pa_verba_estado_para_orcamento só
--- ganha o parâmetro interno de trava, sem mudar a assinatura.
+-- quote_respects_pa_alcada não muda de régua; pa_verba_estado_para_orcamento
+-- mantém a mesma assinatura de três argumentos e ganha p_travar_verba com
+-- padrão false (a trava só acontece quando o chamador pede).
 --
 -- Desfazer: supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql
 CREATE OR REPLACE FUNCTION public.validate_quote_real_discount()
@@ -60,7 +61,7 @@ BEGIN
   -- conferidas abaixo para qualquer ator.
   IF TG_OP = 'UPDATE'
      AND current_setting('app.quote_governance_write', true) IS DISTINCT FROM 'true'
-     AND current_user NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
+     AND COALESCE(current_setting('role', true), current_user) NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
      AND auth.uid() IS NOT NULL THEN
     IF OLD.status::text NOT IN ('draft', 'revision')
        AND (NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
@@ -77,6 +78,15 @@ BEGIN
         MESSAGE = 'A mudança de status deste orçamento exige as funções próprias do fluxo.';
     END IF;
   END IF;
+  -- E404: valor negativo não é desconto, é dado inválido; o navegador já recusa
+  -- (`validateQuoteTotals`), e aqui a mesma regra vale para qualquer chamador.
+  IF NEW.subtotal < 0 OR NEW.discount_amount < 0 OR v_apparent_pct < 0
+     OR COALESCE(NEW.total, 0) < 0 OR COALESCE(NEW.negotiation_markup_percent, 0) < 0 THEN
+    RAISE EXCEPTION USING
+      ERRCODE = 'check_violation',
+      MESSAGE = 'Preço, quantidade ou desconto não podem ser negativos.';
+  END IF;
+
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
   -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança
   -- ou é decidido — inclusive no fluxo da Singular e na conversão em pedido.

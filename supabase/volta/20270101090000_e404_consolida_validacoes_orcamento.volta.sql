@@ -169,6 +169,9 @@ ALTER FUNCTION public.quote_respects_pa_alcada() SET search_path TO 'pg_catalog'
 COMMENT ON FUNCTION public.quote_respects_pa_alcada() IS
   'SIC-026: impede gravar orçamento acima da alçada do PA na etapa de orçamento, igual ao pedido.';
 
+-- Remove a assinatura com trava criada pela E404 e restaura a da main (três argumentos).
+DROP FUNCTION IF EXISTS public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean);
+
 -- funcao 3: verba mensal do PA (corpo da main)
 CREATE OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(
   p_pa_id uuid,
@@ -231,9 +234,6 @@ BEGIN
     ), 0);
 END;
 $function$;
-
--- Remove a sobrecarga criada pela trava da verba (se ainda existir).
-DROP FUNCTION IF EXISTS public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean);
 
 REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) TO authenticated;

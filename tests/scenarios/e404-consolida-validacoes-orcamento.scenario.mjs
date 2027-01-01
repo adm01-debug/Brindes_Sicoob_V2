@@ -66,7 +66,7 @@ async function comBancoDescartavel(executar) {
       DROP TABLE IF EXISTS public.discount_approval_requests, public.seller_discount_limits,
         public.user_roles, public.pa_budgets, public.profiles, public.quotes CASCADE;
       CREATE TABLE public.profiles (
-        id uuid PRIMARY KEY, user_id uuid, pa_id uuid,
+        id uuid PRIMARY KEY, user_id uuid, pa_id uuid, singular_id uuid,
         is_active boolean DEFAULT true, deleted_at timestamptz
       );
       CREATE TABLE public.pa_budgets (
@@ -87,6 +87,7 @@ async function comBancoDescartavel(executar) {
         id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
         seller_id uuid,
         pa_id uuid,
+        singular_id uuid,
         status text NOT NULL DEFAULT 'draft',
         subtotal numeric(12,2) DEFAULT 0,
         discount_percent numeric(5,2) DEFAULT 0,
@@ -105,6 +106,33 @@ async function comBancoDescartavel(executar) {
       GRANT SELECT, INSERT, UPDATE, DELETE ON public.quotes TO authenticated;
       GRANT DELETE ON public.quotes TO authenticated;
       GRANT EXECUTE ON FUNCTION auth.uid() TO authenticated;
+    `);
+    await client.query(`
+      -- Reproduz o gatilho real de herança de escopo (20261218150000 / SIC054),
+      -- que grava quotes.pa_id a partir do perfil do vendedor no INSERT. Sem ele o
+      -- pa_id fica nulo e a soma em voo da verba não enxerga o orçamento.
+      CREATE OR REPLACE FUNCTION public.tg_quote_inherit_seller_scope()
+      RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER
+      SET search_path TO 'pg_catalog', 'public'
+      AS $fn$
+      DECLARE v_profile public.profiles%ROWTYPE;
+      BEGIN
+        IF NEW.pa_id IS NOT NULL AND NEW.singular_id IS NOT NULL THEN
+          RETURN NEW;
+        END IF;
+        SELECT * INTO v_profile FROM public.profiles AS profile
+         WHERE profile.user_id = NEW.seller_id
+           AND profile.is_active IS TRUE AND profile.deleted_at IS NULL;
+        IF NOT FOUND THEN RETURN NEW; END IF;
+        NEW.pa_id := COALESCE(NEW.pa_id, v_profile.pa_id);
+        NEW.singular_id := COALESCE(NEW.singular_id, v_profile.singular_id);
+        RETURN NEW;
+      END;
+      $fn$;
+      DROP TRIGGER IF EXISTS trg_quote_inherit_seller_scope ON public.quotes;
+      CREATE TRIGGER trg_quote_inherit_seller_scope
+      BEFORE INSERT ON public.quotes FOR EACH ROW
+      EXECUTE FUNCTION public.tg_quote_inherit_seller_scope();
     `);
     for (const caminho of MIGRACOES) {
       await client.query(await readFile(caminho, "utf8"));
@@ -301,14 +329,18 @@ test("sem permissão: anônimo e usuário sem vínculo não gravam no escopo do 
   await comBancoDescartavel(async (client) => {
     await semear(client);
     await assert.rejects(
-      client.query(`SET ROLE anon; SELECT 1`),
+      (async () => {
+        await client.query("SET ROLE anon");
+        try {
+          await client.query(inserir, [VENDEDOR, "pending", 10, 0, 0, 10, COMPETENCIA]);
+        } finally {
+          await client.query("RESET ROLE").catch(() => {});
+        }
+      })(),
       (error) => error.code === "42501",
     );
     // Vendedor sem PA: fora do escopo, nenhuma verba é conferida e nada quebra.
-    await client.query(
-      "INSERT INTO public.profiles (id, user_id, pa_id) VALUES (gen_random_uuid(), $1, NULL)",
-      [OUTRO_VENDEDOR],
-    );
+    await client.query("UPDATE public.profiles SET pa_id = NULL WHERE user_id = $1", [OUTRO_VENDEDOR]);
     await comoUsuario(client, OUTRO_VENDEDOR, inserir, [OUTRO_VENDEDOR, "pending", 50000, 0, 0, 50000, COMPETENCIA]);
   });
 });
@@ -365,7 +397,6 @@ test("a verba é travada durante a conferência (FOR UPDATE) e a sobrecarga mant
         FROM pg_proc WHERE proname = 'pa_verba_estado_para_orcamento'
          AND pronamespace = 'public'::regnamespace ORDER BY 1`);
     assert.deepEqual(assinaturas.map((r) => r.args), [
-      "p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid",
       "p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid, p_travar_verba boolean",
     ]);
     for (const linha of assinaturas) {
