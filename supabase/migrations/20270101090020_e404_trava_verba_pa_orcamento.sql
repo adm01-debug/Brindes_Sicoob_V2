@@ -16,7 +16,7 @@
 -- quote_respects_pa_alcada não muda de régua: só passa a pedir a trava na chamada
 -- da verba (p_travar_verba = true).
 --
--- Desfazer: supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql
+-- Desfazer: supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql
 
 -- A versão de três argumentos (sem trava) sai: a nova assinatura atende tanto
 -- as leituras (três argumentos, p_travar_verba = false) quanto a conferência
