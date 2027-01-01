@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 13:15 UTC
+
+- **functions** alterado (1): `public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)`
+
 ## 2027-01-01 12:21 UTC
 
 - **functions** alterado (1): `public.has_role(_user_id uuid, _role app_role)`

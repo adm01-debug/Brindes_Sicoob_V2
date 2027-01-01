@@ -72368,9 +72368,13 @@
             {
               "file": "supabase/migrations/20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.quote_respects_pa_alcada"
