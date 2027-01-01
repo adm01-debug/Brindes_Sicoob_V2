@@ -26,6 +26,10 @@ const VOLTA = resolve(
   import.meta.dirname,
   "../../supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
 );
+const VOLTA_TRAVA = resolve(
+  import.meta.dirname,
+  "../../supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+);
 
 const VENDEDOR = "11111111-1111-1111-1111-111111111111";
 const OUTRO_VENDEDOR = "33333333-3333-3333-3333-333333333333";
@@ -508,5 +512,57 @@ test("ida e volta: a volta restaura a versão da main e permite reaplicar a E404
       recusa("42501"),
       "reaplicada, a E404 volta a barrar a gravação direta",
     );
+  });
+});
+
+test("ida, volta e ida: a volta da trava devolve as funcoes da main e a E404 reaplica igual", async (t) => {
+  if (!databaseUrl) return t.skip("SICOOB_TEST_DATABASE_URL ausente");
+  await comBancoDescartavel(async (client) => {
+    await semear(client);
+    const semMeta = (sql) => sql
+      .split("\n")
+      .filter((linha) => !linha.trimStart().startsWith("\\"))
+      .join("\n")
+      .replace(/^\s*BEGIN;\s*$/m, "")
+      .replace(/^\s*COMMIT;\s*$/m, "");
+    await client.query(semMeta(await readFile(VOLTA_TRAVA, "utf8")));
+    const { rows: voltado } = await client.query(`
+      SELECT p.proname, pg_get_function_identity_arguments(p.oid) AS args, p.provolatile,
+             p.prosrc LIKE '%FOR UPDATE%' AS trava,
+             p.prosrc LIKE '%p.user_id = v_seller%' AS pa_por_user_id,
+             p.prosrc LIKE '%pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id)%' AS sem_trava
+        FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace
+         AND p.proname IN ('quote_respects_pa_alcada','pa_verba_estado_para_orcamento')
+       ORDER BY 1, 2`);
+    assert.deepEqual(
+      voltado.map((r) => `${r.proname}(${r.args})`),
+      [
+        "pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)",
+        "quote_respects_pa_alcada()",
+      ],
+      "a volta da trava devolve a assinatura de tres argumentos e o gatilho da main",
+    );
+    assert.equal(voltado[0].provolatile, "s");
+    assert.equal(voltado[0].trava, false);
+    assert.equal(voltado[1].pa_por_user_id, true);
+    assert.equal(voltado[1].sem_trava, true);
+    // A funcao da verba nao pode continuar executavel por anonimo.
+    const { rows: anon } = await client.query(`
+      SELECT has_function_privilege('anon',
+        'public.pa_verba_estado_para_orcamento(uuid,timestamptz,uuid)', 'execute') AS pode`);
+    assert.equal(anon[0].pode, false, "anonimo nao executa a verba");
+    // Reaplica a E404: o gatilho volta a usar a trava e a barrar a gravacao direta.
+    for (const caminho of MIGRACOES.slice(4)) await client.query(await readFile(caminho, "utf8"));
+    const { rows: reaplicado } = await client.query(`
+      SELECT p.prosrc LIKE '%pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id, true)%' AS com_trava
+        FROM pg_proc p WHERE p.pronamespace = 'public'::regnamespace AND p.proname = 'quote_respects_pa_alcada'`);
+    assert.equal(reaplicado[0].com_trava, true, "reaplicada, a conferencia volta a pedir a trava");
+    const { rows: quote } = await comoUsuario(client, VENDEDOR, inserir, [VENDEDOR, "pending", 5000, 0, 0, 5000, COMPETENCIA]);
+    await assert.rejects(
+      comoUsuario(client, VENDEDOR, "UPDATE public.quotes SET discount_amount = 200, total = 4800 WHERE status = 'pending'"),
+      recusa("42501"),
+      "reaplicada, a E404 volta a barrar a gravacao direta",
+    );
+    assert.ok(quote[0].id);
   });
 });
