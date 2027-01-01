@@ -288,7 +288,7 @@ export default defineConfig({
       testMatch: /flows\/p0\/.*\.spec\.ts/,
       // 06 monta a sessao no localStorage e responde o Supabase Auth com
       // `page.route`, entao roda aqui sem backend. 07 ainda depende de conta real.
-      testIgnore: /flows\/p0\/(05-admin-down|07-rls-enforcement)\.spec\.ts/,
+      testIgnore: /flows\/p0\/(07-rls-enforcement)\.spec\.ts/,
       grepInvert: /@smoke/,
     },
     {

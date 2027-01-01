@@ -65,7 +65,10 @@ export const BASELINE_BY_FILE = {
   // (sem backend obrigatorio). 03: 2 -> 0; 04: 3 -> 0.
   "e2e/flows/p0/03-quote-blocked.spec.ts": 0,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 0,
-  "e2e/flows/p0/05-admin-down.spec.ts": 4,
+  // 31/12/2026: 05-admin-down destravado — os cenarios apontavam para rotas
+  // inexistentes (/admin/diagnostico e /admin); agora usam /admin/seguranca/chaves
+  // e /admin/conexoes com sessao `dev` semeada. 4 skips condicionais -> 0.
+  "e2e/flows/p0/05-admin-down.spec.ts": 0,
   // 31/12/2026: 06-auth-lifecycle destravado — sessao montada no localStorage
   // no formato do supabase-js e Auth respondido via `page.route`, roda no
   // chromium-p0 sem backend (era 4 skips condicionais por credencial).

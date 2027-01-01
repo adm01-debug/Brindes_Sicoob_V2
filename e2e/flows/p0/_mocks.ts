@@ -4,7 +4,7 @@
  * Usa `page.route()` para interceptar chamadas a edge functions e webhooks
  * sem tocar o backend real. Cada helper foca em um cenário do RUNBOOK P0.
  */
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 
 const FN_BASE = /\/functions\/v1\//;
 
@@ -113,6 +113,36 @@ const E2E_CORS = {
   "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
 };
 
+/**
+ * JWT sintético para a sessão semeada.
+ *
+ * O supabase-js lê o nível de garantia (`aal`) só decodificando o access_token
+ * (`GoTrueClient._getAuthenticatorAssuranceLevel`). Com um token opaco
+ * `currentLevel` fica `null`, `mfaRequired` nunca é verdadeiro e as guardas de
+ * MFA (`AdminRoute`) desmontam a árvore. Assinatura não é verificada no cliente.
+ */
+function seededAccessToken(userId: string, expiresInSeconds: number): string {
+  const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
+  const now = Math.floor(Date.now() / 1000);
+  const header = { alg: "HS256", typ: "JWT" };
+  const payload = {
+    sub: userId,
+    aud: "authenticated",
+    role: "authenticated",
+    // `hasMFA` (AuthContext) sai de `listFactors()`, que só enxerga fatores
+    // verificados neste claim; o `/auth/v1/user` mockado não é lido pela guarda.
+    aal: "aal2",
+    amr: [{ method: "password", timestamp: now }, { method: "totp", timestamp: now }],
+    session_id: "e2e-seeded-session",
+    iat: now,
+    exp: now + expiresInSeconds,
+  };
+  // A assinatura também precisa ser base64url válida: o supabase-js decodifica
+  // o JWT inteiro e lança `AuthInvalidJwtError` se o último segmento não casar.
+  const signature = Buffer.from("e2e-signature").toString("base64url");
+  return `${encode(header)}.${encode(payload)}.${signature}`;
+}
+
 export function seededSession(expiresInSeconds = 3600) {
   const supabaseUrl = process.env.VITE_SUPABASE_URL ?? "https://e2e-public.invalid";
   const ref = new URL(supabaseUrl).hostname.split(".")[0];
@@ -124,12 +154,24 @@ export function seededSession(expiresInSeconds = 3600) {
     email: "e2e.sicoob@example.com",
     app_metadata: { provider: "email", providers: ["email"] },
     user_metadata: { full_name: "Usuária E2E" },
+    // MFA já registrado: `listFactors()` monta `totp` a partir de `user.factors`
+    // (GoTrueClient._listFactors) e `AdminRoute` exige `hasMFA` para renderizar.
+    factors: [
+      {
+        id: "e2e-totp-factor",
+        friendly_name: "E2E",
+        factor_type: "totp",
+        status: "verified",
+        created_at: "2024-01-01T00:00:00.000Z",
+        updated_at: "2024-01-01T00:00:00.000Z",
+      },
+    ],
     created_at: "2024-01-01T00:00:00.000Z",
   };
   return {
     storageKey: `sb-${ref}-auth-token`,
     session: {
-      access_token: "e2e-access-token",
+      access_token: seededAccessToken(SEEDED_USER_ID, expiresInSeconds),
       refresh_token: "e2e-refresh-token",
       token_type: "bearer",
       expires_in: expiresInSeconds,
@@ -168,6 +210,8 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
           body: JSON.stringify(body),
         });
 
+      // `getUser` também é usado por `listFactors()`. Se o Auth devolver o usuário
+      // sem `factors`, a guarda de MFA desmonta a árvore (loader infinito).
       if (pathname === "/auth/v1/user") return json(user);
       if (pathname === "/auth/v1/logout") return route.fulfill({ status: 204, headers: E2E_CORS });
       if (pathname.startsWith("/auth/v1/token")) return json(session);
@@ -176,6 +220,7 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
         return json([{ active: true, reason: "active" }]);
       }
       if (pathname === "/rest/v1/user_roles") return json([{ role }]);
+      if (pathname === "/rest/v1/role_permissions") return json([]);
       if (pathname === "/rest/v1/profiles") {
         if (method === "PATCH") return route.fulfill({ status: 204, headers: E2E_CORS });
         if (method === "GET") {
@@ -191,6 +236,17 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
         return route.fulfill({ status: 204, headers: E2E_CORS });
       }
       if (pathname === "/rest/v1/organization_members") return json([]);
+      // Tour de onboarding: e' um overlay `fixed inset-0 z-[100]` que intercepta
+      // todos os cliques ate ser pulado. Sem a linha, o hook cria o registro com
+      // `has_completed_tour: false` e o tour cobre a tela em todo primeiro acesso.
+      if (pathname === "/rest/v1/user_onboarding") return json({
+        id: "e2e-onboarding",
+        user_id: user.id,
+        has_completed_tour: true,
+        current_step: 0,
+        completed_steps: [],
+        completed_at: "2024-01-01T00:00:00.000Z",
+      });
       if (pathname.startsWith("/functions/v1/")) {
         return json({ allowed: true, active: true, remaining: 10, reason: "ok" });
       }

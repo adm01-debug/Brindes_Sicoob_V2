@@ -58,6 +58,11 @@ const STATUS_META: Record<CheckStatus, { label: string; icon: typeof CheckCircle
   error: { label: "ERRO", icon: AlertTriangle, className: "text-amber-600", badgeVariant: "secondary" },
 };
 
+function isDiagnosticsResponse(data: unknown): data is DiagnosticsResponse {
+  const payload = data as Partial<DiagnosticsResponse> | null;
+  return !!payload && !!payload.summary && Array.isArray(payload.checks);
+}
+
 export function FullOpDiagnosticsPanel() {
   const [keyPlain, setKeyPlain] = useState("");
   const [showKey, setShowKey] = useState(false);
@@ -83,7 +88,13 @@ export function FullOpDiagnosticsPanel() {
         toast.error("Falha ao executar diagnóstico", { description: error.message });
         return;
       }
-      setResult(data as DiagnosticsResponse);
+      if (!isDiagnosticsResponse(data)) {
+        toast.error("Falha ao executar diagnóstico", {
+          description: "Resposta inválida do servidor de diagnóstico.",
+        });
+        return;
+      }
+      setResult(data);
     } catch (e) {
       toast.error("Erro inesperado", { description: e instanceof Error ? e.message : String(e) });
     } finally {
