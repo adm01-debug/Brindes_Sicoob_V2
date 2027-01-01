@@ -1163,6 +1163,10 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
+  {
+    file: "supabase/migrations/20261226013000_sic080_heranca_de_arte_aprovada_funciona.sql",
+    sha256: "41832f2f6ee0ef526d0e147a088204b284c654f3c8e7fadb48ed1a1a1b9196ff",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
