@@ -1163,6 +1163,146 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
+  {
+    file: "supabase/migrations/20261223160000_edg29_observacao_do_cliente_na_projecao_publica.sql",
+    sha256: "11c4eddafc415296ecd8c81e7263a0691195c0692c54ead92e8fc94046c11982",
+  },
+  {
+    file: "supabase/migrations/20261224190000_plc60_cotacoes_institucionais_propostas.sql",
+    sha256: "dafbb40b03bb77a62c525f35f86f4d6b115d544096036e59c48a2d04bfe4529b",
+  },
+  {
+    file: "supabase/migrations/20261224200000_db17_canais_do_gestor_na_fila_de_aprovacao.sql",
+    sha256: "418060663206e614bb03e04970c0c3971d3a574728289c1b08b99c68c8a4e52e",
+  },
+  {
+    file: "supabase/migrations/20261224203000_plc20_divida_tecnica_semanal.sql",
+    sha256: "83faf1d92267ce75af6303526fe334a52c06d15cb656ed8b2c060c1bd700caf2",
+  },
+  {
+    file: "supabase/migrations/20261224210000_db15_lixeira_e_restauracao.sql",
+    sha256: "e4c1a906e01a2e8fb84a9059a6bd562a92c2e04404b86c0a591ebf1f152b53e7",
+  },
+  {
+    file: "supabase/migrations/20261224223000_sic030_catalogo_e_preco_por_cooperativa.sql",
+    sha256: "428f504501bdbf25cd5ec6674fc36b84520463c5537463f3c217be616b93bca1",
+  },
+  {
+    file: "supabase/migrations/20261225090000_sic027_remanejamento_de_verba_entre_pas.sql",
+    sha256: "956b7439e37348b6de22057be4fe03dcaebbd535d1b58f6efa5a291ad185adfb",
+  },
+  {
+    file: "supabase/migrations/20261225140000_sic014_carteira_do_vendedor.sql",
+    sha256: "3c630bad2f4dec51744b77f76054004aebe037b4c6950ea86144233de1f4c8ea",
+  },
+  {
+    file: "supabase/migrations/20261226090000_db14_remove_enums_status_mortos.sql",
+    sha256: "6ebc0720c983004d97c4a14d46159c1d7402d372f3ff63480450317641c23439",
+  },
+  {
+    file: "supabase/migrations/20261226120000_plb36_excecoes_governadas.sql",
+    sha256: "b127c2f5ad02104aa77f0122b26273c00a79b264df23e0da1faa834f30132f27",
+  },
+  {
+    file: "supabase/migrations/20261227090000_sic054_vendedor_nao_aprova_o_proprio_orcamento.sql",
+    sha256: "82b4a2785b8763fe1f581ab8154bcbe449eb208b384166d57c53915e3e7d1504",
+  },
+  {
+    file: "supabase/migrations/20261227093000_db16_semente_da_politica_global.sql",
+    sha256: "bc691dcedf61c79d963b97cb389ccec2a5bee008e81c1f2754831293b39f7cd0",
+  },
+  {
+    file: "supabase/migrations/20261227100000_db41_expurgo_em_lotes_das_tabelas_de_telemetria.sql",
+    sha256: "6f238b04a7d3cea04881ca3ebb098a5340d9b96d41dd2cb8a1d8562c5d53667c",
+  },
+  {
+    file: "supabase/migrations/20261227103000_db29_helper_semantico_para_leitura_de_telemetria.sql",
+    sha256: "43e304ab52bf1101c1ff36b3700c38884393c46546b8b0d6dd98be51bd171c94",
+  },
+  {
+    file: "supabase/migrations/20261227104000_db29_onda2_policies_que_liam_user_roles_direto.sql",
+    sha256: "1cf13e55ac1a8d5a42697a119ccf03f7bd2e26a388072b17078bdad23de41345",
+  },
+  {
+    file: "supabase/migrations/20261227110000_edg43_monitor_de_erros_persiste_o_que_viu.sql",
+    sha256: "a02c0fa9c42090a175d73b2239c29ff806337eaa0366a1b2ac25ea7d8a491b46",
+  },
+  {
+    file: "supabase/migrations/20261227120000_pla_t061_versionamento_de_kits.sql",
+    sha256: "8789a3f20963902979e1f1af4d3af07c164213855cede0a7a6742d1a5dc3d198",
+  },
+  {
+    file: "supabase/migrations/20261227120000_plb41_handoff_fornecedor.sql",
+    sha256: "baaedaebfccfbe687409c933bf16ba0f0260d0ac04e3d3b27fdaa140baf63de5",
+  },
+  {
+    file: "supabase/migrations/20261228120000_pla_t046_catalogo_eventos_e_outbox.sql",
+    sha256: "d58bed35ddaf3847330c2a9250c6c8e0bda0d3e5f6cd1584b0ace3fe35e709bf",
+  },
+  {
+    file: "supabase/migrations/20261228120000_plb39_revisao_apos_aprovacao.sql",
+    sha256: "43ae6ffc87c08f6e35e40822c70d7b62a6f209a09f4cca9440930b2a50f2d664",
+  },
+  {
+    file: "supabase/migrations/20261228140000_plb09_frete_na_criacao_atomica_do_kit.sql",
+    sha256: "41f78cddc0ab490cbf8c5d36a40a5f7c032f35fb11801b916dec0da3fa677449",
+  },
+  {
+    file: "supabase/migrations/20261228170000_pla_t043_rascunho_por_unidade_e_expiracao.sql",
+    sha256: "feb17c4223ed599b07327c712eb2bebfd4dd8f581396c5816267f04d9dcee62f",
+  },
+  {
+    file: "supabase/migrations/20261228180000_db10_numeracao_anual_sem_corrida.sql",
+    sha256: "9d69de3ef40f5b830adff3c8507ed0a45bb8cf99ddd23f2952cc0fdee29d5e16",
+  },
+  {
+    file: "supabase/migrations/20261229120000_plb42_producao_controle_qualidade.sql",
+    sha256: "46109825d68bdc14408f3c9627af6090ed6b7aee65f0e31ffc66b3a768c836e3",
+  },
+  {
+    file: "supabase/migrations/20261230120000_pla_t076_retencao_revogacao_recuperacao.sql",
+    sha256: "82570d6547c66a0555f9a52ab7b377cf929e6959d8af28e90b84f43134865ab8",
+  },
+  {
+    file: "supabase/migrations/20261231090000_edg26_desagenda_cleanup_notifications.sql",
+    sha256: "7284930ee7995ef740a573ceb3dd4a4e767f5d51dd56d9f2a77410efc44cae66",
+  },
+  {
+    file: "supabase/migrations/20261231120000_pla_t090_fechamento_campanha_distribuida.sql",
+    sha256: "bc866fa00ae177b77a842c9cc1defd033233f4e046e13f1c2884b1bce68e686a",
+  },
+  {
+    file: "supabase/migrations/20261231150000_edg23_canal_sms_liberado.sql",
+    sha256: "681444158174f8a9332f71212580d208c8895cbd3341b260690a599879e1fd9c",
+  },
+  {
+    file: "supabase/migrations/20261231180000_edg18_fila_de_eventos_e_enriquecimento.sql",
+    sha256: "09734669f5186a80bdd95a00bf76b71f22c5c1a4a7242a6e15765a7485f37b50",
+  },
+  {
+    file: "supabase/migrations/20261231190000_edg13_recebimento_de_eventos_de_crm.sql",
+    sha256: "1c8b35715e8b2adc3bc175eaa063f10b297d250889a13a241ddebf64b9f2f57c",
+  },
+  {
+    file: "supabase/migrations/20261231200000_pla_t085_prazo_e_responsavel_da_ocorrencia.sql",
+    sha256: "d70c2ba564a4f5bed34023bd6da87190bd160d504825beb2707b82e3a10a1d73",
+  },
+  {
+    file: "supabase/migrations/20261231220000_sic002_papel_e_escopo_da_central.sql",
+    sha256: "06a9b831f6b2131b577c6e976e7fc01754ef65e4ede28ea9c87723488692e61a",
+  },
+  {
+    file: "supabase/migrations/20270101090000_edg17_reprocessar_evento_de_entrada.sql",
+    sha256: "9aa3c81e88538a9592685782f9c2a8197c87035dbcac71859a9286a02e61f616",
+  },
+  {
+    file: "supabase/migrations/20270102090000_edg34_rechecar_analise_de_arquivo.sql",
+    sha256: "de4edbc52d04163c941a5ebc47cfeaf976d834dda7af8dfbbf400ffd692abc63",
+  },
+  {
+    file: "supabase/migrations/20270103090000_db31_step_up_para_papel_dev.sql",
+    sha256: "20149ec3cb04c94023f1df2c75dd82f33fb994c2ed0a4b06d1a0ce3c524574c7",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
