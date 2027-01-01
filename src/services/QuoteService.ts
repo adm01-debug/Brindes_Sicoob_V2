@@ -16,6 +16,7 @@ import {
   EVENTO_RECOMPRA,
 } from '@/lib/usage-telemetry';
 import { beginReorderIntent, completeReorderIntent } from '@/services/sicoob/reorderIdempotency';
+import { assertItensNaPaleta } from '@/lib/paleta-cooperativa';
 
 /**
  * Normaliza uma linha crua de `quote_items` (colunas nulas no banco) para o
@@ -409,6 +410,7 @@ export class QuoteService {
     idempotencyKey: string;
   }): Promise<Quote> {
     try {
+      assertItensNaPaleta(params.items);
       const totals = calculateDocumentTotals(params.quote, params.items);
       const insertPayload = buildInsertPayload(params.quote, params.userId, params.orgId, totals);
       const itemsPayload = buildAtomicQuoteItems(params.items);
@@ -468,6 +470,7 @@ export class QuoteService {
         );
       }
 
+      assertItensNaPaleta(params.items);
       const totals = calculateDocumentTotals(params.quote, params.items);
       const updatePayload = buildUpdatePayload(
         { ...params.quote, row_version: params.expectedRowVersion },
