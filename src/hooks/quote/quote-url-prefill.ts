@@ -13,7 +13,7 @@ export interface QuotePrefillProduct {
   stock?: number | null;
   priceUpdatedAt?: string | null;
   priceFreshnessThresholdDays?: number | null;
-  colors?: { name: string; hex?: string; group?: string; groupSlug?: string }[] | null;
+  colors?: { name: string; hex?: string | null; group?: string; groupSlug?: string }[] | null;
 }
 
 export interface QuoteUrlPrefillResult {
@@ -136,7 +136,11 @@ function toQuoteItem(
 ): QuoteItem {
   const minimumQuantity = getMinimumQuantity(product);
 
-  const { colorName, colorHex } = corDoItemNaPaleta(hint.colorName, hint.colorHex, product.colors);
+  const { colorName, colorHex } = corDoItemNaPaleta(
+    hint.colorName,
+    hint.colorHex,
+    product.colors?.map((color) => ({ name: color.name, hex: color.hex ?? undefined, group: color.group })),
+  );
 
   return {
     product_id: product.id,
