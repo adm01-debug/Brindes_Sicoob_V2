@@ -1167,10 +1167,11 @@ Vereditos: **A** ja esta na main igual ou melhor · **B** substituido por algo q
 | PR fechada #1180 | Desfazer (`.volta.sql`) da `20261222193000_db26_log_acesso_dado_pessoal_lgpd` | **A** | A migration da LGPD esta na main e o arquivo de desfazer e passo de entrega, nao funcionalidade | — nada a fazer |
 | PR fechada #1277 | `sic131_conferencia_recebimento_pedido_avulso` | **A** | `20261226131000_sic131_...` existe na main | — nada a fazer |
 | Garimpo anterior (PR #1246) | 7 arquivos apagados e devolvidos sem ligacao | **C** | Os 7 arquivos voltaram e **nenhum** e importado: `SearchWithSuggestions` so aparece em `src/components/search/index.ts:1` (barril). Falta portar cada funcao para a tela viva | a fazer |
-| Testes P0 `03-quote-blocked` | 2 cenarios criticos ignorados (`sync_quote_to_crm 502`, `crm-db-bridge 503`) | **C/D** | `test.skip` incondicional; o corpo e so assercao ("escrever esses corpos e outra PR") | a fazer |
-| Testes P0 `04-checkout-blocked` | 3 cenarios ignorados (erro 500, rollback, dupla submissao) | **C/D** | idem | a fazer |
-| Testes P0 `05-admin-down` | 4 cenarios ignorados (500 no diagnostico, 401 do MCP, 503 geral, revogacao de chave) | **C/D** | idem | a fazer |
-| Testes P0 `06-auth-lifecycle` e `07-rls-enforcement` | 6 cenarios | **BLOQUEADO PELO DONO** | `test.skip(!E2E_USER \|\| !E2E_PASS)`: falta o secret do environment `e2e-qa` | depende do dono |
+| Testes P0 `03-quote-blocked` | 2 cenarios criticos (`sync_quote_to_crm 502`, `crm-db-bridge 503`) | **A — entregue** | Spec reescrito com sessao semeada via `page.route`; 2/2 verdes no `chromium-p0` | `f97b96b65` (branch `copilot/garimpo-inventario-311231-1445`, commit `37823cdd9` usa a base) |
+| Testes P0 `04-checkout-blocked` | 3 cenarios criticos (erro 500, rollback, dupla submissao) | **A — entregue** | 3/3 verdes no `chromium-p0` | `37823cdd9` |
+| Testes P0 `05-admin-down` | 4 cenarios criticos (500 no diagnostico, 401 do MCP, 503 geral, revogacao de chave) | **A — entregue** | 4/4 verdes; causa raiz: rota sob `DevRoute` (papel `dev`), tour de onboarding preso no default do mock (`user_onboarding`), e crash `summary.pass` em resposta sem envelope no `FullOpDiagnosticsPanel.tsx` (corrigido, lint gate sem regressao) | `f97b96b65` |
+| Testes P0 `06-auth-lifecycle` | 4 cenarios | **A — entregue sem backend** | `f3106272f` destrava o 06 sem backend; 4/4 verdes no `chromium-p0` (25 passed) | `f3106272f` |
+| Testes P0 `07-rls-enforcement` | 2 cenarios | **BLOQUEADO PELO DONO** | `testIgnore` no `chromium-p0`; falta o secret do environment `e2e-qa` | depende do dono |
 
 ## Gargalo medido (nao e codigo)
 
