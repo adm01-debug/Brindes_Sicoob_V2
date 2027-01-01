@@ -636,7 +636,7 @@
     "pages/sicoob",
     "services/sicoob"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -3501,7 +3501,7 @@
     "components/navigation",
     "lib/navigation"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -4899,7 +4899,7 @@
    "usado_por_modulos": [
     "pages/admin"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

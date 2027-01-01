@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b06e8b73e1` · branch `main` · 2027-01-01 14:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9418615cbb` · branch `main` · 2027-01-01 19:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5590,8 +5590,12 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `expect: { timeout: 15_000 },` | `e434.playwright.config.ts` |
+| `timeout: 120_000,` | `e434.playwright.config.ts` |
+| `timeout: 180_000,` | `e434.playwright.config.ts` |
 | `expect: { timeout: 15_000 },` | `playwright.config.ts` |
 | `timeout: 120_000,` | `playwright.config.ts` |
+| `timeout: 300_000,` | `playwright.config.ts` |
 | `timeout: 45_000,` | `playwright.config.ts` |
 | `expect: { timeout: 15_000 },` | `playwright.pwa.config.ts` |
 | `timeout: 180_000,` | `playwright.pwa.config.ts` |
@@ -5886,11 +5890,7 @@ _nenhum item encontrado_
 | `.gte('created_at', startOfDay(from \|\| subMonths(new Date(), 6)).toISOString())` | `src/pages/sicoob/reports/SicoobKpiPage.tsx` |
 | `from: subMonths(new Date(), 6),` | `src/pages/sicoob/reports/SicoobKpiPage.tsx` |
 | `lastAddedTimer = setTimeout(() => { lastAddedId = null; }, 1000);` | `src/stores/useRecentlyViewedStore.ts` |
-| `const MS_PER_DAY = 1000 * 60 * 60 * 24;` | `src/utils/price-freshness.ts` |
-| `? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 1000))])` | `src/utils/proposalPdfReactGenerator.ts` |
-| `setTimeout(resolve, 5000);` | `src/utils/proposalPdfReactGenerator.ts` |
-| `const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10min — tabelas estáticas` | `supabase/functions/_shared/external-db-cache.ts` |
-| … +169 linhas — lista completa em `context.json` | |
+| … +173 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6467,7 +6467,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9870 testes em 1153 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9882 testes em 1155 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6708,6 +6708,7 @@ _nenhum item encontrado_
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
 | `tests/lib/auth/sensitive-browser-data.test.ts` | 11 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/lib/sicoob/orderCostCenterAllocation.test.ts` | 11 | buildAllocationPayload · fecha 100,00 em rateio de tres centros iguais · fecha 100,00 em rateio de seis centros iguais · fecha 100,00 em rateio de sete centros iguais … |
+| `tests/routes/menu-links-e434.test.ts` | 11 | E434 - destinos do menu · todo item visivel para um papel leva a rota registrada e permitida · lista os destinos dinamicos a parte e cada padrao cai em rota registrada · cada item de menu com href e uma rota valida ou um redirecionamento registrado … |
 | `tests/scenarios/email-transacional-resolve.test.mjs` | 11 | quote_sent recusa rascunho: nada foi anunciado ao cliente · quote_sent recusa orçamento vencido (portal rejeitaria o link) · quote_sent emite link público para orçamento válido · quote_rejected não emite link: recusa do Kanban não cria resposta … |
 | `tests/search/GlobalSearchHelpers.test.tsx` | 11 | RankBadge · renders Trophy icon for index 0 · renders Medal for index 1 · renders  … |
 | `tests/security/privileged-client-data-guards.test.ts` | 11 | barreiras estaticas para dados privilegiados de clientes · carrega todos os papeis e falha fechado para vinculo invalido · autoriza o shape completo antes de resolver a credencial service-role externa · ignora comentario que cita a tag de rota ao medir o bloco … |
@@ -6770,8 +6771,7 @@ _nenhum item encontrado_
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
-| `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
-| … +853 linhas — lista completa em `context.json` | | |
+| … +855 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

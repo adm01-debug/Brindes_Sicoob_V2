@@ -21,8 +21,8 @@
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1103)",
-   "e2e/ (160)",
+   "tests/ (1104)",
+   "e2e/ (162)",
    "outro (79)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)",
    "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)",
    "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)",
    "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)",
-   "fix(banco): tabela de backup do legado Bitrix ganha policy de negacao (#1324)",
-   "fix(dropbox): restringe a navegação à equipe interna e a uma única pasta (#1366)"
+   "fix(banco): tabela de backup do legado Bitrix ganha policy de negacao (#1324)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

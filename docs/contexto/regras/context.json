@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b06e8b73e1eef459c00d784b641edea17503cc1d",
+  "sha": "9418615cbb873ae8f2083eb04b73cd3e01addbe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-01 14:14 UTC",
-  "files_total": 6417,
-  "code_files": 4829,
-  "code_lines": 703916
+  "generated_at": "2027-01-01 19:05 UTC",
+  "files_total": 6421,
+  "code_files": 4833,
+  "code_lines": 704596
  },
  "version": "1.3.2",
- "facts_hash": "bfdaf085686da417",
+ "facts_hash": "b3206f9b94c177a8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,7 +463,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1920,
+   ".ts": 1924,
    ".tsx": 1740,
    ".sql": 903,
    ".mjs": 211,
@@ -76829,6 +76829,10 @@
     "file": "tests/components/ProtectedRoute.test.tsx"
    },
    {
+    "guard": "ProtectedRoute",
+    "file": "tests/routes/menu-links-e434.test.ts"
+   },
+   {
     "guard": "AdminRoute",
     "file": "tests/security/mfa-enrollment-sem-redirect.test.tsx"
    },
@@ -76873,10 +76877,11 @@
  "modules": [
   {
    "module": "(raiz)",
-   "files": 8,
-   "lines": 1316,
+   "files": 9,
+   "lines": 1359,
    "tables": [],
    "exports": [
+    "e434.playwright.config.ts: defineConfig",
     "playwright.config.ts: defineConfig",
     "playwright.pwa.config.ts: defineConfig",
     "postcss.config.js: config",
@@ -76884,6 +76889,7 @@
     "vitest.config.ts: defineConfig"
    ],
    "docs": [
+    "e434.playwright.config.ts: E434 - configuracao propria do teste de navegacao por papel. Sobe o app real (Vite) com um Supabase ficticio (`https://e434.invalid`) e responde TODAS as chamadas de rede em memoria. Nao fala com producao, nao usa credenciais reais e nao depende do projeto E2E da CI. npx playwright test --config=e43 …",
     "postcss.config.js: @type {import('postcss-load-config').Config}"
    ],
    "deps": [
@@ -76912,6 +76918,7 @@
    ],
    "file_list": [
     ".lighthouserc.cjs",
+    "e434.playwright.config.ts",
     "eslint.config.js",
     "playwright.config.ts",
     "playwright.pwa.config.ts",
@@ -77072,8 +77079,8 @@
   },
   {
    "module": "e2e",
-   "files": 160,
-   "lines": 13202,
+   "files": 162,
+   "lines": 13574,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -77098,7 +77105,8 @@
     "waits.ts: WaitOpts, waitForTestIdVisible, waitForTestIdHidden, waitForTestIdCount, waitForTestIdPrefixAtLeast, pollUntil",
     "_catalog.ts: SAMPLE_ID, SAMPLE_, RouteEntry, PUBLIC_ROUTES, APP_ROUTES, QUOTES_ROUTES",
     "_factories.ts: PublicTokenRouteSpec, PublicTokenScenario, buildPublicTokenSuite, AuthedRouteSpec, buildAuthedRouteSuite",
-    "_shared.ts: mockAuthenticatedBootstrap, mock5xxOnAllEdgeFns, mockEdgeFn, mockRestTable, PublicResourceScenario, mockPublicRestResource"
+    "_shared.ts: mockAuthenticatedBootstrap, mock5xxOnAllEdgeFns, mockEdgeFn, mockRestTable, PublicResourceScenario, mockPublicRestResource",
+    "backend-simulado.ts: PapelSimulado, SessaoSimulada, instalarBackendSimulado, sessaoPara, storageKeyDaSessao, comoSessaoParaStorage"
    ],
    "docs": [
     "auth.spec.ts: E2E: Auth — login happy path + estados de erro. Migrado para helpers SSOT (loginViaUI, gotoAndSettle, expectVisibleByTestId).",
@@ -77151,6 +77159,7 @@
     "e2e/critical-flows/catalog-navigation.spec.ts",
     "e2e/critical-flows/order-lifecycle.spec.ts",
     "e2e/critical-flows/quote-to-order-journey.spec.ts",
+    "e2e/e434/menus-por-papel.spec.ts",
     "e2e/fixtures/auth.setup.ts",
     "e2e/fixtures/permissions-matrix.ts",
     "e2e/fixtures/selectors.ts",
@@ -77200,8 +77209,7 @@
     "e2e/helpers/auth.ts",
     "e2e/helpers/cart-public-mock.ts",
     "e2e/helpers/catalog-fixture.ts",
-    "e2e/helpers/cleanup-client.ts",
-    "e2e/helpers/crm-company-fixture.ts"
+    "e2e/helpers/cleanup-client.ts"
    ]
   },
   {
@@ -79394,8 +79402,8 @@
   },
   {
    "module": "tests",
-   "files": 1130,
-   "lines": 135791,
+   "files": 1131,
+   "lines": 136056,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84561,6 +84569,9 @@
    "E2E_VIEWER_EMAIL": [
     "e2e/helpers/cleanup-client.ts"
    ],
+   "E434_PORT": [
+    "e434.playwright.config.ts"
+   ],
    "ELEVENLABS_API_KEY": [
     "supabase/functions/elevenlabs-scribe-token/index.ts",
     "supabase/functions/elevenlabs-tts/index.ts"
@@ -85292,6 +85303,7 @@
    ],
    "VITE_SUPABASE_URL": [
     "e2e/audit-validation.spec.ts",
+    "e2e/e434/menus-por-papel.spec.ts",
     "e2e/editor-permissions.spec.ts",
     "e2e/flows/20-all-features-smoke.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
@@ -133873,12 +133885,28 @@
   ],
   "temporal": [
    {
+    "file": "e434.playwright.config.ts",
+    "line": "expect: { timeout: 15_000 },"
+   },
+   {
+    "file": "e434.playwright.config.ts",
+    "line": "timeout: 120_000,"
+   },
+   {
+    "file": "e434.playwright.config.ts",
+    "line": "timeout: 180_000,"
+   },
+   {
     "file": "playwright.config.ts",
     "line": "expect: { timeout: 15_000 },"
    },
    {
     "file": "playwright.config.ts",
     "line": "timeout: 120_000,"
+   },
+   {
+    "file": "playwright.config.ts",
+    "line": "timeout: 300_000,"
    },
    {
     "file": "playwright.config.ts",
@@ -136903,6 +136931,10 @@
    {
     "file": "e2e/critical-flows/quote-to-order-journey.spec.ts",
     "name": "4. a lista de pedidos abre e renderiza"
+   },
+   {
+    "file": "e2e/e434/menus-por-papel.spec.ts",
+    "name": "abre todos os itens do menu sem 404 nem 403"
    },
    {
     "file": "e2e/flows/01-auth.spec.ts",
@@ -169471,6 +169503,50 @@
    {
     "file": "tests/routes/app-router-parity.test.tsx",
     "name": "não deixa rota de módulo sem caminho declarado"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "E434 - destinos do menu"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "todo item visivel para um papel leva a rota registrada e permitida"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "lista os destinos dinamicos a parte e cada padrao cai em rota registrada"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "cada item de menu com href e uma rota valida ou um redirecionamento registrado"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "exemplo de erro: link para rota inexistente acusa origem e destino"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "rota com parametro e query string sao reconhecidas"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "cada papel ve o proprio menu: quem nao pode abrir a rota nao ve o item"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "visitante (sem sessao) nao recebe menu: guardas exigem autenticacao"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "links de rota proibida continuam negados para quem nao tem permissao"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "matriz RBAC e coerente com as rotas registradas"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "isAdminOnlyPath e isDevOnlyPath continuam coerentes com o menu"
    },
    {
     "file": "tests/routes/sicoob-rbac-routes.test.ts",
@@ -216998,6 +217074,10 @@
     "file": "tests/components/ProtectedRoute.test.tsx"
    },
    {
+    "guard": "ProtectedRoute",
+    "file": "tests/routes/menu-links-e434.test.ts"
+   },
+   {
     "guard": "AdminRoute",
     "file": "tests/security/mfa-enrollment-sem-redirect.test.tsx"
    },
@@ -220842,6 +220922,22 @@
     "// Com 2.800 ms sobra ~6% de margem e a nota de performance continua"
    ]
   },
+  "e434.playwright.config.ts": {
+   "path": "e434.playwright.config.ts",
+   "lines": 40,
+   "exports": [
+    "default defineConfig"
+   ],
+   "env": [
+    "E434_PORT"
+   ],
+   "doc": "E434 - configuracao propria do teste de navegacao por papel. Sobe o app real (Vite) com um Supabase ficticio (`https://e434.invalid`) e responde TODAS as chamadas de rede em memoria. Nao fala com producao, nao usa credenciais reais e nao depende do projeto E2E da CI. npx playwright test --config=e43 …",
+   "temporal": [
+    "expect: { timeout: 15_000 },",
+    "timeout: 120_000,",
+    "timeout: 180_000,"
+   ]
+  },
   "eslint.config.js": {
    "path": "eslint.config.js",
    "lines": 262,
@@ -220852,7 +220948,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 348,
+   "lines": 351,
    "exports": [
     "default defineConfig"
    ],
@@ -220883,6 +220979,7 @@
    "temporal": [
     "expect: { timeout: 15_000 },",
     "timeout: 120_000,",
+    "timeout: 300_000,",
     "timeout: 45_000,"
    ]
   },
@@ -222128,6 +222225,21 @@
     "2. abrir o orçamento leva para a página canônica de detalhe",
     "3. a página pública de aprovação não exige login e recusa token inválido",
     "4. a lista de pedidos abre e renderiza"
+   ]
+  },
+  "e2e/e434/menus-por-papel.spec.ts": {
+   "path": "e2e/e434/menus-por-papel.spec.ts",
+   "lines": 165,
+   "is_test": true,
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
+   "doc": "E434 - todo menu e link visivel leva a uma pagina que existe e que o papel pode abrir. Roda o app real (Vite) com o Supabase respondido em memoria (`e2e/support/backend-simulado.ts`): nao toca producao, nao usa credencial real e exercita os 8 papeis de `src/lib/access/role-policy.ts`. npx playwright …",
+   "temporal": [
+    ".waitFor({ state: 'detached', timeout: 20_000 })"
+   ],
+   "tests": [
+    "abre todos os itens do menu sem 404 nem 403"
    ]
   },
   "e2e/fixtures/auth.setup.ts": {
@@ -224130,6 +224242,32 @@
     "User with role ",
     "Unauthenticated user is redirected to /login",
     "Non-vendedor role accessing /sicoob/vendas shows Forbidden page and back button works"
+   ]
+  },
+  "e2e/support/backend-simulado.ts": {
+   "path": "e2e/support/backend-simulado.ts",
+   "lines": 207,
+   "exports": [
+    "type PapelSimulado",
+    "interface SessaoSimulada",
+    "function instalarBackendSimulado",
+    "function sessaoPara",
+    "function storageKeyDaSessao",
+    "function comoSessaoParaStorage"
+   ],
+   "enums": [
+    {
+     "name": "PapelSimulado",
+     "values": "dev | supervisor | gestor_compras | comprador_singular | gerente_pa | comprador_pac | vendedor | agente"
+    }
+   ],
+   "rule_comments": [
+    "exercitado com a mesma regra de papel que o banco devolveria."
+   ],
+   "doc": "E434 - backend Supabase simulado nas respostas de rede do Playwright. O teste de navegacao roda contra o app real (Vite) sem tocar nenhum projeto Supabase: tudo que sai para `https://<ref>.supabase.co` e respondido em memoria (auth, REST e functions). Assim cada papel pode ser exercitado com a mesma …",
+   "temporal": [
+    "expires_in: 3600,",
+    "return sessaoJson(sessaoPara(papel), { expires_in: 60 * 60 * 24, expires_at: Math.floor(Date.now() / 1000) + 60 * 60 * 24 });"
    ]
   },
   "public/sw.js": {
@@ -316110,6 +316248,37 @@
     "não deixa rota de módulo sem caminho declarado"
    ]
   },
+  "tests/routes/menu-links-e434.test.ts": {
+   "path": "tests/routes/menu-links-e434.test.ts",
+   "lines": 265,
+   "is_test": true,
+   "role_checks": [
+    "papel"
+   ],
+   "guards": [
+    "ProtectedRoute"
+   ],
+   "rule_comments": [
+    "existir no roteador e ser permitido pela mesma regra que protege a rota.",
+    "`hasRouteAccess`); a permissao sai dos guards que o router realmente usa",
+    "* Visibilidade do item no menu para o papel (mesma regra do useVisibleSidebarGroups). */",
+    "O papel nao tem permissao: a rota permanece protegida (nao ampliamos acesso)."
+   ],
+   "doc": "E434 - Links do menu e das telas: todo destino visivel para um papel precisa existir no roteador e ser permitido pela mesma regra que protege a rota. A visibilidade sai das funcoes que o menu realmente usa (`hasDeclaredAccess`, `hasRouteAccess`); a permissao sai dos guards que o router realmente usa …",
+   "tests": [
+    "E434 - destinos do menu",
+    "todo item visivel para um papel leva a rota registrada e permitida",
+    "lista os destinos dinamicos a parte e cada padrao cai em rota registrada",
+    "cada item de menu com href e uma rota valida ou um redirecionamento registrado",
+    "exemplo de erro: link para rota inexistente acusa origem e destino",
+    "rota com parametro e query string sao reconhecidas",
+    "cada papel ve o proprio menu: quem nao pode abrir a rota nao ve o item",
+    "visitante (sem sessao) nao recebe menu: guardas exigem autenticacao",
+    "links de rota proibida continuam negados para quem nao tem permissao",
+    "matriz RBAC e coerente com as rotas registradas",
+    "isAdminOnlyPath e isDevOnlyPath continuam coerentes com o menu"
+   ]
+  },
   "tests/routes/sicoob-rbac-routes.test.ts": {
    "path": "tests/routes/sicoob-rbac-routes.test.ts",
    "lines": 24,
@@ -320552,10 +320721,24 @@
   }
  },
  "git": {
-  "sha": "b06e8b73e1eef459c00d784b641edea17503cc1d",
+  "sha": "9418615cbb873ae8f2083eb04b73cd3e01addbe7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9418615",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)",
+    "files": [
+     "e2e/e434/menus-por-papel.spec.ts",
+     "e2e/support/backend-simulado.ts",
+     "e434.playwright.config.ts",
+     "playwright.config.ts",
+     "src/components/layout/SidebarReorganized.tsx",
+     "tests/routes/menu-links-e434.test.ts"
+    ]
+   },
    {
     "sha": "b06e8b7",
     "date": "2027-01-01",
@@ -320936,13 +321119,6 @@
     "files": [
      ".github/workflows/despublicar-funcoes-inertes.yml"
     ]
-   },
-   {
-    "sha": "464488e",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -320979,6 +321155,30 @@
     2
    ],
    [
+    "e2e/e434/menus-por-papel.spec.ts",
+    1
+   ],
+   [
+    "e2e/support/backend-simulado.ts",
+    1
+   ],
+   [
+    "e434.playwright.config.ts",
+    1
+   ],
+   [
+    "playwright.config.ts",
+    1
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    1
+   ],
+   [
+    "tests/routes/menu-links-e434.test.ts",
+    1
+   ],
+   [
     "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
     1
    ],
@@ -321000,30 +321200,6 @@
    ],
    [
     "tests/migrations/pa-verba-mensal-no-gate-do-orcamento.test.ts",
-    1
-   ],
-   [
-    "tests/scenarios/e404-consolida-validacoes-orcamento.scenario.mjs",
-    1
-   ],
-   [
-    "tests/scenarios/rls-backup-quotes-bitrix-legado.scenario.mjs",
-    1
-   ],
-   [
-    "tests/scripts/apply-sicoob-migrations-allowlist-backup.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261218240000_var102_crons_watchers_e_filas.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
     1
    ]
   ]

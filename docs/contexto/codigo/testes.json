@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1401,
+ "total": 1404,
  "por_tipo": {
   "contrato": 17,
-  "e2e": 170,
+  "e2e": 172,
   "pytest": 2,
   "qa": 70,
-  "unit": 1141
+  "unit": 1142
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1103
+   "arquivos": 1104
   },
   {
    "padrao": "e2e/",
-   "arquivos": 160
+   "arquivos": 162
   },
   {
    "padrao": "outro",
@@ -113,6 +113,13 @@
    "arquivo": "e2e/discount-approval.spec.ts",
    "tipo": "e2e",
    "linhas": 46,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "e2e/e434/menus-por-papel.spec.ts",
+   "tipo": "e2e",
+   "linhas": 165,
    "testa": [],
    "casos": 4
   },
@@ -1139,6 +1146,13 @@
    "linhas": 76,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "e2e/support/backend-simulado.ts",
+   "tipo": "e2e",
+   "linhas": 207,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "e2e/validate-supabase-target.mjs",
@@ -10373,6 +10387,25 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/routes/menu-links-e434.test.ts",
+   "tipo": "unit",
+   "linhas": 265,
+   "testa": [
+    "src/components/layout/SidebarReorganized.tsx",
+    "src/lib/access/role-policy.ts",
+    "src/lib/navigation/restricted-routes.ts",
+    "src/lib/rbac/route-matrix.ts",
+    "src/routes/config/admin.ts",
+    "src/routes/config/dev.ts",
+    "src/routes/config/products.ts",
+    "src/routes/config/public.ts",
+    "src/routes/config/quotes.ts",
+    "src/routes/config/sicoob.ts",
+    "src/routes/config/tools.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "tests/routes/sicoob-rbac-routes.test.ts",
    "tipo": "unit",
    "linhas": 24,
@@ -12539,7 +12572,7 @@
   "src/components/layout/MfaGate.tsx": 1,
   "src/components/layout/ProtectedRoute.tsx": 5,
   "src/components/layout/SicoobRoute.tsx": 1,
-  "src/components/layout/SidebarReorganized.tsx": 4,
+  "src/components/layout/SidebarReorganized.tsx": 5,
   "src/components/layout/SkeletonLoaders.tsx": 3,
   "src/components/layout/sidebar/SidebarNavGroup.tsx": 1,
   "src/components/magic-up/MagicUpCurationStatus.tsx": 1,
@@ -12882,7 +12915,7 @@
   "src/integrations/supabase/client.ts": 26,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/access/dev-route-telemetry.ts": 1,
-  "src/lib/access/role-policy.ts": 8,
+  "src/lib/access/role-policy.ts": 9,
   "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
@@ -12945,7 +12978,7 @@
   "src/lib/navigation/filter-dev-only-items.ts": 1,
   "src/lib/navigation/filter-restricted-items.ts": 1,
   "src/lib/navigation/mobile-nav-roles.ts": 1,
-  "src/lib/navigation/restricted-routes.ts": 1,
+  "src/lib/navigation/restricted-routes.ts": 2,
   "src/lib/notification-channel-catalog.ts": 2,
   "src/lib/notification-template-render.ts": 1,
   "src/lib/notification-webhooks.ts": 2,
@@ -12972,7 +13005,7 @@
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/quotes/quote-edit-key.ts": 1,
   "src/lib/rateLimitCheck.ts": 1,
-  "src/lib/rbac/route-matrix.ts": 6,
+  "src/lib/rbac/route-matrix.ts": 7,
   "src/lib/recommendation-criteria.ts": 1,
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/security/rls-denial-logger.ts": 1,
@@ -13082,14 +13115,14 @@
   "src/pages/trends/trends-queries.ts": 1,
   "src/pages/trends/use-refetch-on-revision.ts": 1,
   "src/routes/clientRoutes.ts": 1,
-  "src/routes/config/admin.ts": 4,
-  "src/routes/config/dev.ts": 2,
-  "src/routes/config/products.ts": 2,
-  "src/routes/config/public.ts": 2,
-  "src/routes/config/quotes.ts": 2,
+  "src/routes/config/admin.ts": 5,
+  "src/routes/config/dev.ts": 3,
+  "src/routes/config/products.ts": 3,
+  "src/routes/config/public.ts": 3,
+  "src/routes/config/quotes.ts": 3,
   "src/routes/config/sicoob-rbac.ts": 1,
-  "src/routes/config/sicoob.ts": 3,
-  "src/routes/config/tools.ts": 2,
+  "src/routes/config/sicoob.ts": 4,
+  "src/routes/config/tools.ts": 3,
   "src/services/OrderService.ts": 2,
   "src/services/QuoteService.ts": 5,
   "src/services/admin/UserService.ts": 1,

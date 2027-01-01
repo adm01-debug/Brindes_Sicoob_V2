@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b06e8b73e1eef459c00d784b641edea17503cc1d",
+  "commit": "9418615cbb873ae8f2083eb04b73cd3e01addbe7",
   "branch": "main",
-  "data_commit": "2027-01-01T11:02:55-03:00",
+  "data_commit": "2027-01-01T16:04:49-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9418615",
+    "data": "2027-01-01",
+    "assunto": "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)"
+   },
    {
     "sha": "b06e8b7",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "d10d3c9",
     "data": "2026-12-30",
     "assunto": "fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)"
-   },
-   {
-    "sha": "7703f32",
-    "data": "2026-12-30",
-    "assunto": "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)"
    }
   ],
-  "arquivos_mudados_7d": 476,
+  "arquivos_mudados_7d": 473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -254,15 +254,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
    },
    {
     "arquivo": "docs/secrets.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6413,
-  "arquivos_codigo": 3978,
-  "linhas_codigo": 615039,
+  "arquivos_total": 6417,
+  "arquivos_codigo": 3982,
+  "linhas_codigo": 615719,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1401,
+  "testes": 1404,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -381,6 +381,10 @@
   "e2e/discount-approval.spec.ts": {
    "arquivos": 1,
    "linhas": 46
+  },
+  "e2e/e434": {
+   "arquivos": 1,
+   "linhas": 165
   },
   "e2e/editor-permissions.spec.ts": {
    "arquivos": 1,
@@ -458,6 +462,10 @@
    "arquivos": 1,
    "linhas": 76
   },
+  "e2e/support": {
+   "arquivos": 1,
+   "linhas": 207
+  },
   "e2e/validate-supabase-target.mjs": {
    "arquivos": 1,
    "linhas": 55
@@ -466,13 +474,17 @@
    "arquivos": 1,
    "linhas": 47
   },
+  "e434.playwright.config.ts": {
+   "arquivos": 1,
+   "linhas": 40
+  },
   "eslint.config.js": {
    "arquivos": 1,
    "linhas": 262
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 348
+   "linhas": 351
   },
   "playwright.pwa.config.ts": {
    "arquivos": 1,
@@ -1091,8 +1103,8 @@
    "linhas": 1760
   },
   "tests/routes": {
-   "arquivos": 2,
-   "linhas": 291
+   "arquivos": 3,
+   "linhas": 556
   },
   "tests/scenarios": {
    "arquivos": 57,
@@ -1295,7 +1307,7 @@
  ],
  "qualidade": {
   "any": 483,
-  "console_log": 583,
+  "console_log": 584,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,

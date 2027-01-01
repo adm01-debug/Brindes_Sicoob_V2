@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3665)",
+   "TypeScript (3669)",
    "Markdown (1052)",
    "SQL (903)",
    "JSON (302)",
@@ -2065,6 +2065,10 @@
     "arquivos": 2
    },
    {
+    "host": "e434.invalid",
+    "arquivos": 2
+   },
+   {
     "host": "fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovableproject.com",
     "arquivos": 2
    },
@@ -2583,11 +2587,11 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 51
+    "ocorrencias": 53
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 38
+    "ocorrencias": 39
    },
    {
     "papel": "user",
@@ -2630,6 +2634,10 @@
     "ocorrencias": 11
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 7
+   },
+   {
     "papel": "img",
     "ocorrencias": 7
    },
@@ -2638,11 +2646,11 @@
     "ocorrencias": 7
    },
    {
-    "papel": "authenticated",
+    "papel": "combobox",
     "ocorrencias": 6
    },
    {
-    "papel": "combobox",
+    "papel": "gestor_compras",
     "ocorrencias": 6
    },
    {
@@ -2663,10 +2671,6 @@
    },
    {
     "papel": "gerente_pa",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "gestor_compras",
     "ocorrencias": 5
    },
    {
@@ -2726,6 +2730,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "comprador_singular",
+    "ocorrencias": 2
+   },
+   {
     "papel": "gestor_pa",
     "ocorrencias": 2
    },
@@ -2767,10 +2775,6 @@
    },
    {
     "papel": "complementary",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "comprador_singular",
     "ocorrencias": 1
    },
    {
@@ -2935,6 +2939,18 @@
   ],
   "menu_com_papeis": [
    {
+    "rotulo": "Acompanhamento",
+    "papeis": [
+     "comprador_pac",
+     "comprador_singular",
+     "dev",
+     "gerente_pa",
+     "gestor_compras",
+     "supervisor",
+     "vendedor"
+    ]
+   },
+   {
     "rotulo": "Agregados e recebimentos",
     "papeis": [
      "comprador_pac",
@@ -2947,6 +2963,15 @@
    },
    {
     "rotulo": "Alertas e avisos",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Analytics SICOOB",
     "papeis": [
      "comprador_singular",
      "dev",
@@ -3046,6 +3071,15 @@
     ]
    },
    {
+    "rotulo": "Logística & POD",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
     "rotulo": "Metas de Vendas",
     "papeis": [
      "comprador_singular",
@@ -3055,7 +3089,43 @@
     ]
    },
    {
+    "rotulo": "Minha Carteira",
+    "papeis": [
+     "dev",
+     "supervisor",
+     "vendedor"
+    ]
+   },
+   {
+    "rotulo": "Painel do vendedor",
+    "papeis": [
+     "dev",
+     "supervisor",
+     "vendedor"
+    ]
+   },
+   {
     "rotulo": "Painel Gestor",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Painel PA",
+    "papeis": [
+     "comprador_pac",
+     "comprador_singular",
+     "dev",
+     "gerente_pa",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Relatórios SICOOB",
     "papeis": [
      "comprador_singular",
      "dev",

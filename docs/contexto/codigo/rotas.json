@@ -14959,7 +14959,15 @@
    "rotulo": "Acompanhamento",
    "destino": "/sicoob/pedidos/kanban",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "comprador_pac",
+    "comprador_singular",
+    "dev",
+    "gerente_pa",
+    "gestor_compras",
+    "supervisor",
+    "vendedor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/orders/OrdersKanbanPage.tsx"
@@ -15007,7 +15015,12 @@
    "rotulo": "Analytics SICOOB",
    "destino": "/kpis/sicoob",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/reports/SicoobKpiPage.tsx"
@@ -15661,7 +15674,12 @@
    "rotulo": "Logística & POD",
    "destino": "/sicoob/logistica",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/LogisticsReportPage.tsx"
@@ -15756,7 +15774,11 @@
    "rotulo": "Minha Carteira",
    "destino": "/vendedor/dashboard",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "dev",
+    "supervisor",
+    "vendedor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/vendedor/SellerDashboardPage.tsx"
@@ -15837,7 +15859,11 @@
    "rotulo": "Painel do vendedor",
    "destino": "/sicoob/vendas",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "dev",
+    "supervisor",
+    "vendedor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/orders/SellerPanelPage.tsx"
@@ -15860,7 +15886,14 @@
    "rotulo": "Painel PA",
    "destino": "/dashboard-pa",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "comprador_pac",
+    "comprador_singular",
+    "dev",
+    "gerente_pa",
+    "gestor_compras",
+    "supervisor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/PADashboardPage.tsx"
@@ -16040,7 +16073,12 @@
    "rotulo": "Relatórios SICOOB",
    "destino": "/relatorios/sicoob",
    "grupo": null,
-   "papeis": [],
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/reports/SicoobReportsPage.tsx"
