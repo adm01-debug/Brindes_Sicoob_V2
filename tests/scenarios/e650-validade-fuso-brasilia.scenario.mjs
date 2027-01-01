@@ -123,6 +123,9 @@ const esquema = String.raw`
   CREATE OR REPLACE FUNCTION cron.unschedule(jobname text) RETURNS boolean LANGUAGE sql AS $r$
       DELETE FROM cron.job WHERE jobname = $1 RETURNING true $r$;
   -- Em producao (20260927171216 e 20261013120512) a guarda esta ligada por trigger.
+  -- O esquema base cria o trigger antes das migrations: a funcao precisa existir ja
+  -- (em producao ela vem de 20261221150000_plc43); as migrations a recriam depois.
+  CREATE OR REPLACE FUNCTION public.guard_quote_governance_write() RETURNS trigger LANGUAGE plpgsql AS $r$ BEGIN RETURN NEW; END $r$;
   DROP TRIGGER IF EXISTS aaa_guard_quote_governance_write ON public.quotes;
   CREATE TRIGGER aaa_guard_quote_governance_write
     BEFORE INSERT OR UPDATE OR DELETE ON public.quotes

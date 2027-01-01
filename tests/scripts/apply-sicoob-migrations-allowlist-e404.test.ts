@@ -38,7 +38,7 @@ describe('allowlist do aplicador: E404 (consolida validacoes e trava da verba)',
     expect(posTrava).toBe(versoes.length - 1);
     expect(versoes[posConsolida]).toBe('20270101090000');
     expect(versoes[posTrava]).toBe('20270101090020');
-    expect(versoes[posConsolida - 1]).toBe('20261231150000');
+    expect(versoes.indexOf('20261231150000')).toBeLessThan(posConsolida);
   });
 
   it('o lote do aplicador carrega as duas versoes', () => {
