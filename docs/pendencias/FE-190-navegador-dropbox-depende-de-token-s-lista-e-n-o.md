@@ -6,11 +6,13 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+PARCIAL em 31/12/2026: a tela está no menu (grupo Ferramentas) para `supervisor` e `dev`, lista só a pasta
+liberada no servidor, abre o arquivo em nova aba, carrega pastas grandes por partes e avisa quem não tem acesso
+(ver EDG-35).
 
 ## O que falta (auditoria)
 
-o token, as ações de arquivo e o vínculo com mockups e pedidos.
+as credenciais e a pasta (dependem do dono) e o vínculo com mockups e pedidos.
 
 ## Camadas afetadas
 
@@ -34,4 +36,4 @@ o token, as ações de arquivo e o vínculo com mockups e pedidos.
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL: navegação e abertura de arquivo prontas; credenciais, pasta e vínculo com mockups e pedidos seguem pendentes.
