@@ -1,5 +1,5 @@
 /**
- * E434 ? Links do menu e das telas: todo destino visivel para um papel precisa
+ * E434 - Links do menu e das telas: todo destino visivel para um papel precisa
  * existir no roteador e ser permitido pela mesma regra que protege a rota.
  *
  * A visibilidade sai das funcoes que o menu realmente usa (`hasDeclaredAccess`,
@@ -7,7 +7,6 @@
  * (`AdminRoute` = dev|supervisor via `hasRequiredRole`, `DevRoute` = dev,
  * `SicoobRoute` = `rolesForSicoobPath`).
  */
-import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   navGroups,
@@ -33,13 +32,6 @@ const PAPEIS: Papel[] = [
   'dev', 'supervisor', 'gestor_compras', 'comprador_singular',
   'gerente_pa', 'comprador_pac', 'vendedor', 'agente',
 ];
-
-type Destino = {
-  origem: string;
-  href: string;
-  grupo?: string;
-  papel?: Papel;
-};
 
 type ItemMenu = NonNullable<NavGroup['items'][number]>;
 
@@ -106,10 +98,17 @@ function rotaRegistrada(destino: string): RotaRegistrada | undefined {
 }
 
 /**
- * Destinos dinamicos (montados em tempo de execucao): nao sao ignorados; ficam
- * listados a parte e pelo menos tem de cair em rota registrada quando gerados.
+ * Destinos dinamicos (montados em tempo de execucao, ex. `/orcamentos/${id}`):
+ * nao sao ignorados; ficam listados a parte e cada padrao tem de cair em rota
+ * registrada.
  */
-const DESTINOS_DINAMICOS: string[] = [];
+const DESTINOS_DINAMICOS: Array<{ origem: string; padrao: string; amostra: string }> = [
+  { origem: 'QuoteViewPage (orcamento aberto)', padrao: '/orcamentos/:id', amostra: '/orcamentos/00000000-0000-0000-0000-000000000000' },
+  { origem: 'OrderDetailPage (pedido)', padrao: '/pedidos/:id', amostra: '/pedidos/123' },
+  { origem: 'ClientDetailPage (cliente)', padrao: '/clientes/:id', amostra: '/clientes/123' },
+  { origem: 'SicoobRoute (pedido Sicoob)', padrao: '/sicoob/pedidos/:id', amostra: '/sicoob/pedidos/123' },
+  { origem: 'OrderAuditPage (auditoria do pedido)', padrao: '/pedidos/:id/auditoria', amostra: '/pedidos/123/auditoria' },
+];
 
 /** O que o guard real deixa o papel ver numa rota registrada. */
 function guardaPermite(rota: RotaRegistrada, papel: Papel, isDev: boolean): boolean {
@@ -164,16 +163,20 @@ function origemRotulo(item: ItemMenu, grupo: string): string {
   return `${grupo}/${item.label}`;
 }
 
-describe('E434 ? destinos do menu', () => {
+describe('E434 - destinos do menu', () => {
   it('todo item visivel para um papel leva a rota registrada e permitida', () => {
     const todos = PAPEIS.flatMap((papel) => defeitosDoPapel(papel));
     const linhas = todos.map(
-      (d) => `${d.papel} -> ${d.origem} (${d.href}) ? ${d.motivo}`,
+      (d) => `${d.papel} -> ${d.origem} (${d.href}): ${d.motivo}`,
     );
+    expect(linhas).toEqual([]);
   });
 
-  it('lista os destinos dinamicos a parte, sem ignorar em silencio', () => {
-    expect(Array.isArray(DESTINOS_DINAMICOS)).toBe(true);
+  it('lista os destinos dinamicos a parte e cada padrao cai em rota registrada', () => {
+    expect(DESTINOS_DINAMICOS.length).toBeGreaterThan(0);
+    for (const d of DESTINOS_DINAMICOS) {
+      expect(rotaRegistrada(d.amostra)?.path, `${d.origem}: ${d.padrao}`).toBe(d.padrao);
+    }
   });
 
   it('cada item de menu com href e uma rota valida ou um redirecionamento registrado', () => {
@@ -195,7 +198,7 @@ describe('E434 ? destinos do menu', () => {
     expect(rotaRegistrada('/pedidos/:id')?.path).toBe('/pedidos/:id');
     expect(rotaRegistrada('/orcamentos/abc-123')?.path).toBe('/orcamentos/:id');
     expect(rotaRegistrada('/sicoob/pedidos/pedido-1')?.path).toBe('/sicoob/pedidos/:id');
-    const itemComQuery: ItemMenu = { icon: () => null, label: 'Aprova??es Singular', href: '/orcamentos?status=pending_singular_approval' };
+    const itemComQuery: ItemMenu = { icon: () => null, label: 'Aprovações Singular', href: '/orcamentos?status=pending_singular_approval' };
     expect(normalizarHref(itemComQuery.href ?? '')).toBe('/orcamentos');
     expect(rotaRegistrada('/orcamentos')).toBeDefined();
   });
@@ -220,9 +223,9 @@ describe('E434 ? destinos do menu', () => {
 
   it('visitante (sem sessao) nao recebe menu: guardas exigem autenticacao', () => {
     // O menu so e montado dentro de <ProtectedRoute>; sem usuario ele redireciona a /login.
-    // Aqui confirmamos que nenhum guard de rota sicoob libera um papel fora da tabela.
-    const publico = ['/gestor', '/admin/usuarios', '/admin/telemetria', '/sicoob/pedidos'];
-    for (const rota of publico) {
+    // Aqui confirmamos que nenhuma rota interna usada no menu e publica.
+    const internas = ['/gestor', '/admin/usuarios', '/admin/telemetria', '/sicoob/pedidos'];
+    for (const rota of internas) {
       const registrada = rotaRegistrada(rota);
       expect(registrada, `${rota} deve existir`).toBeDefined();
       expect(registrada!.escopo).not.toBe('publica');
