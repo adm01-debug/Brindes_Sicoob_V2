@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "project_ref": "cfmzkthhgliqelozlmwu",
-  "captured_at": "2026-12-29",
+  "captured_at": "2027-01-01",
   "ledger_count": 309,
-  "local_count": 810,
-  "finding_count": 480,
+  "local_count": 817,
+  "finding_count": 487,
   "status_counts": {
     "nome_divergente": 9,
     "conteudo_nao_verificado": 20,
-    "local_sem_ledger": 451
+    "local_sem_ledger": 458
   },
-  "policy": "Fotografia revisada do passivo historico; nao autoriza replay nem reparo artificial do ledger. Registra como legado o passivo conhecido de 2026-12-29 (451 versoes fora do ledger, 48 arquivadas) depois da auditoria docs/auditoria/migrations-fora-do-banco-2026-12-29.md, que confirmou nao haver tela da main dependendo de objeto ausente.",
+  "policy": "Fotografia revisada do passivo historico; nao autoriza replay nem reparo artificial do ledger. Registra como legado o passivo conhecido de 2026-12-29 (451 versoes fora do ledger, 48 arquivadas) depois da auditoria docs/auditoria/migrations-fora-do-banco-2026-12-29.md, que confirmou nao haver tela da main dependendo de objeto ausente. Revisao de 2027-01-01 acrescenta as 7 versoes novas no mesmo estado (local_sem_ledger): objetos conferidos em producao somente leitura — DB10 (20261227120000) e SIC056 (20261231010000) ainda NAO existem no banco; E650 (20261230103000) tem as funcoes mas nao o efeito. Nenhuma aplicada, nenhuma inserida no ledger.",
   "fingerprints": {
     "20260102": "a30b52b9b97ef76366710ddb6cd027b5c711a152c76897311af39fb2490fcbf5",
     "20251220181321": "9ab0087b62f0a1e6167137b82a3f950c20be68a78e78e6ef66d44be314010417",
@@ -491,6 +491,13 @@
     "20261218250000": "d792b76880f53d2b7141f2596548676a53a49e1bc304b493af87db9e4a24a580",
     "20261218260000": "71fa46c2f1c48e2ecfa138320e19d4bace8ae318a6ad620ad48244636b2ef91a",
     "20261222203000": "c2c14b488b65019738d800edceb5804c77627096ea63aff832434773ed5ff781",
-    "20261222210000": "c1a2460bd2ff69cd48c4a807dda6b83e0ff137b04fda6c038dcbfb0b20023c60"
+    "20261222210000": "c1a2460bd2ff69cd48c4a807dda6b83e0ff137b04fda6c038dcbfb0b20023c60",
+    "20261222193000": "1943c8654d4351c7cf9912233cf2953b6fae6c7e1d3a371dccae9eb3c5daabff",
+    "20261226005800": "66f831515375c5fa4fb28abba51927cca60bd1ffb628d0d2d17377a5c436d2fa",
+    "20261226131000": "6eb46d40a9cf31deddb106d989c447bf49c971202960f205353e1828608c8061",
+    "20261226134300": "fddf5dc90be8cdffcdffc56cfac882556438e554391a6dc8bbeefeeece3bccd2",
+    "20261227120000": "ea0e6aef222a212634efc1df22371263051d7e89be9717a293870af20576a8d5",
+    "20261230103000": "86bd52354efed64e938b412a67bc8871801d1696a1743c331296cbc894833cda",
+    "20261231010000": "768640f98132b718537029cff10e2535fe2197080941e0749f9cd324b0f8cfca"
   }
 }
