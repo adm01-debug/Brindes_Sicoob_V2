@@ -113,6 +113,7 @@ const esquema = String.raw`
     LANGUAGE sql STABLE AS $r$ SELECT '[]'::jsonb $r$;
   CREATE OR REPLACE FUNCTION public.sicoob_assert_current_reorder_items(p_quote_id uuid, p_items jsonb)
     RETURNS void LANGUAGE plpgsql AS $r$ BEGIN END $r$;
+  GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
   CREATE SCHEMA IF NOT EXISTS cron;
   CREATE TABLE IF NOT EXISTS cron.job (
     jobid bigserial PRIMARY KEY, jobname text, schedule text, command text, active boolean DEFAULT true);
@@ -121,7 +122,6 @@ const esquema = String.raw`
       INSERT INTO cron.job(jobname, schedule, command) VALUES (jobname, schedule, command) RETURNING jobid $r$;
   CREATE OR REPLACE FUNCTION cron.unschedule(jobname text) RETURNS boolean LANGUAGE sql AS $r$
       DELETE FROM cron.job WHERE jobname = $1 RETURNING true $r$;
-  GRANT USAGE ON SCHEMA public, auth TO anon, authenticated, service_role;
   -- Em producao (20260927171216 e 20261013120512) a guarda esta ligada por trigger.
   DROP TRIGGER IF EXISTS aaa_guard_quote_governance_write ON public.quotes;
   CREATE TRIGGER aaa_guard_quote_governance_write
@@ -190,9 +190,12 @@ test("E650: a agenda de expiracao fica unica e fora do horario antigo", async (t
       assert.deepEqual(jobs, [{ jobname: "expirar-orcamentos-vencidos", schedule: "15 3 * * *" }]);
       return;
     }
-    // Sem pg_cron (CI), a migration nao pode tentar agendar nem apagar o que nao existe.
-    const { rows: jobs } = await client.query(`SELECT jobname, schedule FROM cron.job ORDER BY jobid`);
-    assert.deepEqual(jobs, []);
+    // Sem pg_cron (CI e banco descartavel): a migration da main (20261231010000)
+    // roda o stub cron.schedule e registra o horario antigo. A migration nova nao
+    // pode agendar (a extensao nao existe) e deixa intacta a agenda da main, porque
+    // nao pode desfazer nada no ledger de producao — ela nao tem como saber.
+    const jobs = (await client.query(`SELECT jobname, schedule FROM cron.job ORDER BY jobid`)).rows;
+    assert.deepEqual(jobs, [{ jobname: "expirar-orcamentos", schedule: "10 5 * * *" }]);
   });
 });
 
