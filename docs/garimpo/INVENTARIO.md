@@ -1306,3 +1306,14 @@ codigo da main (so existia Sicoob, turquesa 175 100% 24%). Entregue no ramo
   Unimed `#00995D` -> `156 100% 34%`, Sicoob `#00AE9D` -> `174 100% 34%`, CHECK recusou `foo`, PUBLIC sem
   EXECUTE, authenticated com EXECUTE.
 - `npx tsc --noEmit` limpo; lint so com os 2 warnings pre-existentes de tamanho em `AdminCentraisPage.tsx`.
+
+### E408 — entrega unificada (2026-12-31 23:55, copilot/52fb59f4)
+
+O conteudo do ramo `copilot/feat-e408-paleta-cooperativa-311231-2000` foi unificado no ramo de entrega
+`copilot/garimpo-central-id-311231-2330` (commit `86a721c15`) com um **acrescimo necessario**: o
+`src/integrations/supabase/types.ts` nao tinha `sicoob_centrais.sistema` nem a RPC `paleta_da_central`, e o
+gate `typecheck:baseline` acusava 5 erros nos arquivos do E408 (baseline 0). Com os tipos adicionados os
+erros sumiram. Prova no `pg-descartavel conf-brindes-sicoob-v2`: migration aplicada (coluna+CHECK+backfill+
+funcao), Cresol #F58220 -> `28 91% 34%`, Sicredi #3FA110 -> `101 82% 34%`, CHECK rejeitou `banco-x`, anon sem
+EXECUTE, `paleta_da_central` respondeu como comum via RLS. Vitest do hook: 6/6. DDL (coluna + funcao) ->
+aguarda liberacao de banco do dono. **PR propria ainda nao aberta** (fila 30 PRs abertas > limite 20).
