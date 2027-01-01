@@ -1,7 +1,9 @@
--- Volta da E404: restaura as três funções exatamente como estavam na main antes da migration
--- 20270101090000_e404_consolida_validacoes_orcamento.sql (pg_get_functiondef antes da aplicação).
--- Arquivo gerado a partir do próprio banco no estado anterior; transação única.
+-- Volta da E404: restaura as tres funcoes exatamente como estavam na main antes da migration
+-- 20270101090000_e404_consolida_validacoes_orcamento.sql (pg_get_functiondef antes da aplicacao).
+\set ON_ERROR_STOP on
 BEGIN;
+
+-- funcao 1: validacao do desconto real (corpo original)
 CREATE OR REPLACE FUNCTION public.validate_quote_real_discount()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -34,10 +36,8 @@ BEGIN
     THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2)
     ELSE 0
   END;
-
   NEW.real_subtotal := ROUND(v_real_sub, 2);
   NEW.real_discount_percent := v_real_pct;
-
   -- E404: a gravação direta (fora das RPCs de governança, que cercam a escrita
   -- com app.quote_governance_write=true) não pode alterar status nem desconto de
   -- orçamento já enviado. As alçadas e a aprovação vigente continuam sendo
@@ -71,14 +71,11 @@ BEGIN
       SELECT 1 FROM public.user_roles
       WHERE user_id = NEW.seller_id AND role = 'admin'
     ) INTO v_is_admin;
-
     IF NOT v_is_admin THEN
       SELECT max_discount_percent INTO v_max_allowed
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
-
       v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
-
       IF v_real_pct > v_max_allowed
          AND NOT EXISTS (
            SELECT 1
@@ -98,10 +95,12 @@ BEGIN
         END IF;
     END IF;
   END IF;
-
   RETURN NEW;
 END;
-$function$ OR REPLACE FUNCTION public.quote_respects_pa_alcada()
+$function$;
+
+-- funcao 2: alcada do PA (corpo original)
+CREATE OR REPLACE FUNCTION public.quote_respects_pa_alcada()
  RETURNS trigger
  LANGUAGE plpgsql
  SET search_path TO 'pg_catalog', 'public'
@@ -120,7 +119,6 @@ BEGIN
   IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
     RETURN NEW;
   END IF;
-
   IF TG_OP = 'INSERT' THEN
     v_entering := NEW.status::text = ANY (v_commercial_statuses);
   ELSE
@@ -130,13 +128,10 @@ BEGIN
         OR NEW.total IS DISTINCT FROM OLD.total
       );
   END IF;
-
   IF NOT v_entering THEN
     RETURN NEW;
   END IF;
-
   v_seller := COALESCE(NEW.seller_id, auth.uid());
-
   -- PLA-T056: `seller_id` é o usuário autenticado, que casa com
   -- `profiles.user_id`. A versão anterior procurava por `profiles.id` e nunca
   -- achava o PA. `NEW.pa_id` vem na frente por ser o vínculo gravado no próprio
@@ -145,23 +140,18 @@ BEGIN
   IF v_pa_id IS NULL AND v_seller IS NOT NULL THEN
     SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.user_id = v_seller;
   END IF;
-
   IF v_pa_id IS NULL THEN
     RETURN NEW;
   END IF;
-
   v_total := COALESCE(NEW.total, 0);
   v_competence := COALESCE(NEW.created_at, now());
-
   SELECT * INTO v_verba
     FROM public.pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id);
-
   IF NOT v_verba.configurada THEN
     RAISE EXCEPTION USING
       ERRCODE = '23514',
       MESSAGE = 'A verba desta competência ainda não foi configurada para o seu PA.';
   END IF;
-
   IF COALESCE(v_verba.limite_alcada, 0) > 0 AND v_total > v_verba.limite_alcada THEN
     RAISE EXCEPTION USING
       ERRCODE = '23514',
@@ -171,7 +161,6 @@ BEGIN
         to_char(v_verba.limite_alcada, 'FM9999999990D00')
       );
   END IF;
-
   -- Verba planejada <= 0 significa competência sem teto definido: o navegador
   -- também libera nesse caso (`budget.verba_total <= 0`).
   IF COALESCE(v_verba.planejada, 0) > 0
@@ -185,10 +174,12 @@ BEGIN
         to_char(v_total, 'FM9999999990D00')
       );
   END IF;
-
   RETURN NEW;
 END;
-$function$ OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)
+$function$;
+
+-- funcao 3: verba mensal do PA (corpo original)
+CREATE OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)
  RETURNS TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
@@ -208,20 +199,16 @@ BEGIN
     RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric;
     RETURN;
   END IF;
-
   SELECT * INTO v_budget
     FROM public.pa_budgets b
    WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes;
-
   IF NOT FOUND THEN
     RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric;
     RETURN;
   END IF;
-
   -- Mesma leitura de `readPaBudgetAmounts`: planejada cai para `verba_total`
   -- quando `verba_planejada` ainda não foi preenchida.
   v_planejada := COALESCE(NULLIF(v_budget.verba_planejada, 0), v_budget.verba_total, 0);
-
   RETURN QUERY
   SELECT
     true,
@@ -244,3 +231,5 @@ BEGIN
     ), 0);
 END;
 $function$;
+
+COMMIT;
