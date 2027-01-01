@@ -32,6 +32,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.admin_audit_log_y2027_m01](tables/public/admin_audit_log_y2027_m01.md) | table (partição) | sim | 2 | 18 | não |  |
 | [public.admin_audit_log_y2027_m02](tables/public/admin_audit_log_y2027_m02.md) | table (partição) | sim | 2 | 18 | não |  |
 | [public.admin_audit_log_y2027_m03](tables/public/admin_audit_log_y2027_m03.md) | table (partição) | sim | 2 | 18 | não |  |
+| [public.admin_audit_log_y2027_m04](tables/public/admin_audit_log_y2027_m04.md) | table (partição) | sim | 2 | 18 | não |  |
 | [public.admin_config_audit](tables/public/admin_config_audit.md) | table | sim | 1 | 7 | não |  |
 | [public.admin_settings](tables/public/admin_settings.md) | table | sim | 3 | 6 | não |  |
 | [public.ai_insights_cache](tables/public/ai_insights_cache.md) | table | sim | 4 | 11 | não |  |

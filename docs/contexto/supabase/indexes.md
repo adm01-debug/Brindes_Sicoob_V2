@@ -184,6 +184,15 @@ Uso e tamanho em `stats.md`.
 | public.admin_audit_log_y2027_m03 | admin_audit_log_y2027_m03_source_created_at_idx | btree | source, created_at | não | sim | `(status IS NOT NULL)` |
 | public.admin_audit_log_y2027_m03 | admin_audit_log_y2027_m03_status_created_at_idx | btree | status, created_at | não | sim | `(status IS NOT NULL)` |
 | public.admin_audit_log_y2027_m03 | admin_audit_log_y2027_m03_user_id_idx | btree | user_id | não | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_action_idx | btree | action | não | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_created_at_idx | btree | created_at | não | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_current_hash_idx | btree | current_hash | não | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_pkey | btree | id, created_at | sim | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_request_id_idx | btree | request_id | não | sim | `(request_id IS NOT NULL)` |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_resource_type_resource_id_created_idx | btree | resource_type, resource_id, created_at | não | sim |  |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_source_created_at_idx | btree | source, created_at | não | sim | `(status IS NOT NULL)` |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_status_created_at_idx | btree | status, created_at | não | sim | `(status IS NOT NULL)` |
+| public.admin_audit_log_y2027_m04 | admin_audit_log_y2027_m04_user_id_idx | btree | user_id | não | sim |  |
 | public.admin_config_audit | admin_config_audit_pkey | btree | id | sim | sim |  |
 | public.admin_config_audit | idx_fk_admin_config_audit_changed_by_fkey | btree | changed_by | não | sim |  |
 | public.admin_settings | admin_settings_key_key | btree | key | sim | sim |  |

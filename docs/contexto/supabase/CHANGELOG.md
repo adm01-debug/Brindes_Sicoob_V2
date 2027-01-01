@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 04:18 UTC
+
+- **colunas** adicionado (18): `public.admin_audit_log_y2027_m04.action`, `public.admin_audit_log_y2027_m04.created_at`, `public.admin_audit_log_y2027_m04.current_hash`, `public.admin_audit_log_y2027_m04.details`, `public.admin_audit_log_y2027_m04.duration_ms`, `public.admin_audit_log_y2027_m04.finished_at`, `public.admin_audit_log_y2027_m04.id`, `public.admin_audit_log_y2027_m04.ip_address`, `public.admin_audit_log_y2027_m04.payload_summary`, `public.admin_audit_log_y2027_m04.previous_hash`, `public.admin_audit_log_y2027_m04.request_id`, `public.admin_audit_log_y2027_m04.resource_id`, `public.admin_audit_log_y2027_m04.resource_type`, `public.admin_audit_log_y2027_m04.source`, `public.admin_audit_log_y2027_m04.started_at`, `public.admin_audit_log_y2027_m04.status`, `public.admin_audit_log_y2027_m04.user_agent`, `public.admin_audit_log_y2027_m04.user_id`
+- **constraints** adicionado (1): `public.admin_audit_log_y2027_m04.admin_audit_log_y2027_m04_pkey`
+- **indexes** adicionado (9): `public.admin_audit_log_y2027_m04_action_idx`, `public.admin_audit_log_y2027_m04_created_at_idx`, `public.admin_audit_log_y2027_m04_current_hash_idx`, `public.admin_audit_log_y2027_m04_pkey`, `public.admin_audit_log_y2027_m04_request_id_idx`, `public.admin_audit_log_y2027_m04_resource_type_resource_id_created_idx`, `public.admin_audit_log_y2027_m04_source_created_at_idx`, `public.admin_audit_log_y2027_m04_status_created_at_idx`, `public.admin_audit_log_y2027_m04_user_id_idx`
+- **policies (RLS)** adicionado (2): `public.admin_audit_log_y2027_m04.Admins can insert audit logs`, `public.admin_audit_log_y2027_m04.Admins can view audit logs`
+- **tabelas** adicionado (1): `public.admin_audit_log_y2027_m04`
+
 ## 2026-12-31 08:20 UTC
 
 - **functions** alterado (5): `public.can_manage_quote_scope(p_actor_id uuid, p_quote_id uuid)`, `public.get_user_org_ids(_user_id uuid)`, `public.quote_approval_content_snapshot(p_quote_id uuid)`, `public.quote_approval_public_items(p_quote_id uuid)`, `public.sicoob_assert_current_reorder_items(p_items jsonb)`
