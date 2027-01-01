@@ -17,6 +17,8 @@ export interface SessaoSimulada {
   id: string;
   email: string;
   aal: 'aal1' | 'aal2';
+  /** Fator TOTP verificado (exigido por AdminRoute/DevRoute para papeis privilegiados). */
+  mfa?: boolean;
 }
 
 // Qualquer host que nao seja o servidor local do app: o teste usa https://e434.invalid.
@@ -32,7 +34,7 @@ function jwt(payload: Record<string, unknown>): string {
   return `${header}.${body}.${'e434'.repeat(16)}`;
 }
 
-function sessaoJson(s: SessaoSimulada) {
+function sessaoJson(s: SessaoSimulada, overrides: Partial<{ access_token: string; token_type: string; expires_in: number; expires_at: number; refresh_token: string }> = {}) {
   const exp = Math.floor(Date.now() / 1000) + 60 * 60;
   const user = {
     id: s.id,
@@ -56,6 +58,7 @@ function sessaoJson(s: SessaoSimulada) {
     expires_at: exp,
     refresh_token: 'e434-refresh',
     user,
+    ...overrides,
   };
 }
 
@@ -119,7 +122,13 @@ export async function instalarBackendSimulado(page: Page, sessao: SessaoSimulada
       return json(route, 200, s.papel ? sessaoJson(s).user : null);
     }
     if (caminho.startsWith('/auth/v1/factors') || caminho.startsWith('/auth/v1/mfa')) {
-      return json(route, 200, { all: [], totp: [], phone: [] });
+      const s = estado.sessao;
+      const mfa = s.mfa === true;
+      return json(route, 200, {
+        all: mfa ? [{ id: 'factor-e434', factor_type: 'totp', status: 'verified', friendly_name: 'e434' }] : [],
+        totp: mfa ? [{ id: 'factor-e434', factor_type: 'totp', status: 'verified', friendly_name: 'e434' }] : [],
+        phone: [],
+      });
     }
 
     // rpc
@@ -171,11 +180,16 @@ export async function instalarBackendSimulado(page: Page, sessao: SessaoSimulada
 
 export function sessaoPara(papel: PapelSimulado | null): SessaoSimulada {
   const nome = papel ?? 'visitante';
+  // Papeis privilegiados no app (dev, supervisor, gestor_compras, comprador_singular)
+  // passam por AdminRoute/DevRoute: exigem fator TOTP verificado e sessao aal2.
+  const privilegiado = papel === 'dev' || papel === 'supervisor'
+    || papel === 'gestor_compras' || papel === 'comprador_singular';
   return {
     papel,
     id: `00000000-0000-4000-8000-${String(5000 + (papel ? papel.length : 0)).padStart(12, '0')}`,
     email: `${nome}@e434.invalid`,
-    aal: papel === 'dev' ? 'aal2' : 'aal1',
+    aal: privilegiado ? 'aal2' : 'aal1',
+    mfa: privilegiado,
   };
 }
 
@@ -185,5 +199,8 @@ export function storageKeyDaSessao(url: string): string {
 }
 
 export function comoSessaoParaStorage(papel: PapelSimulado | null): Record<string, unknown> {
-  return sessaoJson(sessaoPara(papel));
+  // O supabase-js recusa sessao cujo `access_token` nao e JWT e cujo
+  // `expires_at` ja venceu; o armazenamento recebe a mesma sessao que o
+  // backend simulado emitiria, com validade longa para o teste inteiro.
+  return sessaoJson(sessaoPara(papel), { expires_in: 60 * 60 * 24, expires_at: Math.floor(Date.now() / 1000) + 60 * 60 * 24 });
 }
