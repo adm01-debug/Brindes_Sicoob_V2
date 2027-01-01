@@ -1171,6 +1171,14 @@ const TARGETS = [
     file: "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
     sha256: "1c0315dfde78989e1953ba22e76d0de7f5ba9bf060760a432c1704c110e20608",
   },
+  {
+    file: "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+    sha256: "3857c3652a6ce54b8999fb48ef38eddd2ee99586dfcc1518e07833c1569a1da6",
+  },
+  {
+    file: "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+    sha256: "0cab648351762a874aadb944b2702352230fe91b1f01b2fe0bddad1f3fcf8ca9",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
