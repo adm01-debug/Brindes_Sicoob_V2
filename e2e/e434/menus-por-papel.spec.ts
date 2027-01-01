@@ -77,6 +77,10 @@ let ultimoTotp = '';
 
 async function entrarComo(page: Page, cred: Credencial): Promise<void> {
   await page.goto('/login', { waitUntil: 'domcontentloaded' });
+  await concluirLogin(page, cred);
+}
+
+async function concluirLogin(page: Page, cred: Credencial): Promise<void> {
   await page.locator('[data-testid="login-email-input"]').fill(cred.email);
   await page.locator('[data-testid="login-password-input"]').fill(cred.senha);
   const btn = page.locator('[data-testid="login-submit"]');
@@ -85,10 +89,17 @@ async function entrarComo(page: Page, cred: Credencial): Promise<void> {
   await expect(page, `login ${cred.papel} deveria sair de /login`).not.toHaveURL(/\/login(\?|#|$)/, { timeout: 30_000 });
   await page.locator('[data-tour="sidebar"]').waitFor({ state: 'visible', timeout: 20_000 });
 
-  if (cred.mfa && cred.totp_secret) {
-    await elevarAal2(page, cred);
-  }
   await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
+
+  if (cred.mfa && cred.totp_secret) {
+    // Primeira entrada (aal1) nao basta: o app reabre o pedido de codigo e a
+    // sessao e encerrada ate o TOTP ser aceito. O codigo e verificado aqui,
+    // uma vez; a sessao elevada (aal2) vale para a navegacao inteira do papel.
+    await elevarAal2(page, cred);
+    await concluirLogin(page, cred);
+    await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
+    console.log('E434 LOGIN-MFA', cred.papel, 'sessao em aal2 confirmada em', page.url());
+  }
 }
 
 async function elevarAal2(page: Page, cred: Credencial): Promise<void> {
