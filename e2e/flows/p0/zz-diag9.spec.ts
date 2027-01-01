@@ -1,14 +1,13 @@
-import { test, expect } from '../../fixtures/test-base';
-import { mockAuthenticatedSession, mockEdgeFunctionFailure } from './_mocks';
+import { test, expect } from '@playwright/test';
+import { mockAuthenticatedSession } from './_mocks';
 
 test('diag9', async ({ page }) => {
   await mockAuthenticatedSession(page, { role: 'dev' });
-  await mockEdgeFunctionFailure(page, 'full-op-diagnostics', 500, { error: 'boom' });
-  await page.goto('/admin/seguranca/chaves', { waitUntil: 'domcontentloaded' });
+  await page.goto('/admin/conexoes', { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(5000);
-  console.log('PEND', await page.locator('[data-route-pending]').count());
-  console.log('BODY', (await page.locator('body').innerText()).replace(/\s+/g,' ').slice(0, 300));
-  const ids = await page.locator('[data-testid]').evaluateAll(els => els.map(e => e.getAttribute('data-testid')).slice(-12));
-  console.log('IDS', JSON.stringify(ids));
+  await page.getByRole('tab', { name: /MCP/i }).first().click();
+  await page.waitForTimeout(2000);
+  const main = await page.evaluate(() => document.querySelector('main')?.innerText.replace(/\s+/g, ' ').slice(0, 1200));
+  console.log('MCPMAIN', main);
   expect(true).toBe(true);
 });

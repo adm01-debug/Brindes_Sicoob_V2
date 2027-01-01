@@ -236,6 +236,17 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
         return route.fulfill({ status: 204, headers: E2E_CORS });
       }
       if (pathname === "/rest/v1/organization_members") return json([]);
+      // Tour de onboarding: e' um overlay `fixed inset-0 z-[100]` que intercepta
+      // todos os cliques ate ser pulado. Sem a linha, o hook cria o registro com
+      // `has_completed_tour: false` e o tour cobre a tela em todo primeiro acesso.
+      if (pathname === "/rest/v1/user_onboarding") return json({
+        id: "e2e-onboarding",
+        user_id: user.id,
+        has_completed_tour: true,
+        current_step: 0,
+        completed_steps: [],
+        completed_at: "2024-01-01T00:00:00.000Z",
+      });
       if (pathname.startsWith("/functions/v1/")) {
         return json({ allowed: true, active: true, remaining: 10, reason: "ok" });
       }

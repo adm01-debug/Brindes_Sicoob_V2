@@ -83,7 +83,16 @@ export function FullOpDiagnosticsPanel() {
         toast.error("Falha ao executar diagnóstico", { description: error.message });
         return;
       }
-      setResult(data as DiagnosticsResponse);
+      // Edge function fora do ar / proxy devolvendo 200 sem o envelope esperado
+      // derrubava a tela inteira (error boundary) ao ler `summary.pass`.
+      const payload = data as Partial<DiagnosticsResponse> | null;
+      if (!payload || !payload.summary || !Array.isArray(payload.checks)) {
+        toast.error("Falha ao executar diagnóstico", {
+          description: "Resposta inválida do servidor de diagnóstico.",
+        });
+        return;
+      }
+      setResult(payload as DiagnosticsResponse);
     } catch (e) {
       toast.error("Erro inesperado", { description: e instanceof Error ? e.message : String(e) });
     } finally {
