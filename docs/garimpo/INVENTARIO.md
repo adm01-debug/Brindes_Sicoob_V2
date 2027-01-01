@@ -1167,10 +1167,11 @@ Vereditos: **A** ja esta na main igual ou melhor · **B** substituido por algo q
 | PR fechada #1180 | Desfazer (`.volta.sql`) da `20261222193000_db26_log_acesso_dado_pessoal_lgpd` | **A** | A migration da LGPD esta na main e o arquivo de desfazer e passo de entrega, nao funcionalidade | — nada a fazer |
 | PR fechada #1277 | `sic131_conferencia_recebimento_pedido_avulso` | **A** | `20261226131000_sic131_...` existe na main | — nada a fazer |
 | Garimpo anterior (PR #1246) | 7 arquivos apagados e devolvidos sem ligacao | **C** | Os 7 arquivos voltaram e **nenhum** e importado: `SearchWithSuggestions` so aparece em `src/components/search/index.ts:1` (barril). Falta portar cada funcao para a tela viva | a fazer |
-| Testes P0 `03-quote-blocked` | 2 cenarios criticos ignorados (`sync_quote_to_crm 502`, `crm-db-bridge 503`) | **C/D** | `test.skip` incondicional; o corpo e so assercao ("escrever esses corpos e outra PR") | a fazer |
-| Testes P0 `04-checkout-blocked` | 3 cenarios ignorados (erro 500, rollback, dupla submissao) | **C/D** | idem | a fazer |
-| Testes P0 `05-admin-down` | 4 cenarios ignorados (500 no diagnostico, 401 do MCP, 503 geral, revogacao de chave) | **C/D** | idem | a fazer |
-| Testes P0 `06-auth-lifecycle` e `07-rls-enforcement` | 6 cenarios | **BLOQUEADO PELO DONO** | `test.skip(!E2E_USER \|\| !E2E_PASS)`: falta o secret do environment `e2e-qa` | depende do dono |
+| Testes P0 `03-quote-blocked` | 2 cenarios criticos (`sync_quote_to_crm 502`, `crm-db-bridge 503`) | **A — entregue** | Spec reescrito com sessao semeada via `page.route`; 2/2 verdes no `chromium-p0` | `f97b96b65` (branch `copilot/garimpo-inventario-311231-1445`, commit `37823cdd9` usa a base) |
+| Testes P0 `04-checkout-blocked` | 3 cenarios criticos (erro 500, rollback, dupla submissao) | **A — entregue** | 3/3 verdes no `chromium-p0` | `37823cdd9` |
+| Testes P0 `05-admin-down` | 4 cenarios criticos (500 no diagnostico, 401 do MCP, 503 geral, revogacao de chave) | **A — entregue** | 4/4 verdes; causa raiz: rota sob `DevRoute` (papel `dev`), tour de onboarding preso no default do mock (`user_onboarding`), e crash `summary.pass` em resposta sem envelope no `FullOpDiagnosticsPanel.tsx` (corrigido, lint gate sem regressao) | `f97b96b65` |
+| Testes P0 `06-auth-lifecycle` | 4 cenarios | **A — entregue sem backend** | `f3106272f` destrava o 06 sem backend; 4/4 verdes no `chromium-p0` (25 passed) | `f3106272f` |
+| Testes P0 `07-rls-enforcement` | 2 cenarios | **BLOQUEADO PELO DONO** | `testIgnore` no `chromium-p0`; falta o secret do environment `e2e-qa` | depende do dono |
 
 ## Gargalo medido (nao e codigo)
 
@@ -1305,3 +1306,83 @@ codigo da main (so existia Sicoob, turquesa 175 100% 24%). Entregue no ramo
   Unimed `#00995D` -> `156 100% 34%`, Sicoob `#00AE9D` -> `174 100% 34%`, CHECK recusou `foo`, PUBLIC sem
   EXECUTE, authenticated com EXECUTE.
 - `npx tsc --noEmit` limpo; lint so com os 2 warnings pre-existentes de tamanho em `AdminCentraisPage.tsx`.
+
+### E408 — entrega unificada (2026-12-31 23:55, copilot/52fb59f4)
+
+O conteudo do ramo `copilot/feat-e408-paleta-cooperativa-311231-2000` foi unificado no ramo de entrega
+`copilot/garimpo-central-id-311231-2330` (commit `86a721c15`) com um **acrescimo necessario**: o
+`src/integrations/supabase/types.ts` nao tinha `sicoob_centrais.sistema` nem a RPC `paleta_da_central`, e o
+gate `typecheck:baseline` acusava 5 erros nos arquivos do E408 (baseline 0). Com os tipos adicionados os
+erros sumiram. Prova no `pg-descartavel conf-brindes-sicoob-v2`: migration aplicada (coluna+CHECK+backfill+
+funcao), Cresol #F58220 -> `28 91% 34%`, Sicredi #3FA110 -> `101 82% 34%`, CHECK rejeitou `banco-x`, anon sem
+EXECUTE, `paleta_da_central` respondeu como comum via RLS. Vitest do hook: 6/6. DDL (coluna + funcao) ->
+aguarda liberacao de banco do dono. **PR propria ainda nao aberta** (fila 30 PRs abertas > limite 20).
+
+### Ramo de entrega proprio (copilot/52fb59f4) — central_id + E408 (31/12 23:55)
+
+Ramo `copilot/garimpo-central-id-311231-2330`, enviado ao GitHub com 3 commits:
+
+| Commit | Conteudo | Prova |
+|---|---|---|
+| `04b072c85` | `supabase/migrations/20261231180000_central_id_na_guarda_do_perfil.sql` — guarda com `central_id` no INSERT/UPDATE + revoke/grants das 3 funcoes | pg-descartavel `conf-brindes-sicoob-v2`: comum UPDATE central_id -> 42501; admin via `vincular_usuario_central` -> `aaaaaaaa-…`; anon -> denied; ACL 3 funcoes = postgres+authenticated+service_role |
+| `4362d86e3` | `tests/migrations/central-id-na-guarda-do-perfil.test.ts` (catraca, 5 casos) | `vitest run` 5/5 |
+| `86a721c15` | E408 (hook paleta + bridge + AdminCentraisPage + migration 20261231220000 + `types.ts` com `sistema`/`paleta_da_central`) | pg-descartavel: cresol `#F58220` -> `28 91%`; sicredi `#3FA110` -> `101 82%`; CHECK barra invalido; anon sem EXECUTE; vitest hook 6/6; zero erro TS nos arquivos do E408 |
+
+Nota de bloqueio: `check-migration-immutability` recusa editar migration que ja esta na main; por isso a
+guarda nova e ARQUIVO NOVO (`20261231180000`) e a `20261222210000` nao foi tocada. O SHA do aplicador foi
+revertido para o original (`a202ca61…`) e a allowlist so ganhou a entrada nova.
+
+Fila > 20 PRs (30 abertas em 31/12 23:55): por ordem do coordenador nao se abre PR nova — entrega empilhada
+no ramo, pronta para agrupar no lote.
+
+### E125 — reconciliacao do registro de migrations (01/01/2027, ramo copilot/garimpo-inventario-311231-1445)
+
+Medido com o proprio gate (`node scripts/db/check-migration-ledger-drift.mjs --baseline-file ...`),
+token de gestao em variavel de ambiente (somente leitura; a ferramenta nunca aplica nem grava ledger):
+
+| Medida | Antes | Depois |
+|---|---|---|
+| Ledger do banco / arquivos no repo | 309 / 817 | 309 / 817 |
+| Pendencias no baseline | 480 | 487 |
+| Deriva nova contra baseline | **7** (exit 1) | **0** (exit 0) |
+| Invalidas | 0 | 0 |
+
+As 7 pendentes eram as migrations que entraram na main depois da fotografia de 29/12:
+
+| Versao | Nome | Status no ledger |
+|---|---|---|
+| 20261222193000 | DB-26 log de acesso a dado pessoal (LGPD) | local_sem_ledger |
+| 20261226005800 | cron_job_health (PLC-35) | local_sem_ledger |
+| 20261226131000 | SIC-131 conferencia de recebimento | local_sem_ledger |
+| 20261226134300 | EDG-43 monitor unico de erros | local_sem_ledger |
+| 20261227120000 | DB-10 numeracao de orcamento atomica | local_sem_ledger |
+| 20261230103000 | E650 validade no fuso de Brasilia | local_sem_ledger |
+| 20261231010000 | SIC-056 guarda vigente | local_sem_ledger |
+
+Nenhuma foi reaplicada nem inserida no ledger (politica do baseline). Baseline recebeu as 7
+impressoes digitais (480 -> 487), contagem `local_count` 810 -> 817, `captured_at` 2027-01-01.
+Receita conferida: os 480 fingerprints antigos sao reproduzidos exatamente pela funcao
+`findingDigest` do gate -> 480/480 iguais.
+
+Conferencia em producao (somente leitura, `pg_proc`/`to_regclass`): DB-10 (tabela
+`quote_number_counters`, indice unico, `expirar_orcamentos_vencidos`) **nao existe ainda**;
+SIC-056 e E650 tem as funcoes mas nao o efeito. Resultado: o trabalho de banco dessas 7
+continua na fila do dono/coordenador (marca de liberacao), nao no garimpo.
+
+Testes: `node --test tests/scenarios/migration-ledger.mjs` -> 16/16 verdes.
+
+Cruzamento completo de 01/01/2027 (alarme 12354): `ledger 309 linhas x main 817 arquivos x objetos em
+producao`, somente leitura. Resultado do gate com baseline: exit 0, `expected_count 517, unexpected 0,
+resolved 0, invalid 0`. Itens: 280 alinhadas, 48 arquivadas sem ledger (aceitas pelo gate), 458 locais
+sem ledger (446 anteriores a baseline consolidada + 12 posteriores: 9 aplicadas por SQL direto e sem
+objeto pendente, 3 novas do lote), 20 sem statements, 9 nome divergente (name NULL no ledger, 1
+statement cada, fingerprint confere). As 30 versoes arquivadas que faltavam no baseline (29 superadas
+curadas + 20260915160000, baseline de corte) foram acrescentadas em `scripts/db/migration-ledger-baseline.json`
+(487 -> 517 fingerprints; `status_counts` ganhou `arquivada_sem_ledger: 48`), com o ajuste no gate para
+nao conta-las como "resolvidas" em falso (`comparePendingBaseline` inclui `arquivada_sem_ledger` no
+conjunto esperado; teste novo em `tests/scenarios/migration-ledger.mjs`, 17/17 verdes). Equivalencias
+documentadas: `51503286a` (#1315), `0a6496328` (#1332), `dcec99176` (#1347), `22578f316` e este.
+Objetos das 8 pendencias acima da baseline conferidos ausentes em producao (`to_regprocedure`/`to_regclass`/
+`cron.job`: `expirar_orcamentos_vencidos` ausente, `quote_number_counters` ausente, `sicoob_order_receipts`
+ausente, `record_error_monitor_run` ausente, `consultar_dado_pessoal` ausente, `get_user_central_id` ausente,
+`dispatch_internal_edge` ausente, `crons_expirar = 0`).

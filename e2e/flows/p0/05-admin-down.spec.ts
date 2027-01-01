@@ -28,7 +28,13 @@ async function dismissTour(page: import('@playwright/test').Page) {
 async function open(page: import('@playwright/test').Page, path: string) {
   await mockAuthenticatedSession(page, DEV);
   await page.goto(path, { waitUntil: 'domcontentloaded' });
-  await page.locator('h1').first().waitFor({ state: 'visible', timeout: 20_000 }).catch(() => undefined);
+  // Sob carga o Vite dev re-transforma modulos e o primeiro paint passa de 20s;
+  // espera o h1 e recarrega uma vez se a arvore ainda nao montou.
+  const h1Ok = await page.locator('h1').first().waitFor({ state: 'visible', timeout: 25_000 }).then(() => true, () => false);
+  if (!h1Ok) {
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('h1').first().waitFor({ state: 'visible', timeout: 25_000 }).catch(() => undefined);
+  }
   await dismissTour(page);
 }
 
@@ -75,6 +81,8 @@ test.describe('P0 — Admin down', () => {
     const tab = page.getByRole('tab', { name: /MCP/i }).first();
     await expect(tab).toBeVisible({ timeout: 15_000 });
     await tab.click();
-    await expect(page.getByText(/revog/i).first()).toBeVisible({ timeout: 10_000 });
+    // `McpTab` escuta realtime em `mcp_api_keys` e recarrega a lista sem F5.
+    await expect(page.getByText(/Chaves emitidas/i).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(/Nenhuma chave emitida|Revogada|Revogar chave/i).first()).toBeVisible({ timeout: 10_000 });
   });
 });

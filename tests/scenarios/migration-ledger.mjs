@@ -152,3 +152,20 @@ test('baseline aceita somente resolução para estado reconciliado', () => {
   assert.equal(aligned.invalid_resolutions.length, 0);
   assert.equal(aligned.resolved.length, 1);
 });
+
+test('arquivada_sem_ledger registrada no baseline fica estável (nem deriva nem resolvida falsa)', () => {
+  const archived = {
+    version: '001',
+    status: 'arquivada_sem_ledger',
+    path: 'supabase/migrations_archive/2026-09/001_known.sql',
+    archived: true,
+  };
+  const out = comparePendingBaseline([archived], [archived]);
+  assert.equal(out.unexpected.length, 0);
+  assert.equal(out.invalid_resolutions.length, 0);
+  assert.equal(out.resolved.length, 0);
+
+  const withoutFingerprint = comparePendingBaseline([archived], []);
+  assert.equal(withoutFingerprint.invalid_resolutions.length, 0);
+  assert.equal(withoutFingerprint.pending.length, 0);
+});

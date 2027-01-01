@@ -214,16 +214,24 @@ function normalizeBaselineFindings(baselineFindings) {
 
 export function comparePendingBaseline(results, baselineFindings) {
   const pending = results.filter((result) => !ACCEPTED_STATUSES.has(result.status));
+  // O baseline guarda digitais de pendencias E de arquivadas_sem_ledger (aceitas, historico curado):
+  // sem os fingerprints delas, o gate marca as 30 arquivadas curadas como "resolvidas" em falso.
+  const pendingAndArchived = results.filter(
+    (result) => !ACCEPTED_STATUSES.has(result.status) || result.status === 'arquivada_sem_ledger',
+  );
   const expected = normalizeBaselineFindings(baselineFindings);
   const expectedFingerprints = new Set(expected.map((finding) => finding.fingerprint));
-  const currentFingerprints = new Set(pending.map(findingDigest));
+  const currentFingerprints = new Set(pendingAndArchived.map(findingDigest));
   const unexpected = pending.filter((finding) => !expectedFingerprints.has(findingDigest(finding)));
   const missingExpected = expected.filter(
     (finding) => !currentFingerprints.has(finding.fingerprint),
   );
   const invalidResolutions = missingExpected.filter((expected) => {
     const sameVersion = results.filter((result) => result.version === expected.version);
-    return !sameVersion.some((result) => ACCEPTED_STATUSES.has(result.status));
+    return !sameVersion.some(
+      (result) =>
+        ACCEPTED_STATUSES.has(result.status) && result.status !== 'arquivada_sem_ledger',
+    );
   });
   const resolved = missingExpected.filter((expected) => !invalidResolutions.includes(expected));
   return {
