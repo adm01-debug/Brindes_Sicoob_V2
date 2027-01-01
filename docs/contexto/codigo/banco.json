@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 767,
+ "migrations": 768,
  "seeds": [],
  "avisos": [
   "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2583,7 +2583,14 @@
   "_backup_quotes_bitrix_legado_20261221": {
    "colunas": {},
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "deny_non_service_role",
+     "comando": "all",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    }
+   ],
    "indices": [],
    "fks": [],
    "criada_em": "20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql",

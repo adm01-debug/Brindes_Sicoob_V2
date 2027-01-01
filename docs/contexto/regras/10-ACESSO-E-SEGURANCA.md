@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d27b5cf44` · branch `main` · 2026-12-31 21:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7287978fd5` · branch `main` · 2027-01-01 08:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 462 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 465 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -472,7 +472,7 @@
 - `supabase/functions/pre-login-ip-check/index.ts`
 - `supabase/functions/process-batch-export/index.ts`
 - `supabase/functions/process-queue/index.ts`
-- … +312 (lista completa em `context.json`)
+- … +315 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d27b5cf4476293a34438394313d73102e6acaf4",
+  "commit": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
   "branch": "main",
-  "data_commit": "2026-12-31T20:31:35Z",
+  "data_commit": "2027-01-01T05:50:36-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7287978",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): tabela de backup do legado Bitrix ganha policy de negacao (#1324)"
+   },
    {
     "sha": "0d27b5c",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "dc523c8",
     "data": "2026-12-30",
     "assunto": "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)"
-   },
-   {
-    "sha": "db92383",
-    "data": "2026-12-30",
-    "assunto": "fix(ci): tira duas funcoes vivas da lista de inertes e cria guarda (#1261)"
    }
   ],
-  "arquivos_mudados_7d": 493,
+  "arquivos_mudados_7d": 461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 130
+    "mudancas": 128
    },
    {
     "pasta": "src/components/quotes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6396,
-  "arquivos_codigo": 3972,
-  "linhas_codigo": 614013,
+  "arquivos_total": 6399,
+  "arquivos_codigo": 3973,
+  "linhas_codigo": 614061,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 767,
+  "migrations": 768,
   "cron_jobs": 60,
-  "testes": 1395,
+  "testes": 1396,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -1059,8 +1059,8 @@
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 11,
-   "linhas": 940
+   "arquivos": 12,
+   "linhas": 988
   },
   "tests/observability": {
    "arquivos": 1,

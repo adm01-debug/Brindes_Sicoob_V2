@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1395,
+ "total": 1396,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 70,
-  "unit": 1135
+  "unit": 1136
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1097
+   "arquivos": 1098
   },
   {
    "padrao": "e2e/",
@@ -9417,6 +9417,13 @@
    "linhas": 100,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/migrations/rls-backup-bitrix-legado.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",

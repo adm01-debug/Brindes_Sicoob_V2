@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d27b5cf4476293a34438394313d73102e6acaf4",
+  "sha": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-31 21:12 UTC",
-  "files_total": 6400,
-  "code_files": 4812,
-  "code_lines": 701778
+  "generated_at": "2027-01-01 08:51 UTC",
+  "files_total": 6403,
+  "code_files": 4815,
+  "code_lines": 701861
  },
  "version": "1.3.2",
- "facts_hash": "7cc3364f53bdaf49",
+ "facts_hash": "2e91d3dea5af9c01",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,9 +463,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1916,
+   ".ts": 1917,
    ".tsx": 1740,
-   ".sql": 892,
+   ".sql": 894,
    ".mjs": 209,
    ".py": 90,
    ".cjs": 10,
@@ -54103,6 +54103,7 @@
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+   "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
@@ -54113,6 +54114,7 @@
    "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
    "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+   "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
@@ -79219,8 +79221,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 767,
-   "lines": 77431,
+   "files": 768,
+   "lines": 77450,
    "tables": [
     "products"
    ],
@@ -79339,8 +79341,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 7,
-   "lines": 828,
+   "files": 8,
+   "lines": 844,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79351,6 +79353,7 @@
     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql",
     "supabase/volta/20261226131000_sic131_conferencia_recebimento_pedido_avulso.volta.sql",
     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+    "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql"
@@ -79358,8 +79361,8 @@
   },
   {
    "module": "tests",
-   "files": 1124,
-   "lines": 134837,
+   "files": 1125,
+   "lines": 134885,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -166343,6 +166346,18 @@
     "name": "agenda os dois monitores por pg_cron e tolera projeto sem a extensão"
    },
    {
+    "file": "tests/migrations/rls-backup-bitrix-legado.test.ts",
+    "name": "RLS da tabela de backup do legado Bitrix (PLC-43)"
+   },
+   {
+    "file": "tests/migrations/rls-backup-bitrix-legado.test.ts",
+    "name": "ha uma migration posterior que cria a policy de negacao"
+   },
+   {
+    "file": "tests/migrations/rls-backup-bitrix-legado.test.ts",
+    "name": "nao apaga a policy em nenhuma migration (o DROP IF EXISTS de ida e volta pode)"
+   },
+   {
     "file": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
     "name": "save_quote_atomic — a ultima redefinicao nao pode largar a campanha"
    },
@@ -205868,10 +205883,12 @@
    "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
    "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
    "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+   "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
    "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
+   "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -205887,6 +205904,7 @@
    "tests/migrations/db12-rotacao-chave-evidencia.test.ts",
    "tests/migrations/db25-realtime-quote-items.test.ts",
    "tests/migrations/plc35-alertas-operacionais.test.ts",
+   "tests/migrations/rls-backup-bitrix-legado.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/p0/webhooks-resilience.test.ts",
    "tests/rls/crm-nativo.test.ts",
@@ -299062,6 +299080,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql": {
+   "path": "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
+   "lines": 19,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql": {
    "path": "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
    "lines": 108,
@@ -299108,6 +299131,11 @@
   "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql": {
    "path": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
    "lines": 17
+  },
+  "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql": {
+   "path": "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
+   "lines": 16,
+   "uses_service_role": true
   },
   "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql": {
    "path": "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
@@ -313762,6 +313790,26 @@
    ],
    "uses_service_role": true
   },
+  "tests/migrations/rls-backup-bitrix-legado.test.ts": {
+   "path": "tests/migrations/rls-backup-bitrix-legado.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TABELA",
+     "value": "'public._backup_quotes_bitrix_legado_20261221'"
+    }
+   ],
+   "rule_comments": [
+    "DROP POLICY IF EXISTS antes do CREATE e idempotencia; o que nao pode"
+   ],
+   "tests": [
+    "RLS da tabela de backup do legado Bitrix (PLC-43)",
+    "ha uma migration posterior que cria a policy de negacao",
+    "nao apaga a policy em nenhuma migration (o DROP IF EXISTS de ida e volta pode)"
+   ],
+   "uses_service_role": true
+  },
   "tests/migrations/save-quote-atomic-preserva-campanha.test.ts": {
    "path": "tests/migrations/save-quote-atomic-preserva-campanha.test.ts",
    "lines": 90,
@@ -320131,10 +320179,21 @@
   }
  },
  "git": {
-  "sha": "0d27b5cf4476293a34438394313d73102e6acaf4",
+  "sha": "7287978fd5468ebd4b9126e8f733c357ad62ab61",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7287978",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): tabela de backup do legado Bitrix ganha policy de negacao (#1324)",
+    "files": [
+     "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
+     "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
+     "tests/migrations/rls-backup-bitrix-legado.test.ts"
+    ]
+   },
    {
     "sha": "0d27b5c",
     "date": "2026-12-31",
@@ -320523,16 +320582,6 @@
      "tests/rls/critical-tables-rls.test.ts",
      "tests/scenarios/sql/lgpd-resumo-acesso-acl-fixture.sql"
     ]
-   },
-   {
-    "sha": "389d259",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "test(e2e): orcamento bloqueado deixa de ter teste fixme e cobre queda do crm-db-bridge (#1308)",
-    "files": [
-     "e2e/flows/p0/03-quote-blocked.spec.ts",
-     "scripts/check-critical-test-skip-budget.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -320573,6 +320622,18 @@
     2
    ],
    [
+    "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
+    1
+   ],
+   [
+    "tests/migrations/rls-backup-bitrix-legado.test.ts",
+    1
+   ],
+   [
     "docs/agentes/servicos.md",
     1
    ],
@@ -320602,18 +320663,6 @@
    ],
    [
     "src/lib/navigation/restricted-routes.ts",
-    1
-   ],
-   [
-    "src/pages/DropboxBrowserPage.tsx",
-    1
-   ],
-   [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    1
-   ],
-   [
-    "supabase/functions/dropbox-list/credencial.ts",
     1
    ]
   ]
