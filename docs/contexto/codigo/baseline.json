@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6576305d9fabb6481fb731af86b178e9e9dca902",
+  "commit": "b06e8b73e1eef459c00d784b641edea17503cc1d",
   "branch": "main",
-  "data_commit": "2027-01-01T13:01:19Z",
+  "data_commit": "2027-01-01T11:02:55-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b06e8b7",
+    "data": "2027-01-01",
+    "assunto": "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)"
+   },
    {
     "sha": "6576305",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "7703f32",
     "data": "2026-12-30",
     "assunto": "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)"
-   },
-   {
-    "sha": "071f340",
-    "data": "2026-12-30",
-    "assunto": "chore(inventario): renova contrato da Data API [auto] (#1326)"
    }
   ],
-  "arquivos_mudados_7d": 475,
+  "arquivos_mudados_7d": 476,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6412,
-  "arquivos_codigo": 3977,
-  "linhas_codigo": 614972,
+  "arquivos_total": 6413,
+  "arquivos_codigo": 3978,
+  "linhas_codigo": 615039,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1400,
+  "testes": 1401,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -664,7 +664,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5885
+   "linhas": 5893
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1099,8 +1099,8 @@
    "linhas": 7100
   },
   "tests/scripts": {
-   "arquivos": 58,
-   "linhas": 5859
+   "arquivos": 59,
+   "linhas": 5918
   },
   "tests/search": {
    "arquivos": 1,
@@ -1198,7 +1198,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2814
+   "linhas": 2822
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

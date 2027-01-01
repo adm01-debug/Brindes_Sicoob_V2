@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1400,
+ "total": 1401,
  "por_tipo": {
   "contrato": 17,
   "e2e": 170,
   "pytest": 2,
   "qa": 70,
-  "unit": 1140
+  "unit": 1141
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1102
+   "arquivos": 1103
   },
   {
    "padrao": "e2e/",
@@ -10832,6 +10832,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
    "tipo": "unit",
    "linhas": 69,
@@ -12360,7 +12369,7 @@
   "scripts/ci/edge-published-drift-gate.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
   "scripts/db-performance-audit.lib.mjs": 1,
-  "scripts/db/apply-sicoob-migrations.mjs": 11,
+  "scripts/db/apply-sicoob-migrations.mjs": 12,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,

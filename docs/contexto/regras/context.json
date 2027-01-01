@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6576305d9fabb6481fb731af86b178e9e9dca902",
+  "sha": "b06e8b73e1eef459c00d784b641edea17503cc1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-01 13:01 UTC",
-  "files_total": 6416,
-  "code_files": 4828,
-  "code_lines": 703849
+  "generated_at": "2027-01-01 14:14 UTC",
+  "files_total": 6417,
+  "code_files": 4829,
+  "code_lines": 703916
  },
  "version": "1.3.2",
- "facts_hash": "bbbbd5bbafbc937a",
+ "facts_hash": "bfdaf085686da417",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,7 +463,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1919,
+   ".ts": 1920,
    ".tsx": 1740,
    ".sql": 903,
    ".mjs": 211,
@@ -77222,7 +77222,7 @@
   {
    "module": "scripts",
    "files": 226,
-   "lines": 50932,
+   "lines": 50940,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79394,8 +79394,8 @@
   },
   {
    "module": "tests",
-   "files": 1129,
-   "lines": 135732,
+   "files": 1130,
+   "lines": 135791,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -169561,6 +169561,26 @@
     "name": "o lote do aplicador carrega a policy de negacao da tabela"
    },
    {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    "name": "allowlist do aplicador: E404 (consolida validacoes e trava da verba)"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    "name": "a versao $versao existe e carrega o hash do arquivo da main"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    "name": "entram no fim da lista, depois da 20261231150000 e na ordem certa"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    "name": "o lote do aplicador carrega as duas versoes"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    "name": "p_travar_verba aparece nas duas funcoes do lote"
+   },
+   {
     "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
     "name": "hasTransactionControl — scanner de controle transacional"
    },
@@ -226220,7 +226240,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2814,
+   "lines": 2822,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -317140,6 +317160,18 @@
    ],
    "uses_service_role": true
   },
+  "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts": {
+   "path": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "allowlist do aplicador: E404 (consolida validacoes e trava da verba)",
+    "a versao $versao existe e carrega o hash do arquivo da main",
+    "entram no fim da lista, depois da 20261231150000 e na ordem certa",
+    "o lote do aplicador carrega as duas versoes",
+    "p_travar_verba aparece nas duas funcoes do lote"
+   ]
+  },
   "tests/scripts/apply-sicoob-migrations-scanner.test.ts": {
    "path": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
    "lines": 69,
@@ -320520,10 +320552,20 @@
   }
  },
  "git": {
-  "sha": "6576305d9fabb6481fb731af86b178e9e9dca902",
+  "sha": "b06e8b73e1eef459c00d784b641edea17503cc1d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b06e8b7",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts"
+    ]
+   },
    {
     "sha": "6576305",
     "date": "2027-01-01",
@@ -320901,21 +320943,12 @@
     "author": "adm01-debug",
     "subject": "feat(security): inventário de credenciais gerado do código e conferido na CI (PLA-T007) (#1225)",
     "files": []
-   },
-   {
-    "sha": "80cc7ca",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(edg55): quote-sync entra na retirada das funcoes obsoletas do Bitrix24 (#1216)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    7
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -320944,6 +320977,10 @@
    [
     "package-lock.json",
     2
+   ],
+   [
+    "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    1
    ],
    [
     "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
@@ -320987,10 +321024,6 @@
    ],
    [
     "supabase/volta/20261218250000_db32_crons_hardening_em_producao.volta.sql",
-    1
-   ],
-   [
-    "supabase/volta/20261218260000_var162_realtime_chaves_mcp.volta.sql",
     1
    ]
   ]
