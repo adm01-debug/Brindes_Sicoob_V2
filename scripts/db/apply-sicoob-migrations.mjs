@@ -1172,6 +1172,10 @@ const TARGETS = [
     sha256: "1c0315dfde78989e1953ba22e76d0de7f5ba9bf060760a432c1704c110e20608",
   },
   {
+    file: "supabase/migrations/20270101060000_e650_fuso_brasilia_apos_sic056.sql",
+    sha256: "687e8517c42fa68318ec8bf579cf32d404ab503e0b1c39075d99116e41f908eb",
+  },
+  {
     file: "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
     sha256: "3857c3652a6ce54b8999fb48ef38eddd2ee99586dfcc1518e07833c1569a1da6",
   },
