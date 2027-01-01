@@ -24,6 +24,13 @@ interface QuoteTotalsSummaryProps {
   discountAmount?: number;
   shippingType?: string | null;
   shippingCost?: number | null;
+  /** E650: valores gravados em `quotes` (`subtotal`, `discount_amount`, `total`). Quando
+   * presentes, o card exibe o que foi persistido em vez de recalcular com markup. */
+  totals?: {
+    subtotal?: number | null;
+    discount?: number | null;
+    total?: number | null;
+  } | null;
 }
 
 function personalizationTotal(items: QuoteTotalsSummaryProps["items"]) {
@@ -73,7 +80,10 @@ function ShippingRow({ type, cost }: { type?: string | null; cost?: number | nul
   );
 }
 
-export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shippingType, shippingCost }: QuoteTotalsSummaryProps) {
+export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shippingType, shippingCost, totals }: QuoteTotalsSummaryProps) {
+  const savedTotal = totals?.total;
+  const savedSubtotal = totals?.subtotal;
+  const savedDiscount = totals?.discount;
   const productSubtotal = items.reduce((acc, item) => acc + item.quantity * item.unit_price, 0);
   const totalCost = items.reduce((acc, item) => acc + (item.quantity * (item.unit_cost || 0)), 0);
   
@@ -84,7 +94,7 @@ export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shi
 
   const appliedShipping = shippingValue(shippingType, shippingCost);
 
-  const computedTotal = fullSubtotal - appliedDiscount + appliedShipping;
+  const computedTotal = savedTotal != null ? savedTotal : fullSubtotal - appliedDiscount + appliedShipping;
   const netRevenue = computedTotal - appliedShipping; // Receita líquida sem o frete repassado
   const profit = netRevenue - totalCost;
   const margin = netRevenue > 0 ? (profit / netRevenue) * 100 : 0;
@@ -96,10 +106,10 @@ export function QuoteTotalsSummary({ items, discountPercent, discountAmount, shi
         <div className="p-4 space-y-2">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Subtotal produtos:</span>
-            <span>{formatCurrency(productSubtotal)}</span>
+            <span>{formatCurrency(savedSubtotal != null ? savedSubtotal : productSubtotal)}</span>
           </div>
-          <OptionalTotalRow visible={personalizationAmount > 0} label="Personalização:" value={formatCurrency(personalizationAmount)} />
-          <OptionalTotalRow visible={appliedDiscount > 0} label={`Desconto${discountPercent ? ` (${discountPercent}%)` : ""}:`} value={`-${formatCurrency(appliedDiscount)}`} destructive />
+          {savedSubtotal == null && <OptionalTotalRow visible={personalizationAmount > 0} label="Personalização:" value={formatCurrency(personalizationAmount)} />}
+          <OptionalTotalRow visible={(savedDiscount != null ? savedDiscount : appliedDiscount) > 0} label={`Desconto${discountPercent ? ` (${discountPercent}%)` : ""}:`} value={`-${formatCurrency(savedDiscount != null ? savedDiscount : appliedDiscount)}`} destructive />
           <ShippingRow type={shippingType} cost={shippingCost} />
         </div>
         <div className="bg-muted/50 border-t border-border px-4 py-3 space-y-2">
