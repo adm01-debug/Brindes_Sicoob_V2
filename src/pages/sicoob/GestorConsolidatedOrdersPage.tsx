@@ -114,7 +114,8 @@ function ReceiptValidationMessage({ error, remaining }: { error: string | null; 
 
 export default function GestorConsolidatedOrdersPage() {
   const queryClient = useQueryClient();
-  const { roles } = useAuth();
+  const { roles, cooperativaId } = useAuth();
+  const podeConsultarVendedores = Boolean(cooperativaId);
   const normalizedRoles = normalizeAssignedRoles(roles);
   const canManage = normalizedRoles.some((role) => ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'].includes(role));
   const createIntentRef = useRef<{ signature: string; key: string } | null>(null);
@@ -173,7 +174,9 @@ export default function GestorConsolidatedOrdersPage() {
       if (error) throw error;
       return data ?? [];
     },
-    enabled: canManage,
+    // A RPC deriva a Singular do vínculo do ator; sem cooperativa o banco
+    // recusa (42501). Só consulta quando há cooperativa no perfil.
+    enabled: podeConsultarVendedores,
   });
 
   const invalidate = async () => {

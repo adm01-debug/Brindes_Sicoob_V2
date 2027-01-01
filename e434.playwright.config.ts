@@ -1,39 +1,39 @@
 /**
- * E434 - configuracao propria do teste de navegacao por papel.
- *
- * Sobe o app real (Vite) com um Supabase ficticio (`https://e434.invalid`) e
- * responde TODAS as chamadas de rede em memoria. Nao fala com producao, nao
- * usa credenciais reais e nao depende do projeto E2E da CI.
- *
- *   npx playwright test --config=e434.playwright.config.ts
+ * Playwright - campanha E434: menu por papel contra backend REAL local.
+ * O webServer sobe o Vite apontando para o Supabase descartavel (GoTrue +
+ * PostgREST + Postgres) em http://127.0.0.1:10000. Nenhum mock, nenhum
+ * interceptacao de rede.
  */
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
-const PORT = Number(process.env.E434_PORT ?? '8099');
-const BASE = `http://127.0.0.1:${PORT}`;
+const PORT = Number(process.env.E434_PORT ?? '8089');
 
 export default defineConfig({
   testDir: './e2e/e434',
-  timeout: 120_000,
+  timeout: 900_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,
   workers: 1,
-  retries: 0,
-  outputDir: 'e434-artifacts',
   reporter: [['list']],
+  outputDir: './e434-artifacts/output',
   use: {
-    baseURL: BASE,
+    baseURL: `http://127.0.0.1:${PORT}`,
+    headless: true,
+    launchOptions: { args: ['--disable-dev-shm-usage', '--no-sandbox'] },
     trace: 'off',
-    viewport: { width: 1440, height: 900 },
-    launchOptions: { args: ['--disable-blink-features=AutomationControlled'] },
+    screenshot: 'off',
+    video: 'off',
   },
-  projects: [{ name: 'e434', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `VITE_SUPABASE_URL=https://e434.invalid VITE_SUPABASE_PUBLISHABLE_KEY=e434-key VITE_SUPABASE_PROJECT_ID=e434 npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
-    url: BASE,
-    reuseExistingServer: false,
-    timeout: 180_000,
-    stdout: 'ignore',
-    stderr: 'pipe',
+    command: `node e2e/e434/servidor-vite.mjs`,
+    url: `http://127.0.0.1:${PORT}/login`,
+    reuseExistingServer: true,
+    timeout: 120_000,
+    env: {
+      E434_PORT: String(PORT),
+      VITE_SUPABASE_URL: process.env.E434_SUPABASE_URL || 'http://127.0.0.1:10000',
+      VITE_SUPABASE_PUBLISHABLE_KEY: process.env.E434_ANON_KEY || 'e434-local-anon-key',
+      VITE_SUPABASE_PROJECT_ID: '127',
+    },
   },
 });

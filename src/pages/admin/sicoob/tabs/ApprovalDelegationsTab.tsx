@@ -36,6 +36,8 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Textarea } from '@/components/ui/textarea';
+import { useAuth } from '@/contexts/AuthContext';
+import { normalizeAssignedRoles } from '@/lib/access/role-policy';
 import {
   sicoobApprovalDelegationService,
   type ApprovalDelegation,
@@ -160,6 +162,12 @@ const DelegationTableBody = ({
 
 export const ApprovalDelegationsTab = () => {
   const queryClient = useQueryClient();
+  const { roles } = useAuth();
+  // Mesma autoridade de create_sicoob_approval_delegation no banco: criar
+  // delegação e listar candidatos. Supervisor/dev só consultam e revogam.
+  const canGrant = normalizeAssignedRoles(roles).some((role) =>
+    ['gestor_compras', 'comprador_singular', 'gerente_pa'].includes(role),
+  );
   const [createOpen, setCreateOpen] = useState(false);
   const [revokeTarget, setRevokeTarget] = useState<ApprovalDelegation | null>(null);
   const [delegateId, setDelegateId] = useState('');
@@ -175,6 +183,7 @@ export const ApprovalDelegationsTab = () => {
   const candidates = useQuery({
     queryKey: ['sicoob-approval-delegation-candidates'],
     queryFn: sicoobApprovalDelegationService.listCandidates,
+    enabled: canGrant,
   });
 
   const resetCreateForm = () => {
@@ -249,6 +258,7 @@ export const ApprovalDelegationsTab = () => {
               A autoridade do titular é conferida novamente em cada decisão.
             </CardDescription>
           </div>
+          {canGrant && (
           <Dialog open={createOpen} onOpenChange={setCreateOpen}>
             <DialogTrigger asChild>
               <Button className="shrink-0 gap-2">
@@ -350,6 +360,7 @@ export const ApprovalDelegationsTab = () => {
               </DialogFooter>
             </DialogContent>
           </Dialog>
+          )}
         </CardHeader>
       </Card>
 
