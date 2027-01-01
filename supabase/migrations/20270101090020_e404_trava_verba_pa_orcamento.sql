@@ -106,7 +106,13 @@ DECLARE
   v_verba record;
   v_total numeric;
 BEGIN
-  IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
+  -- Nao pula pelo `current_user`: o gatilho `zzzz_quote_respects_pa_alcada` roda a
+  -- serviço (o mesmo de `bulk_update_quote_status_atomic`, que é SECURITY DEFINER),
+  -- então `current_user` é o dono e a conferência nunca acontecia no avanço de
+  -- status. O superusuário só é dispensado quando não há ator de sessão
+  -- (`auth.uid()` vazio), que é o caso de carga e manutenção.
+  IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin')
+     AND auth.uid() IS NULL THEN
     RETURN NEW;
   END IF;
   -- `NEW.status` já em `v_commercial_statuses` e apenas com o `total` alterado
@@ -197,6 +203,12 @@ BEGIN
      AND pronamespace = 'public'::regnamespace;
   IF v_src IS NULL OR v_src NOT LIKE '%pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id, true)%' THEN
     RAISE EXCEPTION 'preflight: quote_respects_pa_alcada não pede a trava da verba';
+  END IF;
+  -- A conferência não pode voltar a pular o ator logado: o gatilho roda sob o
+  -- `SECURITY DEFINER` do `bulk_update_quote_status_atomic` e o `current_user`
+  -- é o dono da tabela, não o usuário da sessão.
+  IF v_src NOT LIKE '%auth.uid() IS NULL%' THEN
+    RAISE EXCEPTION 'preflight: quote_respects_pa_alcada dispensa o ator logado';
   END IF;
 END;
 $preflight_e404$;
