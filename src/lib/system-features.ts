@@ -8,7 +8,8 @@
 export type SystemFeatureKey =
   | "feature_cart_system"
   | "feature_marketing_newsletter"
-  | "feature_budget_enforcement";
+  | "feature_budget_enforcement"
+  | "feature_readonly_mode";
 
 export interface SystemFeatureDefinition {
   key: SystemFeatureKey;

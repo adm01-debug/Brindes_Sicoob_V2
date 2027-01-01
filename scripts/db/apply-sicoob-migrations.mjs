@@ -1163,6 +1163,50 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
+  {
+    file: "supabase/migrations/20261221180000_sic114_notificacoes_arte_documento_remessa_avaria.sql",
+    sha256: "44fc6fc582466ececaff8e7da0afac9980e3107fc14774a45cf574bce20ff9f1",
+  },
+  {
+    file: "supabase/migrations/20261221190000_sic133_reconciliacao_financeira_ocorrencias.sql",
+    sha256: "52ae1b61314f7eddf32468fe3ef90603608ee1721fec323ce6d1a5a7b3a9ef32",
+  },
+  {
+    file: "supabase/migrations/20261224120000_plb49_canal_de_suporte_com_protocolo.sql",
+    sha256: "48aafd2ab22addf10c24f682993b84014301f2101e36d6f9afdcc21cb937959c",
+  },
+  {
+    file: "supabase/migrations/20261224140000_sic141_parametros_operacionais_por_cooperativa.sql",
+    sha256: "db87cec3483ea2f2e9881a3e65ab233a0ce423e36e9ad1dae18123b6c0bf19a1",
+  },
+  {
+    file: "supabase/migrations/20261224150000_sic090_capacidade_fisica_no_orcamento.sql",
+    sha256: "64d7816c0be1ff79daa9d97089eaba9ea9b01736e2dce77a49f00b747d012e9b",
+  },
+  {
+    file: "supabase/migrations/20261224160000_pla_t088_trilha_da_sobreposicao_de_competencia.sql",
+    sha256: "c82aee7737f9f8756e02c6133d65e12bbcb8c2bcf56b4a09a74dea3fd84177cd",
+  },
+  {
+    file: "supabase/migrations/20261224170000_plb12_analise_tecnica_de_produto_sem_ficha.sql",
+    sha256: "eee7e0af73393ef8b1a564d6a80372cb8f9538e219180fc29d23ea5c1cb07dde",
+  },
+  {
+    file: "supabase/migrations/20261224180000_sic015_multiplos_vinculos_e_contexto_ativo.sql",
+    sha256: "edd85cbef371241fb7c0ca718a2a8b0e36f7b36d4d91dbe67fa17fe36b6b3a2c",
+  },
+  {
+    file: "supabase/migrations/20261231235900_plb49_chamados_central_ajuda.sql",
+    sha256: "5df5e870de74b9adb70bda36ba73127586acbf16d32504306011ffc5a2313571",
+  },
+  {
+    file: "supabase/migrations/20261231235950_plb47_unidades_do_usuario.sql",
+    sha256: "c8498c277b0ddeea631b74498c64cad742804b42ba56f07e80bd328f0e5dbbbe",
+  },
+  {
+    file: "supabase/migrations/20261231235990_sic114_avisos_internos.sql",
+    sha256: "c4b3c1ede7cbdd243d62a089e9f15ba65c09ab020f992a27d6e0c9bb0dea40c4",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

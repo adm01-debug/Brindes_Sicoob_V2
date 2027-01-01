@@ -552,7 +552,9 @@
       ],
       "consumidores": [
         "src/components/dev/BridgeMetricsOverlay.tsx",
+        "src/contexts/ReadonlyModeContext.tsx",
         "src/lib/diagnostics.ts",
+        "src/lib/readonly-mode.ts",
         "src/lib/sentry.ts",
         "src/main.tsx"
       ],
