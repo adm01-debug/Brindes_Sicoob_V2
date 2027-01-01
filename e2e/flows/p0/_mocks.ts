@@ -4,7 +4,7 @@
  * Usa `page.route()` para interceptar chamadas a edge functions e webhooks
  * sem tocar o backend real. Cada helper foca em um cenário do RUNBOOK P0.
  */
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 
 const FN_BASE = /\/functions\/v1\//;
 
@@ -129,12 +129,18 @@ function seededAccessToken(userId: string, expiresInSeconds: number): string {
     sub: userId,
     aud: "authenticated",
     role: "authenticated",
-    aal: "aal1",
+    // `hasMFA` (AuthContext) sai de `listFactors()`, que só enxerga fatores
+    // verificados neste claim; o `/auth/v1/user` mockado não é lido pela guarda.
+    aal: "aal2",
+    amr: [{ method: "password", timestamp: now }, { method: "totp", timestamp: now }],
     session_id: "e2e-seeded-session",
     iat: now,
     exp: now + expiresInSeconds,
   };
-  return `${encode(header)}.${encode(payload)}.e2e-signature`;
+  // A assinatura também precisa ser base64url válida: o supabase-js decodifica
+  // o JWT inteiro e lança `AuthInvalidJwtError` se o último segmento não casar.
+  const signature = Buffer.from("e2e-signature").toString("base64url");
+  return `${encode(header)}.${encode(payload)}.${signature}`;
 }
 
 export function seededSession(expiresInSeconds = 3600) {
@@ -204,6 +210,8 @@ export async function mockAuthenticatedSession(page: Page, options: { role?: str
           body: JSON.stringify(body),
         });
 
+      // `getUser` também é usado por `listFactors()`. Se o Auth devolver o usuário
+      // sem `factors`, a guarda de MFA desmonta a árvore (loader infinito).
       if (pathname === "/auth/v1/user") return json(user);
       if (pathname === "/auth/v1/logout") return route.fulfill({ status: 204, headers: E2E_CORS });
       if (pathname.startsWith("/auth/v1/token")) return json(session);
