@@ -81,14 +81,13 @@ test("a migration cria a policy de negacao e mantem a tabela fechada sem apagar 
                   AND roles = ARRAY['public']::name[]
                   AND cmd = 'ALL'
                   AND qual = 'false') AS policies_negacao,
-              ARRAY(SELECT policyname FROM pg_policies
-                WHERE schemaname = 'public' AND tablename = '_backup_quotes_bitrix_legado_20261221'
-                ORDER BY policyname) AS nomes
+              (SELECT string_agg(policyname, ',' ORDER BY policyname) FROM pg_policies
+                WHERE schemaname = 'public' AND tablename = '_backup_quotes_bitrix_legado_20261221') AS nomes
          FROM pg_class WHERE oid = '${TABELA}'::regclass`,
     );
     assert.equal(depois[0].rls, true, "a RLS continua ligada");
     assert.equal(depois[0].policies_negacao, 1, "policy RESTRICTIVE USING (false) criada");
-    assert.deepEqual([...depois[0].nomes], ["deny_non_service_role"]);
+    assert.equal(depois[0].nomes, "deny_non_service_role", "unica policy e a de negacao");
     assert.equal(depois[0].linhas, 3, "nenhuma linha apagada");
 
     // Visitante nao tem privilegio e nao le nada; dono continua lendo.
