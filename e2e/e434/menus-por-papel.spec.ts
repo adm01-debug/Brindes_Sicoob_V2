@@ -1,16 +1,18 @@
 /**
- * E434 ? todo menu e link vis?vel leva a uma p?gina que existe e que o papel
+ * E434 - todo menu e link visivel leva a uma pagina que existe e que o papel
  * pode abrir.
  *
- * Roda o app real (Vite) com o Supabase respondido em mem?ria
- * (`e2e/support/backend-simulado.ts`): n?o toca produ??o, n?o usa credencial
- * real e exercita os 8 pap?is de `src/lib/access/role-policy.ts`.
+ * Roda o app real (Vite) com o Supabase respondido em memoria
+ * (`e2e/support/backend-simulado.ts`): nao toca producao, nao usa credencial
+ * real e exercita os 8 papeis de `src/lib/access/role-policy.ts`.
  *
  *   npx playwright test --config=e434.playwright.config.ts
  *
- * Cada linha do relat?rio ? `papel | origem | destino | resultado`. O arquivo
+ * Cada linha do relatorio e `papel | origem | destino | resultado`. O arquivo
  * completo fica em `e434-artifacts/navegacao-e434.json`.
  */
+import fs from 'node:fs';
+import path from 'node:path';
 import { expect, type Page, type Response, test } from '@playwright/test';
 import {
   comoSessaoParaStorage,
@@ -21,6 +23,7 @@ import {
 } from '../support/backend-simulado';
 
 const SUPABASE_URL = 'https://e434.invalid';
+const ARQUIVO_RESUMO = path.join(process.cwd(), 'e434-artifacts', 'navegacao-e434.json');
 const PAPEIS: readonly PapelSimulado[] = [
   'dev', 'supervisor', 'gestor_compras', 'comprador_singular',
   'gerente_pa', 'comprador_pac', 'vendedor', 'agente',
@@ -80,22 +83,22 @@ async function destinosVisiveis(page: Page): Promise<string[]> {
 async function classificar(page: Page, destino: string): Promise<Pick<Resultado, 'resultado' | 'detalhe'>> {
   await page.goto(destino);
   await page.waitForLoadState('domcontentloaded');
-  // Rede de seguran?a: espera o guarda de rota terminar de decidir.
+  // Rede de seguranca: espera o guarda de rota terminar de decidir.
   await page.locator('[data-route-pending="permissions"]').first()
     .waitFor({ state: 'detached', timeout: 20_000 })
     .catch(() => undefined);
   const url = new URL(page.url());
   if (url.pathname === '/403') return { resultado: '403', detalhe: 'redirecionado para /403' };
-  if (url.pathname === '/login') return { resultado: 'login', detalhe: 'sem sess?o' };
+  if (url.pathname === '/login') return { resultado: 'login', detalhe: 'sem sessao' };
   if (await page.locator('[data-testid="app-not-found"]').count() > 0) {
-    return { resultado: '404', detalhe: 'tela de p?gina n?o encontrada' };
+    return { resultado: '404', detalhe: 'tela de pagina nao encontrada' };
   }
   if (await page.locator('[data-testid="app-forbidden"]').count() > 0) {
     return { resultado: '403', detalhe: 'tela de acesso negado' };
   }
   const texto = await page.locator('body').innerText();
   if (/Acesso Negado|P\u00e1gina n\u00e3o encontrada/i.test(texto)) {
-    return { resultado: /Acesso Negado/i.test(texto) ? '403' : '404', detalhe: 'texto na p?gina' };
+    return { resultado: /Acesso Negado/i.test(texto) ? '403' : '404', detalhe: 'texto na pagina' };
   }
   return { resultado: 'ok' };
 }
@@ -114,7 +117,7 @@ const CONTAGENS = new Map<string, Contagem>();
 
 for (const papel of PAPEIS) {
   test.describe(papel, () => {
-    test('abre todos os itens do menu sem 404 nem 403', async ({ page }) => {
+    test('abre todos os itens do menu sem 404 nem 403', async ({ page }, testInfo) => {
       const contagem = novoContagem();
       CONTAGENS.set(papel, contagem);
       respostasDeDados(page, contagem);
@@ -133,7 +136,7 @@ for (const papel of PAPEIS) {
         }
         RELATORIO.push(linha);
         acumular(contagem, linha);
-        // Volta ao app para o pr?ximo item partir do menu completo.
+        // Volta ao app para o proximo item partir do menu completo.
         await page.goto('/');
         await expect(page.locator('[data-tour="sidebar"]')).toBeVisible();
       }
@@ -141,7 +144,7 @@ for (const papel of PAPEIS) {
       expect(contagem.nf404, `404 em ${papel}: ${JSON.stringify(RELATORIO.filter((r) => r.papel === papel && r.resultado === '404'))}`).toBe(0);
       expect(contagem.nf403, `403 em ${papel}: ${JSON.stringify(RELATORIO.filter((r) => r.papel === papel && r.resultado === '403'))}`).toBe(0);
       expect(contagem.chamadas403, `chamadas de dados com 403 em ${papel}`).toBe(0);
-      test.info().attach(`navegacao-${papel}`, {
+      testInfo.attach(`navegacao-${papel}`, {
         body: JSON.stringify(RELATORIO.filter((r) => r.papel === papel), null, 2),
         contentType: 'application/json',
       });
@@ -155,4 +158,6 @@ test.afterAll(async () => {
     `${c.ok}/${c.links} ok, 404=${c.nf404}, 403=${c.nf403}, dados403=${c.chamadas403}, dados404=${c.chamadas404}`,
   ]));
   console.log('E434 RESUMO', JSON.stringify(resumo));
+  fs.mkdirSync(path.dirname(ARQUIVO_RESUMO), { recursive: true });
+  fs.writeFileSync(ARQUIVO_RESUMO, JSON.stringify({ resumo, linhas: RELATORIO }, null, 2));
 });
