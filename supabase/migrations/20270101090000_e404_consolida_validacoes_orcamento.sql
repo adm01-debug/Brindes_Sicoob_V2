@@ -1,13 +1,16 @@
 -- E404: consolida validações de orçamento no servidor.
 --
--- Duas correções na mesma migration:
+-- Três correções na mesma migration:
 --   1. `validate_quote_real_discount` (EXT-AUD10-01) usava
 --      `RAISE EXCEPTION 'Desconto real (%.2f%%) ...'` sem `format()` — o texto
 --      chegava ao erro literal `20.00.2f%` em vez do percentual.
---   2. A alçada do desconto real só olhava os status `pending`, `sent` e
---      `approved`. O fluxo da Singular (`pending_singular_approval` e
---      `approved_singular`, SIC-054) e a conversão em pedido não validavam o
---      desconto acima do teto do vendedor.
+--   2. A alçada do desconto real só olhava os status pending, sent e approved.
+--      O fluxo da Singular (approved_singular, SIC-054) e a conversão em pedido
+--      (converted) não validavam o desconto acima do teto do vendedor. A entrada
+--      em pending_singular_approval segue a mesma lista da alçada do PA (PLA-T056).
+--
+--  3. A gravação direta (fora das RPCs de governança) não pode mudar status,
+--     alçada do desconto ou percentual de desconto de orçamento já enviado.
 --
 -- O comportamento do desconto em reais (EXT-AUD10-01), do padrão de 5% e da
 -- aprovação vigente por `approved_quote_row_version` continua idêntico.
@@ -51,6 +54,28 @@ BEGIN
   NEW.real_subtotal := ROUND(v_real_sub, 2);
   NEW.real_discount_percent := v_real_pct;
 
+  -- E404: a gravação direta (fora das RPCs de governança, que cercam a escrita
+  -- com app.quote_governance_write=true) não pode alterar status nem desconto de
+  -- orçamento já enviado. As alçadas e a aprovação vigente continuam sendo
+  -- conferidas abaixo para qualquer ator.
+  IF TG_OP = 'UPDATE'
+     AND current_setting('app.quote_governance_write', true) IS DISTINCT FROM 'true'
+     AND current_user NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
+     AND auth.uid() IS NOT NULL
+     AND OLD.status::text NOT IN ('draft', 'revision') THEN
+    IF NEW.status IS DISTINCT FROM OLD.status THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'A transição de status do orçamento exige as funções próprias do fluxo.';
+    END IF;
+    IF NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
+       OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
+       OR NEW.negotiation_markup_percent IS DISTINCT FROM OLD.negotiation_markup_percent THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'Os descontos de um orçamento já enviado não podem ser alterados por gravação direta.';
+    END IF;
+  END IF;
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
   -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança
   -- ou é decidido — inclusive no fluxo da Singular e na conversão em pedido.

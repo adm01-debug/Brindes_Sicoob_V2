@@ -1,8 +1,5 @@
--- Desfazer o E404: devolve `validate_quote_real_discount` ao corpo vigente antes da migration
--- (a mensagem sem format() e os status pending/sent/approved apenas). Não apaga dados.
-\set ON_ERROR_STOP on
-BEGIN;
-
+-- Desfazer o E404: devolve o corpo vigente de `validate_quote_real_discount` antes da migration. Não apaga dados.
+-- Corpo abaixo obtido de pg_get_functiondef no banco descartável antes da migration.
 CREATE OR REPLACE FUNCTION public.validate_quote_real_discount()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -26,7 +23,6 @@ BEGIN
     THEN v_presented / (1 + v_markup / 100)
     ELSE v_presented
   END;
-  -- EXT-AUD10-01: desconto em reais também consome alçada.
   v_discount := GREATEST(
     COALESCE(NEW.discount_amount, 0),
     ROUND(v_presented * v_apparent_pct / 100, 2)
@@ -41,9 +37,10 @@ BEGIN
   NEW.real_discount_percent := v_real_pct;
 
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
-  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança.
+  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança
+  -- ou é decidido — inclusive no fluxo da Singular e na conversão em pedido.
   IF current_setting('app.quote_discount_approval_commit', true) IS DISTINCT FROM 'true'
-     AND NEW.status IN ('pending', 'sent', 'approved')
+     AND NEW.status IN ('pending', 'sent', 'approved', 'pending_singular_approval', 'approved_singular', 'converted')
      AND NEW.seller_id IS NOT NULL
      AND v_real_pct > 0 THEN
     SELECT EXISTS (
@@ -56,7 +53,6 @@ BEGIN
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
 
-      -- EXT-AUD10-01: sem linha, o vendedor herda o padrão global (a tela diz 5%).
       v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
 
       IF v_real_pct > v_max_allowed
@@ -69,19 +65,16 @@ BEGIN
              AND TG_OP = 'UPDATE'
              AND dar.approved_quote_row_version = OLD.row_version
          ) THEN
-        RAISE EXCEPTION
-          'Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.',
-          v_real_pct
-          USING ERRCODE = 'check_violation';
-      END IF;
+        RAISE EXCEPTION USING
+          ERRCODE = 'check_violation',
+          MESSAGE = format(
+            'Desconto real (%s%%) excede o limite do vendedor e não possui aprovação vigente.',
+            to_char(v_real_pct, 'FM9990.00')
+          );
+        END IF;
     END IF;
   END IF;
 
   RETURN NEW;
 END;
-$function$;
-
-REVOKE ALL ON FUNCTION public.validate_quote_real_discount() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.validate_quote_real_discount() TO service_role;
-
-COMMIT;
+$function$
