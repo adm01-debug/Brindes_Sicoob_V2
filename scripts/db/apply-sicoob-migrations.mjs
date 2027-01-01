@@ -41,6 +41,10 @@ const TARGETS = [
     sha256: "cdfa737acd44f1039863685e73429e7befb8605ccc1db62aebbb645b040b7120",
   },
   {
+    file: "supabase/migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql",
+    sha256: "3bd8b0fbdc979e29c55bd428eab107f5f42f84a754a32bef4374ad531126fb27",
+  },
+  {
     file: "supabase/migrations/20261227120000_db10_numeracao_orcamento_atomica.sql",
     sha256: "553127a023b56ee7c7a80eec61e0a14b8a124efc56495dfb4962f4adcd10dead",
   },
@@ -1163,6 +1167,18 @@ const TARGETS = [
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
     sha256: "f477d3a765efc1769d24acb42238495cd7cf7ebeb216b7a54e9cff487bd20665",
   },
+  {
+    file: "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+    sha256: "1c0315dfde78989e1953ba22e76d0de7f5ba9bf060760a432c1704c110e20608",
+  },
+  {
+    file: "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
+    sha256: "3857c3652a6ce54b8999fb48ef38eddd2ee99586dfcc1518e07833c1569a1da6",
+  },
+  {
+    file: "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+    sha256: "0cab648351762a874aadb944b2702352230fe91b1f01b2fe0bddad1f3fcf8ca9",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1292,6 +1308,41 @@ function parseTarget(target) {
 export function loadAuthorizedTargets() {
   return TARGETS.map(parseTarget);
 }
+
+// Dependencia declarada no proprio arquivo, uma versao por linha no cabecalho:
+//   -- requer: 20261227120000
+// Serve para `--so` recusar aplicar uma migration fora de ordem. Nao ha grafo
+// automatico: sem a linha, a versao e considerada independente.
+export function declaredRequirements(sql) {
+  const found = [];
+  for (const line of sql.split(/\r?\n/)) {
+    const marker = /^\s*--\s*requer:\s*(.+?)\s*$/i.exec(line);
+    if (marker) found.push(...marker[1].split(/[,\s]+/).filter(Boolean));
+  }
+  return found;
+}
+
+// Escolhe a versao pedida em `--so`, recusando versao inexistente ou que declare
+// dependencia ainda pendente no ledger remoto.
+export function selectSingleTarget(targets, applied, version) {
+  const normalized = (version ?? "").trim();
+  if (!/^\d{14}$/.test(normalized)) {
+    throw new Error(`--so exige a versao de 14 digitos da migration, recebeu "${normalized}".`);
+  }
+  const selected = targets.find((target) => target.version === normalized);
+  if (!selected) {
+    throw new Error(`--so: ${normalized} n?o est? na allowlist de migrations autorizadas.`);
+  }
+  if (applied.has(selected.version)) {
+    throw new Error(`--so: ${normalized} j? est? aplicada; nada a fazer.`);
+  }
+  const missing = declaredRequirements(selected.sql).filter((requirement) => !applied.has(requirement));
+  if (missing.length) {
+    throw new Error(`--so: ${normalized} requer ${missing.join(", ")} ainda pendente(s). Aplique na ordem, sem --so.`);
+  }
+  return [selected];
+}
+
 
 function validateEnvironment(connectionString) {
   if (!connectionString) throw new Error("SUPABASE_DB_URL não definida.");
@@ -2028,8 +2079,8 @@ async function validateContract(client, targets) {
   }
 }
 
-export function buildManagementApiBatch(targets, before) {
-  const currentRows = targets
+export function buildManagementApiBatch(worklist, before) {
+  const currentRows = worklist
     .filter((target) => before.has(target.version))
     .map((target) => {
       const row = before.get(target.version);
@@ -2038,9 +2089,9 @@ export function buildManagementApiBatch(targets, before) {
     // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist não está em ordem de
     // versão, e array jsonb compara por posição — fora de ordem a guarda cancelava todo lote.
     .sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
-  const versions = targets.map((target) => dollarQuote(target.version, "version")).join(", ");
+  const versions = worklist.map((target) => dollarQuote(target.version, "version")).join(", ");
   const expectedState = dollarQuote(JSON.stringify(currentRows), "expected_state");
-  const pending = targets.filter((target) => !before.has(target.version));
+  const pending = worklist.filter((target) => !before.has(target.version));
   const migrations = pending.map((target) => `
 ${target.sql}
 INSERT INTO supabase_migrations.schema_migrations(version, statements, name)
@@ -2049,12 +2100,12 @@ VALUES (
   ARRAY[${dollarQuote(target.sql, "ledger_sql")}]::text[],
   ${dollarQuote(target.name, "ledger_name")}
 );`).join("\n");
-  const idempotencyMigration = latestDefiner(targets, "save_quote_atomic_idempotent");
-  const statusMigration = latestDefiner(targets, "bulk_update_quote_status_atomic");
-  const notificationMigration = latestDefiner(targets, "notify_singular_quote_submission");
-  const identityMigration = latestDefiner(targets, "save_quote_atomic");
-  const transitionMigration = latestDefiner(targets, "assert_quote_transition");
-  const quoteScopeMigration = latestDefiner(targets, "can_manage_quote_scope");
+  const idempotencyMigration = latestDefiner(worklist, "save_quote_atomic_idempotent");
+  const statusMigration = latestDefiner(worklist, "bulk_update_quote_status_atomic");
+  const notificationMigration = latestDefiner(worklist, "notify_singular_quote_submission");
+  const identityMigration = latestDefiner(worklist, "save_quote_atomic");
+  const transitionMigration = latestDefiner(worklist, "assert_quote_transition");
+  const quoteScopeMigration = latestDefiner(worklist, "can_manage_quote_scope");
   if (!idempotencyMigration || !statusMigration || !notificationMigration || !identityMigration
       || !transitionMigration || !quoteScopeMigration) {
     throw new Error("Allowlist incompleta para montar a validação transacional.");
@@ -2083,7 +2134,7 @@ VALUES (
     extractFunctionBody(quoteScopeMigration.sql, "can_manage_quote_scope"),
     "quote_scope_body",
   );
-  const notificationGuard = targets.some((target) => target.version === "20261125100000") ? `
+  const notificationGuard = worklist.some((target) => target.version === "20261125100000") ? `
 DO $sicoob_notification_guard$
 BEGIN
   IF NOT EXISTS (
@@ -2643,9 +2694,12 @@ function reportFailingContractClauses(error, clauses) {
 
 async function main() {
   const mode = process.argv[2];
-  if (!new Set(["--verify-files", "--check", "--apply", "--require-applied"]).has(mode)) {
-    throw new Error("Uso: apply-sicoob-migrations.mjs --verify-files|--check|--apply|--require-applied");
+  const soIndex = process.argv.indexOf("--so");
+  const onlyVersion = soIndex > -1 ? process.argv[soIndex + 1] : null;
+  if (soIndex > -1 && mode !== "--apply" && mode !== "--check") {
+    throw new Error("--so s? acompanha --apply ou --check.");
   }
+
 
   const targets = loadAuthorizedTargets();
   if (mode === "--verify-files") {
@@ -2671,18 +2725,33 @@ async function main() {
   try {
     const before = await readApplied(client, targets);
     validateLedger(targets, before);
-    const pending = targets.filter((target) => !before.has(target.version));
+    const pendingAll = targets.filter((target) => !before.has(target.version));
+    let pending = pendingAll;
+    let worklist = targets;
+    if (onlyVersion) {
+      pending = selectSingleTarget(targets, before, onlyVersion);
+      worklist = pending;
+    }
     console.log(JSON.stringify({
       project_ref: PROJECT_REF,
       authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
       applied: [...before.keys()],
       pending: pending.map((target) => target.version),
       mutation: mode === "--apply",
+      ...(onlyVersion ? { only: onlyVersion, out_of_scope_pending: pendingAll.length - pending.length } : {}),
+    }, null, 2));
+    console.log(JSON.stringify({
+      project_ref: PROJECT_REF,
+      authorized: targets.map(({ version, name, sha256: hash }) => ({ version, name, sha256: hash })),
+      applied: [...before.keys()],
+      pending: pending.map((target) => target.version),
+      mutation: mode === "--apply",
+      ...(onlyVersion ? { only: onlyVersion, out_of_scope_pending: pendingAll.length - pending.length } : {}),
     }, null, 2));
 
     if (mode === "--check") return;
     if (mode === "--require-applied") {
-      if (pending.length) throw new Error(`Migrations autorizadas ainda pendentes: ${pending.map((item) => item.version).join(", ")}`);
+      if (pendingAll.length) throw new Error(`Migrations autorizadas ainda pendentes: ${pending.map((item) => item.version).join(", ")}`);
       await validateContract(client, targets);
       console.log("Contrato e ledger das migrations autorizadas estão reconciliados.");
       return;
@@ -2690,7 +2759,7 @@ async function main() {
 
     if (client.transport === "management-api") {
       if (pending.length) {
-        const batch = buildManagementApiBatch(targets, before);
+        const batch = buildManagementApiBatch(worklist, before);
         const clauses = extractContractGuardClauses(batch);
         try {
           await client.query(batch);
@@ -2707,7 +2776,10 @@ async function main() {
         await client.query("SELECT pg_advisory_xact_lock(hashtext('sicoob-allowlisted-migrations'))");
         const current = await readApplied(client, targets);
         validateLedger(targets, current);
-        for (const target of targets) {
+        const inScope = onlyVersion
+          ? selectSingleTarget(targets, current, onlyVersion)
+          : targets;
+        for (const target of inScope) {
           if (current.has(target.version)) {
             console.log(`Migration ${target.version} já registrada; nenhuma escrita executada.`);
             continue;

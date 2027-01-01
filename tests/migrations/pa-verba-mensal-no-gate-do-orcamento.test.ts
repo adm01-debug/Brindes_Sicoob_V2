@@ -54,7 +54,7 @@ describe('quote_respects_pa_alcada — verba do PA no servidor', () => {
   });
 
   it('consulta a verba da competencia e recusa quando nao ha linha', () => {
-    expect(corpo).toMatch(/pa_verba_estado_para_orcamento\(v_pa_id, v_competence, NEW\.id\)/);
+    expect(corpo).toMatch(/pa_verba_estado_para_orcamento\(v_pa_id, v_competence, NEW\.id(, true)?\)/);
     expect(corpo).toMatch(/NOT v_verba\.configurada/);
   });
 
