@@ -1,11 +1,15 @@
--- Volta da E404: restaura as tres funcoes exatamente como estavam na main antes da
--- migration 20270101090000_e404_consolida_validacoes_orcamento.sql e da
--- 20270101090020_e404_trava_verba_pa_orcamento.sql (pg_get_functiondef antes da aplicacao).
--- Remove a sobrecarga de pa_verba_estado_para_orcamento criada pela trava.
+-- Volta da E404: restaura as tres funcoes exatamente como estao na main
+-- (pg_get_functiondef antes da aplicacao), removendo os blocos e o parametro que
+-- as migrations 20270101090000_e404_consolida_validacoes_orcamento.sql e
+-- 20270101090020_e404_trava_verba_pa_orcamento.sql acrescentaram. Os corpos
+-- abaixo sao copiados de origin/main:
+--   validate_quote_real_discount ......... 20261207430000_extaud1001_trigger_cobre_discount_amount.sql
+--   quote_respects_pa_alcada ............. 20261218210000_sic026_alcada_compatibilidade_texto.sql
+--   pa_verba_estado_para_orcamento ....... 20261219040000_pla_t056_verba_mensal_do_pa_no_servidor.sql
 \set ON_ERROR_STOP on
 BEGIN;
 
--- funcao 1: validacao do desconto real (corpo original)
+-- funcao 1: validacao do desconto real (corpo da main)
 CREATE OR REPLACE FUNCTION public.validate_quote_real_discount()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -29,6 +33,7 @@ BEGIN
     THEN v_presented / (1 + v_markup / 100)
     ELSE v_presented
   END;
+  -- EXT-AUD10-01: desconto em reais também consome alçada.
   v_discount := GREATEST(
     COALESCE(NEW.discount_amount, 0),
     ROUND(v_presented * v_apparent_pct / 100, 2)
@@ -42,34 +47,10 @@ BEGIN
   NEW.real_subtotal := ROUND(v_real_sub, 2);
   NEW.real_discount_percent := v_real_pct;
 
-  -- E404: a gravação direta (fora das RPCs de governança, que cercam a escrita
-  -- com app.quote_governance_write=true) não pode alterar desconto ou status de
-  -- orçamento enviado. As alçadas e a aprovação vigente continuam sendo
-  -- conferidas abaixo para qualquer ator.
-  IF TG_OP = 'UPDATE'
-     AND current_setting('app.quote_governance_write', true) IS DISTINCT FROM 'true'
-     AND current_user NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
-     AND auth.uid() IS NOT NULL THEN
-    IF OLD.status::text NOT IN ('draft', 'revision')
-       AND (NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
-            OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
-            OR NEW.negotiation_markup_percent IS DISTINCT FROM OLD.negotiation_markup_percent) THEN
-      RAISE EXCEPTION USING
-        ERRCODE = '42501',
-        MESSAGE = 'Os descontos de um orçamento já enviado não podem ser alterados por gravação direta.';
-    END IF;
-    IF OLD.status::text NOT IN ('draft', 'revision', 'rejected', 'rejected_singular', 'expired')
-       AND NEW.status IS DISTINCT FROM OLD.status THEN
-      RAISE EXCEPTION USING
-        ERRCODE = '42501',
-        MESSAGE = 'A mudança de status deste orçamento exige as funções próprias do fluxo.';
-    END IF;
-  END IF;
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
-  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança
-  -- ou é decidido — inclusive no fluxo da Singular e na conversão em pedido.
+  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança.
   IF current_setting('app.quote_discount_approval_commit', true) IS DISTINCT FROM 'true'
-     AND NEW.status IN ('pending', 'sent', 'approved', 'pending_singular_approval', 'approved_singular', 'converted')
+     AND NEW.status IN ('pending', 'sent', 'approved')
      AND NEW.seller_id IS NOT NULL
      AND v_real_pct > 0 THEN
     SELECT EXISTS (
@@ -82,6 +63,7 @@ BEGIN
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
 
+      -- EXT-AUD10-01: sem linha, o vendedor herda o padrão global (a tela diz 5%).
       v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
 
       IF v_real_pct > v_max_allowed
@@ -94,13 +76,11 @@ BEGIN
              AND TG_OP = 'UPDATE'
              AND dar.approved_quote_row_version = OLD.row_version
          ) THEN
-        RAISE EXCEPTION USING
-          ERRCODE = 'check_violation',
-          MESSAGE = format(
-            'Desconto real (%s%%) excede o limite do vendedor e não possui aprovação vigente.',
-            to_char(v_real_pct, 'FM9990.00')
-          );
-        END IF;
+        RAISE EXCEPTION
+          'Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.',
+          v_real_pct
+          USING ERRCODE = 'check_violation';
+      END IF;
     END IF;
   END IF;
 
@@ -108,11 +88,19 @@ BEGIN
 END;
 $function$;
 
--- funcao 2: alcada do PA (corpo original)
+REVOKE ALL ON FUNCTION public.validate_quote_real_discount() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.validate_quote_real_discount() TO service_role;
+ALTER FUNCTION public.validate_quote_real_discount() SECURITY DEFINER;
+
+COMMENT ON FUNCTION public.validate_quote_real_discount() IS
+  'EXT-AUD10-01: alçada considera desconto em reais e aplica o padrão de 5% ao vendedor sem linha em seller_discount_limits.';
+
+-- funcao 2: alcada do PA (corpo da main)
 CREATE OR REPLACE FUNCTION public.quote_respects_pa_alcada()
- RETURNS trigger
- LANGUAGE plpgsql
- SET search_path TO 'pg_catalog', 'public'
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY INVOKER
+SET search_path = pg_catalog, public
 AS $function$
 DECLARE
   v_commercial_statuses constant text[] := ARRAY[
@@ -121,13 +109,13 @@ DECLARE
   v_entering boolean := false;
   v_seller uuid;
   v_pa_id uuid;
+  v_limit numeric;
   v_competence timestamptz;
-  v_verba record;
-  v_total numeric;
 BEGIN
   IF current_user IN ('postgres', 'supabase_admin', 'service_role', 'supabase_storage_admin') THEN
     RETURN NEW;
   END IF;
+
   IF TG_OP = 'INSERT' THEN
     v_entering := NEW.status::text = ANY (v_commercial_statuses);
   ELSE
@@ -137,63 +125,61 @@ BEGIN
         OR NEW.total IS DISTINCT FROM OLD.total
       );
   END IF;
+
   IF NOT v_entering THEN
     RETURN NEW;
   END IF;
+
   v_seller := COALESCE(NEW.seller_id, auth.uid());
-  -- PLA-T056: `seller_id` é o usuário autenticado, que casa com
-  -- `profiles.user_id`. A versão anterior procurava por `profiles.id` e nunca
-  -- achava o PA. `NEW.pa_id` vem na frente por ser o vínculo gravado no próprio
-  -- orçamento.
-  v_pa_id := NEW.pa_id;
-  IF v_pa_id IS NULL AND v_seller IS NOT NULL THEN
-    SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.user_id = v_seller;
+  IF v_seller IS NULL THEN
+    RETURN NEW;
   END IF;
+
+  SELECT p.pa_id INTO v_pa_id FROM public.profiles p WHERE p.id = v_seller;
   IF v_pa_id IS NULL THEN
     RETURN NEW;
   END IF;
-  v_total := COALESCE(NEW.total, 0);
+
   v_competence := COALESCE(NEW.created_at, now());
-  SELECT * INTO v_verba
-    FROM public.pa_verba_estado_para_orcamento(v_pa_id, v_competence, NEW.id);
-  IF NOT v_verba.configurada THEN
-    RAISE EXCEPTION USING
-      ERRCODE = '23514',
-      MESSAGE = 'A verba desta competência ainda não foi configurada para o seu PA.';
-  END IF;
-  IF COALESCE(v_verba.limite_alcada, 0) > 0 AND v_total > v_verba.limite_alcada THEN
-    RAISE EXCEPTION USING
-      ERRCODE = '23514',
-      MESSAGE = format(
-        'O orçamento (%s) supera a alçada de %s do PA nesta competência. Reduza o valor ou peça aumento de limite antes de enviar.',
-        to_char(v_total, 'FM9999999990D00'),
-        to_char(v_verba.limite_alcada, 'FM9999999990D00')
-      );
+  SELECT b.limite_alcada INTO v_limit
+    FROM public.pa_budgets b
+   WHERE b.pa_id = v_pa_id
+     AND b.ano = EXTRACT(YEAR FROM v_competence)::integer
+     AND b.mes = EXTRACT(MONTH FROM v_competence)::integer;
+
+  IF v_limit IS NULL OR v_limit <= 0 OR COALESCE(NEW.total, 0) <= v_limit THEN
+    RETURN NEW;
   END IF;
 
-  -- Verba planejada <= 0 significa competência sem teto definido: o navegador
-  -- também libera nesse caso (`budget.verba_total <= 0`).
-  IF COALESCE(v_verba.planejada, 0) > 0
-     AND v_total + COALESCE(v_verba.em_voo, 0) > COALESCE(v_verba.disponivel, 0) THEN
-    RAISE EXCEPTION USING
-      ERRCODE = '23514',
-      MESSAGE = format(
-        'A verba do PA nesta competência não cobre este orçamento: saldo livre de %s, %s já comprometido em orçamentos em aberto e %s solicitado.',
-        to_char(v_verba.disponivel, 'FM9999999990D00'),
-        to_char(COALESCE(v_verba.em_voo, 0), 'FM9999999990D00'),
-        to_char(v_total, 'FM9999999990D00')
-      );
-  END IF;
-  RETURN NEW;
+  RAISE EXCEPTION USING
+    ERRCODE = '23514',
+    MESSAGE = format(
+      'O orçamento (%s) supera a alçada de %s do PA nesta competência. Reduza o valor ou peça aumento de limite antes de enviar.',
+      to_char(COALESCE(NEW.total, 0), 'FM9999999990D00'),
+      to_char(v_limit, 'FM9999999990D00')
+    );
 END;
 $function$;
 
--- funcao 3: verba mensal do PA (corpo original)
-CREATE OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)
- RETURNS TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'pg_catalog', 'public'
+REVOKE ALL ON FUNCTION public.quote_respects_pa_alcada() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.quote_respects_pa_alcada() TO service_role;
+ALTER FUNCTION public.quote_respects_pa_alcada() SECURITY INVOKER;
+ALTER FUNCTION public.quote_respects_pa_alcada() SET search_path TO 'pg_catalog', 'public';
+
+COMMENT ON FUNCTION public.quote_respects_pa_alcada() IS
+  'SIC-026: impede gravar orçamento acima da alçada do PA na etapa de orçamento, igual ao pedido.';
+
+-- funcao 3: verba mensal do PA (corpo da main)
+CREATE OR REPLACE FUNCTION public.pa_verba_estado_para_orcamento(
+  p_pa_id uuid,
+  p_competencia timestamptz,
+  p_quote_id uuid
+)
+RETURNS TABLE(configurada boolean, limite_alcada numeric, planejada numeric, disponivel numeric, em_voo numeric)
+LANGUAGE plpgsql
+STABLE
+SECURITY DEFINER
+SET search_path = pg_catalog, public
 AS $function$
 DECLARE
   v_em_voo_statuses constant text[] := ARRAY[
@@ -209,16 +195,20 @@ BEGIN
     RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric;
     RETURN;
   END IF;
+
   SELECT * INTO v_budget
     FROM public.pa_budgets b
    WHERE b.pa_id = p_pa_id AND b.ano = v_ano AND b.mes = v_mes;
+
   IF NOT FOUND THEN
     RETURN QUERY SELECT false, NULL::numeric, NULL::numeric, NULL::numeric, 0::numeric;
     RETURN;
   END IF;
+
   -- Mesma leitura de `readPaBudgetAmounts`: planejada cai para `verba_total`
   -- quando `verba_planejada` ainda não foi preenchida.
   v_planejada := COALESCE(NULLIF(v_budget.verba_planejada, 0), v_budget.verba_total, 0);
+
   RETURN QUERY
   SELECT
     true,
@@ -245,19 +235,10 @@ $function$;
 -- Remove a sobrecarga criada pela trava da verba (se ainda existir).
 DROP FUNCTION IF EXISTS public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid, boolean);
 
--- Permissões, volatilidade e proprietário das funções originais.
-REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) TO service_role, authenticated;
-ALTER FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) SECURITY INVOKER;
-ALTER FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) STABLE;
+REVOKE ALL ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) TO authenticated;
 
-REVOKE ALL ON FUNCTION public.quote_respects_pa_alcada() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.quote_respects_pa_alcada() TO service_role;
-ALTER FUNCTION public.quote_respects_pa_alcada() SECURITY INVOKER;
-ALTER FUNCTION public.quote_respects_pa_alcada() SET search_path TO 'pg_catalog', 'public';
-
-REVOKE ALL ON FUNCTION public.validate_quote_real_discount() FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.validate_quote_real_discount() TO service_role;
-ALTER FUNCTION public.validate_quote_real_discount() SECURITY DEFINER;
+COMMENT ON FUNCTION public.pa_verba_estado_para_orcamento(uuid, timestamptz, uuid) IS
+  'PLA-T056: estado da verba do PA na competência (saldo livre nos quatro estados e soma dos orçamentos em voo), para o gatilho de alçada ler sem esbarrar na RLS do vendedor.';
 
 COMMIT;
