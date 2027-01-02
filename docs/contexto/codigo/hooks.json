@@ -3610,7 +3610,7 @@
    "usado_por_arquivos": [
     "src/hooks/useQuoteBuilderState.ts"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/hooks/quote/useQuoteProductSearch.ts",
@@ -8378,7 +8378,7 @@
     "src/components/products/ProductGrid.tsx",
     "src/components/products/ProductHoverPreview.tsx"
    ],
-   "coberto_por_testes": 9
+   "coberto_por_testes": 10
   },
   {
    "arquivo": "src/hooks/useProductsByCategory.ts",
@@ -11142,7 +11142,7 @@
    "usado_por_arquivos": [
     "src/pages/QuoteViewPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/pages/quotes-dashboard/useQuotesDashboard.ts",

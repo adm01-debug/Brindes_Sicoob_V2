@@ -21,7 +21,7 @@
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1106)",
+   "tests/ (1108)",
    "e2e/ (162)",
    "outro (83)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telas): prazo, frete, selo, validade e auditoria só com dado de origem (E394) (#1383)",
    "fix(menu): link e consulta só para quem pode abrir (E434) (#1381)",
    "feat(e408): vitrine e orçamento mostram só as cores da paleta aprovada (#1380)",
    "fix(crm): ponte recusa lote com item que não é consulta e telas indicam o Singu (#1379)",
-   "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)",
-   "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)"
+   "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

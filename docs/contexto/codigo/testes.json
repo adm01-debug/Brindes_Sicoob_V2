@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1411,
+ "total": 1413,
  "por_tipo": {
   "contrato": 17,
   "e2e": 172,
   "pytest": 2,
   "qa": 74,
-  "unit": 1145
+  "unit": 1147
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1106
+   "arquivos": 1108
   },
   {
    "padrao": "e2e/",
@@ -3304,6 +3304,23 @@
     "src/components/admin/connections/CredentialsChangedBanner.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+   "tipo": "unit",
+   "linhas": 159,
+   "testa": [
+    "src/components/common/SocialProof.tsx",
+    "src/components/intelligence/ConversionFunnel.tsx",
+    "src/components/pdf/ProposalHtmlTemplate.tsx",
+    "src/components/pdf/proposal/ProposalNotes.tsx",
+    "src/components/products/ProductQuickView.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/quote/useQuoteInitialization.ts",
+    "src/hooks/useProducts.ts",
+    "src/pages/quote-view/useQuoteViewData.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "tests/components/data-trust-indicators.test.tsx",
@@ -9784,6 +9801,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/pages/sicoob/GestorAuditPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/pages/GestorApprovalsPage.history.test.tsx",
    "tipo": "unit",
    "linhas": 121,
@@ -10040,7 +10066,7 @@
   {
    "arquivo": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 100,
    "testa": [
     "src/hooks/useProducts.ts",
     "src/pages/ProductMatchPage.tsx"
@@ -12608,7 +12634,7 @@
   "src/components/common/GlobalConfirmDialog.tsx": 2,
   "src/components/common/IntelligenceBadges.tsx": 1,
   "src/components/common/NavigationHistoryMenu.tsx": 1,
-  "src/components/common/SocialProof.tsx": 3,
+  "src/components/common/SocialProof.tsx": 4,
   "src/components/common/UnsavedChangesDialog.tsx": 1,
   "src/components/compare/CompareTableView.tsx": 1,
   "src/components/dashboard/RecentKitsWidget.tsx": 1,
@@ -12623,7 +12649,7 @@
   "src/components/filters/FilterPanel.tsx": 5,
   "src/components/filters/filter-panel/sections/SizeFilter.tsx": 1,
   "src/components/intelligence/CategoryRanking.tsx": 1,
-  "src/components/intelligence/ConversionFunnel.tsx": 1,
+  "src/components/intelligence/ConversionFunnel.tsx": 2,
   "src/components/intelligence/HotSearchesCard.tsx": 1,
   "src/components/intelligence/MarketIntelligenceChart.tsx": 3,
   "src/components/intelligence/TopProductFamiliesCard.tsx": 1,
@@ -12679,6 +12705,8 @@
   "src/components/orders/OrderSkeletonCard.tsx": 1,
   "src/components/orders/OrderStatsBar.tsx": 1,
   "src/components/orders/OrderTrackingTimeline.tsx": 1,
+  "src/components/pdf/ProposalHtmlTemplate.tsx": 1,
+  "src/components/pdf/proposal/ProposalNotes.tsx": 1,
   "src/components/pdf/proposal/ProposalTaxes.tsx": 1,
   "src/components/pricing/ProductPriceSimulator.tsx": 2,
   "src/components/pricing/QuantityPriceCalculator.tsx": 1,
@@ -12702,6 +12730,7 @@
   "src/components/products/ProductCategoryBadges.tsx": 2,
   "src/components/products/ProductGallery.tsx": 1,
   "src/components/products/ProductGrid.tsx": 1,
+  "src/components/products/ProductQuickView.tsx": 1,
   "src/components/products/ProductSparkline.tsx": 1,
   "src/components/products/SingleVariantPicker.tsx": 1,
   "src/components/products/StatsPopover.tsx": 1,
@@ -12783,7 +12812,7 @@
   "src/components/ui/popover.tsx": 2,
   "src/components/ui/scroll-area.tsx": 1,
   "src/components/ui/textarea.tsx": 1,
-  "src/components/ui/tooltip.tsx": 44,
+  "src/components/ui/tooltip.tsx": 45,
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
   "src/constants/onboarding.ts": 2,
@@ -12823,7 +12852,7 @@
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
   "src/hooks/quote/quote-url-prefill.ts": 3,
-  "src/hooks/quote/useQuoteInitialization.ts": 9,
+  "src/hooks/quote/useQuoteInitialization.ts": 10,
   "src/hooks/quote/useQuoteProductSearch.ts": 2,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
   "src/hooks/quotes/quoteHelpers.ts": 5,
@@ -12938,7 +12967,7 @@
   "src/hooks/useProductRecommendations.ts": 1,
   "src/hooks/useProductRegistration.ts": 4,
   "src/hooks/useProductRegistrationImport.ts": 2,
-  "src/hooks/useProducts.ts": 9,
+  "src/hooks/useProducts.ts": 10,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
   "src/hooks/useProductsLightweight.ts": 2,
@@ -13181,9 +13210,10 @@
   "src/pages/magic-up/MagicUpResultPanel.tsx": 1,
   "src/pages/magic-up/magicUpStrategy.ts": 4,
   "src/pages/product-detail/ProductDetailHeroSections.tsx": 3,
-  "src/pages/quote-view/useQuoteViewData.ts": 3,
+  "src/pages/quote-view/useQuoteViewData.ts": 4,
   "src/pages/quotes-dashboard/useQuotesDashboard.ts": 1,
   "src/pages/sicoob/GestorApprovalsPage.tsx": 1,
+  "src/pages/sicoob/GestorAuditPage.tsx": 1,
   "src/pages/sicoob/PAWalletPage.tsx": 1,
   "src/pages/sicoob/SicoobInvitationAcceptPage.tsx": 2,
   "src/pages/sicoob/SicoobInvitationsPage.tsx": 1,
@@ -13452,7 +13482,6 @@
    "src/pages/quotes/QuoteApprovalHistoryPage.tsx",
    "src/pages/sicoob/DemoPortalPage.tsx",
    "src/pages/sicoob/GestorAlertsPage.tsx",
-   "src/pages/sicoob/GestorAuditPage.tsx",
    "src/pages/sicoob/GestorBudgetsPage.tsx",
    "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
    "src/pages/sicoob/GestorDashboardPage.tsx",

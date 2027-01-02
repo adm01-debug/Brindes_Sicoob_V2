@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
+  "commit": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
   "branch": "main",
-  "data_commit": "2027-01-02T06:18:30-03:00",
+  "data_commit": "2027-01-02T07:24:37-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "40b0fa3",
+    "data": "2027-01-02",
+    "assunto": "fix(telas): prazo, frete, selo, validade e auditoria só com dado de origem (E394) (#1383)"
+   },
    {
     "sha": "3cffdea",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "dfb188c",
     "data": "2026-12-30",
     "assunto": "fix: monitor de erros nao apaga a trilha de execucoes (#1318)"
-   },
-   {
-    "sha": "3127cc9",
-    "data": "2026-12-30",
-    "assunto": "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)"
    }
   ],
-  "arquivos_mudados_7d": 511,
+  "arquivos_mudados_7d": 522,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/components/quotes",
@@ -169,18 +169,18 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/components/sicoob",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 46
+    "pasta": "src/pages/sicoob",
+    "mudancas": 47
    },
    {
-    "pasta": "src/pages/sicoob",
+    "pasta": "src/components/mockup",
     "mudancas": 46
    },
    {
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/common",
-    "mudancas": 39
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
    },
@@ -266,11 +270,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/quotes/quoteHelpers.ts",
+    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/quote-view/useQuoteViewData.ts",
+    "arquivo": "src/hooks/quotes/quoteHelpers.ts",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
     "mudancas": 5
-   },
-   {
-    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6433,
-  "arquivos_codigo": 3996,
-  "linhas_codigo": 617344,
+  "arquivos_total": 6435,
+  "arquivos_codigo": 3998,
+  "linhas_codigo": 617586,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1411,
+  "testes": 1413,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1053
@@ -900,7 +900,7 @@
   },
   "src/components": {
    "arquivos": 1216,
-   "linhas": 185713
+   "linhas": 185714
   },
   "src/constants": {
    "arquivos": 3,
@@ -932,7 +932,7 @@
   },
   "src/pages": {
    "arquivos": 223,
-   "linhas": 60594
+   "linhas": 60617
   },
   "src/routes": {
    "arquivos": 9,
@@ -999,8 +999,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 281,
-   "linhas": 41391
+   "arquivos": 282,
+   "linhas": 41550
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1083,8 +1083,8 @@
    "linhas": 1028
   },
   "tests/pages": {
-   "arquivos": 71,
-   "linhas": 7068
+   "arquivos": 72,
+   "linhas": 7127
   },
   "tests/pdf": {
    "arquivos": 1,

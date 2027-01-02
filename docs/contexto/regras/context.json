@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
+  "sha": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-02 09:19 UTC",
-  "files_total": 6437,
-  "code_files": 4847,
-  "code_lines": 706221
+  "generated_at": "2027-01-02 10:25 UTC",
+  "files_total": 6439,
+  "code_files": 4849,
+  "code_lines": 706463
  },
  "version": "1.3.2",
- "facts_hash": "7fdaf15cbd7bc2f5",
+ "facts_hash": "ee56079d47221cb9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -464,7 +464,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1933,
-   ".tsx": 1744,
+   ".tsx": 1746,
    ".sql": 903,
    ".mjs": 212,
    ".py": 90,
@@ -68612,6 +68612,36 @@
    },
    {
     "path": "",
+    "file": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+    "component": "gestor-auditoria-falha-nao-e-vazio.test",
+    "tables_transitive": [
+     "cms_config",
+     "pa_budget_adjustments",
+     "pa_budget_entries",
+     "pa_budgets",
+     "postos_atendimento",
+     "profiles",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_budget_audit",
+     "sicoob_manager_audit",
+     "sicoob_order_settlement_audit",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state",
+     "pa_budget_reconcile",
+     "sicoob_budget_close_blockers"
+    ],
+    "deps_count": 75
+   },
+   {
+    "path": "",
     "file": "tests/pages/kit-builder-guarda-saida.test.tsx",
     "component": "kit-builder-guarda-saida.test",
     "tables_transitive": [],
@@ -74227,7 +74257,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1498,
+  "components_count": 1499,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -77454,7 +77484,7 @@
   {
    "module": "src/components",
    "files": 1216,
-   "lines": 185713,
+   "lines": 185714,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -78288,7 +78318,7 @@
   {
    "module": "src/pages",
    "files": 223,
-   "lines": 60594,
+   "lines": 60617,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -79394,8 +79424,8 @@
   },
   {
    "module": "tests",
-   "files": 1133,
-   "lines": 136588,
+   "files": 1135,
+   "lines": 136806,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -94599,6 +94629,10 @@
    {
     "file": "src/pages/sicoob/GestorApprovalsPage.tsx",
     "msg": "Erro ao rejeitar pedido."
+   },
+   {
+    "file": "src/pages/sicoob/GestorAuditPage.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
@@ -130176,7 +130210,7 @@
     "file": "src/components/common/SocialProof.tsx",
     "name": "appendShippingBadge",
     "params": "badges: React.ReactNode[], productFlags?: ProductBadgeFlags",
-    "body": "const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
+    "body": "// Só marcação explícita: quantidade mínima alta não prova frete grátis. if (productFlags?.freeShipping === true) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
    },
    {
     "file": "src/components/compare/CompareTableView.tsx",
@@ -143973,6 +144007,58 @@
    {
     "file": "tests/components/compare-custo-total-quantidade-normalizada.test.ts",
     "name": "a linha de custo total chama custoTotalNormalizado e rotuloCustoTotal"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "visão rápida do produto: prazo"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "mostra o prazo cadastrado do produto"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "sem prazo cadastrado (%s) não mostra número"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "selo de frete grátis"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "quantidade mínima alta não vira frete grátis"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "aparece só com a marcação explícita"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "proposta: prazo e validade"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "sem condição registrada escreve "
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "orçamento sem validade não ganha "
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "frete levado ao orçamento"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "é anunciado como estimado"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "funil de conversão em modo demonstração"
+   },
+   {
+    "file": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+    "name": "identifica os números como fictícios"
    },
    {
     "file": "tests/components/data-trust-indicators.test.tsx",
@@ -168365,6 +168451,18 @@
    {
     "file": "tests/pages/filters-page-helpers.test.ts",
     "name": "sobrevive ao vai-e-volta da URL"
+   },
+   {
+    "file": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+    "name": "Auditoria de gestão"
+   },
+   {
+    "file": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+    "name": "com a consulta falhando mostra o erro, não "
+   },
+   {
+    "file": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+    "name": "sem registros mostra o estado vazio"
    },
    {
     "file": "tests/pages/is-demo-mode.test.ts",
@@ -239201,7 +239299,7 @@
   },
   "src/components/common/SocialProof.tsx": {
    "path": "src/components/common/SocialProof.tsx",
-   "lines": 468,
+   "lines": 467,
    "exports": [
     "function PopularityBadge",
     "const TrustBadge",
@@ -239237,7 +239335,7 @@
     {
      "name": "appendShippingBadge",
      "params": "badges: React.ReactNode[], productFlags?: ProductBadgeFlags",
-     "body": "const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
+     "body": "// Só marcação explícita: quantidade mínima alta não prova frete grátis. if (productFlags?.freeShipping === true) { badges.push(<TrustBadge key=\"freeShipping\" type=\"freeShipping\" tooltip=\"Frete grátis para pedidos acima da quantidade mínima\" />); }"
     }
    ]
   },
@@ -241151,7 +241249,7 @@
   },
   "src/components/intelligence/ConversionFunnel.tsx": {
    "path": "src/components/intelligence/ConversionFunnel.tsx",
-   "lines": 182,
+   "lines": 184,
    "exports": [
     "function ConversionFunnel"
    ],
@@ -272820,7 +272918,7 @@
   },
   "src/pages/ProductMatchPage.tsx": {
    "path": "src/pages/ProductMatchPage.tsx",
-   "lines": 364,
+   "lines": 371,
    "exports": [
     "function ProductMatchPage"
    ],
@@ -277398,7 +277496,7 @@
   },
   "src/pages/sicoob/GestorAuditPage.tsx": {
    "path": "src/pages/sicoob/GestorAuditPage.tsx",
-   "lines": 211,
+   "lines": 227,
    "exports": [
     "function GestorAuditPage"
    ],
@@ -277418,6 +277516,9 @@
      "total_amount"
     ]
    },
+   "errors": [
+    " className="
+   ],
    "pagination": [
     "100"
    ]
@@ -302716,6 +302817,30 @@
     "a linha de custo total chama custoTotalNormalizado e rotuloCustoTotal"
    ]
   },
+  "tests/components/dado-sem-fonte-nao-aparece.test.tsx": {
+   "path": "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+   "lines": 159,
+   "is_test": true,
+   "rule_comments": [
+    "* E394 — nenhuma tela mostra número inventado como real: prazo, frete, selo e"
+   ],
+   "doc": "E394 — nenhuma tela mostra número inventado como real: prazo, frete, selo e validade só aparecem com dado de origem; o que é estimativa ou demonstração vem identificado.",
+   "tests": [
+    "visão rápida do produto: prazo",
+    "mostra o prazo cadastrado do produto",
+    "sem prazo cadastrado (%s) não mostra número",
+    "selo de frete grátis",
+    "quantidade mínima alta não vira frete grátis",
+    "aparece só com a marcação explícita",
+    "proposta: prazo e validade",
+    "sem condição registrada escreve ",
+    "orçamento sem validade não ganha ",
+    "frete levado ao orçamento",
+    "é anunciado como estimado",
+    "funil de conversão em modo demonstração",
+    "identifica os números como fictícios"
+   ]
+  },
   "tests/components/data-trust-indicators.test.tsx": {
    "path": "tests/components/data-trust-indicators.test.tsx",
    "lines": 208,
@@ -315622,7 +315747,7 @@
   },
   "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx": {
    "path": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
-   "lines": 99,
+   "lines": 100,
    "is_test": true,
    "params": [
     {
@@ -315804,6 +315929,23 @@
     "sem o filtro não remove nada",
     "conta o filtro no total de ativos",
     "sobrevive ao vai-e-volta da URL"
+   ]
+  },
+  "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx": {
+   "path": "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(\n      "
+   ],
+   "rule_comments": [
+    "* E394 — consulta de auditoria que falha não pode aparecer como histórico vazio. */"
+   ],
+   "doc": "E394 — consulta de auditoria que falha não pode aparecer como histórico vazio.",
+   "tests": [
+    "Auditoria de gestão",
+    "com a consulta falhando mostra o erro, não ",
+    "sem registros mostra o estado vazio"
    ]
   },
   "tests/pages/is-demo-mode.test.ts": {
@@ -321275,10 +321417,29 @@
   }
  },
  "git": {
-  "sha": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
+  "sha": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "40b0fa3",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(telas): prazo, frete, selo, validade e auditoria só com dado de origem (E394) (#1383)",
+    "files": [
+     "src/components/common/SocialProof.tsx",
+     "src/components/intelligence/ConversionFunnel.tsx",
+     "src/components/pdf/proposal/ProposalNotes.tsx",
+     "src/components/products/ProductQuickView.tsx",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/pages/ProductMatchPage.tsx",
+     "src/pages/quote-view/useQuoteViewData.ts",
+     "src/pages/sicoob/GestorAuditPage.tsx",
+     "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
+     "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+     "tests/pages/gestor-auditoria-falha-nao-e-vazio.test.tsx"
+    ]
+   },
    {
     "sha": "3cffdea",
     "date": "2027-01-02",
@@ -321734,15 +321895,6 @@
     "files": [
      "scripts/db/.check-runtime-refs-allowlist.json"
     ]
-   },
-   {
-    "sha": "071f340",
-    "date": "2026-12-30",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): renova contrato da Data API [auto] (#1326)",
-    "files": [
-     "scripts/db/.inventory-cache.json"
-    ]
    }
   ],
   "hot_files": [
@@ -321791,39 +321943,39 @@
     2
    ],
    [
-    "scripts/qa/e434-backend-real/README.md",
+    "src/components/common/SocialProof.tsx",
     1
    ],
    [
-    "scripts/qa/e434-backend-real/edge-main/index.ts",
+    "src/components/intelligence/ConversionFunnel.tsx",
     1
    ],
    [
-    "scripts/qa/e434-backend-real/gateway.mjs",
+    "src/components/pdf/proposal/ProposalNotes.tsx",
     1
    ],
    [
-    "scripts/qa/e434-backend-real/navegacao.pw.ts",
+    "src/components/products/ProductQuickView.tsx",
     1
    ],
    [
-    "scripts/qa/e434-backend-real/playwright.config.ts",
+    "src/hooks/quote/useQuoteInitialization.ts",
     1
    ],
    [
-    "scripts/qa/e434-backend-real/subir.sh",
+    "src/pages/ProductMatchPage.tsx",
     1
    ],
    [
-    "src/components/common/PersistentBreadcrumbs.tsx",
+    "src/pages/quote-view/useQuoteViewData.ts",
     1
    ],
    [
-    "src/components/navigation/Breadcrumbs.tsx",
+    "src/pages/sicoob/GestorAuditPage.tsx",
     1
    ],
    [
-    "src/components/navigation/DynamicBreadcrumbs.tsx",
+    "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
     1
    ]
   ]

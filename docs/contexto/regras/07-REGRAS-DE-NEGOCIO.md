@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cffdea253` · branch `main` · 2027-01-02 09:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40b0fa3fba` · branch `main` · 2027-01-02 10:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2578,7 +2578,7 @@ _nenhum item encontrado_
   ```
 - **appendShippingBadge(badges: React.ReactNode[], productFlags?: ProductBadgeFlags)** — `src/components/common/SocialProof.tsx`
   ```
-  const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key="freeShipping" type="freeShipping" tooltip="Frete grátis para pedidos acima da quantidade mínima" />); }
+  // Só marcação explícita: quantidade mínima alta não prova frete grátis. if (productFlags?.freeShipping === true) { badges.push(<TrustBadge key="freeShipping" type="freeShipping" tooltip="Frete grátis para pedidos acima da quantidade mínima" />); }
   ```
 - **custoTotalNormalizado(preco: unknown, quantidade: number)** — `src/components/compare/CompareTableView.tsx`
   ```
@@ -6351,7 +6351,7 @@ _nenhum item encontrado_
 | Falha ao alterar a janela | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Não foi possível ler a janela atual | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Falha ao copiar | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
-| … +1264 linhas — lista completa em `context.json` | |
+| … +1265 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6473,7 +6473,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9921 testes em 1157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9937 testes em 1159 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6644,6 +6644,7 @@ _nenhum item encontrado_
 | `e2e/rbac-navigation.spec.ts` | 13 | RBAC e navegação · Perfil vendedor · acessa as áreas comerciais · recebe 403 nas áreas administrativas … |
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
 | `tests/components/compare-custo-total-quantidade-normalizada.test.ts` | 13 | quantidadeNormalizada · usa o maior minimo, que e a menor quantidade que todos atendem · ignora minimo ausente, zero ou invalido em vez de zerar a conta · cai em 1 quando nenhum produto tem minimo utilizavel … |
+| `tests/components/dado-sem-fonte-nao-aparece.test.tsx` | 13 | visão rápida do produto: prazo · mostra o prazo cadastrado do produto · sem prazo cadastrado (%s) não mostra número · selo de frete grátis … |
 | `tests/components/selo-mais-vendido-sai-de-is-bestseller.test.tsx` | 13 | bestsellerVigente — a marcacao so vale enquanto a curadoria mantem · nao marca quando o catalogo nao marcou · marca sem data de validade · deixa de marcar depois da validade … |
 | `tests/components/quotes/AIRecommendationsPanel.test.tsx` | 13 | AIRecommendationsPanel · exibe perfil, total de produtos e estado inicial · habilita a ação com cliente inicial e catálogo disponível · envia o perfil editado e os produtos ao hook … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
@@ -6776,8 +6777,7 @@ _nenhum item encontrado_
 | `e2e/routes/public/login.spec.ts` | 9 | /login · render: form de login renderiza com campos essenciais · happy: validação de email triggera mensagem inline · auth fail: credenciais erradas → permanece em /login … |
 | `e2e/routes/public/reset-password.spec.ts` | 9 | /reset-password · sem token: informa que o link de recuperação é inválido · happy: senha forte válida habilita botão de submeter · token inválido: sem access_token mostra mensagem ou redireciona … |
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
-| `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
-| … +857 linhas — lista completa em `context.json` | | |
+| … +859 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

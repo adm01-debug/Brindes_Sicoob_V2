@@ -6231,7 +6231,7 @@
     "TrustBadgesRow"
    ],
    "export_default": null,
-   "linhas": 468,
+   "linhas": 467,
    "dominio": "components/common",
    "hooks_locais": [],
    "tabelas": [],
@@ -7759,7 +7759,7 @@
     "ConversionFunnel"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 184,
    "dominio": "components/intelligence",
    "hooks_locais": [
     "useAuth",
@@ -19362,7 +19362,7 @@
     "ProductMatchPage"
    ],
    "export_default": "ProductMatchPage",
-   "linhas": 364,
+   "linhas": 371,
    "dominio": "pages",
    "hooks_locais": [
     "useProductMatch",
@@ -19867,7 +19867,7 @@
     "GestorAuditPage"
    ],
    "export_default": "GestorAuditPage",
-   "linhas": 211,
+   "linhas": 227,
    "dominio": "pages/sicoob",
    "hooks_locais": [],
    "tabelas": [

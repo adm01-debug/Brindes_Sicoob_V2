@@ -29,12 +29,12 @@
    "importado_por": 303
   },
   {
-   "arquivo": "src/contexts/AuthContext.tsx",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 198
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 197
+   "arquivo": "src/contexts/AuthContext.tsx",
+   "importado_por": 198
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -74,7 +74,7 @@
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
-   "importado_por": 87
+   "importado_por": 88
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
