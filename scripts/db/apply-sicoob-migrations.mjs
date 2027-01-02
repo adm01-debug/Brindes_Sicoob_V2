@@ -16,25 +16,16 @@ const ROOT = process.cwd();
 const PROJECT_REF = "cfmzkthhgliqelozlmwu";
 const LEDGER_HASH_MARKER = /^sha256:([a-f0-9]{64}); executor:allowlisted-management-api$/;
 const TARGETS = [
-  {
-    file: "supabase/migrations/20261218240000_var102_crons_watchers_e_filas.sql",
-    sha256: "8c39362c2c261e7ded6efb9a6cfa6bc8645800dddc302558bc016646586a252d",
-  },
-  {
-    file: "supabase/migrations/20261218250000_db32_crons_hardening_em_producao.sql",
-    sha256: "871c491388a3a09a82dbc6de075e6ed7eab8b0e9446c7796bae49f25ed08e524",
-  },
-  {
-    file: "supabase/migrations/20261218260000_var162_realtime_chaves_mcp.sql",
-    sha256: "f07b2e72146681314643a0a5f097e2b2a801bc38e8706176926380adfa462607",
-  },
+  // Fora da lista de proposito (medido em 02/01/2027), nao recolocar:
+  //   20261218240000, 20261218250000, 20261218260000: refeitas por 20261223100000,
+  //     20261223110000 e 20261223120000, ja no ledger. As antigas agendariam rotina
+  //     duplicada (uma delas apaga notificacoes) e mudariam o payload do Realtime.
+  //   20261222203000: substituida por 20261231010000.
+  //   20261222210000: le coluna que nao existe e aborta o lote; substituida por
+  //     20261231150000.
   {
     file: "supabase/migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql",
     sha256: "935a3ec8b76f5f0cf152cff254454a4feca4b1c672c432b7dea2ca2edb83c76f",
-  },
-  {
-    file: "supabase/migrations/20261222210000_sic002_papel_central.sql",
-    sha256: "184885e24bc7320ab25316673eff0fd652dc92b9287922d17d52e41cd112b3e5",
   },
   {
     file: "supabase/migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql",
@@ -1157,11 +1148,12 @@ const TARGETS = [
     sha256: "75c2b3985a1ac4c255b598cacfc850fb10112c774e2a76785191520687d46518",
   },
   {
-    file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
-    sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
-  },{
     file: "supabase/migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql",
     sha256: "89d28915f2116289eb948122caa9abca63dab7de377d74b897bb665a7688777e",
+  },
+  {
+    file: "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+    sha256: "214c139bc74c83e55e8c6becdca02d2329352fffa2aa966ed962ba8338250d96",
   },
   {
     file: "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
@@ -1178,6 +1170,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
     sha256: "0cab648351762a874aadb944b2702352230fe91b1f01b2fe0bddad1f3fcf8ca9",
+  },
+  {
+    file: "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
+    sha256: "2cd3f3ac3eec4f5973d13f27c4130ca87633bcb972404030bc17543969343eb4",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
