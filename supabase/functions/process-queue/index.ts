@@ -158,20 +158,8 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
 
-    // EDG-26: a limpeza de notificacoes lidas ja roda pelo pg_cron
-    // `cleanup-old-notifications` (03:30) e a entrega da fila agendada pelo
-    // `notification-queue-dispatch` (a cada 5 min, -> dispatch-notification-queue).
-    // Duplicar a limpeza aqui so criava uma segunda fonte de verdade. Fora isso,
-    // erro de limpeza virava console.warn e a funcao respondia success:true.
-    const { error: cleanupError } = await supabase.rpc('cleanup_old_notifications');
-    if (cleanupError) {
-      console.error('cleanup_old_notifications falhou:', cleanupError.message);
-      return new Response(
-        JSON.stringify({ success: false, error: 'limpeza_falhou', detail: cleanupError.message }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
+    // Esta funcao nao limpa notificacoes: a regra do dono e guardar o historico
+    // (20261231134500), e `cleanup_old_notifications` nao apaga mais nada.
     // EDG-26: esta funcao nao entrega a fila. Quem entrega
     // `scheduled_notifications` e o worker `dispatch-notification-queue`
     // (cron notification-queue-dispatch). Antes ela lia
@@ -188,7 +176,7 @@ Deno.serve(async (req) => {
       despachante: 'dispatch-notification-queue',
       sem_fila: (totalNaoLidas ?? 0) === 0,
       total_nao_lidas: totalNaoLidas ?? 0,
-      cleanup_ran: true,
+      cleanup_ran: false,
     });
 
   } catch (error) {

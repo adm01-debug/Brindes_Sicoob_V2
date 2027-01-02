@@ -310,7 +310,7 @@ export function useFavoriteListItems(listId: string | null) {
       if (!user) return;
       const productName = variables.productName?.trim() || "Item";
       toast.success(`${productName} removido dos favoritos`, {
-        description: "Você tem 30 dias para restaurar pela Lixeira.",
+        description: "Você pode restaurar pela Lixeira.",
         action: {
           label: "Desfazer",
           onClick: async () => {

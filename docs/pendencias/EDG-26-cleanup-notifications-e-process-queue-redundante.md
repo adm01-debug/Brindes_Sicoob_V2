@@ -19,6 +19,10 @@ dizer isso; `tests/edge-functions/process-queue-papel.test.ts` impede agendá-la
 Continua em aberto (decisão do dono): adotar o lease no `dispatch-notification-queue` e só então
 reaproveitar ou remover as funções de entrega não usadas em `process-queue/index.ts` e `contract.ts`.
 
+Desde a `20261231134500` (31/12/2026, pendente de aplicação) `cleanup_old_notifications()` não apaga mais nada:
+a regra do dono é guardar o histórico. A
+`process-queue` deixou de chamá-la e responde `cleanup_ran: false`; a contagem de pendentes segue igual.
+
 ## O que falta (auditoria)
 
 despublicar ambas (liberam vagas, EDG-55) ou dar a `process-queue` um papel real (ex.: despachante de EDG-23).

@@ -114,7 +114,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
-  "process-queue": { category: "service", rationale: "uso manual, sem cron: dispara cleanup_old_notifications e conta scheduled_notifications pendentes; a entrega da fila e do dispatch-notification-queue (pg_cron notification-queue-dispatch); nao ha fila de jobs" },
+  "process-queue": { category: "service", rationale: "uso manual, sem cron: conta scheduled_notifications pendentes e nao chama mais cleanup_old_notifications (historico guardado); a entrega da fila e do dispatch-notification-queue (pg_cron notification-queue-dispatch); nao ha fila de jobs" },
   "process-scheduled-reports": {
     category: "authenticated",
     rationale: "\"Enviar agora\" por id: JWT do dono do agendamento (posse provada via RLS antes do service_role; sem cron, o job pg_cron aponta para send-scheduled-reports). Com x-sicoob-internal-secret roda o lote dos vencidos",

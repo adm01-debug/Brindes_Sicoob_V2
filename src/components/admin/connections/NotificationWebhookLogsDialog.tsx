@@ -182,7 +182,7 @@ export function NotificationWebhookLogsDialog({ destino, onClose }: Props) {
         <DialogHeader>
           <DialogTitle>Entregas de {destino?.name}</DialogTitle>
           <DialogDescription>
-            Uma linha por tentativa, da mais recente para a mais antiga. Guardadas por 90 dias.
+            Uma linha por tentativa, da mais recente para a mais antiga.
           </DialogDescription>
         </DialogHeader>
         <div className="flex gap-2">

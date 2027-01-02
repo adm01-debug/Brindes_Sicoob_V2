@@ -1,10 +1,9 @@
 /**
  * CollectionsTrashView — Lixeira de itens removidos de uma coleção.
- * Espelho de FavoritesTrashView. TTL de 30 dias.
+ * Espelho de FavoritesTrashView. O item fica até ser restaurado ou excluído.
  */
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,7 +20,6 @@ interface TrashRow {
   color_name: string | null;
   color_hex: string | null;
   thumbnail_url: string | null;
-  expires_at: string;
 }
 
 interface Props {
@@ -29,15 +27,10 @@ interface Props {
   onCountChange?: (n: number) => void;
 }
 
-function daysUntil(expiresAt: string) {
-  return Math.max(0, Math.ceil((new Date(expiresAt).getTime() - Date.now()) / 86400_000));
-}
-
 function TrashCard({ item, product, onRestore, onPurge }: { item: TrashRow; product?: Product; onRestore: (productId: string) => void; onPurge: (id: string) => void }) {
-  const daysLeft = daysUntil(item.expires_at);
   const thumbnail = item.thumbnail_url ?? product?.images?.[0];
   const name = product?.name ?? item.product_id;
-  return <div className="flex gap-3 p-3 rounded-xl border border-border bg-card"><div className="w-16 h-16 rounded-lg bg-muted overflow-hidden shrink-0">{thumbnail ? <img src={thumbnail} alt={name} className="w-full h-full object-cover" loading="lazy" /> : null}</div><div className="flex-1 min-w-0"><p className="text-sm font-medium truncate">{name}</p>{item.color_name ? <p className="text-xs text-muted-foreground truncate">Cor: {item.color_name}</p> : null}<Badge variant={daysLeft <= 5 ? "destructive" : "secondary"} className="text-[10px] mt-1">{daysLeft} dia{daysLeft !== 1 ? "s" : ""} restantes</Badge><div className="flex gap-1.5 mt-2"><Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onRestore(item.product_id)}><RotateCcw className="h-3 w-3 mr-1" /> Restaurar</Button><Button size="sm" variant="ghost" className="h-7 text-xs text-destructive hover:text-destructive" onClick={() => onPurge(item.id)}><Trash2 className="h-3 w-3" /></Button></div></div></div>;
+  return <div className="flex gap-3 p-3 rounded-xl border border-border bg-card"><div className="w-16 h-16 rounded-lg bg-muted overflow-hidden shrink-0">{thumbnail ? <img src={thumbnail} alt={name} className="w-full h-full object-cover" loading="lazy" /> : null}</div><div className="flex-1 min-w-0"><p className="text-sm font-medium truncate">{name}</p>{item.color_name ? <p className="text-xs text-muted-foreground truncate">Cor: {item.color_name}</p> : null}<div className="flex gap-1.5 mt-2"><Button size="sm" variant="outline" className="h-7 text-xs" onClick={() => onRestore(item.product_id)}><RotateCcw className="h-3 w-3 mr-1" /> Restaurar</Button><Button size="sm" variant="ghost" className="h-7 text-xs text-destructive hover:text-destructive" onClick={() => onPurge(item.id)}><Trash2 className="h-3 w-3" /></Button></div></div></div>;
 }
 
 export function CollectionsTrashView({ collectionId, onCountChange }: Props) {
@@ -122,7 +115,7 @@ export function CollectionsTrashView({ collectionId, onCountChange }: Props) {
       <EmptyState
         variant="collections"
         title="Lixeira vazia"
-        description="Itens removidos aparecem aqui por 30 dias antes de serem excluídos definitivamente."
+        description="Itens removidos ficam guardados aqui até você restaurar ou excluir."
       />
     );
   }
@@ -131,7 +124,7 @@ export function CollectionsTrashView({ collectionId, onCountChange }: Props) {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted-foreground">
-          {items.length} {items.length === 1 ? "item removido" : "itens removidos"} • TTL de 30 dias
+          {items.length} {items.length === 1 ? "item removido" : "itens removidos"}
         </p>
         <Button
           variant="outline"

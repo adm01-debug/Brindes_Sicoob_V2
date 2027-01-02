@@ -163,7 +163,7 @@ export function FavoriteListsSidebar({
           )}
         </button>
         <p className="text-[10px] text-muted-foreground/70 px-2 mt-1">
-          Itens removidos ficam aqui por 30 dias
+          Itens removidos ficam guardados aqui
         </p>
       </div>
 
