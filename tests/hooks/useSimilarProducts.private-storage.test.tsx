@@ -5,6 +5,14 @@ import type { ReactNode } from 'react';
 import { invokeExternalDb } from '@/lib/external-db/bridge';
 import { useSimilarProducts } from '@/hooks/useSimilarProducts';
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T,>(itens: T[]) => itens,
+}));
+
 vi.mock('@/lib/external-db/bridge', () => ({
   invokeExternalDb: vi.fn(),
 }));

@@ -8,6 +8,7 @@
  * 
  * All levels use lightweight batch queries (no individual product detail fetches).
  */
+import { somenteNaPaleta } from '@/lib/external-db/color-cadastro';
 import { useQuery } from '@tanstack/react-query';
 import { invokeExternalDb } from '@/lib/external-db';
 import type { Product } from '@/types/product-catalog';
@@ -257,7 +258,7 @@ export function useSimilarProducts(product: Product | null | undefined) {
     queryKey: ['similar-products', productId],
     queryFn: async () => {
       if (!productId) return [];
-      return findSimilarProducts(productId, supplierId, categoryId ?? undefined);
+      return somenteNaPaleta(await findSimilarProducts(productId, supplierId, categoryId ?? undefined));
     },
     staleTime: 10 * 60 * 1000,
     gcTime: 30 * 60 * 1000,

@@ -5,6 +5,15 @@ import type { ReactNode } from 'react';
 import { CATALOG_BATCH_PAGES, CATALOG_INITIAL_PAGE_SIZE, CATALOG_PAGE_SIZE, PRODUCT_SELECT_LIGHTWEIGHT, useProductsCatalog } from '@/hooks/useProductsLightweight';
 import { fetchPromobrindProductsLightweight, invokeBatchBridge } from '@/lib/external-db';
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  lerEmLotes: async () => [],
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T,>(itens: T[]) => itens,
+}));
+
 vi.mock('@/lib/external-db', () => ({
   fetchPromobrindProductsLightweight: vi.fn(),
   invokeBatchBridge: vi.fn(),

@@ -4,6 +4,7 @@
  * Inclui suporte a size_code quando disponível.
  */
 
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -77,13 +78,14 @@ function VariantChoices({ product, variants, totalStock, onSelect, onBack }: {
     <button onClick={() => onSelect(null)} className="w-full flex items-center gap-3 p-3 rounded-lg border border-dashed border-border hover:border-primary/50 hover:bg-muted/50 transition-colors text-left text-sm text-muted-foreground">
       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-destructive/80 via-success/80 to-info/80 border border-border shrink-0" />
       <span>Adicionar sem cor específica</span></button>
+    {!variants.length && <p role="status" className="text-sm text-muted-foreground">Nenhuma cor deste produto está na paleta aprovada.</p>}
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-72 overflow-y-auto pr-1">
       {variants.map((variant) => <VariantOption key={variant.id} variant={variant} onSelect={onSelect} />)}
     </div></div>;
 }
 
 export function QuoteProductColorSelector({ product, onSelect, onBack }: QuoteProductColorSelectorProps) {
-  const { data: variants, isLoading } = useExternalVariantStock(product.id);
+  const { data: variants, isLoading, isError, refetch, semCorAprovada } = useExternalVariantStock(product.id);
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
@@ -104,8 +106,10 @@ export function QuoteProductColorSelector({ product, onSelect, onBack }: QuotePr
     return <LoadingVariants onBack={onBack} />;
   }
 
+  if (isError) return <ErroPaleta onRetry={refetch} />;
+
   // Sem variantes = adicionar sem cor
-  if (!sortedVariants.length) {
+  if (!sortedVariants.length && !semCorAprovada) {
     onSelect(null);
     return null;
   }

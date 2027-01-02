@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { Plus, Search, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
@@ -120,7 +121,7 @@ function useAddItemDialog(onAdd: OrderAddItemDialogProps["onAdd"]) {
   const [itemQuantity, setItemQuantity] = useState(1);
   const { data: categories } = useCategories();
   const category = selectedCategoryId !== "all" ? selectedCategoryId : undefined;
-  const { data: products, isLoading: isLoadingProducts } = useProducts({ search: productSearch, category, limit: 20 }, { enabled: isOpen });
+  const { data: products, isLoading: isLoadingProducts, isError: productsFailed, refetch: refetchProducts } = useProducts({ search: productSearch, category, limit: 20 }, { enabled: isOpen });
   const selectedProduct = products?.find((product) => product.id === selectedProductId);
   const reset = () => {
     setProductSearch(""); setSelectedCategoryId("all"); setSelectedProductId(null);
@@ -132,12 +133,12 @@ function useAddItemDialog(onAdd: OrderAddItemDialogProps["onAdd"]) {
     onAdd({ productId: selectedProduct.id, productName: `${selectedProduct.name}${variantLabel}`, quantity: itemQuantity, unitPrice: selectedProduct.price });
     setIsOpen(false); reset();
   };
-  return { isOpen, setIsOpen, productSearch, setProductSearch, selectedCategoryId, setSelectedCategoryId, selectedProductId, setSelectedProductId, selectedVariantColor, setSelectedVariantColor, itemQuantity, setItemQuantity, categories, products, isLoadingProducts, selectedProduct, confirm };
+  return { isOpen, setIsOpen, productSearch, setProductSearch, selectedCategoryId, setSelectedCategoryId, selectedProductId, setSelectedProductId, selectedVariantColor, setSelectedVariantColor, itemQuantity, setItemQuantity, categories, products, isLoadingProducts, productsFailed, refetchProducts, selectedProduct, confirm };
 }
 
 export function OrderAddItemDialog({ onAdd, isPending }: OrderAddItemDialogProps) {
   const dialog = useAddItemDialog(onAdd);
-  const { isOpen, setIsOpen, productSearch, setProductSearch, selectedCategoryId, setSelectedCategoryId, selectedProductId, setSelectedProductId, selectedVariantColor, setSelectedVariantColor, itemQuantity, setItemQuantity, categories, products, isLoadingProducts, selectedProduct, confirm } = dialog;
+  const { isOpen, setIsOpen, productSearch, setProductSearch, selectedCategoryId, setSelectedCategoryId, selectedProductId, setSelectedProductId, selectedVariantColor, setSelectedVariantColor, itemQuantity, setItemQuantity, categories, products, isLoadingProducts, productsFailed, refetchProducts, selectedProduct, confirm } = dialog;
   const needsVariant = Boolean(selectedProduct?.colors?.length);
   const confirmDisabled = !selectedProductId || (needsVariant && !selectedVariantColor) || isPending;
 
@@ -153,6 +154,7 @@ export function OrderAddItemDialog({ onAdd, isPending }: OrderAddItemDialogProps
           <DialogTitle>Adicionar Item ao Pedido</DialogTitle>
           <DialogDescription>Busque produtos do catálogo Sicoob para adicionar a este pedido.</DialogDescription>
         </DialogHeader>
+        {productsFailed && <ErroPaleta onRetry={refetchProducts} />}
         <AddItemContent categories={categories} products={products} selectedProduct={selectedProduct} categoryId={selectedCategoryId} search={productSearch} selectedProductId={selectedProductId} selectedColor={selectedVariantColor} quantity={itemQuantity} isLoading={isLoadingProducts} onCategoryChange={setSelectedCategoryId} onSearchChange={setProductSearch} onProductChange={setSelectedProductId} onColorChange={setSelectedVariantColor} onQuantityChange={setItemQuantity} />
         <DialogFooter>
           <Button variant="outline" onClick={() => setIsOpen(false)}>Cancelar</Button>

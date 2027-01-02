@@ -2,6 +2,7 @@
  * BulkVariantWizard — Wizard modal para selecionar cor/variante de cada produto
  * antes de adicioná-los em lote ao carrinho ou orçamento.
  */
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
@@ -72,7 +73,7 @@ function ProductVariantStep({
   stepIndex: number;
   totalSteps: number;
 }) {
-  const { data: variants, isLoading } = useExternalVariantStock(product.id);
+  const { data: variants, isLoading, isError, refetch } = useExternalVariantStock(product.id);
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
@@ -94,11 +95,13 @@ function ProductVariantStep({
 
   // Auto-skip if no variants found
   useEffect(() => {
-    if (!isLoading && sortedVariants.length === 0) {
+    if (!isLoading && !isError && sortedVariants.length === 0) {
       onSkip();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoading, sortedVariants.length]);
+  }, [isLoading, isError, sortedVariants.length]);
+
+  if (isError) return <ErroPaleta onRetry={refetch} />;
 
   if (isLoading) {
     return (
