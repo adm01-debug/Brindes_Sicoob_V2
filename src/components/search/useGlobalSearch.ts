@@ -184,18 +184,21 @@ export async function searchByIntent(
   const wants = (type: SearchResultType) => intent.type === type || intent.type === 'mixed';
   // Categorias sem dependência entre si: uma ida ao banco por grupo, em paralelo.
   const others: Promise<SearchResult[]>[] = [];
-  if (wants('quote')) others.push(executeQuoteSearch(intent, sellerScope));
-  if (wants('order')) others.push(executeOrderSearch(intent));
-  if (wants('collection')) others.push(executeCollectionSearch(intent));
-  if (wants('kit')) others.push(executeKitSearch(intent));
-  if (wants('mockup')) others.push(executeMockupSearch(intent));
-  if (wants('art_file')) others.push(executeArtFileSearch(intent));
-  if (wants('reminder')) others.push(executeReminderSearch(intent));
-  if (wants('cart_template')) others.push(executeCartTemplateSearch(intent));
-  if (wants('category')) others.push(executeCategorySearch(intent));
-  if (wants('component')) others.push(executeComponentSearch(intent));
-  if (wants('media')) others.push(executeMediaSearch(intent));
-  if (wants('magic_up')) others.push(executeMagicUpSearch(intent));
+  const porTipo: [SearchResultType, () => Promise<SearchResult[]>][] = [
+    ['quote', () => executeQuoteSearch(intent, sellerScope)],
+    ['order', () => executeOrderSearch(intent)],
+    ['collection', () => executeCollectionSearch(intent)],
+    ['kit', () => executeKitSearch(intent)],
+    ['mockup', () => executeMockupSearch(intent)],
+    ['art_file', () => executeArtFileSearch(intent)],
+    ['reminder', () => executeReminderSearch(intent)],
+    ['cart_template', () => executeCartTemplateSearch(intent)],
+    ['category', () => executeCategorySearch(intent)],
+    ['component', () => executeComponentSearch(intent)],
+    ['media', () => executeMediaSearch(intent)],
+    ['magic_up', () => executeMagicUpSearch(intent)],
+  ];
+  for (const [tipo, executar] of porTipo) if (wants(tipo)) others.push(executar());
   const [products, clients, ...rest] = await Promise.all([
     wants('product') ? executeProductSearch(intent, searchQuery) : Promise.resolve([]),
     wants('client') ? executeClientSearch(intent) : Promise.resolve([]),

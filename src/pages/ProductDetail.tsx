@@ -334,6 +334,15 @@ function PersonalizationTechniquesSection({ productId, quantity, selected, onSel
     </div>
   );
 }
+function TechniquesForProduct({ product, selected, onSelect }: {
+  product: LoadedProductDetailProps['product'];
+  selected: LoadedProductDetailProps['selectedTechnique'];
+  onSelect: LoadedProductDetailProps['setSelectedTechnique'];
+}) {
+  return <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selected} onSelect={onSelect}
+    recommendationProduct={{ id: product.id, name: product.name, sku: product.sku, price: product.price, categoryName: product.category?.name ?? null, brand: product.supplier?.name ?? null }} />;
+}
+
 function LoadedProductDetail({
   product, id, isFavorite, onFavorite, intelligenceBadges, turnoverScore,
   intelligenceIsError, intelligenceIsEmpty, intelligenceHasMarketData, intelligenceIsFetching, onRetryIntelligence,
@@ -382,8 +391,7 @@ function LoadedProductDetail({
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
 
-        <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique}
-          recommendationProduct={{ id: product.id, name: product.name, sku: product.sku, price: product.price, categoryName: product.category?.name ?? null, brand: product.supplier?.name ?? null }} />
+        <TechniquesForProduct product={product} selected={selectedTechnique} onSelect={setSelectedTechnique} />
 
         <FrequentlyBoughtTogetherCard productId={product.id} productSku={product.sku}
           className="mt-6 xl:mt-8" />
