@@ -24,7 +24,7 @@ jobs:
   despublicar:
     if: inputs.confirmar == 'DESPUBLICAR' && github.ref == 'refs/heads/main'
     name: Remover endpoints inertes da produção
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: construction
     env:

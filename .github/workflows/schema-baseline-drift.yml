@@ -37,7 +37,7 @@ jobs:
   drift-check:
     # O job le o banco de producao; dispatch so executa codigo da main.
     if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: construction
     steps:

@@ -15,7 +15,7 @@ jobs:
   deploy:
     if: inputs.confirmar == 'PUBLICAR' && github.ref == 'refs/heads/main'
     name: Publicar funções canônicas Sicoob
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: construction
     env:

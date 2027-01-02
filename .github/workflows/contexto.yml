@@ -67,7 +67,7 @@ jobs:
     name: O que precisa rodar
     # O dispatch nao deve executar codigo de uma ref arbitraria com token de escrita.
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
       codigo: ${{ steps.g.outputs.codigo }}
@@ -108,7 +108,7 @@ jobs:
     name: Produtor codigo/ (gerar.mjs)
     needs: gate
     if: needs.gate.outputs.codigo == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -165,7 +165,7 @@ jobs:
     name: Produtor supabase/ (snapshot.py)
     needs: gate
     if: needs.gate.outputs.banco == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -263,7 +263,7 @@ jobs:
     name: Produtor regras/ (generate.py)
     needs: gate
     if: needs.gate.outputs.regras == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
@@ -294,7 +294,7 @@ jobs:
     needs: [gate, codigo, banco, regras]
     # roda mesmo com produtor pulado ou vermelho: publica o que saiu e mantem o resto como estava
     if: ${{ !cancelled() && needs.gate.result == 'success' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: write # push na branch gerada contexto
