@@ -2,6 +2,7 @@
  * CompanyContactSelector — Orchestrator (refactored)
  * Sub-components in ./company-contact/
  */
+import { AVISO_CADASTRO_NO_SINGU } from '@/lib/aviso-cadastro-singu';
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Building2, User, Loader2 } from "lucide-react";
@@ -69,7 +70,7 @@ interface ContactFieldProps {
 function ContactField({ companyId, contacts, isLoading, contactId, onContactChange, onContactInfoChange }: ContactFieldProps) {
   if (!companyId) return <div className={cn("flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground")}>Selecione uma empresa primeiro</div>;
   if (isLoading) return <div className={cn("flex h-10 w-full items-center gap-2 rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground")}><Loader2 className="h-4 w-4 animate-spin" />Carregando...</div>;
-  if (!contacts?.length) return <div className={cn("flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground")}>Nenhum contato cadastrado</div>;
+  if (!contacts?.length) return <div className={cn("flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm text-muted-foreground")}>Nenhum contato cadastrado<span className="ml-2 truncate text-xs">{AVISO_CADASTRO_NO_SINGU}</span></div>;
   const contact = contacts[0];
   if (contacts.length === 1 && contact) return <SingleContactDisplay contact={contact} contactId={contactId} onContactChange={onContactChange} onContactInfoChange={onContactInfoChange} />;
   return <ContactDropdown contacts={contacts} contactId={contactId} onContactChange={onContactChange} onContactInfoChange={onContactInfoChange} />;

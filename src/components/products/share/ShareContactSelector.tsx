@@ -1,3 +1,4 @@
+import { AVISO_CADASTRO_NO_SINGU } from '@/lib/aviso-cadastro-singu';
 import { type RefObject, useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 
@@ -55,7 +56,7 @@ function ContactButton({ contact, isSelected, onSelect }: { contact: ContactOpti
 }
 
 function SelectedCompanyView({ company, contacts, loading, selectedContactId, onClear, onSelectContact }: { company: CompanyOption; contacts: ContactOption[]; loading: boolean; selectedContactId?: string; onClear: () => void; onSelectContact: (contact: ContactOption) => void }) {
-  let contactContent = <p className="text-xs text-muted-foreground p-2">Nenhum contato encontrado</p>;
+  let contactContent = <p className="text-xs text-muted-foreground p-2">Nenhum contato encontrado<span className="block">{AVISO_CADASTRO_NO_SINGU}</span></p>;
   if (loading) {
     contactContent = <div className="flex items-center gap-2 p-2 text-xs text-muted-foreground"><Loader2 className="h-3 w-3 animate-spin" /> Carregando contatos...</div>;
   } else if (contacts.length > 0) {
@@ -84,7 +85,7 @@ function SelectedCompanyView({ company, contacts, loading, selectedContactId, on
 
 function CompanyDropdown({ companies, loading, onSelect }: { companies: CompanyOption[]; loading: boolean; onSelect: (company: CompanyOption) => void }) {
   if (loading) return <div className="flex items-center gap-2 p-3 text-sm text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Buscando...</div>;
-  if (companies.length === 0) return <p className="p-3 text-sm text-muted-foreground">Nenhuma empresa encontrada</p>;
+  if (companies.length === 0) return <p className="p-3 text-sm text-muted-foreground">Nenhuma empresa encontrada<span className="block text-xs">{AVISO_CADASTRO_NO_SINGU}</span></p>;
   return (
     <ScrollArea className="max-h-48">
       {companies.map((company) => (
