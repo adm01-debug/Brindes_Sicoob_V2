@@ -507,7 +507,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const paId = useMemo(() => profile?.pa_id || null, [profile?.pa_id]);
 
   // Durante a renderização de propósito: os efeitos dos filhos já consultam o servidor.
-  setSessionRoles(user ? rawRoles : null);
+  setSessionRoles(isLoading || (user && !rolesLoaded) ? 'carregando' : user ? rawRoles : null);
 
   const value = useMemo((): AuthContextType => ({
     user,

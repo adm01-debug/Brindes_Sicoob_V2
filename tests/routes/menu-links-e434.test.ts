@@ -9,7 +9,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { canNavigateTo, PATHS_WITHOUT_PAGE } from '@/lib/navigation/restricted-routes';
-import { setSessionRoles, willBeDenied } from '@/lib/access/server-denial';
+import { guardedFetch, setSessionRoles, willBeDenied } from '@/lib/access/server-denial';
 import {
   navGroups,
   hasDeclaredAccess,
@@ -310,6 +310,16 @@ describe('E434 - pedido que o servidor recusaria não sai', () => {
     expect(willBeDenied('http://x/rest/v1/rpc/audit_rls_coverage')).toBe(true);
     setSessionRoles(['manager']);
     expect(willBeDenied('http://x/rest/v1/rpc/verificar_evidencia_aprovacao')).toBe(true);
+    setSessionRoles(null);
+  });
+});
+
+describe('E434 - consulta feita antes de os papéis chegarem', () => {
+  it('espera os papéis e não sai para a rede quando seria recusada', async () => {
+    setSessionRoles('carregando');
+    const resposta = guardedFetch('http://x/functions/v1/system-healthcheck');
+    setSessionRoles(['vendedor']);
+    expect((await resposta).status).toBe(403);
     setSessionRoles(null);
   });
 });
