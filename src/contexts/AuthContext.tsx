@@ -58,7 +58,8 @@ interface AuthContextType {
   rolesError: string | null;
   refreshAAL: () => Promise<void>;
   // Métodos
-  signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
+  // Sem `signUp`: o cadastro livre esta fechado na producao desde 31/12.
+  // Conta nova entra so por convite ou criacao de administrador.
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -329,22 +330,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [clearAAL, clearProfile, clearRoles, fetchUserData, fetchAAL]);
 
-  const signUp = async (email: string, password: string, fullName: string) => {
-    const redirectUrl = `${window.location.origin}/`;
-    
-    const { error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: redirectUrl,
-        data: {
-          full_name: fullName,
-        },
-      },
-    });
-    
-    return { error };
-  };
+  // O cadastro livre esta fechado na producao desde 31/12 (por ordem do dono):
+  // `auth.signUp` devolve "Signups not allowed". Conta nova entra so por
+  // convite ou criacao de administrador, entao nao ha caminho de cadastro aqui.
 
   const signIn = async (email: string, password: string) => {
     const log = createClientLogger('auth.signIn', { base: { email_domain: email.split('@')[1] ?? 'unknown' } });
@@ -533,7 +521,6 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     rolesLoaded,
     rolesError,
     refreshAAL: fetchAAL,
-    signUp,
     signIn,
     signOut,
     refreshProfile,
