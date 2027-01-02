@@ -1173,7 +1173,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
-    sha256: "a0d3ce3b2bf761168afb0b34c9c6c8e8946eb647f43866eddee83b620bf3fe99",
+    sha256: "2cd3f3ac3eec4f5973d13f27c4130ca87633bcb972404030bc17543969343eb4",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

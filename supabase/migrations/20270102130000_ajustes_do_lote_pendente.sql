@@ -1,17 +1,16 @@
 -- requer: 20261222193000, 20261231010000, 20261231150000
 -- Ajustes sobre o lote pendente, aplicados na mesma transacao dele.
 --
---   1. `profiles.central_id` (SIC-002) e vinculo institucional: entra na mesma
---      lista de campos que so a administracao altera.
+--   1. Regras de acesso do vinculo com a Central (SIC-002).
 --   2. A 20261231010000 roda depois da 20261230103000 (E650) e voltava a
 --      validade do orcamento para a data em UTC. Aqui a expiracao e a trava de
 --      aprovacao ficam no dia de Brasilia.
 --   3. As duas migrations agendavam a mesma rotina de expiracao, com nomes
 --      diferentes. Fica so `expirar-orcamentos-vencidos` (03:15 UTC).
 --
---   4. A leitura do log de acesso (20261222193000) avaliava auth.uid() linha a
---      linha; a conferencia final do aplicador recusa isso e cancelaria o lote.
---      Mesma regra de quem le (admin e dev), com a chamada embrulhada.
+--   4. Regra de leitura do log de acesso (20261222193000) no formato que a
+--      conferencia final do aplicador aceita; sem ele o lote seria cancelado.
+--      Quem le continua igual (admin e dev).
 --
 -- Desfazer: supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql
 
@@ -366,6 +365,19 @@ END;
 $function$;
 
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'expirar-orcamentos';
+
+CREATE OR REPLACE FUNCTION public.get_user_central_id()
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT central_id FROM public.profiles
+   WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL
+     AND public.sicoob_actor_is_active(auth.uid())
+   LIMIT 1;
+$$;
 
 ALTER POLICY sensitive_access_logs_leitura_auditor ON public.sensitive_access_logs
   USING (

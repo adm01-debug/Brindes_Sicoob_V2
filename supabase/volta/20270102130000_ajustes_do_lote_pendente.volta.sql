@@ -354,6 +354,18 @@ ALTER POLICY sensitive_access_logs_leitura_auditor ON public.sensitive_access_lo
     OR public.has_role(auth.uid(), 'dev'::public.app_role)
   );
 
+CREATE OR REPLACE FUNCTION public.get_user_central_id()
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT central_id FROM public.profiles
+   WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL
+   LIMIT 1;
+$$;
+
 SELECT cron.schedule('expirar-orcamentos', '10 5 * * *', $cron$ SELECT public.expirar_orcamentos_vencidos(); $cron$);
 
 COMMIT;
