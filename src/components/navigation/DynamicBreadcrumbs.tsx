@@ -77,7 +77,7 @@ function namedBreadcrumb(
   segments: string[],
   index: number,
   currentPath: string,
-  permissions: { isDev: boolean; isAdmin: boolean },
+  permissions: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] },
 ): BreadcrumbItem | null {
   const segment = segments[index];
   if (!segment || (!permissions.isDev && isDevOnlyPath(currentPath))) return null;
@@ -92,7 +92,7 @@ function breadcrumbForSegment(
   segments: string[],
   index: number,
   currentPath: string,
-  permissions: { isDev: boolean; isAdmin: boolean },
+  permissions: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] },
 ): BreadcrumbItem | null {
   const segment = segments[index];
   if (!segment) return null;
@@ -101,7 +101,7 @@ function breadcrumbForSegment(
   return namedBreadcrumb(segments, index, currentPath, permissions);
 }
 
-function buildBreadcrumbs(pathname: string, permissions: { isDev: boolean; isAdmin: boolean }) {
+function buildBreadcrumbs(pathname: string, permissions: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }) {
   const segments = pathname.split("/").filter(Boolean);
   const items: BreadcrumbItem[] = [{ label: "Início", href: "/", icon: <Home className="h-4 w-4" /> }];
   segments.forEach((_, index) => {
@@ -114,12 +114,12 @@ function buildBreadcrumbs(pathname: string, permissions: { isDev: boolean; isAdm
 
 export function DynamicBreadcrumbs({ customItems, className }: DynamicBreadcrumbsProps) {
   const location = useLocation();
-  const { isDev, isAdmin } = useAuth();
+  const { isDev, isAdmin, roles } = useAuth();
 
   const breadcrumbs = useMemo(() => {
     if (customItems) return customItems;
-    return buildBreadcrumbs(location.pathname, { isDev, isAdmin });
-  }, [location.pathname, customItems, isDev, isAdmin]);
+    return buildBreadcrumbs(location.pathname, { isDev, isAdmin, roles });
+  }, [location.pathname, customItems, isDev, isAdmin, roles]);
   
   // Don't show breadcrumbs on home or login pages
   if (location.pathname === "/" || location.pathname === "/login") {

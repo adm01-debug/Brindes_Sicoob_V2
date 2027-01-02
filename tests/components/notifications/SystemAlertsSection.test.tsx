@@ -22,29 +22,32 @@ const alertas = [
   },
 ];
 
-function montarAlertas() {
-  vi.mocked(supabase.from).mockReturnValue({
-    select: vi.fn().mockReturnThis(),
+function montarAlertas(naoLidas = 2) {
+  const lista = {
     eq: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
     limit: vi.fn().mockResolvedValue({ data: alertas, error: null }),
+  };
+  const contagem = { eq: vi.fn().mockResolvedValue({ count: naoLidas, error: null }) };
+  vi.mocked(supabase.from).mockReturnValue({
+    select: vi.fn((_colunas: string, opcoes?: { head?: boolean }) => (opcoes?.head ? contagem : lista)),
   } as never);
 }
 
 describe("SystemAlertsSection", () => {
   beforeEach(() => {
     vi.mocked(supabase.rpc).mockReset();
-    vi.mocked(supabase.rpc).mockResolvedValue({ data: 2, error: null } as never);
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: null, error: null } as never);
     montarAlertas();
   });
 
-  it("anuncia a contagem de não lidas vinda da RPC get_unread_count", async () => {
+  it("anuncia a contagem de não lidas contada na tabela, sem a RPC fechada para o usuário", async () => {
     const { SystemAlertsSection } = await import("@/components/notifications/SystemAlertsSection");
     renderWithProviders(<SystemAlertsSection />);
 
-    await waitFor(() => expect(supabase.rpc).toHaveBeenCalledWith("get_unread_count"));
     expect(await screen.findByText("2 não lidas")).toBeInTheDocument();
     expect(await screen.findByText("Pedido 123 em produção")).toBeInTheDocument();
+    expect(supabase.rpc).not.toHaveBeenCalledWith("get_unread_count");
   });
 
   it("marca uma notificação pela RPC mark_notification_read com o id correto", async () => {
@@ -70,7 +73,7 @@ describe("SystemAlertsSection", () => {
   });
 
   it("mantém o botão de marcar todas desativado quando não há não lidas", async () => {
-    vi.mocked(supabase.rpc).mockResolvedValue({ data: 0, error: null } as never);
+    montarAlertas(0);
     const { SystemAlertsSection } = await import("@/components/notifications/SystemAlertsSection");
     renderWithProviders(<SystemAlertsSection />);
 

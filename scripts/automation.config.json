@@ -3308,6 +3308,20 @@
         "manual"
       ],
       "reason": "Script de apoio do resgate; execucao manual pelo operador, o dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "qa-e434-navegacao-backend-real",
+      "kind": "legacy",
+      "files": [
+        "scripts/qa/e434-backend-real/edge-main/index.ts",
+        "scripts/qa/e434-backend-real/gateway.mjs",
+        "scripts/qa/e434-backend-real/navegacao.pw.ts",
+        "scripts/qa/e434-backend-real/playwright.config.ts",
+        "scripts/qa/e434-backend-real/subir.sh"
+      ],
+      "manual": ["bash", "scripts/qa/e434-backend-real/subir.sh"],
+      "triggers": ["manual"],
+      "reason": "E434: navegacao por papel com login e backend reais em containers descartaveis; o runner do CI nao sobe essa pilha. Passo a passo no README da pasta. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

@@ -4,6 +4,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './types';
+import { guardedFetch } from '@/lib/access/server-denial';
 
 // Credentials are injected at build time via Vite env (VITE_*). In test
 // environments where import.meta.env is not populated, we read a namespaced
@@ -64,6 +65,7 @@ export const supabase = createClient<Database>(backendUrl, backendPublishableKey
   // Eles disparam preflight CORS em TODAS as edge functions, e qualquer função
   // cuja allowlist não contenha o header rejeita a requisição. Telemetria de
   // origem deve ser feita via body/URL, não via header global.
+  global: { fetch: guardedFetch },
   // Higher performance defaults for DB operations
   db: {
     schema: 'public'
