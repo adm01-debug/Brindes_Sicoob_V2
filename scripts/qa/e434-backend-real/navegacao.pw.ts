@@ -53,7 +53,7 @@ async function criarUsuario(papel: string) {
 }
 
 async function assentar(page: Page) {
-  await page.waitForLoadState('networkidle', { timeout: 8_000 }).catch(() => undefined);
+  await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);
   await page.locator('[data-route-pending]').first().waitFor({ state: 'detached', timeout: 15_000 }).catch(() => undefined);
 }
 
@@ -169,6 +169,7 @@ for (const papel of PAPEIS) {
       await assentar(page);
       const url = new URL(page.url());
       linhas.push({ origem, item: clicou ? 'clique no menu' : 'link aberto', destino, aberta: url.pathname + url.search, resultado: await classificar(page) });
+      console.log(`  ${papel} ${linhas.length}/${fila.size} ${destino} ${linhas.at(-1)!.resultado}`);
       await colher(page, url.pathname);
     }
 
