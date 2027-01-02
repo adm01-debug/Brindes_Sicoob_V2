@@ -195,6 +195,7 @@ for (const papel of PAPEIS) {
       if (await segundoFator.count()) {
         await segundoFator.locator('input').first().fill(totp(usuario.segredo));
         await segundoFator.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);
+        await segundoFator.waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined);
         await assentar(page);
       }
       const url = new URL(page.url());
