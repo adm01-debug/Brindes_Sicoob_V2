@@ -13,7 +13,7 @@ export default defineConfig({
   workers: 3,
   reporter: [['list']],
   outputDir: `${process.env.E434_SAIDA}/artefatos`,
-  use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${PORTA}`, viewport: { width: 1440, height: 900 } },
+  use: { ...devices['Desktop Chrome'], baseURL: `http://127.0.0.1:${PORTA}`, viewport: { width: 1440, height: 900 }, actionTimeout: 15_000, navigationTimeout: 30_000, screenshot: 'only-on-failure' },
   webServer: [
     { command: 'node gateway.mjs', port: Number(process.env.E434_GATEWAY_PORT) },
     {

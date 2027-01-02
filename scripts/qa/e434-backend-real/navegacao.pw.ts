@@ -114,6 +114,7 @@ for (const papel of PAPEIS) {
     observar(page);
     const usuario = await criarUsuario(papel);
     await entrar(page, usuario);
+    console.log(`  ${papel} entrou`);
 
     const fila = new Map<string, string>(); // destino -> tela onde o link apareceu
     const colher = async (alvo: Page, origem: string) => {
@@ -145,6 +146,7 @@ for (const papel of PAPEIS) {
       await assentar(page);
     }
 
+    console.log(`  ${papel} menus do topo: ${linhas.length}`);
     // Celular: a navegação móvel tem itens próprios.
     const celular = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await page.context().storageState() });
     const telefone = await celular.newPage();
