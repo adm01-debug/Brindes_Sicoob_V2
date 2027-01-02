@@ -103,8 +103,8 @@ async function classificar(page: Page): Promise<string> {
   if (await page.getByTestId('app-forbidden').count()) return '403';
   if (await page.getByRole('dialog').filter({ hasText: /dois fatores|autentica|MFA/i }).count()) return 'mfa';
   const texto = await page.locator('body').innerText();
-  const negado = texto.match(/.{0,40}(Acesso (Negado|Restrito)|sem permissão para acessar).{0,40}/i);
-  if (negado) return `403: ${negado[0]}`;
+  // Só título: a tela /status cita "Acesso negado (403)" numa tabela de rotas.
+  if (await page.getByRole('heading', { name: /Acesso (Negado|Restrito)|sem permissão/i }).count()) return '403';
   if (/Página não encontrada/i.test(texto)) return '404';
   if (/Algo deu errado|Erro ao carregar a página/i.test(texto)) return 'erro';
   return 'ok';
@@ -195,6 +195,7 @@ for (const papel of PAPEIS) {
       if (await segundoFator.count()) {
         await segundoFator.locator('input').first().fill(totp(usuario.segredo));
         await segundoFator.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);
+        await segundoFator.waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined);
         await assentar(page);
       }
       const url = new URL(page.url());
