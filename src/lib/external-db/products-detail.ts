@@ -3,6 +3,7 @@
  */
 import { logger } from '@/lib/logger';
 import { invokeExternalDb, invokeBatchBridge, type InvokeResult, type BatchQuery } from './bridge';
+import { fetchCadastroDeCores } from './color-cadastro';
 import { getCachedByIds, getFreshFromCacheSafe, putInCacheSafe } from './immutableCache';
 import {
   type PromobrindProduct,
@@ -33,6 +34,7 @@ interface ProductImage {
 
 interface Variant {
   id: string;
+  color_id?: string | null;
   color_name: string | null;
   color_hex: string | null;
   color_code: string | null;
@@ -264,7 +266,7 @@ async function fetchVariants(productId: string): Promise<Variant[]> {
   try {
     const result = await invokeExternalDb<Variant>({
       table: 'product_variants', operation: 'select',
-      select: 'id, color_name, color_hex, color_code, sku, stock_quantity',
+      select: 'id, color_id, color_name, color_hex, color_code, sku, stock_quantity',
       filters: { product_id: productId, is_active: true }, limit: 60,
     });
     return result.records ?? [];
@@ -432,7 +434,13 @@ async function applyVariantColors(
   if (!variants.length) return;
   const { colors, fallbackIds } = buildColorEntries(variants, images, product);
   applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds));
-  if (colors.length) product.colors = colors.map(cleanColorEntry);
+  if (!colors.length) return;
+  const cadastro = await fetchCadastroDeCores();
+  const idPorNome = new Map(variants.map((variant) => [variant.color_name, variant.color_id ?? '']));
+  product.colors = colors.map((color) => ({
+    ...cleanColorEntry(color),
+    ...cadastro.get(idPorNome.get(color.name) ?? ''),
+  }));
 }
 
 function applyVideos(product: PromobrindProduct, videos: Video[]): void {

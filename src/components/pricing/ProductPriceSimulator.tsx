@@ -21,6 +21,7 @@ import {
 } from './simulator';
 import { EngravingList } from './simulator/EngravingList';
 import { MultiEngravingResult } from './simulator/MultiEngravingResult';
+import { variantesComCorAprovada } from '@/lib/external-db/color-cadastro';
 import { invokeExternalDb } from '@/lib/external-db';
 import { PrecoIndisponivelAlert } from './PrecoIndisponivelAlert';
 import { useSimulatorPreferences } from '@/hooks/useSimulatorPreferences';
@@ -241,6 +242,7 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
       if (!selectedProduct) return [];
       const result = await invokeExternalDb<{
         id: string;
+        color_id?: string | null;
         color_name: string | null;
         color_hex: string | null;
         color_code: string | null;
@@ -251,12 +253,12 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
       }>({
         table: 'product_variants',
         operation: 'select',
-        select: 'id, color_name, color_hex, color_code, size_code, stock_quantity, sale_price, sku',
+        select: 'id, color_id, color_name, color_hex, color_code, size_code, stock_quantity, sale_price, sku',
         filters: { product_id: selectedProduct.id, is_active: true },
         limit: 200,
         orderBy: { column: 'color_name', ascending: true },
       });
-      return (result.records ?? []).filter(v => v.color_name);
+      return variantesComCorAprovada(result.records ?? []);
     },
     enabled: !!selectedProduct?.id,
     staleTime: 5 * 60 * 1000,

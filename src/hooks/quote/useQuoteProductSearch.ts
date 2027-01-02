@@ -7,6 +7,7 @@ import { findKnownHex } from "@/hooks/useProducts";
 import { dedupeById, rankProductSearchResults, createProductFuseOptions } from "@/utils/product-search";
 import type { Product, RawProductColor } from "@/types/quote-builder";
 import { fetchPromobrindProducts, getProductImageUrl, type PromobrindProduct } from "@/lib/external-db";
+import { filtrarCoresDaPaleta } from "@/lib/paleta-cooperativa";
 
 // Mapeamento interno para simplificar o hook principal
 export function mapQuoteSearchProduct(p: PromobrindProduct): Product {
@@ -20,7 +21,7 @@ export function mapQuoteSearchProduct(p: PromobrindProduct): Product {
     price: p.sale_price ?? 0,
     costPrice: p.cost_price ?? 0,
     images,
-    colors: (p.colors || []).map((c: string | RawProductColor) => {
+    colors: filtrarCoresDaPaleta(p.colors).map((c: string | RawProductColor) => {
       const name = typeof c === 'string' ? c : c.name || '';
       const hex = (typeof c === 'string' ? undefined : c.hex) || findKnownHex(name) || undefined;
       return { name, hex, stock: typeof c === 'string' ? undefined : c.stock };

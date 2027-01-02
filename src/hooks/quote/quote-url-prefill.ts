@@ -1,4 +1,5 @@
 import type { QuoteItem } from '@/hooks/quotes/quoteTypes';
+import { mesmaCor } from '@/lib/paleta-cooperativa';
 
 export interface QuotePrefillProduct {
   id: string;
@@ -12,6 +13,7 @@ export interface QuotePrefillProduct {
   stock?: number | null;
   priceUpdatedAt?: string | null;
   priceFreshnessThresholdDays?: number | null;
+  colors?: { name: string }[] | null;
 }
 
 export interface QuoteUrlPrefillResult {
@@ -142,8 +144,10 @@ function toQuoteItem(
     quantity: Math.max(minimumQuantity, hint.quantity ?? minimumQuantity),
     unit_price: getCanonicalPrice(product),
     unit_cost: product.costPrice ?? undefined,
-    color_name: hint.colorName,
-    color_hex: hint.colorHex,
+    // E408: cor vinda do link só vale se estiver entre as aprovadas do produto.
+    ...(product.colors?.some((color) => mesmaCor(color.name, hint.colorName))
+      ? { color_name: hint.colorName, color_hex: hint.colorHex }
+      : { color_name: undefined, color_hex: undefined }),
     size_code: hint.sizeCode,
     stock_available: product.stock,
     catalog_available_stock: product.stock,

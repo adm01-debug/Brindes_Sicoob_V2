@@ -15,10 +15,12 @@ import {
 } from '@/components/ui/popover';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { variantesComCorAprovada } from '@/lib/external-db/color-cadastro';
 import { invokeExternalDb } from '@/lib/external-db';
 
 interface VariantOption {
   id: string;
+  color_id?: string | null;
   color_name: string | null;
   color_hex: string | null;
   color_code: string | null;
@@ -68,12 +70,12 @@ export function VariantSelector({ itemId, allowedVariantIds, selectedColor, sele
       const result = await invokeExternalDb<VariantOption>({
         table: 'product_variants',
         operation: 'select',
-        select: 'id, color_name, color_hex, color_code, sku, selected_thumbnail, sale_price, size_code',
+        select: 'id, color_id, color_name, color_hex, color_code, sku, selected_thumbnail, sale_price, size_code',
         filters: { id: allowedVariantIds, is_active: true },
         limit: 50,
       });
 
-      return (result.records ?? []).filter(v => v.color_name);
+      return variantesComCorAprovada(result.records ?? []);
     },
     enabled: open && allowedVariantIds.length > 0,
     staleTime: 10 * 60 * 1000,
