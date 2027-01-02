@@ -63,11 +63,11 @@ const routeLabels: Record<string, string> = {
 
 export function Breadcrumbs({ items, className, showHome = true }: BreadcrumbsProps) {
   const location = useLocation();
-  const { isDev, isAdmin } = useAuth();
+  const { isDev, isAdmin, roles } = useAuth();
   const { goBack } = useSmartNavigation();
 
   // Generate breadcrumbs from route if not provided
-  const breadcrumbItems: BreadcrumbItem[] = items || generateBreadcrumbs(location.pathname, { isDev, isAdmin });
+  const breadcrumbItems: BreadcrumbItem[] = items || generateBreadcrumbs(location.pathname, { isDev, isAdmin, roles });
 
   if (breadcrumbItems.length === 0) return null;
   
@@ -81,7 +81,7 @@ function BreadcrumbList({ items, showHome }: { items: BreadcrumbItem[]; showHome
 
 function BreadcrumbEntry({ item, isLast }: { item: BreadcrumbItem; isLast: boolean }) {
   if (isLast) return <li className="flex items-center gap-1.5"><span className="font-medium text-foreground max-w-[150px] sm:max-w-none truncate" aria-current="page">{item.label}</span></li>;
-  return <li className="flex items-center gap-1.5"><Link to={item.href || "#"} className="text-muted-foreground hover:text-foreground transition-colors max-w-[120px] sm:max-w-none truncate">{item.label}</Link><ChevronRight className="h-4 w-4 text-muted-foreground/50" aria-hidden="true" /></li>;
+  return <li className="flex items-center gap-1.5">{item.href ? <Link to={item.href} className="text-muted-foreground hover:text-foreground transition-colors max-w-[120px] sm:max-w-none truncate">{item.label}</Link> : <span className="text-muted-foreground max-w-[120px] sm:max-w-none truncate">{item.label}</span>}<ChevronRight className="h-4 w-4 text-muted-foreground/50" aria-hidden="true" /></li>;
 }
 
 function labelForSegment(segment: string) {
@@ -93,7 +93,7 @@ interface BreadcrumbContext {
   currentPath: string;
   index: number;
   total: number;
-  roles: { isDev: boolean; isAdmin: boolean };
+  roles: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] };
 }
 
 function createBreadcrumb({ segment, currentPath, index, total, roles }: BreadcrumbContext): BreadcrumbItem | null {
@@ -107,7 +107,7 @@ function createBreadcrumb({ segment, currentPath, index, total, roles }: Breadcr
 
 function generateBreadcrumbs(
   pathname: string,
-  roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },
+  roles: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] } = { isDev: false, isAdmin: false },
 ): BreadcrumbItem[] {
   const segments = pathname.split("/").filter(Boolean);
 
@@ -128,6 +128,6 @@ function generateBreadcrumbs(
 // Hook for custom breadcrumbs
 export function useBreadcrumbs() {
   const location = useLocation();
-  const { isDev, isAdmin } = useAuth();
-  return generateBreadcrumbs(location.pathname, { isDev, isAdmin });
+  const { isDev, isAdmin, roles } = useAuth();
+  return generateBreadcrumbs(location.pathname, { isDev, isAdmin, roles });
 }

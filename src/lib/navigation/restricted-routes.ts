@@ -10,6 +10,8 @@
  * real continua nas RLS policies + `DevRoute` no roteador.
  */
 
+import { rolesForSicoobPath } from "@/lib/access/role-policy";
+
 /** Prefixos de rota considerados "técnicas" (devOnly). */
 export const DEV_ONLY_ROUTE_PREFIXES = [
   "/admin/telemetria",
@@ -32,6 +34,19 @@ export const ADMIN_ONLY_ROUTE_PREFIXES = [
   "/admin/sicoob",
   "/dropbox",
 ] as const;
+
+/** Prefixos que só agrupam subpáginas: não existe tela neles. */
+export const PATHS_WITHOUT_PAGE: readonly string[] = [
+  "/admin",
+  "/dev",
+  "/ferramentas",
+  "/kpis",
+  "/mockups",
+  "/pa",
+  "/relatorios",
+  "/sicoob",
+  "/vendedor",
+];
 
 /** Rotas sob `/admin` que guardam preferências pessoais e aceitam qualquer autenticado. */
 const AUTHENTICATED_ADMIN_PATHS = ["/admin/temas"] as const;
@@ -59,8 +74,14 @@ export function isAdminOnlyPath(pathname: string): boolean {
  */
 export function canNavigateTo(
   pathname: string,
-  opts: { isDev: boolean; isAdmin: boolean }
+  opts: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }
 ): boolean {
+  const path = pathname.split("?")[0]!;
+  if (PATHS_WITHOUT_PAGE.includes(path)) return false;
+  // A carteira de empresas do CRM só responde para supervisão.
+  if (path === "/clientes") return opts.isAdmin || opts.isDev;
+  const sicoob = rolesForSicoobPath(path);
+  if (sicoob.length && opts.roles) return sicoob.some((role) => opts.roles!.includes(role));
   if (isDevOnlyPath(pathname)) return opts.isDev;
   if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev;
   return true;

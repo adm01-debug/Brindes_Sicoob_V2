@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { IfCanOpen } from "@/components/navigation/IfCanOpen";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -68,9 +69,11 @@ function CanaisLista({ salvos }: { salvos: CanalSalvo[] }) {
       <p className="text-sm text-muted-foreground">
         Desligar um canal vale para toda a operação, acima da preferência de cada usuário. O sino do app é
         sempre entregue. Credenciais dos provedores ficam em{" "}
-        <Link to="/admin/conexoes" className="underline">
-          Conexões
-        </Link>{" "}
+        <IfCanOpen to="/admin/conexoes" fallback="Conexões">
+          <Link to="/admin/conexoes" className="underline">
+            Conexões
+          </Link>
+        </IfCanOpen>{" "}
         e nunca neste cadastro.
       </p>
       {salvos.length === 0 && (

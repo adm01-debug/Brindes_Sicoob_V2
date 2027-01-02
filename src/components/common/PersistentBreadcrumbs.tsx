@@ -70,7 +70,7 @@ function canShowBreadcrumb(path: string, isDev: boolean) {
   return isDev || !isDevOnlyPath(path);
 }
 
-function breadcrumbForPart(parts: string[], index: number, currentPath: string, permissions: { isDev: boolean; isAdmin: boolean }): BreadcrumbItemData | null {
+function breadcrumbForPart(parts: string[], index: number, currentPath: string, permissions: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }): BreadcrumbItemData | null {
   const part = parts[index];
   if (!part) return null;
   if (isRouteId(part)) {
@@ -85,7 +85,7 @@ function breadcrumbForPart(parts: string[], index: number, currentPath: string, 
   return isLast || !navigable ? { label } : { label, href: currentPath };
 }
 
-function buildBreadcrumbs(pathname: string, showHome: boolean, customItems: BreadcrumbItemData[] | undefined, permissions: { isDev: boolean; isAdmin: boolean }) {
+function buildBreadcrumbs(pathname: string, showHome: boolean, customItems: BreadcrumbItemData[] | undefined, permissions: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }) {
   if (customItems) return customItems;
   if (pathname === "/") return showHome ? [{ label: "Catálogo de Produtos", icon: Home }] : [];
   const items: BreadcrumbItemData[] = showHome ? [{ label: "Início", href: "/", icon: Home }] : [];
@@ -105,9 +105,9 @@ export const PersistentBreadcrumbs = forwardRef<HTMLElement, PersistentBreadcrum
   customItems 
 }, ref) {
   const location = useLocation();
-  const { isDev, isAdmin } = useAuth();
+  const { isDev, isAdmin, roles } = useAuth();
   
-  const breadcrumbs = useMemo(() => buildBreadcrumbs(location.pathname, showHome, customItems, { isDev, isAdmin }), [location.pathname, showHome, customItems, isDev, isAdmin]);
+  const breadcrumbs = useMemo(() => buildBreadcrumbs(location.pathname, showHome, customItems, { isDev, isAdmin, roles }), [location.pathname, showHome, customItems, isDev, isAdmin, roles]);
 
   if (breadcrumbs.length === 0) return null;
 

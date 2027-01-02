@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useRef, useCallback, type ReactNode, useMemo, type Dispatch, type SetStateAction } from "react";
+import { setSessionRoles } from "@/lib/access/server-denial";
 import { clearSensitiveBrowserData } from '@/lib/auth/sensitive-browser-data';
 import { type User, type Session, type AuthChangeEvent } from "@supabase/supabase-js";
 import { supabase, supabaseUrl } from "@/integrations/supabase/client";
@@ -504,6 +505,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const cooperativaId = useMemo(() => profile?.cooperativa_id || null, [profile?.cooperativa_id]);
   const paId = useMemo(() => profile?.pa_id || null, [profile?.pa_id]);
+
+  // Durante a renderização de propósito: os efeitos dos filhos já consultam o servidor.
+  setSessionRoles(user ? rawRoles : null);
 
   const value = useMemo((): AuthContextType => ({
     user,

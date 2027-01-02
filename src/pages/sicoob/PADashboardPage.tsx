@@ -1,4 +1,5 @@
 import type { ElementType } from 'react';
+import { IfCanOpen } from '@/components/navigation/IfCanOpen';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
@@ -246,14 +247,16 @@ function DashboardSidebar({ stats, paName }: { stats?: DashboardStats; paName: s
               <span className="text-sm font-medium">Solicitar Aumento de Limite</span>
             </Link>
           </Button>
-          <Button variant="outline" className="h-12 w-full justify-start gap-3" asChild>
-            <Link to="/relatorios/sicoob">
-              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-status-transit/10">
-                <Search className="h-3 w-3 text-status-transit" />
-              </div>
-              <span className="text-sm font-medium">Extrato Detalhado de Verba</span>
-            </Link>
-          </Button>
+          <IfCanOpen to="/relatorios/sicoob">
+            <Button variant="outline" className="h-12 w-full justify-start gap-3" asChild>
+              <Link to="/relatorios/sicoob">
+                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-status-transit/10">
+                  <Search className="h-3 w-3 text-status-transit" />
+                </div>
+                <span className="text-sm font-medium">Extrato Detalhado de Verba</span>
+              </Link>
+            </Button>
+          </IfCanOpen>
         </CardContent>
       </Card>
     </div>
