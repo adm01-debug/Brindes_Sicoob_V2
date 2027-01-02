@@ -18,15 +18,7 @@ const COR_PRINCIPAL: Record<SistemaCooperativa, string> = {
   cresol: 'laranja',
 };
 
-const GRUPOS_NEUTROS = [
-  'branco',
-  'cinza',
-  'preto',
-  'prata',
-  'dourado',
-  'transparente',
-  'natural',
-];
+const GRUPOS_NEUTROS = ['branco', 'cinza', 'preto', 'prata', 'dourado', 'transparente', 'natural'];
 /** No cadastro do Gifts, "Natural" e afins podem ser variação de outro grupo (Bege). */
 const VARIACOES_NEUTRAS = ['natural', 'bambu', 'madeira'];
 
@@ -47,20 +39,24 @@ export interface CorClassificada {
   variationSlug?: string;
 }
 
+function grupoAprovado(cadastro: CorClassificada, principal: string): boolean {
+  const grupo = cadastro.groupSlug ?? '';
+  return (
+    grupo === principal ||
+    GRUPOS_NEUTROS.includes(grupo) ||
+    VARIACOES_NEUTRAS.includes(cadastro.variationSlug ?? '')
+  );
+}
+
 export function corNaPaleta(
   nome: string | null | undefined,
   cadastro: CorClassificada,
   sistema: SistemaCooperativa = 'sicoob',
 ): boolean {
   const principal = COR_PRINCIPAL[sistema];
-  const grupo = cadastro.groupSlug ?? '';
-  const aprovada =
-    grupo === principal ||
-    GRUPOS_NEUTROS.includes(grupo) ||
-    VARIACOES_NEUTRAS.includes(cadastro.variationSlug ?? '');
   const texto = semAcento(nome ?? '');
-  const descricao = `${texto} ${grupo} ${cadastro.variationSlug ?? ''}`;
-  if (!aprovada || ESTAMPADO.test(descricao)) return false;
+  const descricao = `${texto} ${cadastro.groupSlug} ${cadastro.variationSlug}`;
+  if (!grupoAprovado(cadastro, principal) || ESTAMPADO.test(descricao)) return false;
   if (!COR_DUPLA.test(texto)) return true;
   return (texto.match(PALAVRAS_DE_COR) ?? []).every((cor) => cor === principal);
 }

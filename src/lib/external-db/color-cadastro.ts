@@ -89,15 +89,23 @@ async function fetchTodasAsVariantes(): Promise<VarianteDeCor[]> {
   for (let offset = passo; offset < total; offset += passo) {
     consultas.push(lerVariantes(offset, passo));
   }
-  // A ponte aceita até 10 consultas por lote.
+  linhas.push(...(await lerEmLotes<VarianteDeCor>(consultas)));
+  if (linhas.length < total) throw new Error('leitura incompleta');
+  return linhas;
+}
+
+/** A ponte aceita até 10 consultas por lote; uma que falhe derruba a leitura. */
+export async function lerEmLotes<T>(
+  consultas: Parameters<typeof invokeBatchBridge>[0],
+): Promise<T[]> {
+  const linhas: T[] = [];
   for (let i = 0; i < consultas.length; i += 10) {
     const lote = await invokeBatchBridge(consultas.slice(i, i + 10));
     for (const resposta of lote) {
       if (!resposta.success) throw new Error(resposta.error || 'leitura incompleta');
-      linhas.push(...((resposta.data?.records ?? []) as VarianteDeCor[]));
+      linhas.push(...((resposta.data?.records ?? []) as T[]));
     }
   }
-  if (linhas.length < total) throw new Error('leitura incompleta');
   return linhas;
 }
 

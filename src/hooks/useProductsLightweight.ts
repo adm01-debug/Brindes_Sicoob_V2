@@ -8,7 +8,7 @@ import { fetchPromobrindProductsLightweight, invokeBatchBridge, type Lightweight
 
 // Re-export type for consumers
 export type { ProductLightweight } from '@/types/product-catalog';
-import { fetchProdutosForaDaPaleta } from '@/lib/external-db/color-cadastro';
+import { fetchProdutosForaDaPaleta, lerEmLotes } from '@/lib/external-db/color-cadastro';
 import type { Product, ProductLightweight } from '@/types/product-catalog';
 
 function shouldRetryCatalog(failureCount: number, error: Error): boolean {
@@ -257,15 +257,32 @@ async function contarForaDaPaleta(
       limit: 150,
     });
   }
-  let total = 0;
-  for (let i = 0; i < consultas.length; i += 10) {
-    const lote = await invokeBatchBridge(consultas.slice(i, i + 10));
-    for (const resposta of lote) {
-      if (!resposta.success) throw new Error(resposta.error || 'Contagem incompleta');
-      total += resposta.data?.records?.length ?? 0;
-    }
+  return (await lerEmLotes(consultas)).length;
+}
+
+/** Acrescenta os produtos da paleta até o alvo; devolve quantos registros consumiu. */
+function preencherPagina(
+  pagina: Product[],
+  lidos: Product[],
+  fora: Set<string>,
+  alvo: number,
+): number {
+  let consumidos = 0;
+  while (consumidos < lidos.length && pagina.length < alvo) {
+    const product = lidos[consumidos++];
+    if (product && !fora.has(product.id)) pagina.push(product);
   }
-  return total;
+  return consumidos;
+}
+
+async function totalNaPaleta(
+  total: number | null,
+  fora: Set<string>,
+  filters: Record<string, unknown>,
+): Promise<number | null> {
+  if (total === null) return null;
+  const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null);
+  return escondidos === null ? null : total - escondidos;
 }
 
 /**
@@ -289,17 +306,9 @@ export async function fetchCatalogPage(
   while (cursor !== null && products.length < alvo) {
     const raw: CatalogPage = await fetchRawCatalogPage(cursor, isFirstLoad, filters, search);
     if (alvo === Number.POSITIVE_INFINITY) alvo = raw.products.length;
-    if (cursor === 0 && raw.totalEstimate !== null) {
-      const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null);
-      totalEstimate = escondidos === null ? null : raw.totalEstimate - escondidos;
-    }
-    let consumidos = 0;
-    while (consumidos < raw.products.length && products.length < alvo) {
-      const product = raw.products[consumidos++];
-      if (product && !fora.has(product.id)) products.push(product);
-    }
-    const sobrou = consumidos < raw.products.length;
-    cursor = sobrou ? cursor + consumidos : raw.nextOffset;
+    if (cursor === 0) totalEstimate = await totalNaPaleta(raw.totalEstimate, fora, filters);
+    const consumidos = preencherPagina(products, raw.products, fora, alvo);
+    cursor = consumidos < raw.products.length ? cursor + consumidos : raw.nextOffset;
   }
 
   return { products, nextOffset: cursor, totalEstimate };

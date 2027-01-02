@@ -9,6 +9,7 @@ import { fetchPromobrindProductsLightweight, invokeBatchBridge } from '@/lib/ext
 vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
   fetchCadastroDeCores: async () => new Map(),
+  lerEmLotes: async () => [],
   fetchProdutosForaDaPaleta: async () => new Set<string>(),
   somenteNaPaleta: async <T,>(itens: T[]) => itens,
 }));

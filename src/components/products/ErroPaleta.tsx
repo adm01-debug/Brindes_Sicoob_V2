@@ -4,9 +4,7 @@ import { Button } from '@/components/ui/button';
 export function ErroPaleta({ onRetry }: { onRetry: () => void }) {
   return (
     <div role="alert" className="space-y-2 rounded-lg border border-destructive/40 p-3 text-center">
-      <p className="text-sm text-destructive">
-        Não foi possível conferir as cores aprovadas.
-      </p>
+      <p className="text-sm text-destructive">Não foi possível conferir as cores aprovadas.</p>
       <Button type="button" variant="outline" size="sm" onClick={() => onRetry()}>
         Tentar de novo
       </Button>

@@ -314,8 +314,7 @@ function useSemanticSearch(query: string) {
     const tentarDeNovo = () => { void performSearch(searchQuery); };
     const cached = searchCache.get(searchQuery);
     if (cached) {
-      const visiveis = await resultadosNaPaleta(cached, tentarDeNovo);
-      setResults(visiveis);
+      await publicarNaPaleta(cached, tentarDeNovo, setResults);
       setSearchIntent(createDefaultIntent(searchQuery));
       setIsSearching(false);
       setIsAIProcessing(false);
@@ -332,13 +331,12 @@ function useSemanticSearch(query: string) {
       // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui,
       // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado.
       setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null);
-      const visiveis = await resultadosNaPaleta(local, tentarDeNovo);
-      if (abortRef.current !== controller) return;
-      setResults(visiveis);
+      const vigente = () => abortRef.current === controller;
+      await publicarNaPaleta(local, tentarDeNovo, setResults, vigente);
       const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current);
       if (!upgraded || abortRef.current !== controller) return;
       setSearchIntent(upgraded.intent);
-      setResults(await resultadosNaPaleta(upgraded.results, tentarDeNovo));
+      await publicarNaPaleta(upgraded.results, tentarDeNovo, setResults);
     };
     setIsSearching(true);
     setIsAIProcessing(true);
@@ -351,9 +349,8 @@ function useSemanticSearch(query: string) {
       }
       setIsAIProcessing(false);
       setSearchIntent(response.intent);
-      const visiveis = await resultadosNaPaleta(response.results, tentarDeNovo);
-      if (abortRef.current !== controller) return;
-      setResults(visiveis);
+      const vigente = () => abortRef.current === controller;
+      await publicarNaPaleta(response.results, tentarDeNovo, setResults, vigente);
       searchCache.set(searchQuery, response.results);
     } catch (error: unknown) {
       const aborted = error instanceof Error && error.name === 'AbortError';
@@ -517,7 +514,7 @@ async function executeProductSearch(
 }
 
 /** E408: produto fora da paleta não sai na busca; sem a lista, o erro é avisado. */
-export async function resultadosNaPaleta(
+async function resultadosNaPaleta(
   lista: SearchResult[],
   tentarDeNovo: () => void,
 ): Promise<SearchResult[]> {
@@ -531,6 +528,17 @@ export async function resultadosNaPaleta(
     });
     return lista.filter((item) => item.type !== 'product');
   }
+}
+
+/** Publica só o que está na paleta, e só se a busca ainda for a vigente. */
+async function publicarNaPaleta(
+  lista: SearchResult[],
+  tentarDeNovo: () => void,
+  publicar: (visiveis: SearchResult[]) => void,
+  vigente: () => boolean = () => true,
+): Promise<void> {
+  const visiveis = await resultadosNaPaleta(lista, tentarDeNovo);
+  if (vigente()) publicar(visiveis);
 }
 
 export async function executeClientSearch(intent: SearchIntent): Promise<SearchResult[]> {
