@@ -28,7 +28,7 @@ export function VideoMetaEditor({ video, onSave, onCancel }: Props) {
 
   return (
     <div
-      className="absolute inset-0 z-10 flex flex-col gap-1.5 rounded-lg bg-black/85 p-2 backdrop-blur-sm"
+      className="absolute inset-0 z-10 flex flex-col gap-1.5 overflow-y-auto rounded-lg bg-black/85 p-2 backdrop-blur-sm"
       onClick={(e) => e.stopPropagation()}
     >
       <Input

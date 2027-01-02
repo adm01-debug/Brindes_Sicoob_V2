@@ -79,7 +79,7 @@ describe('E2E UI — Button Accessibility', () => {
   it('has min touch target 44px', () => {
     render(<Button>Touch</Button>);
     const btn = screen.getByRole('button');
-    expect(btn.className).toContain('min-h-[44px]');
+    expect(btn.className).toContain('[@media(pointer:coarse)]:min-h-11');
   });
 
   it('has focus ring', () => {
