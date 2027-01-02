@@ -36,6 +36,8 @@ export interface PromobrindProduct {
     image?: string | null;
     images?: string[];
     size_code?: string | null;
+    groupSlug?: string;
+    variationSlug?: string;
   }> | null;
   materials?: Array<string | Record<string, unknown>> | null;
   dimensions?: string | null;

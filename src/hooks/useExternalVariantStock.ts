@@ -1,5 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
+import { useMemo } from 'react';
 import { invokeExternalDb } from '@/lib/external-db';
+import { fetchCadastroDeCores } from '@/lib/external-db/color-cadastro';
+import { corNaPaleta } from '@/lib/paleta-cooperativa';
 import { resolvePrivateStorageUrlSafe } from '@/lib/private-storage';
 
 const VARIANT_IMAGE_BUCKET = 'personalization-images';
@@ -10,6 +13,8 @@ export interface ExternalVariantStock {
   sku: string;
   supplier_sku: string | null;
   color_code: string | null;
+  color_id?: string | null;
+  corAprovada?: boolean;
   color_name: string | null;
   color_hex: string | null;
   size_code: string | null;
@@ -83,19 +88,19 @@ function withVariantThumbnail(
  * Parallelizes variant and image fetching for maximum performance.
  */
 export function useExternalVariantStock(productId: string | undefined) {
-  return useQuery({
+  const consulta = useQuery({
     queryKey: ['external-variant-stock', productId],
     queryFn: async (): Promise<ExternalVariantStock[]> => {
       if (!productId) return [];
 
       // Fetch variants and images in parallel
-      const [variantsResult, imagesResult] = await Promise.all([
+      const [variantsResult, imagesResult, cadastro] = await Promise.all([
         invokeExternalDb<ExternalVariantStock>({
           table: 'product_variants',
           operation: 'select',
           // Optimized select: skip heavy text arrays unless fallback is needed
           select:
-            'id, product_id, sku, supplier_sku, color_code, color_name, color_hex, size_code, sale_price, stock_quantity, selected_thumbnail, images, bitrix_product_id',
+            'id, product_id, sku, supplier_sku, color_code, color_id, color_name, color_hex, size_code, sale_price, stock_quantity, selected_thumbnail, images, bitrix_product_id',
           filters: { product_id: productId, is_active: true },
           limit: 100,
         }),
@@ -106,6 +111,7 @@ export function useExternalVariantStock(productId: string | undefined) {
           filters: { product_id: productId },
           limit: 200,
         }),
+        fetchCadastroDeCores(),
       ]);
 
       const images = indexVariantImages(imagesResult.records ?? []);
@@ -117,6 +123,10 @@ export function useExternalVariantStock(productId: string | undefined) {
       return Promise.all(
         variants.map(async (variant) => ({
           ...variant,
+          // E408: sem nome nem cadastro é variação só de tamanho, não escolhe cor.
+          corAprovada:
+            (!variant.color_name && !variant.color_id) ||
+            corNaPaleta(variant.color_name, cadastro.get(variant.color_id ?? '') ?? {}),
           selected_thumbnail:
             (await resolvePrivateStorageUrlSafe(variant.selected_thumbnail, VARIANT_IMAGE_BUCKET)) ??
             variant.selected_thumbnail,
@@ -126,4 +136,9 @@ export function useExternalVariantStock(productId: string | undefined) {
     enabled: !!productId,
     staleTime: 5 * 60 * 1000,
   });
+  const data = useMemo(
+    () => consulta.data?.filter((variant) => variant.corAprovada !== false),
+    [consulta.data],
+  );
+  return { ...consulta, data, semCorAprovada: Boolean(consulta.data?.length) && !data?.length };
 }

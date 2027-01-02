@@ -37,6 +37,7 @@ import { useCatalogStats } from "./catalog/useCatalogStats";
 import { defaultFilters } from "@/components/filters/FilterPanel";
 import { useAuth } from "@/contexts/AuthContext";
 import { canApplyCatalogFilter } from "@/lib/catalog-filter-state";
+import { mesmaCor } from "@/lib/paleta-cooperativa";
 
 export type { ViewMode, SortOption };
 
@@ -70,6 +71,10 @@ function addColorEnrichment(
   colorGroups?: string[],
   colorVariations?: string[],
 ): Product {
+  // E408: cor fora da paleta não troca a foto nem entra na lista do cartão.
+  if (enrichment.colorName && !product.colors.some(c => mesmaCor(c.name, enrichment.colorName))) {
+    return product;
+  }
   const imageFields = enrichment.image ? {
     og_image_url: enrichment.image,
     images: [enrichment.image, ...product.images.filter(image => image !== enrichment.image)],
