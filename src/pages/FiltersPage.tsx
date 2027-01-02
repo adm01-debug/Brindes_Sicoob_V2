@@ -162,7 +162,7 @@ function resultSummary(state: FiltersState): string {
 function FiltersSidebar({ state }: { state: FiltersState }) {
   const active = state.activeFiltersCount > 0;
   return (
-    <aside className="hidden lg:flex lg:flex-col w-80 shrink-0 sticky top-4 max-h-[calc(100vh-6rem)] overflow-hidden rounded-b-xl">
+    <aside className="hidden lg:flex lg:flex-col w-[17rem] shrink-0 sticky top-4 max-h-[calc(100vh-6rem)] overflow-hidden rounded-b-xl">
       <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin pr-2 space-y-4 relative">
         <FilterPanel filters={state.filters} onFilterChange={state.handleFilterChange} onReset={state.handleReset}
           activeFiltersCount={state.activeFiltersCount} products={state.realProducts} filteredResultsCount={state.filteredProducts.length} />
