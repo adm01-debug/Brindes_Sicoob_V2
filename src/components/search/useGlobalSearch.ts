@@ -2,6 +2,8 @@
  * useGlobalSearch — Hook that encapsulates all search logic for GlobalSearchPalette.
  * (REFATORADO para SOLID/Clean Code)
  */
+import { toast } from 'sonner';
+import { ERRO_CADASTRO_DE_CORES, fetchProdutosForaDaPaleta } from '@/lib/external-db/color-cadastro';
 import {
   type Dispatch,
   type SetStateAction,
@@ -182,18 +184,21 @@ export async function searchByIntent(
   const wants = (type: SearchResultType) => intent.type === type || intent.type === 'mixed';
   // Categorias sem dependência entre si: uma ida ao banco por grupo, em paralelo.
   const others: Promise<SearchResult[]>[] = [];
-  if (wants('quote')) others.push(executeQuoteSearch(intent, sellerScope));
-  if (wants('order')) others.push(executeOrderSearch(intent));
-  if (wants('collection')) others.push(executeCollectionSearch(intent));
-  if (wants('kit')) others.push(executeKitSearch(intent));
-  if (wants('mockup')) others.push(executeMockupSearch(intent));
-  if (wants('art_file')) others.push(executeArtFileSearch(intent));
-  if (wants('reminder')) others.push(executeReminderSearch(intent));
-  if (wants('cart_template')) others.push(executeCartTemplateSearch(intent));
-  if (wants('category')) others.push(executeCategorySearch(intent));
-  if (wants('component')) others.push(executeComponentSearch(intent));
-  if (wants('media')) others.push(executeMediaSearch(intent));
-  if (wants('magic_up')) others.push(executeMagicUpSearch(intent));
+  const porTipo: [SearchResultType, () => Promise<SearchResult[]>][] = [
+    ['quote', () => executeQuoteSearch(intent, sellerScope)],
+    ['order', () => executeOrderSearch(intent)],
+    ['collection', () => executeCollectionSearch(intent)],
+    ['kit', () => executeKitSearch(intent)],
+    ['mockup', () => executeMockupSearch(intent)],
+    ['art_file', () => executeArtFileSearch(intent)],
+    ['reminder', () => executeReminderSearch(intent)],
+    ['cart_template', () => executeCartTemplateSearch(intent)],
+    ['category', () => executeCategorySearch(intent)],
+    ['component', () => executeComponentSearch(intent)],
+    ['media', () => executeMediaSearch(intent)],
+    ['magic_up', () => executeMagicUpSearch(intent)],
+  ];
+  for (const [tipo, executar] of porTipo) if (wants(tipo)) others.push(executar());
   const [products, clients, ...rest] = await Promise.all([
     wants('product') ? executeProductSearch(intent, searchQuery) : Promise.resolve([]),
     wants('client') ? executeClientSearch(intent) : Promise.resolve([]),
@@ -309,9 +314,10 @@ function useSemanticSearch(query: string) {
       setIsAIProcessing(false);
       return;
     }
+    const tentarDeNovo = () => { void performSearch(searchQuery); };
     const cached = searchCache.get(searchQuery);
     if (cached) {
-      setResults(cached);
+      await publicarNaPaleta(cached, tentarDeNovo, setResults);
       setSearchIntent(createDefaultIntent(searchQuery));
       setIsSearching(false);
       setIsAIProcessing(false);
@@ -328,11 +334,12 @@ function useSemanticSearch(query: string) {
       // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui,
       // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado.
       setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null);
-      setResults(local);
+      const vigente = () => abortRef.current === controller;
+      await publicarNaPaleta(local, tentarDeNovo, setResults, vigente);
       const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current);
       if (!upgraded || abortRef.current !== controller) return;
       setSearchIntent(upgraded.intent);
-      setResults(upgraded.results);
+      await publicarNaPaleta(upgraded.results, tentarDeNovo, setResults);
     };
     setIsSearching(true);
     setIsAIProcessing(true);
@@ -345,7 +352,8 @@ function useSemanticSearch(query: string) {
       }
       setIsAIProcessing(false);
       setSearchIntent(response.intent);
-      setResults(response.results);
+      const vigente = () => abortRef.current === controller;
+      await publicarNaPaleta(response.results, tentarDeNovo, setResults, vigente);
       searchCache.set(searchQuery, response.results);
     } catch (error: unknown) {
       const aborted = error instanceof Error && error.name === 'AbortError';
@@ -502,9 +510,38 @@ async function executeProductSearch(
       type: 'product',
       href: `/produto/${p.id}`,
     }));
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === ERRO_CADASTRO_DE_CORES) toast.error(error.message);
     return [];
   }
+}
+
+/** E408: produto fora da paleta não sai na busca; sem a lista, o erro é avisado. */
+async function resultadosNaPaleta(
+  lista: SearchResult[],
+  tentarDeNovo: () => void,
+): Promise<SearchResult[]> {
+  if (!lista.some((item) => item.type === 'product')) return lista;
+  try {
+    const fora = await fetchProdutosForaDaPaleta();
+    return lista.filter((item) => item.type !== 'product' || !fora.has(item.id));
+  } catch {
+    toast.error(ERRO_CADASTRO_DE_CORES, {
+      action: { label: 'Tentar de novo', onClick: tentarDeNovo },
+    });
+    return lista.filter((item) => item.type !== 'product');
+  }
+}
+
+/** Publica só o que está na paleta, e só se a busca ainda for a vigente. */
+async function publicarNaPaleta(
+  lista: SearchResult[],
+  tentarDeNovo: () => void,
+  publicar: (visiveis: SearchResult[]) => void,
+  vigente: () => boolean = () => true,
+): Promise<void> {
+  const visiveis = await resultadosNaPaleta(lista, tentarDeNovo);
+  if (vigente()) publicar(visiveis);
 }
 
 export async function executeClientSearch(intent: SearchIntent): Promise<SearchResult[]> {

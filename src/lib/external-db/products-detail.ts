@@ -3,7 +3,7 @@
  */
 import { logger } from '@/lib/logger';
 import { invokeExternalDb, invokeBatchBridge, type InvokeResult, type BatchQuery } from './bridge';
-import { fetchCadastroDeCores } from './color-cadastro';
+import { fetchCadastroDeCores, foraDaPaleta } from './color-cadastro';
 import { getCachedByIds, getFreshFromCacheSafe, putInCacheSafe } from './immutableCache';
 import {
   type PromobrindProduct,
@@ -262,18 +262,14 @@ async function fetchDetailEnrichment(
   }
 }
 
+// E408: falha aqui propaga; sem variantes não dá para saber se as cores são aprovadas.
 async function fetchVariants(productId: string): Promise<Variant[]> {
-  try {
-    const result = await invokeExternalDb<Variant>({
-      table: 'product_variants', operation: 'select',
-      select: 'id, color_id, color_name, color_hex, color_code, sku, stock_quantity',
-      filters: { product_id: productId, is_active: true }, limit: 60,
-    });
-    return result.records ?? [];
-  } catch (error) {
-    logger.warn(`[product:${productId}] Não foi possível buscar variantes:`, error);
-    return [];
-  }
+  const result = await invokeExternalDb<Variant>({
+    table: 'product_variants', operation: 'select',
+    select: 'id, color_id, color_name, color_hex, color_code, sku, stock_quantity',
+    filters: { product_id: productId, is_active: true }, limit: 500,
+  });
+  return result.records ?? [];
 }
 
 async function fetchVideos(productId: string): Promise<Video[]> {
@@ -436,6 +432,7 @@ async function applyVariantColors(
   applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds));
   if (!colors.length) return;
   const cadastro = await fetchCadastroDeCores();
+  product.foraDaPaleta = foraDaPaleta(variants, cadastro);
   const idPorNome = new Map(variants.map((variant) => [variant.color_name, variant.color_id ?? '']));
   product.colors = colors.map((color) => ({
     ...cleanColorEntry(color),

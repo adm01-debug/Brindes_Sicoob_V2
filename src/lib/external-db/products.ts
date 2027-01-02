@@ -1,6 +1,7 @@
 /**
  * Fetch products with full enrichment (colors, images, variants, suppliers).
  */
+import { ERRO_CADASTRO_DE_CORES } from './color-cadastro';
 import { logger } from '@/lib/logger';
 import { invokeExternalDb, invokeBatchBridge, type BatchQuery, type BatchResult, type InvokeResult } from './bridge';
 import {
@@ -501,6 +502,9 @@ async function enrichProducts(products: PromobrindProduct[], options?: { limit?:
 
   const { queries, map } = buildEnrichmentQueries([...productIds], supplierIds, heavy);
   const results = await runEnrichmentQueries(queries);
+  // E408: sem as cores classificadas a tela diria que o produto não tem cor aprovada.
+  const deCor = [...map.variants, ...map.colorVariations, ...map.colorGroups];
+  if (deCor.some((index) => !results?.[index]?.success)) throw new Error(ERRO_CADASTRO_DE_CORES);
   if (!results) return;
 
   const variants = collectRecords<VariantRecord>(results, map.variants);

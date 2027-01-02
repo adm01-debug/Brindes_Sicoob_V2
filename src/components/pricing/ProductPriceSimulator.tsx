@@ -1,4 +1,5 @@
 import { type ElementType, useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -236,7 +237,7 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
   const MAX_ENGRAVINGS = 5;
 
   // Fetch real variants from external DB
-  const { data: dbVariants } = useQuery({
+  const { data: dbVariants, isError: erroNasCores, refetch: relerCores } = useQuery({
     queryKey: ['simulator-variants', selectedProduct?.id],
     queryFn: async () => {
       if (!selectedProduct) return [];
@@ -420,6 +421,7 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
 
         <ProductStep product={selectedProduct} onSelect={handleProductSelect} />
         {selectedProduct?.priceAvailable === false && <PrecoIndisponivelAlert nome={selectedProduct.name} />}
+        {erroNasCores && <ErroPaleta onRetry={relerCores} />}
         <VariantStep visible={visibility.showVariantStep} hasSizes={hasSizes} variants={productVariants} selected={selectedVariant} onSelect={handleVariantSelect} />
         <EngravingStep product={selectedProduct} visible={visibility.showEngravingStep} hasVariants={hasVariants} mode={mode} engravings={engravings} canAddMore={canAddMore} currentTechnique={currentTechnique} currentColors={currentColors} currentSizeOption={currentSizeOption} onRemove={handleRemoveEngraving} onStartAdd={handleStartAddEngraving} onCancel={handleCancelAddEngraving} onTechniqueSelect={handleTechniqueSelect} onColorsChange={handleColorsChange} onSizeChange={setCurrentSizeOption} onTableCodeChange={setCurrentTableCode} onConfirm={handleConfirmEngraving} />
         <ResultStep visible={visibility.showResults} product={selectedProduct} hasVariants={hasVariants} engravings={engravings} quantity={quantity} onQuantityChange={handleQuantityChange} onCreateQuote={handleCreateQuote} />

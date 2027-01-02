@@ -28,6 +28,8 @@ export interface ProductVariation {
 }
 
 export interface Product {
+  /** E408: tem cor cadastrada e nenhuma na paleta aprovada. */
+  foraDaPaleta?: boolean;
   id: string;
   name: string;
   description?: string | null;

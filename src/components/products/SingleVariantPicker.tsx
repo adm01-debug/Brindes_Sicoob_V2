@@ -2,6 +2,7 @@
  * SingleVariantPicker — Seletor inline de cor/variante para um único produto.
  * Reutilizável em Popovers, Modais e fluxos individuais.
  */
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useMemo, useEffect, type MouseEvent } from 'react';
 import { cn } from '@/lib/utils';
 import { Package, AlertTriangle, SkipForward } from 'lucide-react';
@@ -112,7 +113,7 @@ function SkipVariantButton({ onSelect }: Pick<SingleVariantPickerProps, 'onSelec
 }
 
 export function SingleVariantPicker({ productId, onSelect, compact, className }: SingleVariantPickerProps) {
-  const { data: variants, isLoading } = useExternalVariantStock(productId);
+  const { data: variants, isLoading, isError, refetch } = useExternalVariantStock(productId);
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
@@ -134,6 +135,8 @@ export function SingleVariantPicker({ productId, onSelect, compact, className }:
   }, [isLoading, onSelect, sortedVariants.length, variants]);
 
   if (isLoading) return <VariantLoading className={className} />;
+
+  if (isError) return <ErroPaleta onRetry={refetch} />;
 
   if (!sortedVariants.length) return null;
 

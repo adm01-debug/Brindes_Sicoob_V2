@@ -5,6 +5,7 @@
  * Types and utilities are extracted to dedicated modules but
  * re-exported here for backward compatibility with 29+ consumers.
  */
+import { somenteNaPaleta } from '@/lib/external-db/color-cadastro';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 import { fetchPromobrindProducts, fetchPromobrindProductById } from '@/lib/external-db';
 
@@ -83,10 +84,11 @@ export function useProducts(
     queryFn: async () => {
       const products = await fetchPromobrindProducts({
         search: filters?.search,
-        limit: filters?.limit ?? 50,
+        limit: (filters?.limit ?? 50) * 2,
       });
+      const visiveis = (await somenteNaPaleta(products)).slice(0, filters?.limit ?? 50);
 
-      return applyProductFilters(products.map(mapPromobrindToProduct), filters);
+      return applyProductFilters(visiveis.map(mapPromobrindToProduct), filters);
     },
     staleTime: 10 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
@@ -136,11 +138,11 @@ export function useRelatedProducts(product: Product | null | undefined, limit = 
 
       const raw = await fetchPromobrindProducts({
         filters: Object.keys(filters).length > 0 ? filters : undefined,
-        limit: limit + 1,
+        limit: (limit + 1) * 2,
         orderBy: { column: 'name', ascending: true },
       });
 
-      return raw
+      return (await somenteNaPaleta(raw))
         .map(mapPromobrindToProduct)
         .filter((p) => p.id !== productId)
         .slice(0, limit);

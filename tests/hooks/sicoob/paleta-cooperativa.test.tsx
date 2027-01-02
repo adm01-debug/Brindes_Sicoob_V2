@@ -26,6 +26,9 @@ vi.mock('@/lib/external-db', async (original) => ({
 }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc, from: vi.fn() } }));
 
+import { fetchCatalogPage } from '@/hooks/useProductsLightweight';
+import * as cadastro from '@/lib/external-db/color-cadastro';
+import { fetchPromobrindProducts as lerProdutosDeVerdade } from '@/lib/external-db/products';
 import { mapQuoteSearchProduct } from '@/hooks/quote/useQuoteProductSearch';
 import { resolveQuoteUrlPrefill } from '@/hooks/quote/quote-url-prefill';
 import { useExternalVariantStock } from '@/hooks/useExternalVariantStock';
@@ -85,6 +88,7 @@ const seletorDeVariacoes = () => {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  cadastro.limparProdutosForaDaPaleta?.();
   responder();
   catalogo.fetchPromobrindProducts.mockResolvedValue([produto(CORES)]);
 });
@@ -95,14 +99,24 @@ describe('regra da paleta', () => {
     ['Vermelho com clipe prata', 'prata', false],
     ['Verde com clipe prata', 'verde', true],
     ['Verde/Prata', 'prata', true],
-    ['Verde e branco', 'verde', false],
-    ['PRETO/CROMADO SATINADO', 'prata', false],
+    ['Verde com branco', 'verde', true],
+    ['PRETO/CROMADO SATINADO', 'preto', true],
+    ['Preta', 'preto', true],
+    ['Branca', 'branco', true],
+    ['Cinza', 'cinza', true],
+    ['Preta e Vermelha', 'preto', false],
+    ['Branca/Amarela', 'branco', false],
+    ['Preto-Azul', 'preto', false],
+    ['Preto e Lilás', 'preto', false],
+    ['Xadrez', 'preto', false],
+    ['Estampada', 'verde', false],
+    ['Sortido', 'branco', false],
     ['Transparente', 'transparente', true],
     ['Dourado Champanhe', 'dourado', true],
     ['Kraft', 'natural', true],
     ['Amarelo Ouro', 'amarelo', false],
-    ['Branco', 'branco', false],
-    ['Preto', 'preto', false],
+    ['Branco', 'branco', true],
+    ['Preto', 'preto', true],
     ['Colorido', 'colorido', false],
     ['Verde', undefined, false],
   ])('%s (grupo %s) → %s', (nome, groupSlug, aprovada) => {
@@ -156,12 +170,45 @@ describe('vitrine e orçamento', () => {
     expect(aprovadas.map((v) => v.id)).toEqual(['1']);
   });
 
-  it('falha ao ler o cadastro não libera nenhuma cor', async () => {
+  it('falha ao ler o cadastro vira erro no seletor, sem liberar cor nem afirmar nada', async () => {
     responder(true);
     const { result } = seletorDeVariacoes();
 
-    await waitFor(() => expect(result.current.data).toBeDefined());
-    expect(result.current.data?.map((v) => v.id)).toEqual(['4']);
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.data).toBeUndefined();
+    expect(result.current.semCorAprovada).toBe(false);
+  });
+
+  it('falha ao ler o cadastro vira erro na ficha', async () => {
+    responder(true);
+
+    await expect(fetchPromobrindProductById('p1')).rejects.toThrow('conferir as cores');
+  });
+
+  it('falha no enriquecimento em lote vira erro, não produto sem cor', async () => {
+    catalogo.invokeBatchBridge.mockImplementation(async (consultas: { table: string }[]) =>
+      consultas.map(({ table }) => ({
+        success: !table.startsWith('color_'),
+        data: { records: [] },
+      })),
+    );
+
+    await expect(lerProdutosDeVerdade({ limit: 1 })).rejects.toThrow('conferir as cores');
+  });
+
+  it('ficha de produto só com cor proibida sai marcada como fora da paleta', async () => {
+    catalogo.invokeExternalDb.mockImplementation(async ({ table }: { table: string }) => {
+      const records: Record<string, unknown[]> = {
+        color_groups: GRUPOS,
+        color_variations: VARIACOES,
+        product_variants: [VARIANTES[1]],
+        products: [{ id: 'p1', name: 'Caneta', sku: 'C1', is_active: true }],
+      };
+      return { records: records[table] ?? [] };
+    });
+    const ficha = await fetchPromobrindProductById('p1');
+
+    expect(mapPromobrindToProduct(ficha!).foraDaPaleta).toBe(true);
   });
 
   it('link com cor proibida cria o item sem a cor', async () => {
@@ -175,14 +222,100 @@ describe('vitrine e orçamento', () => {
   });
 });
 
+type Consulta = {
+  table: string;
+  limit: number;
+  offset?: number;
+  countMode?: string;
+  filters?: { id?: string[] };
+};
+
+/** 1.000 produtos: a cada cinco, um só vermelho; p1 não tem cor cadastrada. */
+function catalogoGrande() {
+  const produtos = Array.from({ length: 1000 }, (_, i) => ({
+    id: `p${i}`,
+    name: `Produto ${i}`,
+    sku: `S${i}`,
+    is_active: true,
+  }));
+  const variantes = produtos
+    .filter((_, i) => i !== 1)
+    .map(({ id }, i) => {
+      const slug = Number(id.slice(1)) % 5 === 0 ? 'vermelho' : 'verde';
+      return { id: `x${i}`, product_id: id, color_id: `v-${slug}`, color_name: slug };
+    });
+  const pagina = (consulta: Consulta) => {
+    const tabelas: Record<string, { id: string }[]> = {
+      color_groups: GRUPOS,
+      color_variations: VARIACOES,
+      product_variants: variantes,
+      products: produtos,
+    };
+    const todos = (tabelas[consulta.table] ?? []).filter(
+      (linha) => !consulta.filters?.id || consulta.filters.id.includes(linha.id),
+    );
+    const inicio = consulta.offset ?? 0;
+    return {
+      records: todos.slice(inicio, inicio + consulta.limit),
+      count: consulta.countMode === 'exact' ? todos.length : null,
+    };
+  };
+  catalogo.invokeExternalDb.mockImplementation(async (consulta: Consulta) => pagina(consulta));
+  catalogo.invokeBatchBridge.mockImplementation(async (consultas: Consulta[]) =>
+    consultas.map((consulta) => ({ success: true, data: pagina(consulta) })),
+  );
+}
+
+describe('produto sem cor aprovada some da vitrine e da busca', () => {
+  beforeEach(catalogoGrande);
+
+  it('página cheia depois do filtro, contagem certa e rolagem até o fim sem repetir', async () => {
+    const primeira = await fetchCatalogPage(0);
+    expect(primeira.products).toHaveLength(200);
+    expect(primeira.totalEstimate).toBe(800);
+
+    const vistos = primeira.products.map((p) => p.id);
+    let proximo = primeira.nextOffset;
+    while (proximo !== null) {
+      const pagina = await fetchCatalogPage(proximo);
+      vistos.push(...pagina.products.map((p) => p.id));
+      proximo = pagina.nextOffset;
+    }
+    expect(vistos).toHaveLength(800);
+    expect(new Set(vistos).size).toBe(800);
+    expect(vistos).not.toContain('p0');
+  });
+
+  it('produto sem nenhuma cor cadastrada continua aparecendo', async () => {
+    const itens = await cadastro.somenteNaPaleta([{ id: 'p0' }, { id: 'p1' }, { id: 'p2' }]);
+
+    expect(itens.map((p) => p.id)).toEqual(['p1', 'p2']);
+  });
+
+  it('falha de leitura é erro, nunca vitrine vazia, e tentar de novo funciona', async () => {
+    catalogo.invokeExternalDb.mockRejectedValue(new Error('fora do ar'));
+    await expect(fetchCatalogPage(0)).rejects.toThrow('conferir as cores');
+
+    catalogoGrande();
+    await expect(fetchCatalogPage(0)).resolves.toMatchObject({ totalEstimate: 800 });
+  });
+});
+
 describe('gravação do orçamento', () => {
   it('aceita cor aprovada e item sem cor', async () => {
     await expect(assertCoresAprovadas([item('Verde Bandeira'), item()])).resolves.toBeUndefined();
   });
 
+  it('recusa item novo de produto que tem cor e nenhuma aprovada', async () => {
+    catalogo.fetchPromobrindProducts.mockResolvedValue([produto([CORES[2]])]);
+
+    await expect(assertCoresAprovadas([item()])).rejects.toThrow('Fora da paleta aprovada');
+    await expect(assertCoresAprovadas([item()], [item()])).resolves.toBeUndefined();
+  });
+
   it('recusa cor proibida', async () => {
     await expect(assertCoresAprovadas([item('Vermelho')])).rejects.toThrow(
-      'Cor fora da paleta aprovada: Vermelho',
+      'Fora da paleta aprovada: Vermelho',
     );
   });
 
@@ -211,7 +344,7 @@ describe('gravação do orçamento', () => {
         orgId: null,
         idempotencyKey: 'k1',
       }),
-    ).rejects.toThrow('Cor fora da paleta aprovada');
+    ).rejects.toThrow('Fora da paleta aprovada');
     expect(rpc.mock.calls.map(([nome]) => nome)).toEqual(['get_quote_save_idempotent_replay']);
   });
 
@@ -226,7 +359,7 @@ describe('gravação do orçamento', () => {
         userId: 'u1',
         expectedRowVersion: 1,
       }),
-    ).rejects.toThrow('Cor fora da paleta aprovada');
+    ).rejects.toThrow('Fora da paleta aprovada');
     expect(rpc).not.toHaveBeenCalled();
     getById.mockRestore();
   });

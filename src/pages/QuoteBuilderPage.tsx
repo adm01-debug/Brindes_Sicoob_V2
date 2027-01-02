@@ -235,6 +235,8 @@ type QuoteProductSelectorState = Pick<
   | "productSearch"
   | "setProductSearch"
   | "filteredProducts"
+  | "searchError"
+  | "retrySearch"
   | "selectedProductForColor"
   | "setSelectedProductForColor"
   | "handleProductClick"
@@ -243,7 +245,7 @@ type QuoteProductSelectorState = Pick<
 >;
 
 export function QuoteBuilderDialogs({ state }: { state: QuoteProductSelectorState }) {
-  return <QuoteProductSelector canEdit={state.canEdit} open={state.productSearchOpen} onOpenChange={state.setProductSearchOpen} productSearch={state.productSearch} setProductSearch={state.setProductSearch} filteredProducts={state.filteredProducts} selectedProductForColor={state.selectedProductForColor} setSelectedProductForColor={state.setSelectedProductForColor} onProductClick={state.handleProductClick} onAddWithColor={state.addProductWithColor} formatCurrency={state.formatCurrency} />;
+  return <QuoteProductSelector canEdit={state.canEdit} open={state.productSearchOpen} onOpenChange={state.setProductSearchOpen} productSearch={state.productSearch} setProductSearch={state.setProductSearch} filteredProducts={state.filteredProducts} searchError={state.searchError} retrySearch={state.retrySearch} selectedProductForColor={state.selectedProductForColor} setSelectedProductForColor={state.setSelectedProductForColor} onProductClick={state.handleProductClick} onAddWithColor={state.addProductWithColor} formatCurrency={state.formatCurrency} />;
 }
 
 export default function QuoteBuilderPage() {

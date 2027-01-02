@@ -37,7 +37,6 @@ import { useCatalogStats } from "./catalog/useCatalogStats";
 import { defaultFilters } from "@/components/filters/FilterPanel";
 import { useAuth } from "@/contexts/AuthContext";
 import { canApplyCatalogFilter } from "@/lib/catalog-filter-state";
-import { mesmaCor } from "@/lib/paleta-cooperativa";
 
 export type { ViewMode, SortOption };
 
@@ -97,10 +96,7 @@ function enrichCatalogProducts(
   if (!enrichmentMap || enrichmentMap.size === 0 || !hasColorFilter) return products;
   return products.map(product => {
     const enrichment = enrichmentMap.get(product.id);
-    // E408: cor fora da paleta não troca a foto nem entra na lista do cartão.
-    const aprovada = enrichment && (!enrichment.colorName ||
-      product.colors.some(c => mesmaCor(c.name, enrichment.colorName)));
-    return aprovada ? addColorEnrichment(product, enrichment, colorGroups, colorVariations) : product;
+    return enrichment ? addColorEnrichment(product, enrichment, colorGroups, colorVariations) : product;
   });
 }
 

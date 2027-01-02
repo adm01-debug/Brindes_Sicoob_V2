@@ -2,6 +2,7 @@
  * QuoteBuilderProductSearch — Dialog de busca e seleção de produtos
  */
 
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -29,6 +30,8 @@ interface Props {
   productSearch: string;
   setProductSearch: (v: string) => void;
   filteredProducts: Product[];
+  searchError?: Error | null;
+  retrySearch?: () => void;
   selectedProductForColor: Product | null;
   setSelectedProductForColor: (p: Product | null) => void;
   onProductClick: (p: Product) => void;
@@ -142,7 +145,9 @@ export function QuoteBuilderProductSearch(props: Props) {
                 {filteredProducts.length} produto{filteredProducts.length !== 1 ? 's' : ''} disponíve{filteredProducts.length !== 1 ? 'is' : 'l'}
               </p>
               <div className="max-h-[50vh] overflow-y-auto -mx-1 px-1">
-                {filteredProducts.length === 0 ? (
+                {props.searchError ? (
+                  <ErroPaleta onRetry={() => props.retrySearch?.()} />
+                ) : filteredProducts.length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground">
                     <Package className="h-10 w-10 mx-auto mb-3 opacity-30" />
                     <p className="font-medium">Nenhum produto encontrado</p>

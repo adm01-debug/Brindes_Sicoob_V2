@@ -42,7 +42,7 @@ export function useFiltersPageState() {
   const debouncedUrlSearch = useDebounce(urlSearch, 400);
   const serverSearchTerm = firstSearchValue(debouncedServerSearch, debouncedUrlSearch);
 
-  const { data: catalogData, isLoading: isLoadingProducts, hasNextPage, fetchNextPage, isFetchingNextPage } = useProductsCatalog(catalogSearchOptions(serverSearchTerm));
+  const { data: catalogData, isLoading: isLoadingProducts, hasNextPage, fetchNextPage, isFetchingNextPage, error: catalogError, refetch: refetchCatalog } = useProductsCatalog(catalogSearchOptions(serverSearchTerm));
 
   useEffect(() => { if (hasNextPage && !isFetchingNextPage) fetchNextPage(); }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
 
@@ -196,7 +196,7 @@ export function useFiltersPageState() {
   };
 
   return {
-    filters, setFilters, searchParams, realProducts, isLoadingProducts, isFullyLoaded, totalEstimate, loadedCount, loadingProgress,
+    filters, setFilters, searchParams, realProducts, isLoadingProducts, isFullyLoaded, catalogError, refetchCatalog, totalEstimate, loadedCount, loadingProgress,
     isLoadingMaterialFilter, isLoadingCategoryFilter, isLoadingColorFilter,
     isLoadingTagFilter, isLoadingTechniqueFilter, isLoadingSizeFilter,
     isLoadingActivityFilter,
