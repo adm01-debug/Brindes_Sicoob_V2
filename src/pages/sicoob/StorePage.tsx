@@ -47,6 +47,7 @@ interface CatalogResultsProps {
   addedCount: number;
   hasNextPage: boolean;
   isFetchingNextPage: boolean;
+  onRetry: () => void;
   onLoadMore: () => void;
   onAdd: (product: Product) => void;
   onClearBudget: () => void;
@@ -55,7 +56,7 @@ interface CatalogResultsProps {
 
 function CatalogResults({
   isLoading, error, products, addedCount, hasNextPage, isFetchingNextPage,
-  onLoadMore, onAdd, onClearBudget, showClearBudget,
+  onLoadMore, onAdd, onClearBudget, showClearBudget, onRetry,
 }: CatalogResultsProps) {
   if (isLoading) return <CatalogSkeleton />;
 
@@ -64,6 +65,7 @@ function CatalogResults({
       <div className="mt-6 rounded-2xl border border-dashed border-[#E3B4B4] bg-white p-6 text-center">
         <p className="font-semibold text-[#8C2F2F]">Não foi possível carregar o catálogo</p>
         <p className="mt-1 text-sm text-[#4D6869]">{error.message}</p>
+        <Button type="button" variant="outline" className="mt-3" onClick={onRetry}>Tentar de novo</Button>
       </div>
     );
   }
@@ -210,7 +212,7 @@ export default function StorePage() {
   const [activeBudget, setActiveBudget] = useState<(typeof BUDGETS)[number] | null>(null);
   const [added, setAdded] = useState<string[]>([]);
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, error } = useProductsCatalog({ search });
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, error, refetch } = useProductsCatalog({ search });
 
   const allProducts = useMemo(
     () => (data?.pages ?? []).flatMap((page) => page.products).filter((product) => product.is_active),
@@ -298,6 +300,7 @@ export default function StorePage() {
           <CatalogResults
             isLoading={isLoading}
             error={error}
+            onRetry={() => { void refetch(); }}
             products={visibleProducts}
             addedCount={added.length}
             hasNextPage={Boolean(hasNextPage)}

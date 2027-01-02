@@ -4,6 +4,7 @@
  * Shows size_code when available, grouping by color with size sub-options.
  */
 
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { RefreshCw, Check, Loader2, Palette, Ruler } from 'lucide-react';
@@ -62,7 +63,7 @@ function sizeSort(a: string, b: string): number {
 export function VariantSelector({ itemId, allowedVariantIds, selectedColor, selectedSize, onSelectVariant }: VariantSelectorProps) {
   const [open, setOpen] = useState(false);
 
-  const { data: variants = [], isLoading } = useQuery({
+  const { data: variants = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['kit-variant-options', itemId, allowedVariantIds],
     queryFn: async () => {
       if (!allowedVariantIds.length) return [];
@@ -165,6 +166,8 @@ export function VariantSelector({ itemId, allowedVariantIds, selectedColor, sele
           <div className="flex items-center justify-center py-4">
             <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
           </div>
+        ) : isError ? (
+          <ErroPaleta onRetry={refetch} />
         ) : variants.length === 0 ? (
           <p className="text-xs text-muted-foreground text-center py-3">
             Nenhuma variante encontrada

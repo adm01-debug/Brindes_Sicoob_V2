@@ -8,6 +8,7 @@ import { fetchPromobrindProductsLightweight, invokeBatchBridge, type Lightweight
 
 // Re-export type for consumers
 export type { ProductLightweight } from '@/types/product-catalog';
+import { fetchProdutosForaDaPaleta } from '@/lib/external-db/color-cadastro';
 import type { Product, ProductLightweight } from '@/types/product-catalog';
 
 function shouldRetryCatalog(failureCount: number, error: Error): boolean {
@@ -186,8 +187,11 @@ function mapCatalogBatch(results: BatchResults): { products: Product[]; totalEst
   return { products, totalEstimate, lastPageSize };
 }
 
-async function fallbackCatalogPage(offset: number, search?: string): Promise<CatalogPage> {
-  const pageSize = offset === 0 ? CATALOG_INITIAL_PAGE_SIZE : CATALOG_PAGE_SIZE;
+async function fallbackCatalogPage(
+  offset: number,
+  pageSize: number,
+  search?: string,
+): Promise<CatalogPage> {
   const fallbackProducts = await fetchPromobrindProductsLightweight({
     search,
     limit: pageSize,
@@ -208,13 +212,12 @@ async function fallbackCatalogPage(offset: number, search?: string): Promise<Cat
  * As chamadas seguintes buscam 1 página (800 produtos) em segundo plano para
  * completar o catálogo com poucos round-trips.
  */
-export async function fetchCatalogPage(
+async function fetchRawCatalogPage(
   offset: number,
+  isFirstLoad: boolean,
+  filters: Record<string, unknown>,
   search?: string,
 ): Promise<CatalogPage> {
-  const filters: Record<string, unknown> = { is_active: true };
-  if (search) filters._search = search;
-  const isFirstLoad = offset === 0;
   const pagesToFetch = isFirstLoad ? CATALOG_BATCH_PAGES : 1;
   const pageSize = isFirstLoad ? CATALOG_INITIAL_PAGE_SIZE : CATALOG_PAGE_SIZE;
   const batchQueries = buildCatalogBatch(offset, filters, pagesToFetch, pageSize);
@@ -224,7 +227,7 @@ export async function fetchCatalogPage(
     batchResults = await invokeBatchBridge(batchQueries);
     assertCompleteBatch(batchResults, batchQueries.length);
   } catch {
-    return fallbackCatalogPage(offset, search);
+    return fallbackCatalogPage(offset, pageSize, search);
   }
   const { products, totalEstimate, lastPageSize } = mapCatalogBatch(batchResults);
 
@@ -236,6 +239,68 @@ export async function fetchCatalogPage(
     nextOffset: hasMore ? fetchedUpTo : null,
     totalEstimate,
   };
+}
+
+/** Quantos dos produtos fora da paleta casam com os filtros da listagem. */
+async function contarForaDaPaleta(
+  fora: Set<string>,
+  filters: Record<string, unknown>,
+): Promise<number> {
+  const ids = [...fora];
+  const consultas = [];
+  for (let i = 0; i < ids.length; i += 150) {
+    consultas.push({
+      table: 'products',
+      operation: 'select' as const,
+      select: 'id',
+      filters: { ...filters, id: ids.slice(i, i + 150) },
+      limit: 150,
+    });
+  }
+  let total = 0;
+  for (let i = 0; i < consultas.length; i += 10) {
+    const lote = await invokeBatchBridge(consultas.slice(i, i + 10));
+    for (const resposta of lote) {
+      if (!resposta.success) throw new Error(resposta.error || 'Contagem incompleta');
+      total += resposta.data?.records?.length ?? 0;
+    }
+  }
+  return total;
+}
+
+/**
+ * E408: página só com produtos da paleta. Completa a página lendo mais do
+ * catálogo; `nextOffset` aponta para o primeiro registro ainda não consumido.
+ */
+export async function fetchCatalogPage(
+  offset: number,
+  search?: string,
+): Promise<CatalogPage> {
+  const filters: Record<string, unknown> = { is_active: true };
+  if (search) filters._search = search;
+  const fora = await fetchProdutosForaDaPaleta();
+  const isFirstLoad = offset === 0;
+  const alvo = isFirstLoad ? CATALOG_INITIAL_PAGE_SIZE * CATALOG_BATCH_PAGES : CATALOG_PAGE_SIZE;
+  const products: Product[] = [];
+  let totalEstimate: number | null = null;
+  let cursor: number | null = offset;
+
+  while (cursor !== null && products.length < alvo) {
+    const raw: CatalogPage = await fetchRawCatalogPage(cursor, isFirstLoad, filters, search);
+    if (cursor === 0 && raw.totalEstimate !== null) {
+      const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null);
+      totalEstimate = escondidos === null ? null : raw.totalEstimate - escondidos;
+    }
+    let consumidos = 0;
+    while (consumidos < raw.products.length && products.length < alvo) {
+      const product = raw.products[consumidos++];
+      if (product && !fora.has(product.id)) products.push(product);
+    }
+    const sobrou = consumidos < raw.products.length;
+    cursor = sobrou ? cursor + consumidos : raw.nextOffset;
+  }
+
+  return { products, nextOffset: cursor, totalEstimate };
 }
 
 /**

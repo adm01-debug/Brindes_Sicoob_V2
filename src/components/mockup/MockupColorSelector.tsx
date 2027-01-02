@@ -1,6 +1,7 @@
 /**
  * ProductLoaderAndColorSelector — extracted from MockupProductSelector
  */
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useMemo } from "react";
 import { ArrowLeft, AlertTriangle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -76,7 +77,7 @@ function VariantOption({ variant, product, onSelect }: { variant: ExternalVarian
 
 export function ProductLoaderAndColorSelector({ productId, onSelect, onBack }: Props) {
   const { data: fullProduct, isLoading: isLoadingProduct } = useProduct(productId);
-  const { data: variants, isLoading: isLoadingVariants } = useExternalVariantStock(productId);
+  const { data: variants, isLoading: isLoadingVariants, isError, refetch } = useExternalVariantStock(productId);
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
@@ -88,6 +89,8 @@ export function ProductLoaderAndColorSelector({ productId, onSelect, onBack }: P
   if (isLoadingProduct || isLoadingVariants) {
     return <LoadingProduct onBack={onBack} />;
   }
+
+  if (isError) return <ErroPaleta onRetry={refetch} />;
 
   if (!fullProduct) {
     return <ProductNotFound onBack={onBack} />;

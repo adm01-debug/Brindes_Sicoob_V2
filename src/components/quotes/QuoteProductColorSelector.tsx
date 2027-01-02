@@ -4,6 +4,7 @@
  * Inclui suporte a size_code quando disponível.
  */
 
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -84,7 +85,7 @@ function VariantChoices({ product, variants, totalStock, onSelect, onBack }: {
 }
 
 export function QuoteProductColorSelector({ product, onSelect, onBack }: QuoteProductColorSelectorProps) {
-  const { data: variants, isLoading, semCorAprovada } = useExternalVariantStock(product.id);
+  const { data: variants, isLoading, isError, refetch, semCorAprovada } = useExternalVariantStock(product.id);
 
   const sortedVariants = useMemo(() => {
     if (!variants) return [];
@@ -104,6 +105,8 @@ export function QuoteProductColorSelector({ product, onSelect, onBack }: QuotePr
   if (isLoading) {
     return <LoadingVariants onBack={onBack} />;
   }
+
+  if (isError) return <ErroPaleta onRetry={refetch} />;
 
   // Sem variantes = adicionar sem cor
   if (!sortedVariants.length && !semCorAprovada) {

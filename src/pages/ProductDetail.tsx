@@ -159,6 +159,12 @@ function ProductUnavailable({ failed, navigate }: { failed: boolean; navigate: R
   return <EmptyState variant="products" title={title} description={description} action={{ label, onClick: action }} />;
 }
 
+function ProductOutsidePalette({ navigate }: { navigate: ReturnType<typeof useNavigate> }) {
+  return <EmptyState variant="products" title="Produto fora da paleta aprovada"
+    description="Este produto não faz parte da paleta de cores aprovada e não pode ser adicionado ao orçamento."
+    action={{ label: 'Voltar para Vitrine', onClick: () => navigate('/') }} />;
+}
+
 function useTrackViewedProduct(
   product: ReturnType<typeof useProduct>["data"],
   track: ReturnType<typeof useProductAnalytics>["trackProductView"],
@@ -242,6 +248,8 @@ export default function ProductDetail() {
   if (isLoading) return <ProductDetailSkeleton />;
 
   if (!product) return <ProductUnavailable failed={isError} navigate={navigate} />;
+
+  if (product.foraDaPaleta) return <ProductOutsidePalette navigate={navigate} />;
 
   const isFavorite = favoriteState(id, isFavoriteCheck);
   const handleFavorite = () => {

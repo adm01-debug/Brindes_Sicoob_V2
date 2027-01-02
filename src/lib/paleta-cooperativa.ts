@@ -1,9 +1,10 @@
 /**
  * E408 — paleta de cores aprovada por sistema de cooperativa.
  *
- * Decisão do dono (04/12/2026): Sicoob, Sicredi e Unimed = neutras + verde;
- * Cresol = neutras + laranja. Neutras: transparente, prata, natural e dourado.
- * Em cor dupla, as duas precisam estar na paleta.
+ * Decisão do dono (04/12/2026): neutras (branco, cinza, preto, prata, dourado,
+ * transparente e natural) + a cor da cooperativa: verde para Sicoob, Sicredi e
+ * Unimed; laranja para Cresol. Colorido ou estampado nunca entra. Em cor dupla,
+ * as duas precisam estar na paleta.
  *
  * Quem classifica a cor é o cadastro do Gifts (`product_variants.color_id` →
  * `color_variations` → `color_groups`). Cor sem cadastro nunca é aprovada.
@@ -17,13 +18,29 @@ const COR_PRINCIPAL: Record<SistemaCooperativa, string> = {
   cresol: 'laranja',
 };
 
-const GRUPOS_NEUTROS = ['transparente', 'prata', 'natural', 'dourado'];
-/** No cadastro do Gifts, a variação "Natural" fica dentro do grupo Bege. */
-const VARIACOES_NEUTRAS = ['natural'];
+const GRUPOS_NEUTROS = [
+  'branco',
+  'cinza',
+  'preto',
+  'prata',
+  'dourado',
+  'transparente',
+  'natural',
+];
+/** No cadastro do Gifts, "Natural" e afins podem ser variação de outro grupo (Bege). */
+const VARIACOES_NEUTRAS = ['natural', 'bambu', 'madeira'];
 
-const COR_DUPLA = /[/+&,]|\s-\s|\s(e|com)\s/i;
+const COR_DUPLA = /[/+&,-]|\s(e|com)\s/i;
+const ESTAMPADO = /\b(colorid[oa]s?|estampad[oa]s?|xadrez|sortid[oa]s?|multicor(es)?)\b/;
+/** Palavras de cor que não são neutras, sem acento, com o feminino. */
 const PALAVRAS_DE_COR =
-  /\b(preto|branco|cinza|azul|vermelho|vinho|amarelo|laranja|verde|rosa|roxo|marrom|cobre|bronze|colorido|estampado|xadrez)\b/gi;
+  /\b(azul|vermelh[oa]|vinho|bordo|amarel[oa]|laranja|verde|rosa|pink|rox[oa]|lilas|violeta|marrom|bege|caramelo|salmao|coral|turquesa|magenta|ciano|cobre|bronze)\b/g;
+
+const semAcento = (texto: string) =>
+  texto
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
 
 export interface CorClassificada {
   groupSlug?: string;
@@ -41,9 +58,11 @@ export function corNaPaleta(
     grupo === principal ||
     GRUPOS_NEUTROS.includes(grupo) ||
     VARIACOES_NEUTRAS.includes(cadastro.variationSlug ?? '');
-  if (!aprovada) return false;
-  if (!nome || !COR_DUPLA.test(nome)) return true;
-  return (nome.match(PALAVRAS_DE_COR) ?? []).every((cor) => cor.toLowerCase() === principal);
+  const texto = semAcento(nome ?? '');
+  const descricao = `${texto} ${grupo} ${cadastro.variationSlug ?? ''}`;
+  if (!aprovada || ESTAMPADO.test(descricao)) return false;
+  if (!COR_DUPLA.test(texto)) return true;
+  return (texto.match(PALAVRAS_DE_COR) ?? []).every((cor) => cor === principal);
 }
 
 export function mesmaCor(a: string | null | undefined, b: string | null | undefined): boolean {

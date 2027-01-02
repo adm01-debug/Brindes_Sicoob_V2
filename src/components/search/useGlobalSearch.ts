@@ -2,6 +2,8 @@
  * useGlobalSearch — Hook that encapsulates all search logic for GlobalSearchPalette.
  * (REFATORADO para SOLID/Clean Code)
  */
+import { toast } from 'sonner';
+import { ERRO_CADASTRO_DE_CORES, fetchProdutosForaDaPaleta } from '@/lib/external-db/color-cadastro';
 import {
   type Dispatch,
   type SetStateAction,
@@ -309,9 +311,11 @@ function useSemanticSearch(query: string) {
       setIsAIProcessing(false);
       return;
     }
+    const tentarDeNovo = () => { void performSearch(searchQuery); };
     const cached = searchCache.get(searchQuery);
     if (cached) {
-      setResults(cached);
+      const visiveis = await resultadosNaPaleta(cached, tentarDeNovo);
+      setResults(visiveis);
       setSearchIntent(createDefaultIntent(searchQuery));
       setIsSearching(false);
       setIsAIProcessing(false);
@@ -328,11 +332,13 @@ function useSemanticSearch(query: string) {
       // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui,
       // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado.
       setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null);
-      setResults(local);
+      const visiveis = await resultadosNaPaleta(local, tentarDeNovo);
+      if (abortRef.current !== controller) return;
+      setResults(visiveis);
       const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current);
       if (!upgraded || abortRef.current !== controller) return;
       setSearchIntent(upgraded.intent);
-      setResults(upgraded.results);
+      setResults(await resultadosNaPaleta(upgraded.results, tentarDeNovo));
     };
     setIsSearching(true);
     setIsAIProcessing(true);
@@ -345,7 +351,9 @@ function useSemanticSearch(query: string) {
       }
       setIsAIProcessing(false);
       setSearchIntent(response.intent);
-      setResults(response.results);
+      const visiveis = await resultadosNaPaleta(response.results, tentarDeNovo);
+      if (abortRef.current !== controller) return;
+      setResults(visiveis);
       searchCache.set(searchQuery, response.results);
     } catch (error: unknown) {
       const aborted = error instanceof Error && error.name === 'AbortError';
@@ -502,8 +510,26 @@ async function executeProductSearch(
       type: 'product',
       href: `/produto/${p.id}`,
     }));
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === ERRO_CADASTRO_DE_CORES) toast.error(error.message);
     return [];
+  }
+}
+
+/** E408: produto fora da paleta não sai na busca; sem a lista, o erro é avisado. */
+export async function resultadosNaPaleta(
+  lista: SearchResult[],
+  tentarDeNovo: () => void,
+): Promise<SearchResult[]> {
+  if (!lista.some((item) => item.type === 'product')) return lista;
+  try {
+    const fora = await fetchProdutosForaDaPaleta();
+    return lista.filter((item) => item.type !== 'product' || !fora.has(item.id));
+  } catch {
+    toast.error(ERRO_CADASTRO_DE_CORES, {
+      action: { label: 'Tentar de novo', onClick: tentarDeNovo },
+    });
+    return lista.filter((item) => item.type !== 'product');
   }
 }
 
