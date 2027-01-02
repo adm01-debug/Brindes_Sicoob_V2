@@ -14,3 +14,8 @@ DROP FUNCTION IF EXISTS run_error_monitor_now();
 GRANT INSERT ON query_telemetry TO authenticated;
 COMMIT;
 COMMIT;
+
+-- Agendamento do monitor como estava antes: a cada 10 min, pela edge, desligado.
+SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'sicoob-error-monitor';
+SELECT cron.schedule('sicoob-error-monitor', '*/10 * * * *', 'SELECT public.dispatch_error_monitor();');
+SELECT cron.alter_job(jobid, active := false) FROM cron.job WHERE jobname = 'sicoob-error-monitor';
