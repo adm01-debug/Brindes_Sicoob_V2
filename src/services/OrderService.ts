@@ -5,6 +5,7 @@ import { ORDER_STATUS_LABELS } from "@/constants/orders";
 import { logger } from "@/lib/logger";
 import { invokeEdgeFunction } from "@/lib/edge-function-client";
 import { createPrivateStorageReference, resolvePrivateStorageUrlSafe } from "@/lib/private-storage";
+import { UPLOAD_EXTENSIONS } from '@/lib/upload-extensions';
 
 const PILOT_IMAGE_BUCKET = 'personalization-images';
 
@@ -411,7 +412,10 @@ export class OrderService {
   }
 
   static async uploadPilotPhoto(orderId: string, file: File) {
-    const fileExt = file.name.split('.').pop();
+    const fileExt = file.name.split('.').pop() ?? '';
+    if (!UPLOAD_EXTENSIONS.includes(fileExt.toLowerCase())) {
+      throw new Error(`Formato não aceito. Use: ${UPLOAD_EXTENSIONS.join(', ')}`);
+    }
     const fileName = `${orderId}/${Math.random()}.${fileExt}`;
     const filePath = `pilots/${fileName}`;
 
