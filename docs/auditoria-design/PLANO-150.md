@@ -78,7 +78,7 @@ Impacto A desta onda, para fazer primeiro (respeitando as dependências): E019, 
 * Aceite: document.documentElement.scrollWidth - innerWidth = 0 em /pedidos, /simulador-precos e /sicoob/pedidos a 768, 1024, 1280 e 1366 com os cinco papéis (hoje até 401). `rg -c "hidden lg:" src/components/layout/CooperativeIdentityBadge.tsx` não acha nada (hoje 2).
 * Impacto: A · Esforço: M · Risco: M
 * Depende de: —
-* Status: [ ]
+* Status: [x]
 
 ### E003 — Dar rolagem ao menu lateral recolhido
 
