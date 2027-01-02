@@ -32,3 +32,19 @@ describe('alçada de desconto (EXT-AUD10-01)', () => {
     expect(migration).toContain("NEW.status IN ('pending', 'sent', 'approved')");
   });
 });
+
+// E650 (passo 10): a regra do desconto em reais do gatilho vigente da E404 não muda.
+const vigenteE404 = readFileSync(
+  'supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql',
+  'utf8',
+);
+
+describe('alçada de desconto em reais no gatilho vigente (E404, E650)', () => {
+  it('aplica a alçada ao desconto_amount em reais com a mesma régua do percentual', () => {
+    expect(vigenteE404).toContain('v_discount := GREATEST(');
+    expect(vigenteE404).toContain('COALESCE(NEW.discount_amount, 0)');
+    expect(vigenteE404).toContain('v_final := v_presented - v_discount');
+    expect(vigenteE404).toContain('v_max_allowed := COALESCE(v_max_allowed, c_default_limit)');
+    expect(vigenteE404).toMatch(/NEW\.status IN \([^)]*'pending_singular_approval'[^)]*'approved_singular'[^)]*'converted'/);
+  });
+});

@@ -61,6 +61,10 @@ function quoteDiscount(quote: Quote, subtotal: number): number {
   return valueOr(quote.discount_amount, 0);
 }
 
+function quotedOr(value: number | null | undefined, fallback: number): number {
+  return value === null || value === undefined || Number.isNaN(Number(value)) ? fallback : Number(value);
+}
+
 function quoteShipping(quote: Quote): number {
   const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre';
   return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;
@@ -92,7 +96,12 @@ export function mapQuoteToProposalData(
   const shipValue = quoteShipping(quote);
   const seller = valueOr(sellerInfo, {});
       
-  const computedTotal = fullSubtotal - discountValue + shipValue;
+  // E650: o PDF mostra o que esta gravado em `quotes` (subtotal, desconto e
+  // total), inclusive quando o total inclui `negotiation_markup_percent`; so
+  // recalcula quando a coluna nao veio (orçamento legado/sem persistencia).
+  const subtotal = quotedOr(quote.subtotal, fullSubtotal);
+  const discount = quotedOr(quote.discount_amount, discountValue);
+  const computedTotal = quotedOr(quote.total, fullSubtotal - discount + shipValue);
 
   return {
     quoteNumber: valueOr(quote.quote_number, '').replace(/\s+/g, ''),
@@ -111,8 +120,8 @@ export function mapQuoteToProposalData(
       signatureUrl: valueOr(seller.signatureUrl, undefined),
     },
     items: items.map(mapProposalItem),
-    subtotal: fullSubtotal,
-    discount: valueOr(discountValue, undefined),
+    subtotal,
+    discount: valueOr(discount, undefined),
     shippingCost: valueOr(quote.shipping_cost, undefined),
     shippingType: valueOr(quote.shipping_type, undefined),
     total: computedTotal,
