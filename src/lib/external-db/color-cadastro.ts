@@ -98,15 +98,15 @@ async function fetchTodasAsVariantes(): Promise<VarianteDeCor[]> {
 export async function lerEmLotes<T>(
   consultas: Parameters<typeof invokeBatchBridge>[0],
 ): Promise<T[]> {
-  const linhas: T[] = [];
+  const lotes = [];
   for (let i = 0; i < consultas.length; i += 10) {
-    const lote = await invokeBatchBridge(consultas.slice(i, i + 10));
-    for (const resposta of lote) {
-      if (!resposta.success) throw new Error(resposta.error || 'leitura incompleta');
-      linhas.push(...((resposta.data?.records ?? []) as T[]));
-    }
+    lotes.push(invokeBatchBridge(consultas.slice(i, i + 10)));
   }
-  return linhas;
+  const respostas = (await Promise.all(lotes)).flat();
+  return respostas.flatMap((resposta) => {
+    if (!resposta.success) throw new Error(resposta.error || 'leitura incompleta');
+    return (resposta.data?.records ?? []) as T[];
+  });
 }
 
 const VALIDADE_MS = 10 * 60 * 1000;
