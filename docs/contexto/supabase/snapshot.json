@@ -67903,15 +67903,11 @@
         "callers": {
           "code": [
             {
-              "file": "src/hooks/orders/useOrderNotifications.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 10:13 UTC
+
+- **functions** alterado (1): `public.get_unread_count()`
+
 ## 2027-01-01 13:15 UTC
 
 - **functions** alterado (1): `public.pa_verba_estado_para_orcamento(p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid)`
