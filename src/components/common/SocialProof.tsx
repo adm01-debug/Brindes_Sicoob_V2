@@ -232,9 +232,8 @@ function appendProductFlagBadges(badges: React.ReactNode[], productFlags?: Produ
 }
 
 function appendShippingBadge(badges: React.ReactNode[], productFlags?: ProductBadgeFlags) {
-  const qualifiesForFreeShipping = productFlags?.freeShipping === true
-    || (productFlags?.minQuantity ?? 0) >= 500;
-  if (qualifiesForFreeShipping) {
+  // Só marcação explícita: quantidade mínima alta não prova frete grátis.
+  if (productFlags?.freeShipping === true) {
     badges.push(<TrustBadge key="freeShipping" type="freeShipping" tooltip="Frete grátis para pedidos acima da quantidade mínima" />);
   }
 }

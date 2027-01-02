@@ -65,6 +65,12 @@ function useCandidatosDaCategoria(produto: Product | null) {
   });
 }
 
+/** Identifica o catalogo ficticio: so aparece quando ele esta de fato na tela. */
+function AvisoModoDemo({ demo, catalogo }: { demo: boolean; catalogo: Product[] }) {
+  if (!demo || catalogo.length > 0) return null;
+  return <p className="text-xs font-medium text-warning">MODO DEMO — dados fictícios para avaliação</p>;
+}
+
 /** Catalogo real quando ha; ficticio so em modo demo; nada em caso de falha. */
 function escolherProdutos(dbProducts: Product[], demo: boolean): Product[] {
   if (dbProducts.length > 0) return dbProducts;
@@ -231,6 +237,7 @@ export default function ProductMatchPage() {
               <p className="text-xs text-muted-foreground">
                 Encontre produtos idênticos, semelhantes e complementares
               </p>
+              <AvisoModoDemo demo={demo} catalogo={dbProducts} />
             </div>
           </div>
 

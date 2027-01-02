@@ -60,8 +60,8 @@ export function ProposalNotes({ data }: { data: ProposalTemplateData }) {
           Condicoes Comerciais
         </div>
 
-        <CommercialConditions payment={paymentLabel || "À vista / Boleto / Pix"} delivery={deliveryLabel || "A combinar"}
-          shipping={shippingLabel} validity={data.validUntil || "15 dias"} />
+        <CommercialConditions payment={paymentLabel || "A combinar"} delivery={deliveryLabel || "A combinar"}
+          shipping={shippingLabel} validity={data.validUntil || "A combinar"} />
 
         <div style={{ fontSize: "9px", color: "#777", lineHeight: "1.5", paddingTop: "6px", marginBottom: "8px" }}>
           <div>- Todos os valores incluem personalizacao conforme descricao.</div>
