@@ -82,13 +82,24 @@ export const clampShippingCost = (
 ) => (shippingType === "fob" || shippingType === "fob_pre" ? Math.max(0, shippingCost || 0) : 0);
 
 /**
- * Lucro e margem sobre o total. Sem custo cadastrado não há margem — devolve
- * null em vez dos 30% que o antigo custo estimado de 70% do preço fabricava.
+ * Lucro e margem sobre a receita líquida: o frete repassado ao cliente entra no
+ * total, mas não é ganho — mesma base do detalhe (`QuoteTotalsSummary`). Sem
+ * custo cadastrado não há margem — devolve null em vez dos 30% que o antigo
+ * custo estimado de 70% do preço fabricava.
  */
-const profitAndMargin = (total: number, totalCost: number, hasCost: boolean) => {
+const profitAndMargin = (netRevenue: number, totalCost: number, hasCost: boolean) => {
   if (!hasCost) return { profit: null, marginPercent: null };
-  const profit = roundCents(total - totalCost);
-  return { profit, marginPercent: total > 0 ? (profit / total) * 100 : null };
+  const profit = roundCents(netRevenue - totalCost);
+  return { profit, marginPercent: netRevenue > 0 ? (profit / netRevenue) * 100 : null };
+};
+
+/** Margem (%) de um orçamento gravado, na mesma régua do editor. `null` = custo desconhecido. */
+export const savedQuoteMargin = (
+  quote: Pick<Quote, "total" | "total_cost" | "quote_items" | "shipping_type" | "shipping_cost">,
+) => {
+  const cost = savedQuoteCost(quote);
+  const freight = clampShippingCost(quote.shipping_type, quote.shipping_cost);
+  return profitAndMargin((quote.total || 0) - freight, cost ?? 0, cost !== null).marginPercent;
 };
 
 interface QuoteTotalsInput {
@@ -118,16 +129,15 @@ export const calculateQuoteTotals = ({
 
   const discountAmount = clampDiscountAmount(subtotal, discountType, discountValue);
 
-  const total = roundCents(
-    Math.max(0, subtotal - discountAmount + clampShippingCost(shippingType, shippingCost)),
-  );
+  const freight = clampShippingCost(shippingType, shippingCost);
+  const total = roundCents(Math.max(0, subtotal - discountAmount + freight));
 
   // Desconto REAL (sobre subtotal real) — usado para alçada
   const realDiscountPercent = realSubtotal <= 0 
     ? 0 
     : Math.round(((realSubtotal - (subtotal - discountAmount)) / realSubtotal) * 10000) / 100;
 
-  const { profit, marginPercent } = profitAndMargin(total, totalCost, hasCost);
+  const { profit, marginPercent } = profitAndMargin(total - freight, totalCost, hasCost);
 
   return {
     realSubtotal,

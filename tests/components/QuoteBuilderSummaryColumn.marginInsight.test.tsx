@@ -86,6 +86,11 @@ describe("QuoteBuilderSummaryColumn — insight de margem (FE-082)", () => {
     expect(screen.getByText(/Margem atual: 12\.0%/i)).toBeTruthy();
   });
 
+  it("com markup de negociação mostra o desconto que o cliente vê, não a margem", () => {
+    montar({ negotiationMarkup: 10, discountValue: 5, realDiscountPercent: -4.5 });
+    expect(screen.getByText(/Aparente 5\.0% · Real -4\.5%/i)).toBeTruthy();
+  });
+
   it("sem margem calculada não renderiza insight", () => {
     montar({ marginPercent: null });
     expect(screen.queryByText(/vs mediana/i)).toBeNull();

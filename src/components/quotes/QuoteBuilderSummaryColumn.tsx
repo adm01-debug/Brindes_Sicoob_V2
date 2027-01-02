@@ -240,7 +240,7 @@ function DiscountHints({ props }: { props: Props }) {
   const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props);
   return <>{mostraLimite && <p className="text-xs text-muted-foreground">
     Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>}
-    {mostraInsight && <MarginInsightBadge currentMarginPercent={Number(margem)}
+    {mostraInsight && <MarginInsightBadge currentMarginPercent={props.negotiationMarkup ? apparentDiscount(props) : Number(margem)}
       realMarginPercent={props.realDiscountPercent ?? undefined} markupPercent={props.negotiationMarkup || 0} />}
     {props.isDiscountExceeded && <p className="text-xs text-amber-600"><AlertTriangle className="inline h-3 w-3 mr-1" />Desconto acima do autorizado</p>}
     {margemBaixa && <p className="text-[11px] text-primary">

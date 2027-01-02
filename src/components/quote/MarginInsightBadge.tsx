@@ -1,6 +1,6 @@
 /**
  * MarginInsightBadge — badge inline com a margem do orçamento atual vs mediana histórica do vendedor.
- * Verde se acima da mediana; âmbar se abaixo. Usa quote_items históricos do vendedor.
+ * Verde se acima da mediana; âmbar se abaixo. Só entram no histórico orçamentos com custo cadastrado em todo item.
  */
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { TrendingUp, TrendingDown, Info } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { savedQuoteMargin } from "@/utils/quote-calculations";
 
 interface MarginInsightBadgeProps {
   /** Margem (ou desconto) aparente do orçamento atual em %. */
@@ -20,13 +21,12 @@ interface MarginInsightBadgeProps {
 }
 
 async function fetchMedianMargin(userId: string): Promise<number | null> {
-  const { data, error } = await supabase.from("quotes").select("subtotal, total, discount_amount").eq("seller_id", userId).in("status", ["converted", "approved"]).order("created_at", { ascending: false }).limit(50);
+  const { data, error } = await supabase.from("quotes").select("total, total_cost, shipping_type, shipping_cost, quote_items(unit_cost)").eq("seller_id", userId).in("status", ["converted", "approved"]).order("created_at", { ascending: false }).limit(50);
   if (error || !data?.length) return null;
-  const margins = data.map(quote => {
-    const subtotal = Number(quote.subtotal ?? 0);
-    if (subtotal <= 0) return null;
-    return ((Number(quote.total ?? 0) / subtotal) - 1) * 100 + 100;
-  }).filter((margin): margin is number => margin !== null).sort((first, second) => first - second);
+  const margins = data.map(quote => savedQuoteMargin({
+    total: quote.total ?? 0, total_cost: quote.total_cost, quote_items: quote.quote_items as Array<{ unit_cost?: number | null }>,
+    shipping_type: quote.shipping_type ?? undefined, shipping_cost: quote.shipping_cost ?? undefined,
+  })).filter((margin): margin is number => margin !== null).sort((first, second) => first - second);
   return margins.length ? margins[Math.floor(margins.length / 2)] ?? null : null;
 }
 
