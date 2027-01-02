@@ -22,11 +22,12 @@ const GRUPOS_NEUTROS = ['transparente', 'prata', 'natural', 'dourado'];
 const VARIACOES_NEUTRAS = ['natural'];
 
 const COR_DUPLA = /[/+&,]|\s-\s|\s(e|com)\s/i;
-const PALAVRAS_DE_COR = /\b(preto|branco|cinza|azul|vermelho|vinho|amarelo|laranja|verde|rosa|roxo|marrom|cobre|bronze|colorido|estampado|xadrez)\b/gi;
+const PALAVRAS_DE_COR =
+  /\b(preto|branco|cinza|azul|vermelho|vinho|amarelo|laranja|verde|rosa|roxo|marrom|cobre|bronze|colorido|estampado|xadrez)\b/gi;
 
 export interface CorClassificada {
-  groupSlug?: string | null;
-  variationSlug?: string | null;
+  groupSlug?: string;
+  variationSlug?: string;
 }
 
 export function corNaPaleta(

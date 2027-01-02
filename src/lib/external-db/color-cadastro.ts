@@ -10,12 +10,18 @@ export async function fetchCadastroDeCores(): Promise<Map<string, CorClassificad
   try {
     const [variacoes, grupos] = await Promise.all([
       invokeExternalDb<{ id: string; slug: string; group_id: string }>({
-        table: 'color_variations', operation: 'select', select: 'id, slug, group_id',
-        filters: { is_active: true }, limit: 500,
+        table: 'color_variations',
+        operation: 'select',
+        select: 'id, slug, group_id',
+        filters: { is_active: true },
+        limit: 500,
       }),
       invokeExternalDb<{ id: string; slug: string }>({
-        table: 'color_groups', operation: 'select', select: 'id, slug',
-        filters: { is_active: true }, limit: 100,
+        table: 'color_groups',
+        operation: 'select',
+        select: 'id, slug',
+        filters: { is_active: true },
+        limit: 100,
       }),
     ]);
     const grupoPorId = new Map((grupos.records ?? []).map((grupo) => [grupo.id, grupo.slug]));
