@@ -2,6 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { fetchProducts } = vi.hoisted(() => ({ fetchProducts: vi.fn() }));
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T>(itens: T[]) => itens,
+}));
+
 vi.mock('@/lib/external-db', () => ({
   fetchPromobrindProducts: fetchProducts,
   getProductImageUrl: (product: { image_url?: string }) => product.image_url ?? null,

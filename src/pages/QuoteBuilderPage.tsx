@@ -235,6 +235,8 @@ type QuoteProductSelectorState = Pick<
   | "productSearch"
   | "setProductSearch"
   | "filteredProducts"
+  | "searchError"
+  | "retrySearch"
   | "selectedProductForColor"
   | "setSelectedProductForColor"
   | "handleProductClick"

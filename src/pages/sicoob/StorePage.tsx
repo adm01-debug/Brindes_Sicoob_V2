@@ -293,7 +293,7 @@ export default function StorePage() {
 
         <section aria-live="polite" className="mt-8">
           <div className="flex items-center justify-between text-sm text-[#4D6869]">
-            <span>{visibleProducts.length} produtos</span>
+            {!error && <span>{visibleProducts.length} produtos</span>}
             {hasNextPage && <span>Há mais resultados disponíveis</span>}
           </div>
 

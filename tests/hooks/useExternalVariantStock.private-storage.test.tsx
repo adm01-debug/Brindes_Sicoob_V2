@@ -6,6 +6,14 @@ import React from 'react';
 const invokeExternalDb = vi.fn();
 const resolveSafe = vi.fn();
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T,>(itens: T[]) => itens,
+}));
+
 vi.mock('@/lib/external-db', () => ({
   invokeExternalDb: (args: unknown) => invokeExternalDb(args),
 }));

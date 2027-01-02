@@ -280,13 +280,15 @@ export async function fetchCatalogPage(
   if (search) filters._search = search;
   const fora = await fetchProdutosForaDaPaleta();
   const isFirstLoad = offset === 0;
-  const alvo = isFirstLoad ? CATALOG_INITIAL_PAGE_SIZE * CATALOG_BATCH_PAGES : CATALOG_PAGE_SIZE;
+  // Página cheia = o tamanho que a primeira leitura teria sem o filtro.
+  let alvo = Number.POSITIVE_INFINITY;
   const products: Product[] = [];
   let totalEstimate: number | null = null;
   let cursor: number | null = offset;
 
   while (cursor !== null && products.length < alvo) {
     const raw: CatalogPage = await fetchRawCatalogPage(cursor, isFirstLoad, filters, search);
+    if (alvo === Number.POSITIVE_INFINITY) alvo = raw.products.length;
     if (cursor === 0 && raw.totalEstimate !== null) {
       const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null);
       totalEstimate = escondidos === null ? null : raw.totalEstimate - escondidos;
