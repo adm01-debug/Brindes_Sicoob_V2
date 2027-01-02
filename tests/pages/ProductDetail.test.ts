@@ -2,9 +2,12 @@
  * Integration tests for ProductDetail page — validates product data mapping,
  * variation sorting logic, and rendering helpers.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { mapPromobrindToProduct, findKnownHex, type Product } from '@/hooks/useProducts';
 import { sortVariationsByColor } from '@/utils/colorSorting';
+
+// Aqui se testa o mapeamento; o filtro de paleta tem teste próprio (paleta-cooperativa).
+vi.mock('@/lib/paleta-cooperativa', () => ({ filtrarCoresDaPaleta: (cores: unknown[]) => cores ?? [] }));
 
 // ============================================
 // Test mapPromobrindToProduct with realistic data

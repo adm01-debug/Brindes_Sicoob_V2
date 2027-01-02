@@ -7,6 +7,8 @@ import { findKnownHex } from "@/hooks/useProducts";
 import { dedupeById, rankProductSearchResults, createProductFuseOptions } from "@/utils/product-search";
 import type { Product, RawProductColor } from "@/types/quote-builder";
 import { fetchPromobrindProducts, getProductImageUrl, type PromobrindProduct } from "@/lib/external-db";
+import { somenteNaPaleta } from "@/lib/external-db/color-cadastro";
+import { filtrarCoresDaPaleta } from "@/lib/paleta-cooperativa";
 
 // Mapeamento interno para simplificar o hook principal
 export function mapQuoteSearchProduct(p: PromobrindProduct): Product {
@@ -20,7 +22,7 @@ export function mapQuoteSearchProduct(p: PromobrindProduct): Product {
     price: p.sale_price ?? 0,
     costPrice: p.cost_price ?? 0,
     images,
-    colors: (p.colors || []).map((c: string | RawProductColor) => {
+    colors: filtrarCoresDaPaleta(p.colors).map((c: string | RawProductColor) => {
       const name = typeof c === 'string' ? c : c.name || '';
       const hex = (typeof c === 'string' ? undefined : c.hex) || findKnownHex(name) || undefined;
       return { name, hex, stock: typeof c === 'string' ? undefined : c.stock };
@@ -41,7 +43,8 @@ export async function loadQuoteProductsByIds(productIds: string[]): Promise<Prod
     filters: { id: uniqueIds, is_active: true },
     limit: uniqueIds.length,
   });
-  const byId = new Map(products.map((product) => [product.id, mapQuoteSearchProduct(product)]));
+  const visiveis = await somenteNaPaleta(products);
+  const byId = new Map(visiveis.map((product) => [product.id, mapQuoteSearchProduct(product)]));
   return uniqueIds.flatMap((id) => {
     const product = byId.get(id);
     return product ? [product] : [];
@@ -52,8 +55,8 @@ async function loadQuoteSearchProducts(search: string): Promise<Product[]> {
   const normalizedSearch = search.trim();
 
   if (!normalizedSearch) {
-    const productsData = await fetchPromobrindProducts({ limit: 20 });
-    return productsData.map(mapQuoteSearchProduct);
+    const productsData = await fetchPromobrindProducts({ limit: 40 });
+    return (await somenteNaPaleta(productsData)).slice(0, 20).map(mapQuoteSearchProduct);
   }
 
   const [prefixMatches, broadMatches] = await Promise.all([
@@ -61,7 +64,7 @@ async function loadQuoteSearchProducts(search: string): Promise<Product[]> {
     fetchPromobrindProducts({ search: normalizedSearch, limit: 500 }),
   ]);
 
-  const mergedProducts = dedupeById([...prefixMatches, ...broadMatches]).map((product) =>
+  const mergedProducts = (await somenteNaPaleta(dedupeById([...prefixMatches, ...broadMatches]))).map((product) =>
     mapQuoteSearchProduct(product)
   );
   
@@ -76,7 +79,7 @@ export function useQuoteProductSearch() {
   const [aiSuggestionsOpen, setAiSuggestionsOpen] = useState(false);
   const debouncedProductSearch = useDebounce(productSearch, 400);
 
-  const { data: products, isLoading } = useQuery({
+  const { data: products, isLoading, error, refetch } = useQuery({
     queryKey: ["quote-products-promobrind-search", debouncedProductSearch],
     queryFn: () => loadQuoteSearchProducts(debouncedProductSearch),
     enabled: productSearchOpen || aiSuggestionsOpen,
@@ -94,6 +97,8 @@ export function useQuoteProductSearch() {
     aiSuggestionsOpen,
     setAiSuggestionsOpen,
     filteredProducts,
-    isLoading
+    isLoading,
+    searchError: error,
+    retrySearch: refetch,
   };
 }

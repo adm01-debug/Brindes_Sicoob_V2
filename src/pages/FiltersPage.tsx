@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { ErroPaleta } from '@/components/products/ErroPaleta';
 import { useCallback, useState, useRef, lazy, Suspense, type Dispatch, type MutableRefObject, type SetStateAction } from "react";
 import { SharePreviewDialog } from "@/components/products/share/SharePreviewDialog";
 import { VariantPickerDialog } from "@/components/products/VariantPickerDialog";
@@ -360,6 +361,7 @@ function ProductsSection(props: FiltersContentProps) {
   const { state } = props;
   let content;
   if (initialProductsLoading(state)) content = <ProductsSkeleton viewMode={state.viewMode} />;
+  else if (state.catalogError && !state.realProducts.length) content = <ErroPaleta onRetry={state.refetchCatalog} />;
   else if (state.filteredProducts.length === 0) content = <EmptyProducts state={state} />;
   else content = <LoadedProducts {...props} />;
   return (

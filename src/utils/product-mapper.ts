@@ -5,6 +5,7 @@
  */
 import type { Product } from '@/types/product-catalog';
 import { getProductImageUrl, getProductPrice, getProductStock, type PromobrindProduct } from '@/lib/external-db';
+import { filtrarCoresDaPaleta } from '@/lib/paleta-cooperativa';
 import { normalizeColors } from '@/utils/product-colors';
 
 function getStockStatus(stock: number): 'in-stock' | 'low-stock' | 'out-of-stock' {
@@ -200,11 +201,14 @@ function packagingFields(product: PromobrindProduct): Partial<Product> {
 export function mapPromobrindToProduct(p: PromobrindProduct): Product {
   const imageUrl = getProductImageUrl(p);
   const stock = getProductStock(p);
-  const colors = normalizeColors(p.colors); const images = productImages(p, imageUrl);
-  const variations = productVariations(p);
+  const aprovado = { ...p, colors: filtrarCoresDaPaleta(p.colors) };
+  const marca = p.foraDaPaleta ? { foraDaPaleta: true } : {};
+  const colors = normalizeColors(aprovado.colors); const images = productImages(p, imageUrl);
+  const variations = productVariations(aprovado);
   const categoryId = firstTruthyOr("0", p.category_id, p.main_category_id);
   const supplierId = firstTruthyOr("unknown", p.supplier_id, p.supplier_reference, p.brand);
   return {
+    ...marca,
     id: p.id,
     name: p.name,
     description: firstTruthyOr<string | null | undefined>(undefined, p.description, p.short_description, p.meta_description),

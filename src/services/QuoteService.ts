@@ -16,6 +16,7 @@ import {
   EVENTO_RECOMPRA,
 } from '@/lib/usage-telemetry';
 import { beginReorderIntent, completeReorderIntent } from '@/services/sicoob/reorderIdempotency';
+import { assertCoresAprovadas } from '@/services/quotePaleta';
 
 /**
  * Normaliza uma linha crua de `quote_items` (colunas nulas no banco) para o
@@ -426,6 +427,7 @@ export class QuoteService {
       if (replay && typeof replay === 'object' && !Array.isArray(replay)) {
         return replay as unknown as Quote;
       }
+      await assertCoresAprovadas(params.items);
       const attestationId = await requestQuotePriceAttestation({
         quote: insertPayload as Record<string, unknown>,
         items: itemsPayload as Json,
@@ -468,6 +470,7 @@ export class QuoteService {
         );
       }
 
+      await assertCoresAprovadas(params.items, oldQuote.items);
       const totals = calculateDocumentTotals(params.quote, params.items);
       const updatePayload = buildUpdatePayload(
         { ...params.quote, row_version: params.expectedRowVersion },

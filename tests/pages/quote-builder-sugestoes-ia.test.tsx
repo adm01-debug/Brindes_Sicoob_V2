@@ -6,6 +6,14 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithProviders } from '../components/render-helpers';
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T,>(itens: T[]) => itens,
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: vi.fn() } }));
 vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'u1' }, profile: null, roles: [], isGerentePa: false }),

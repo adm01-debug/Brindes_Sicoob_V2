@@ -8,6 +8,7 @@
  * Uses incremental enrichment: keeps a growing cache of results and only
  * fetches data for NEW product IDs that haven't been enriched yet.
  */
+import { corNaPaleta } from '@/lib/paleta-cooperativa';
 import { useQuery } from '@tanstack/react-query';
 import { useRef, useMemo, useEffect } from 'react';
 import { invokeBatchBridge } from '@/lib/external-db';
@@ -94,6 +95,14 @@ function resolveTargetColorIds(colorGroups: string[], colorVariations: string[])
     const groupId = groupsBySlug.get(slug);
     if (!groupId) continue;
     variations.filter(variation => variation.group_id === groupId).forEach(variation => targetIds.add(variation.id));
+  }
+  // E408: a foto do cartão nunca troca para uma cor fora da paleta.
+  const slugPorGrupo = new Map(groups.map(group => [group.id, group.slug]));
+  for (const variation of variations) {
+    const aprovada = corNaPaleta(variation.name, {
+      groupSlug: slugPorGrupo.get(variation.group_id), variationSlug: variation.slug,
+    });
+    if (!aprovada) targetIds.delete(variation.id);
   }
   return targetIds;
 }

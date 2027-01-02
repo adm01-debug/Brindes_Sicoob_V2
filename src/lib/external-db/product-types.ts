@@ -3,6 +3,8 @@
  */
 
 export interface PromobrindProduct {
+  /** E408: tem cor cadastrada e nenhuma na paleta aprovada. */
+  foraDaPaleta?: boolean;
   id: string;
   name: string;
   sku: string;
@@ -36,6 +38,8 @@ export interface PromobrindProduct {
     image?: string | null;
     images?: string[];
     size_code?: string | null;
+    groupSlug?: string;
+    variationSlug?: string;
   }> | null;
   materials?: Array<string | Record<string, unknown>> | null;
   dimensions?: string | null;

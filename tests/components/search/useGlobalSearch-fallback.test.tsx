@@ -8,6 +8,14 @@ import type { Product } from '@/types/product-catalog';
 
 const { invoke } = vi.hoisted(() => ({ invoke: vi.fn() }));
 
+// E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob.
+vi.mock('@/lib/external-db/color-cadastro', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/external-db/color-cadastro')>()),
+  fetchCadastroDeCores: async () => new Map(),
+  fetchProdutosForaDaPaleta: async () => new Set<string>(),
+  somenteNaPaleta: async <T,>(itens: T[]) => itens,
+}));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke } },
 }));

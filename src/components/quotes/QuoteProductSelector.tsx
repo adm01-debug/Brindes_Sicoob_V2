@@ -19,6 +19,8 @@ interface QuoteProductSelectorProps {
   productSearch: string;
   setProductSearch: (v: string) => void;
   filteredProducts: Product[];
+  searchError?: Error | null;
+  retrySearch?: () => void;
   selectedProductForColor: Product | null;
   setSelectedProductForColor: (p: Product | null) => void;
   onProductClick: (p: Product) => void;
