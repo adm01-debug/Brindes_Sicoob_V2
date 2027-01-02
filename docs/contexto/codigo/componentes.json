@@ -12737,7 +12737,7 @@
     "ShareContactSelector"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "components/products",
    "hooks_locais": [],
    "tabelas": [],
@@ -13197,7 +13197,7 @@
     "CompanySearchDropdown"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 121,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -13244,7 +13244,7 @@
     "SelectedContactInfo"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 118,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],

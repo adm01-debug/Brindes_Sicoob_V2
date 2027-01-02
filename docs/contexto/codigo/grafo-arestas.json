@@ -6797,6 +6797,7 @@
   "src/components/products/share/ShareContactSelector.tsx": [
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/aviso-cadastro-singu.ts",
    "src/lib/crm-db.ts",
    "src/lib/utils.ts"
   ],
@@ -6903,6 +6904,7 @@
    "src/components/quotes/company-contact/ContactSelector.tsx",
    "src/components/quotes/company-contact/shared-types.tsx",
    "src/components/ui/label.tsx",
+   "src/lib/aviso-cadastro-singu.ts",
    "src/lib/crm-db.ts",
    "src/lib/utils.ts"
   ],
@@ -7401,6 +7403,7 @@
    "src/components/quotes/company-contact/shared-types.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/aviso-cadastro-singu.ts",
    "src/lib/crm-db.ts",
    "src/lib/utils.ts"
   ],

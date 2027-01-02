@@ -16,12 +16,12 @@
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (211)",
+   "src/lib (212)",
    "src/services (45)",
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1104)",
+   "tests/ (1105)",
    "e2e/ (162)",
    "outro (79)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(crm): ponte recusa lote com item que não é consulta e telas indicam o Singu (#1379)",
    "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)",
    "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)",
    "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)",
-   "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)",
-   "fix(banco): tabela de backup do legado Bitrix ganha policy de negacao (#1324)"
+   "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

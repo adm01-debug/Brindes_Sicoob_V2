@@ -950,7 +950,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 8
+   "testes": 9
   },
   {
    "nome": "detect-new-device",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3669)",
+   "TypeScript (3672)",
    "Markdown (1052)",
    "SQL (903)",
    "JSON (302)",
@@ -2061,6 +2061,10 @@
     "arquivos": 2
    },
    {
+    "host": "crm.exemplo.test",
+    "arquivos": 2
+   },
+   {
     "host": "dl.test",
     "arquivos": 2
    },
@@ -2241,10 +2245,6 @@
     "arquivos": 1
    },
    {
-    "host": "crm.exemplo.test",
-    "arquivos": 1
-   },
-   {
     "host": "crm.supabase.co",
     "arquivos": 1
    },
@@ -2386,6 +2386,10 @@
    },
    {
     "host": "pgxfvjmuubtbowutlide.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "portal.exemplo.test",
     "arquivos": 1
    },
    {
@@ -2603,7 +2607,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 26
+    "ocorrencias": 27
    },
    {
     "papel": "system",

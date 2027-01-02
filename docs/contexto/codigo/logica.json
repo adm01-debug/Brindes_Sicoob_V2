@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 308,
+ "total": 309,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 211,
+  "lib": 212,
   "python": 3,
   "services": 45,
   "stores": 6,
@@ -1075,6 +1075,30 @@
     "services"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/aviso-cadastro-singu.ts",
+   "camada": "lib",
+   "exports": [
+    "AVISO_CADASTRO_NO_SINGU"
+   ],
+   "export_default": null,
+   "linhas": 3,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/products",
+    "components/quotes"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

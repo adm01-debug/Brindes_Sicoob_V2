@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1404,
+ "total": 1406,
  "por_tipo": {
   "contrato": 17,
   "e2e": 172,
   "pytest": 2,
   "qa": 70,
-  "unit": 1142
+  "unit": 1144
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1104
+   "arquivos": 1105
   },
   {
    "padrao": "e2e/",
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 58
+   "arquivos": 59
   }
  ],
  "arquivos": [
@@ -2047,6 +2047,15 @@
     "supabase/functions/crm-db-bridge/index.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/crm-db-bridge/somente-leitura.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "supabase/functions/crm-db-bridge/index.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
@@ -4541,6 +4550,17 @@
     "src/hooks/useAIRecommendations.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "tests/components/quotes/aviso-cadastro-singu.test.tsx",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/components/products/share/ShareContactSelector.tsx",
+    "src/components/quotes/CompanyContactSelector.tsx",
+    "src/lib/aviso-cadastro-singu.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/quotes/CompanyContactSelector.test.tsx",
@@ -12630,8 +12650,9 @@
   "src/components/products/ProductSparkline.tsx": 1,
   "src/components/products/SingleVariantPicker.tsx": 1,
   "src/components/products/StatsPopover.tsx": 1,
+  "src/components/products/share/ShareContactSelector.tsx": 1,
   "src/components/products/useStockChartData.ts": 1,
-  "src/components/quotes/CompanyContactSelector.tsx": 1,
+  "src/components/quotes/CompanyContactSelector.tsx": 2,
   "src/components/quotes/ConvertedQuoteNotice.tsx": 1,
   "src/components/quotes/QuoteAIRecommendationsDialog.tsx": 1,
   "src/components/quotes/QuoteAccessLogCard.tsx": 1,
@@ -12925,6 +12946,7 @@
   "src/lib/auth/safe-internal-path.ts": 1,
   "src/lib/auth/sensitive-browser-data.ts": 1,
   "src/lib/auth/sso-errors.ts": 1,
+  "src/lib/aviso-cadastro-singu.ts": 1,
   "src/lib/bi/categoryResolver.ts": 2,
   "src/lib/bi/demoClient.ts": 6,
   "src/lib/bi/executive-summary.ts": 1,
@@ -13234,7 +13256,7 @@
   "supabase/functions/connections-auto-test/index.ts": 3,
   "supabase/functions/connections-health-check/health-core.ts": 1,
   "supabase/functions/connections-hub-audit/audit-core.ts": 2,
-  "supabase/functions/crm-db-bridge/index.ts": 2,
+  "supabase/functions/crm-db-bridge/index.ts": 3,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-whatsapp.ts": 1,

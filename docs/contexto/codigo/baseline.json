@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9418615cbb873ae8f2083eb04b73cd3e01addbe7",
+  "commit": "61e536b1fbec0d160076a7c37690b62256b8c539",
   "branch": "main",
-  "data_commit": "2027-01-01T16:04:49-03:00",
+  "data_commit": "2027-01-02T04:27:20-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "61e536b",
+    "data": "2027-01-02",
+    "assunto": "fix(crm): ponte recusa lote com item que não é consulta e telas indicam o Singu (#1379)"
+   },
    {
     "sha": "9418615",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "5558e17",
     "data": "2026-12-30",
     "assunto": "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)"
-   },
-   {
-    "sha": "d10d3c9",
-    "data": "2026-12-30",
-    "assunto": "fix(gitleaks): nome de funcao SQL nao e chave de API (#1333)"
    }
   ],
-  "arquivos_mudados_7d": 473,
+  "arquivos_mudados_7d": 459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 128
+    "mudancas": 129
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 118
+    "mudancas": 120
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6417,
-  "arquivos_codigo": 3982,
-  "linhas_codigo": 615719,
+  "arquivos_total": 6420,
+  "arquivos_codigo": 3985,
+  "linhas_codigo": 615863,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1404,
+  "testes": 1406,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -900,7 +900,7 @@
   },
   "src/components": {
    "arquivos": 1214,
-   "linhas": 185618
+   "linhas": 185621
   },
   "src/constants": {
    "arquivos": 3,
@@ -923,8 +923,8 @@
    "linhas": 14456
   },
   "src/lib": {
-   "arquivos": 211,
-   "linhas": 27327
+   "arquivos": 212,
+   "linhas": 27330
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -959,8 +959,8 @@
    "linhas": 5251
   },
   "supabase/functions": {
-   "arquivos": 287,
-   "linhas": 48772
+   "arquivos": 288,
+   "linhas": 48875
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -999,8 +999,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 280,
-   "linhas": 41345
+   "arquivos": 281,
+   "linhas": 41380
   },
   "tests/constants": {
    "arquivos": 1,
