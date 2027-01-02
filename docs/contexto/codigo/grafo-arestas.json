@@ -3187,6 +3187,7 @@
    "src/hooks/useProducts.ts"
   ],
   "src/components/catalog/BulkVariantWizard.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4816,9 +4817,11 @@
    "src/lib/kit-builder/index.ts"
   ],
   "src/components/kit-builder/VariantSelector.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/lib/utils.ts"
   ],
@@ -5321,6 +5324,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/mockup/MockupColorSelector.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useExternalVariantStock.ts",
@@ -5985,10 +5989,12 @@
    "src/components/pricing/simulator/EngravingList.tsx",
    "src/components/pricing/simulator/MultiEngravingResult.tsx",
    "src/components/pricing/simulator/index.ts",
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useSimulatorPreferences.ts",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/lib/utils.ts"
   ],
@@ -6216,6 +6222,9 @@
    "src/components/ui/tooltip.tsx",
    "src/hooks/useProducts.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/products/ErroPaleta.tsx": [
+   "src/components/ui/button.tsx"
   ],
   "src/components/products/FrequentlyBoughtTogetherCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -6589,6 +6598,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/products/SingleVariantPicker.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useExternalVariantStock.ts",
    "src/lib/utils.ts"
@@ -6987,6 +6997,7 @@
   ],
   "src/components/quotes/QuoteBuilderProductSearch.tsx": [
    "src/components/cart/BundleSuggestionCard.tsx",
+   "src/components/products/ErroPaleta.tsx",
    "src/components/quotes/QuoteProductColorSelector.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -7166,6 +7177,7 @@
    "src/hooks/quotes/quoteTypes.ts"
   ],
   "src/components/quotes/QuoteProductColorSelector.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
@@ -7651,6 +7663,7 @@
    "src/lib/auth/apply-seller-scope.ts",
    "src/lib/auth/visibility-scope.ts",
    "src/lib/crm-db.ts",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/routes/clientRoutes.ts",
    "src/types/product-catalog.ts",
@@ -7979,6 +7992,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/sicoob/orders/OrderAddItemDialog.tsx": [
+   "src/components/products/ErroPaleta.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -8985,7 +8999,8 @@
    "src/types/orders.ts"
   ],
   "src/hooks/quote/quote-url-prefill.ts": [
-   "src/hooks/quotes/quoteTypes.ts"
+   "src/hooks/quotes/quoteTypes.ts",
+   "src/lib/paleta-cooperativa.ts"
   ],
   "src/hooks/quote/useQuoteCampaign.ts": [
    "src/lib/logger.ts",
@@ -9004,7 +9019,9 @@
   "src/hooks/quote/useQuoteProductSearch.ts": [
    "src/hooks/useDebounce.ts",
    "src/hooks/useProducts.ts",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
+   "src/lib/paleta-cooperativa.ts",
    "src/types/quote-builder.ts",
    "src/utils/product-search.ts"
   ],
@@ -9382,6 +9399,7 @@
   "src/hooks/useColorEnrichment.ts": [
    "src/lib/external-db/index.ts",
    "src/lib/logger.ts",
+   "src/lib/paleta-cooperativa.ts",
    "src/lib/private-storage.ts"
   ],
   "src/hooks/useColorSystem.ts": [
@@ -9544,7 +9562,9 @@
    "src/utils/product-search.ts"
   ],
   "src/hooks/useExternalVariantStock.ts": [
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
+   "src/lib/paleta-cooperativa.ts",
    "src/lib/private-storage.ts"
   ],
   "src/hooks/useFavoriteLists.ts": [
@@ -9888,6 +9908,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useProducts.ts": [
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/types/product-catalog.ts",
    "src/utils/product-colors.ts",
@@ -9904,6 +9925,7 @@
    "src/services/materialService.ts"
   ],
   "src/hooks/useProductsLightweight.ts": [
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/types/product-catalog.ts"
   ],
@@ -10117,6 +10139,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useSimilarProducts.ts": [
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/index.ts",
    "src/lib/logger.ts",
    "src/lib/private-storage.ts",
@@ -10392,6 +10415,11 @@
   "src/lib/external-db/cold-start-recorder.ts": [
    "src/lib/external-db/bridge-status-events.ts"
   ],
+  "src/lib/external-db/color-cadastro.ts": [
+   "src/lib/external-db/bridge.ts",
+   "src/lib/logger.ts",
+   "src/lib/paleta-cooperativa.ts"
+  ],
   "src/lib/external-db/health-check.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/external-db/bridge-status-events.ts",
@@ -10434,6 +10462,7 @@
   ],
   "src/lib/external-db/products-detail.ts": [
    "src/lib/external-db/bridge.ts",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/immutableCache.ts",
    "src/lib/external-db/product-record-images.ts",
    "src/lib/external-db/product-types.ts",
@@ -10447,6 +10476,7 @@
   ],
   "src/lib/external-db/products.ts": [
    "src/lib/external-db/bridge.ts",
+   "src/lib/external-db/color-cadastro.ts",
    "src/lib/external-db/immutableCache.ts",
    "src/lib/external-db/product-record-images.ts",
    "src/lib/external-db/product-types.ts",
@@ -11085,6 +11115,7 @@
    "src/components/filters/PresetsBar.tsx",
    "src/components/products/BulkActionBar.tsx",
    "src/components/products/ColumnSelector.tsx",
+   "src/components/products/ErroPaleta.tsx",
    "src/components/products/LayoutPopover.tsx",
    "src/components/products/ProductList.tsx",
    "src/components/products/ProductTableView.tsx",
@@ -13527,6 +13558,7 @@
    "src/lib/auth/visibility-scope.ts",
    "src/lib/logger.ts",
    "src/lib/usage-telemetry.ts",
+   "src/services/quotePaleta.ts",
    "src/services/sicoob/reorderIdempotency.ts"
   ],
   "src/services/admin/UserService.ts": [
@@ -13577,6 +13609,11 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/private-storage.ts"
+  ],
+  "src/services/quotePaleta.ts": [
+   "src/hooks/quotes/quoteTypes.ts",
+   "src/lib/external-db/index.ts",
+   "src/lib/paleta-cooperativa.ts"
   ],
   "src/services/quoteStatusTransition.ts": [
    "src/hooks/quotes/quoteTypes.ts",
@@ -13768,6 +13805,7 @@
   ],
   "src/utils/product-mapper.ts": [
    "src/lib/external-db/index.ts",
+   "src/lib/paleta-cooperativa.ts",
    "src/types/product-catalog.ts",
    "src/utils/product-colors.ts"
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "61e536b1fbec0d160076a7c37690b62256b8c539",
+  "commit": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
   "branch": "main",
-  "data_commit": "2027-01-02T04:27:20-03:00",
+  "data_commit": "2027-01-02T05:46:40-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "461f5a5",
+    "data": "2027-01-02",
+    "assunto": "feat(e408): vitrine e orçamento mostram só as cores da paleta aprovada (#1380)"
+   },
    {
     "sha": "61e536b",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "12c1fcb",
     "data": "2026-12-30",
     "assunto": "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)"
-   },
-   {
-    "sha": "5558e17",
-    "data": "2026-12-30",
-    "assunto": "fix(edg43): volta nao devolve INSERT de telemetria ao visitante (#1330)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 493,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 129
+    "mudancas": 131
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 120
+    "mudancas": 123
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -173,23 +173,23 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/search",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/common",
@@ -242,11 +242,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6420,
-  "arquivos_codigo": 3985,
-  "linhas_codigo": 615863,
+  "arquivos_total": 6425,
+  "arquivos_codigo": 3990,
+  "linhas_codigo": 616829,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 139,
   "modulos": 150,
-  "componentes": 1271,
+  "componentes": 1272,
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1406,
+  "testes": 1407,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1052
@@ -899,8 +899,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1214,
-   "linhas": 185621
+   "arquivos": 1215,
+   "linhas": 185703
   },
   "src/constants": {
    "arquivos": 3,
@@ -916,15 +916,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 54860
+   "linhas": 54972
   },
   "src/integrations": {
    "arquivos": 2,
    "linhas": 14456
   },
   "src/lib": {
-   "arquivos": 212,
-   "linhas": 27330
+   "arquivos": 214,
+   "linhas": 27593
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -932,15 +932,15 @@
   },
   "src/pages": {
    "arquivos": 223,
-   "linhas": 60557
+   "linhas": 60580
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 629
   },
   "src/services": {
-   "arquivos": 45,
-   "linhas": 6983
+   "arquivos": 46,
+   "linhas": 7032
   },
   "src/stores": {
    "arquivos": 6,
@@ -952,11 +952,11 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 3961
+   "linhas": 3963
   },
   "src/utils": {
    "arquivos": 37,
-   "linhas": 5251
+   "linhas": 5255
   },
   "supabase/functions": {
    "arquivos": 288,
@@ -1000,7 +1000,7 @@
   },
   "tests/components": {
    "arquivos": 281,
-   "linhas": 41380
+   "linhas": 41388
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1051,8 +1051,8 @@
    "linhas": 87
   },
   "tests/hooks": {
-   "arquivos": 223,
-   "linhas": 24453
+   "arquivos": 224,
+   "linhas": 24862
   },
   "tests/integration": {
    "arquivos": 4,
@@ -1084,7 +1084,7 @@
   },
   "tests/pages": {
    "arquivos": 71,
-   "linhas": 7056
+   "linhas": 7067
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1188,7 +1188,7 @@
   },
   "tests/utils": {
    "arquivos": 21,
-   "linhas": 2713
+   "linhas": 2716
   },
   "tests/workflows": {
    "arquivos": 1,
@@ -1274,7 +1274,7 @@
   },
   {
    "arquivo": "src/components/search/useGlobalSearch.ts",
-   "linhas": 829
+   "linhas": 866
   },
   {
    "arquivo": "src/data/mockData.ts",
@@ -1311,7 +1311,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,
-  "arquivos_acima_500_linhas": 92
+  "arquivos_acima_500_linhas": 93
  },
  "todos": [
   {

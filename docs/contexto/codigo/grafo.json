@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2580,
- "arestas": 10616,
+ "nos": 2584,
+ "arestas": 10648,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 718
+   "importado_por": 719
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 83
+   "importado_por": 84
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
-   "importado_por": 69
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -457,6 +457,11 @@
    "importado_por": 49
   },
   {
+   "modulo": "components/products",
+   "depende_de": 18,
+   "importado_por": 18
+  },
+  {
    "modulo": "pages/admin",
    "depende_de": 32,
    "importado_por": 3
@@ -472,29 +477,24 @@
    "importado_por": 2
   },
   {
-   "modulo": "components/products",
-   "depende_de": 18,
-   "importado_por": 15
-  },
-  {
    "modulo": "components/admin",
    "depende_de": 26,
    "importado_por": 6
   },
   {
-   "modulo": "components/quotes",
-   "depende_de": 21,
-   "importado_por": 5
-  },
-  {
    "modulo": "lib/external-db",
    "depende_de": 4,
-   "importado_por": 22
+   "importado_por": 23
   },
   {
    "modulo": "services",
-   "depende_de": 11,
+   "depende_de": 12,
    "importado_por": 15
+  },
+  {
+   "modulo": "components/quotes",
+   "depende_de": 21,
+   "importado_por": 5
   },
   {
    "modulo": "stores",

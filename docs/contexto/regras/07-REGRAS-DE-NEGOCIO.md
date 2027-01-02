@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61e536b1fb` · branch `main` · 2027-01-02 07:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `461f5a5f1a` · branch `main` · 2027-01-02 08:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1645,6 +1645,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FetchSource | initial \| polling \| prefetch \| mutation | `src/lib/notifications-metrics.ts` |
 | BadgeRenderSource | cache \| network | `src/lib/notifications-metrics.ts` |
 | OrderStatus | rascunho \| enviado_gestor \| aprovado_gestor \| enviado_vendedor \| em_producao \| em_separacao \| em_transporte \| entregue \| concluido \| cancelado | `src/lib/order-status-config.ts` |
+| SistemaCooperativa | sicoob \| sicredi \| unimed \| cresol | `src/lib/paleta-cooperativa.ts` |
 | PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos \| component-media | `src/lib/private-storage.ts` |
 | MatchType | identical \| similar \| complementary | `src/lib/product-match.ts` |
 | QA_SEED_EMAILS | "qa+gerente@sicoob.test", "qa+gestor@sicoob.test", "qa+vendedor@sicoob.test", "qa+admin@sicoob.test", | `src/lib/qa-seed.ts` |
@@ -3281,7 +3282,7 @@ _nenhum item encontrado_
   ```
 - **applyFallback()** — `src/components/search/useGlobalSearch.ts`
   ```
-  const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); s …
+  const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); const vigente = () => abortRef.current === controller; await publicarNaPaleta(local, tentarDeNovo, setResults, vigente); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.c …
   ```
 - **calculateMetrics({ snapshot, mfaAvailable, mfaEnabled, allowedIpCount }: MetricsContext)** — `src/components/security/useSecurityData.ts`
   ```
@@ -3522,6 +3523,10 @@ _nenhum item encontrado_
 - **shouldRetryCatalog(failureCount: number, error: Error)** — `src/hooks/useProductsLightweight.ts`
   ```
   return failureCount < 3 && !/CATALOG_NOT_CONFIGURED|CATALOG_READ_ONLY/.test(error.message);
+  ```
+- **totalNaPaleta(total: number | null, fora: Set<string>, filters: Record<string, unknown>,)** — `src/hooks/useProductsLightweight.ts`
+  ```
+  if (total === null) return null; const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null); return escondidos === null ? null : total - escondidos;
   ```
 - **applyTemplateDiscount(template: QuoteTemplate, setDiscountType: (type: DiscountType)** — `src/hooks/useQuoteBuilderState.ts`
   ```
@@ -4065,7 +4070,7 @@ _nenhum item encontrado_
   ```
 - **applyVariantColors(product: PromobrindProduct, productId: string, variants: Variant[], images: ProductImage[],)** — `src/lib/external-db/products-detail.ts`
   ```
-  if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (colors.length) product.colors = colors.map(cleanColorEntry);
+  if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (!colors.length) return; const cadastro = await fetchCadastroDeCores(); product.foraDaPaleta = foraDaPaleta(variants, cadastro); const idPorNome = new Map(variants.map((variant) => [variant.color_name, variant.color_id ?? ''])); product.colors = colors.map((color) => ({ ...cleanColorEntry(color), ...cada …
   ```
 - **applyVideos(product: PromobrindProduct, videos: Video[])** — `src/lib/external-db/products-detail.ts`
   ```
@@ -5584,7 +5589,7 @@ _nenhum item encontrado_
 | `REPLENISHMENT_PAGE_SIZE` | `200` | `src/hooks/useReplenishments.ts` |
 | `DEFAULT_MS` | `3000` | `src/hooks/useRetestCooldownSetting.ts` |
 | `BRASILIA_OFFSET_MS` | `3` | `src/hooks/useScheduledReports.ts` |
-| … +428 linhas — lista completa em `context.json` | | |
+| … +430 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5859,6 +5864,7 @@ _nenhum item encontrado_
 | `.requestIdleCallback(trigger, { timeout: 3000 });` | `src/lib/sentry.ts` |
 | `setTimeout(trigger, 3000);` | `src/lib/sentry.ts` |
 | `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
+| `const VALIDADE_MS = 10 * 60 * 1000;` | `src/lib/external-db/color-cadastro.ts` |
 | `const TTL_MS = 5 * 60 * 1000; // 5 minutes — refs change rarely` | `src/lib/external-db/immutableCache.ts` |
 | `if (attempt < maxRetries) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));` | `src/lib/external-db/products-detail.ts` |
 | `await new Promise(resolve => setTimeout(resolve, 1000 * consecutiveErrors));` | `src/lib/external-db/products.ts` |
@@ -5889,8 +5895,7 @@ _nenhum item encontrado_
 | `const NEW_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;` | `src/pages/sicoob/StorePage.tsx` |
 | `.gte('created_at', startOfDay(from \|\| subMonths(new Date(), 6)).toISOString())` | `src/pages/sicoob/reports/SicoobKpiPage.tsx` |
 | `from: subMonths(new Date(), 6),` | `src/pages/sicoob/reports/SicoobKpiPage.tsx` |
-| `lastAddedTimer = setTimeout(() => { lastAddedId = null; }, 1000);` | `src/stores/useRecentlyViewedStore.ts` |
-| … +173 linhas — lista completa em `context.json` | |
+| … +174 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6346,7 +6351,7 @@ _nenhum item encontrado_
 | Não foi possível abrir a PR | `src/components/admin/connections/GitHubConfigDriftPanel.tsx` |
 | Erro ao testar credenciais | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
 | Falha na validação | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
-| … +1256 linhas — lista completa em `context.json` | |
+| … +1261 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6467,7 +6472,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9886 testes em 1156 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9914 testes em 1157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6507,6 +6512,7 @@ _nenhum item encontrado_
 | `tests/lib/masked-suffix.test.ts` | 29 | normalizeMaskedSuffix — paridade de comprimento · 0 chars (null) →  · 1 char  · 2 chars  … |
 | `tests/pages/ProductDetail.test.ts` | 29 | mapPromobrindToProduct — full integration · maps basic fields correctly · maps colors with hex, code, images · maps materials from comma-separated string … |
 | `tests/e2e/orders-module.test.ts` | 28 | E2E Orders — Status Machine · expõe todos os estados aceitos pelo banco · E2E Orders — Status Flow · %s → %s … |
+| `tests/hooks/sicoob/paleta-cooperativa.test.tsx` | 28 | regra da paleta · %s (grupo %s) → %s · variação Natural do grupo Bege é neutra · Cresol usa neutras + laranja, sem verde … |
 | `tests/lib/kit-builder-price.test.ts` | 28 | kit-builder price-calculator · calculateBoxPrice · returns 0 for null box · multiplies box price by quantity … |
 | `tests/services/sicoobOrderService.test.ts` | 28 | sicoobOrderService.reorderOrder · delega a revalidação de catálogo à Edge Function autenticada · reutiliza a chave gerenciada quando a primeira resposta é perdida · preserva a chave em memória quando o sessionStorage recusa escrita … |
 | `supabase/functions/send-scheduled-reports/report-types.test.ts` | 27 | todo tipo aceito pelo CHECK do banco tem gerador · próxima execução fica ancorada em 8h e avança o período · janela do período segue a frequência · relatório de orçamentos filtra pelo dono do agendamento … |
@@ -6770,8 +6776,7 @@ _nenhum item encontrado_
 | `e2e/routes/public/reset-password.spec.ts` | 9 | /reset-password · sem token: informa que o link de recuperação é inválido · happy: senha forte válida habilita botão de submeter · token inválido: sem access_token mostra mensagem ou redireciona … |
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
-| `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
-| … +856 linhas — lista completa em `context.json` | | |
+| … +857 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

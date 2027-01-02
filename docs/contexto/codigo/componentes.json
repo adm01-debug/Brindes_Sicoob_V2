@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1271,
+ "total": 1272,
  "orfaos": 51,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -5319,7 +5319,7 @@
     "BulkWizardMode"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 321,
    "dominio": "components/catalog",
    "hooks_locais": [
     "useExternalVariantStock"
@@ -8990,7 +8990,7 @@
     "VariantSelector"
    ],
    "export_default": null,
-   "linhas": 261,
+   "linhas": 266,
    "dominio": "components/kit-builder",
    "hooks_locais": [],
    "tabelas": [],
@@ -10093,7 +10093,7 @@
     "ProductLoaderAndColorSelector"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 123,
    "dominio": "components/mockup",
    "hooks_locais": [
     "useExternalVariantStock",
@@ -11491,7 +11491,7 @@
     "ProductPriceSimulator"
    ],
    "export_default": "ProductPriceSimulator",
-   "linhas": 430,
+   "linhas": 434,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useSimulatorPreferences"
@@ -11907,6 +11907,20 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/products/ErroPaleta.tsx",
+   "exports": [
+    "ErroPaleta"
+   ],
+   "export_default": null,
+   "linhas": 14,
+   "dominio": "components/products",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 9,
+   "orfao": false
   },
   {
    "arquivo": "src/components/products/FrequentlyBoughtTogetherCard.tsx",
@@ -12815,7 +12829,7 @@
     "SingleVariantPicker"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 161,
    "dominio": "components/products",
    "hooks_locais": [
     "useExternalVariantStock"
@@ -13431,7 +13445,7 @@
     "QuoteBuilderProductSearch"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 180,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -13820,7 +13834,7 @@
     "QuoteProductColorSelector"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 119,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useExternalVariantStock"
@@ -13850,7 +13864,7 @@
     "QuoteProductSelector"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 38,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -15327,7 +15341,7 @@
     "OrderAddItemDialog"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 169,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useCategories",
@@ -16199,7 +16213,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 712,
+   "usado_por": 713,
    "orfao": false
   },
   {
@@ -18734,7 +18748,7 @@
     "FiltersPage"
    ],
    "export_default": "FiltersPage",
-   "linhas": 536,
+   "linhas": 538,
    "dominio": "pages",
    "hooks_locais": [
     "useComparisonStore",
@@ -19323,7 +19337,7 @@
     "ProductDetail"
    ],
    "export_default": "ProductDetail",
-   "linhas": 490,
+   "linhas": 506,
    "dominio": "pages",
    "hooks_locais": [
     "useFavoritesStore",
@@ -19522,7 +19536,7 @@
     "ReadOnlyFieldset"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 282,
+   "linhas": 284,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",
@@ -20178,7 +20192,7 @@
     "StorePage"
    ],
    "export_default": "StorePage",
-   "linhas": 314,
+   "linhas": 317,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useProductsCatalog",

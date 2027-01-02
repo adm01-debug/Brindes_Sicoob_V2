@@ -6,7 +6,7 @@
    "src/pages (149)"
   ],
   "componentes": [
-   "src/components (1077)",
+   "src/components (1078)",
    "src/pages (181)",
    "src/contexts (10)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (26)"
   ],
   "servicos_logica": [
-   "src/lib (212)",
-   "src/services (45)",
+   "src/lib (214)",
+   "src/services (46)",
    "src/utils (37)"
   ],
   "testes": [
-   "tests/ (1105)",
+   "tests/ (1106)",
    "e2e/ (162)",
    "outro (79)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (49%)",
+  "servicos": "camelCase (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 28,
  "extensao_componentes": [
-  ".tsx (1271)"
+  ".tsx (1272)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(e408): vitrine e orçamento mostram só as cores da paleta aprovada (#1380)",
    "fix(crm): ponte recusa lote com item que não é consulta e telas indicam o Singu (#1379)",
    "fix(menu): declara papeis nos itens sicoob que a rota ja restringe e trava links por papel (#1378)",
    "fix(banco): aplicador autoriza as duas migrations da E404 (20270101090000 e 20270101090020) (#1377)",
-   "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)",
-   "fix(banco): destrava o aplicador — sic002 contra as colunas reais, desfazer das quatro e --so por versao (#1356)"
+   "fix(banco): aplicador passa a levar a RLS do backup Bitrix (20261227000000) (#1376)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

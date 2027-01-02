@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "61e536b1fbec0d160076a7c37690b62256b8c539",
+  "sha": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-02 07:28 UTC",
-  "files_total": 6424,
-  "code_files": 4836,
-  "code_lines": 704740
+  "generated_at": "2027-01-02 08:47 UTC",
+  "files_total": 6429,
+  "code_files": 4841,
+  "code_lines": 705706
  },
  "version": "1.3.2",
- "facts_hash": "15b0f843adfede63",
+ "facts_hash": "9cc3e4e07f5bbce7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,8 +463,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1926,
-   ".tsx": 1741,
+   ".ts": 1929,
+   ".tsx": 1743,
    ".sql": 903,
    ".mjs": 211,
    ".py": 90,
@@ -65961,7 +65961,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 96
+    "deps_count": 98
    },
    {
     "path": "",
@@ -65976,7 +65976,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 49
+    "deps_count": 50
    },
    {
     "path": "",
@@ -66081,7 +66081,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 136
+    "deps_count": 139
    },
    {
     "path": "",
@@ -66116,7 +66116,7 @@
      "get_sicoob_access_state",
      "get_top_collected_products"
     ],
-    "deps_count": 165
+    "deps_count": 167
    },
    {
     "path": "",
@@ -66147,7 +66147,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 129
+    "deps_count": 131
    },
    {
     "path": "",
@@ -66175,7 +66175,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 132
+    "deps_count": 134
    },
    {
     "path": "",
@@ -66219,7 +66219,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -66305,7 +66305,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 190
+    "deps_count": 193
    },
    {
     "path": "",
@@ -66352,7 +66352,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 268
+    "deps_count": 271
    },
    {
     "path": "",
@@ -66476,7 +66476,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 160
+    "deps_count": 162
    },
    {
     "path": "",
@@ -66522,7 +66522,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 147
+    "deps_count": 150
    },
    {
     "path": "",
@@ -66592,7 +66592,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 243
+    "deps_count": 246
    },
    {
     "path": "",
@@ -66625,7 +66625,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 188
+    "deps_count": 191
    },
    {
     "path": "",
@@ -66757,7 +66757,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -66808,7 +66808,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 164
+    "deps_count": 167
    },
    {
     "path": "",
@@ -66891,7 +66891,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 144
+    "deps_count": 147
    },
    {
     "path": "",
@@ -67166,7 +67166,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 139
+    "deps_count": 142
    },
    {
     "path": "",
@@ -67199,7 +67199,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 197
+    "deps_count": 200
    },
    {
     "path": "",
@@ -67221,7 +67221,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 102
+    "deps_count": 104
    },
    {
     "path": "",
@@ -67256,7 +67256,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 36
    },
    {
     "path": "",
@@ -67269,7 +67269,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 38
+    "deps_count": 40
    },
    {
     "path": "",
@@ -67371,7 +67371,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -67409,7 +67409,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -67449,7 +67449,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 115
+    "deps_count": 118
    },
    {
     "path": "",
@@ -67488,7 +67488,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 98
+    "deps_count": 101
    },
    {
     "path": "",
@@ -67529,7 +67529,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 123
+    "deps_count": 126
    },
    {
     "path": "",
@@ -67574,7 +67574,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -67713,7 +67713,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 34
    },
    {
     "path": "",
@@ -68081,7 +68081,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -68467,7 +68467,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 166
+    "deps_count": 169
    },
    {
     "path": "",
@@ -68480,7 +68480,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 30
+    "deps_count": 32
    },
    {
     "path": "",
@@ -68499,7 +68499,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -68518,7 +68518,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -68765,7 +68765,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 170
+    "deps_count": 173
    },
    {
     "path": "",
@@ -68822,7 +68822,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 169
+    "deps_count": 172
    },
    {
     "path": "",
@@ -68879,7 +68879,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 170
+    "deps_count": 173
    },
    {
     "path": "",
@@ -68954,7 +68954,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 176
+    "deps_count": 177
    },
    {
     "path": "",
@@ -68991,7 +68991,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -69140,7 +69140,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 150
+    "deps_count": 151
    },
    {
     "path": "/entrar, /login",
@@ -69244,7 +69244,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 194
+    "deps_count": 197
    },
    {
     "path": "/orcamentos/:id/editar",
@@ -69303,7 +69303,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 197
+    "deps_count": 201
    },
    {
     "path": "/reset-password",
@@ -74239,7 +74239,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1496,
+  "components_count": 1497,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -77465,8 +77465,8 @@
   },
   {
    "module": "src/components",
-   "files": 1214,
-   "lines": 185621,
+   "files": 1215,
+   "lines": 185703,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77820,7 +77820,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 54860,
+   "lines": 54972,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78121,8 +78121,8 @@
   },
   {
    "module": "src/lib",
-   "files": 212,
-   "lines": 27330,
+   "files": 214,
+   "lines": 27593,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78259,6 +78259,7 @@
     "src/lib/notifications-metrics.ts",
     "src/lib/order-status-config.ts",
     "src/lib/overlay.ts",
+    "src/lib/paleta-cooperativa.ts",
     "src/lib/preLoginIpCheck.ts",
     "src/lib/preview-auto-reload.ts",
     "src/lib/print-area-grouping.ts",
@@ -78290,14 +78291,13 @@
     "src/lib/theme-presets.ts",
     "src/lib/trending-score.ts",
     "src/lib/trends-export.ts",
-    "src/lib/usage-telemetry.ts",
-    "src/lib/utils.ts"
+    "src/lib/usage-telemetry.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 223,
-   "lines": 60557,
+   "lines": 60580,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -78568,8 +78568,8 @@
   },
   {
    "module": "src/services",
-   "files": 45,
-   "lines": 6983,
+   "files": 46,
+   "lines": 7032,
    "tables": [
     "art_file_attachments",
     "cooperativa_budgets",
@@ -78632,6 +78632,7 @@
     "quoteConsolidationService.ts: ConsolidatedOrder, ConsolidationFailure, DispatchResult, dispatchQuoteConsolidation, CONSOLIDATION_CONVERTED_EVENT",
     "quoteCrmSync.ts: isQuoteEligibleForCrmSync, QuoteCrmSyncError, QuoteCrmSyncResult, syncQuoteToCrm",
     "quoteItemArtVersionService.ts: ArtReviewStatus, QuoteItemSpecSnapshot, listQuoteItemArtVersions, fetchQuoteItemCurrentSpec, getArtVersionDownloadUrl, uploadQuoteItemArtVersion",
+    "quotePaleta.ts: assertCoresAprovadas",
     "quoteStatusTransition.ts: updateQuoteStatusAtomically, approveQuoteWithPdfAtomically",
     "ramoAtividadeService.ts: ramoAtividadeService",
     "UserService.ts: UserService",
@@ -78659,8 +78660,7 @@
     "orderDossierService.ts: DossierSource, DOSSIER_SOURCE_LABELS, DossierEvent, OrderDossier, sourceList, loadOrderDossier",
     "orderReceiptService.ts: OrderReceipt, OrderReceiptData, sicoobOrderReceiptService",
     "orderService.ts: sicoobOrderService",
-    "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers",
-    "pendenciasService.ts: PendingIncident, GestorPendencias, loadGestorPendencias"
+    "paBudgetCloseService.ts: BudgetCloseBlocker, CloseBlockersResult, blockerLabel, blockerValueText, RPC_AUSENTE, loadBudgetCloseBlockers"
    ],
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
@@ -78691,6 +78691,7 @@
     "src/services/quoteConsolidationService.ts",
     "src/services/quoteCrmSync.ts",
     "src/services/quoteItemArtVersionService.ts",
+    "src/services/quotePaleta.ts",
     "src/services/quoteStatusTransition.ts",
     "src/services/ramoAtividadeService.ts",
     "src/services/admin/UserService.ts",
@@ -78780,7 +78781,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4044,
+   "lines": 4046,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -78856,7 +78857,7 @@
   {
    "module": "src/utils",
    "files": 37,
-   "lines": 5251,
+   "lines": 5255,
    "tables": [
     "orders",
     "quote_items",
@@ -79402,8 +79403,8 @@
   },
   {
    "module": "tests",
-   "files": 1132,
-   "lines": 136091,
+   "files": 1133,
+   "lines": 136522,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -88930,6 +88931,11 @@
     "values": "rascunho | enviado_gestor | aprovado_gestor | enviado_vendedor | em_producao | em_separacao | em_transporte | entregue | concluido | cancelado"
    },
    {
+    "file": "src/lib/paleta-cooperativa.ts",
+    "name": "SistemaCooperativa",
+    "values": "sicoob | sicredi | unimed | cresol"
+   },
+   {
     "file": "src/lib/private-storage.ts",
     "name": "PrivateStorageBucket",
     "values": "personalization-images | mockup-art-files | supplier-logos | product-videos | component-media"
@@ -92118,6 +92124,10 @@
     "msg": "URL inválida"
    },
    {
+    "file": "src/components/products/ErroPaleta.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/products/ProductPersonalizationRules.tsx",
     "msg": "Erro ao exportar ${format === "
    },
@@ -93814,6 +93824,14 @@
     "msg": "Nenhum registro retornado"
    },
    {
+    "file": "src/lib/external-db/color-cadastro.ts",
+    "msg": "cadastro de cores vazio"
+   },
+   {
+    "file": "src/lib/external-db/color-cadastro.ts",
+    "msg": "leitura incompleta"
+   },
+   {
     "file": "src/lib/pdf/whitelabel-comparison.ts",
     "msg": "Área de exportação não encontrada"
    },
@@ -94780,6 +94798,14 @@
    {
     "file": "src/services/quoteItemArtVersionService.ts",
     "msg": "Falha ao enviar ${file.name} para a quarentena de arquivos"
+   },
+   {
+    "file": "src/services/quotePaleta.ts",
+    "msg": "Fora da paleta aprovada: ${nomes.join("
+   },
+   {
+    "file": "src/services/quotePaleta.ts",
+    "msg": "Não foi possível conferir a paleta de cores. Tente salvar de novo."
    },
    {
     "file": "src/services/quoteStatusTransition.ts",
@@ -114780,6 +114806,16 @@
     "value": "25"
    },
    {
+    "file": "src/lib/external-db/color-cadastro.ts",
+    "name": "ERRO_CADASTRO_DE_CORES",
+    "value": "'Não foi possível conferir as cores aprovadas. Tente de novo.'"
+   },
+   {
+    "file": "src/lib/external-db/color-cadastro.ts",
+    "name": "VALIDADE_MS",
+    "value": "10"
+   },
+   {
     "file": "src/lib/external-db/health-check.ts",
     "name": "READY_CACHE_MS",
     "value": "30"
@@ -120059,6 +120095,24 @@
     "file": "src/components/search/useGlobalSearch.ts",
     "field": "type",
     "value": "mixed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "product",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "product",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/search/useGlobalSearch.ts",
+    "field": "type",
+    "value": "product",
     "kind": "compara"
    },
    {
@@ -131149,7 +131203,7 @@
     "file": "src/components/search/useGlobalSearch.ts",
     "name": "applyFallback",
     "params": "",
-    "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); s …"
+    "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); const vigente = () => abortRef.current === controller; await publicarNaPaleta(local, tentarDeNovo, setResults, vigente); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.c …"
    },
    {
     "file": "src/components/security/useSecurityData.ts",
@@ -131510,6 +131564,12 @@
     "name": "shouldRetryCatalog",
     "params": "failureCount: number, error: Error",
     "body": "return failureCount < 3 && !/CATALOG_NOT_CONFIGURED|CATALOG_READ_ONLY/.test(error.message);"
+   },
+   {
+    "file": "src/hooks/useProductsLightweight.ts",
+    "name": "totalNaPaleta",
+    "params": "total: number | null, fora: Set<string>, filters: Record<string, unknown>,",
+    "body": "if (total === null) return null; const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null); return escondidos === null ? null : total - escondidos;"
    },
    {
     "file": "src/hooks/useQuoteBuilderState.ts",
@@ -132325,7 +132385,7 @@
     "file": "src/lib/external-db/products-detail.ts",
     "name": "applyVariantColors",
     "params": "product: PromobrindProduct, productId: string, variants: Variant[], images: ProductImage[],",
-    "body": "if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (colors.length) product.colors = colors.map(cleanColorEntry);"
+    "body": "if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (!colors.length) return; const cadastro = await fetchCadastroDeCores(); product.foraDaPaleta = foraDaPaleta(variants, cadastro); const idPorNome = new Map(variants.map((variant) => [variant.color_name, variant.color_id ?? ''])); product.colors = colors.map((color) => ({ ...cleanColorEntry(color), ...cada …"
    },
    {
     "file": "src/lib/external-db/products-detail.ts",
@@ -134964,6 +135024,10 @@
    {
     "file": "src/lib/sentryPrivacidade.ts",
     "line": "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/external-db/color-cadastro.ts",
+    "line": "const VALIDADE_MS = 10 * 60 * 1000;"
    },
    {
     "file": "src/lib/external-db/immutableCache.ts",
@@ -159480,6 +159544,118 @@
    {
     "file": "tests/hooks/scheduled-reports/toggle-patch.test.ts",
     "name": "sem e-mail conhecido reativa sem enviar a coluna"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "regra da paleta"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "%s (grupo %s) → %s"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "variação Natural do grupo Bege é neutra"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "Cresol usa neutras + laranja, sem verde"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "não duplica opção repetida"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "vitrine e orçamento"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "o mesmo produto lista as mesmas cores nas duas telas"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "produto sem cor aprovada fica sem cores, sem quebrar"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "ficha do produto recebe a classificação do cadastro"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "seletor de variações mostra só aprovadas e mantém variação só de tamanho"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "kit e simulador de preço recebem só variações de cor aprovada"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "falha ao ler o cadastro vira erro no seletor, sem liberar cor nem afirmar nada"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "falha ao ler o cadastro vira erro na ficha"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "falha no enriquecimento em lote vira erro, não produto sem cor"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "ficha de produto só com cor proibida sai marcada como fora da paleta"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "link com cor proibida cria o item sem a cor"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "produto sem cor aprovada some da vitrine e da busca"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "página cheia depois do filtro, contagem certa e rolagem até o fim sem repetir"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "produto sem nenhuma cor cadastrada continua aparecendo"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "falha de leitura é erro, nunca vitrine vazia, e tentar de novo funciona"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "gravação do orçamento"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "aceita cor aprovada e item sem cor"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "recusa item novo de produto que tem cor e nenhuma aprovada"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "recusa cor proibida"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "preserva a cor já gravada no orçamento"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "falha de leitura dá mensagem clara e não libera"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "QuoteService.create recusa antes de salvar"
+   },
+   {
+    "file": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+    "name": "QuoteService.update recusa cor proibida nova"
    },
    {
     "file": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
@@ -198856,6 +199032,7 @@
      "product": [
       "compara:src/components/search/AdvancedSearch.tsx",
       "compara:src/components/search/SearchResultGroups.tsx",
+      "compara:src/components/search/useGlobalSearch.ts",
       "compara:src/pages/FiltersPage.tsx",
       "compara:src/pages/Index.tsx",
       "escreve:src/components/command/commandActions.tsx",
@@ -238082,7 +238259,7 @@
   },
   "src/components/catalog/BulkVariantWizard.tsx": {
    "path": "src/components/catalog/BulkVariantWizard.tsx",
-   "lines": 318,
+   "lines": 321,
    "exports": [
     "interface BulkVariantSelection",
     "type BulkWizardMode",
@@ -242105,7 +242282,7 @@
   },
   "src/components/kit-builder/VariantSelector.tsx": {
    "path": "src/components/kit-builder/VariantSelector.tsx",
-   "lines": 261,
+   "lines": 266,
    "exports": [
     "interface VariantSelectionData",
     "function VariantSelector"
@@ -243059,7 +243236,7 @@
   },
   "src/components/mockup/MockupColorSelector.tsx": {
    "path": "src/components/mockup/MockupColorSelector.tsx",
-   "lines": 120,
+   "lines": 123,
    "exports": [
     "function ProductLoaderAndColorSelector"
    ],
@@ -244740,7 +244917,7 @@
   },
   "src/components/pricing/ProductPriceSimulator.tsx": {
    "path": "src/components/pricing/ProductPriceSimulator.tsx",
-   "lines": 430,
+   "lines": 434,
    "exports": [
     "function ProductPriceSimulator"
    ],
@@ -245294,6 +245471,16 @@
     "function EnhancedProductCard"
    ],
    "doc": "EnhancedProductCard - Card de produto melhorado com hover preview e ações rápidas Inclui preview expandido, quick-add e badges de urgência"
+  },
+  "src/components/products/ErroPaleta.tsx": {
+   "path": "src/components/products/ErroPaleta.tsx",
+   "lines": 14,
+   "exports": [
+    "function ErroPaleta"
+   ],
+   "errors": [
+    " className="
+   ]
   },
   "src/components/products/FrequentlyBoughtTogetherCard.tsx": {
    "path": "src/components/products/FrequentlyBoughtTogetherCard.tsx",
@@ -245989,7 +246176,7 @@
   },
   "src/components/products/SingleVariantPicker.tsx": {
    "path": "src/components/products/SingleVariantPicker.tsx",
-   "lines": 158,
+   "lines": 161,
    "exports": [
     "function SingleVariantPicker"
    ],
@@ -246973,7 +247160,7 @@
   },
   "src/components/quotes/QuoteBuilderProductSearch.tsx": {
    "path": "src/components/quotes/QuoteBuilderProductSearch.tsx",
-   "lines": 175,
+   "lines": 180,
    "exports": [
     "function QuoteBuilderProductSearch"
    ],
@@ -247477,7 +247664,7 @@
   },
   "src/components/quotes/QuoteProductColorSelector.tsx": {
    "path": "src/components/quotes/QuoteProductColorSelector.tsx",
-   "lines": 115,
+   "lines": 119,
    "exports": [
     "function QuoteProductColorSelector"
    ],
@@ -247493,7 +247680,7 @@
   },
   "src/components/quotes/QuoteProductSelector.tsx": {
    "path": "src/components/quotes/QuoteProductSelector.tsx",
-   "lines": 36,
+   "lines": 38,
    "exports": [
     "function QuoteProductSelector"
    ],
@@ -248874,7 +249061,7 @@
   },
   "src/components/search/useGlobalSearch.ts": {
    "path": "src/components/search/useGlobalSearch.ts",
-   "lines": 829,
+   "lines": 866,
    "exports": [
     "type SearchResultType",
     "interface SearchResult",
@@ -249120,6 +249307,21 @@
      "field": "type",
      "value": "mixed",
      "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "product",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "product",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "product",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -249134,7 +249336,7 @@
     {
      "name": "applyFallback",
      "params": "",
-     "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); setResults(local); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.current); if (!upgraded || abortRef.current !== controller) return; setSearchIntent(upgraded.intent); s …"
+     "body": "const local = createLocalSearchFallback(searchQuery, localProductsRef.current); // Vazio é resposta válida: o resultado anterior não pode sobreviver aqui, // senão o estado vazio não aparece e Ctrl+Enter abre o produto errado. setSearchIntent(local.length ? createDefaultIntent(searchQuery) : null); const vigente = () => abortRef.current === controller; await publicarNaPaleta(local, tentarDeNovo, setResults, vigente); const upgraded = await searchCatalogWithoutIntent(searchQuery, sellerScopeRef.c …"
     }
    ],
    "side_effects": [
@@ -250020,7 +250222,7 @@
   },
   "src/components/sicoob/orders/OrderAddItemDialog.tsx": {
    "path": "src/components/sicoob/orders/OrderAddItemDialog.tsx",
-   "lines": 167,
+   "lines": 169,
    "exports": [
     "function OrderAddItemDialog"
    ]
@@ -253267,7 +253469,7 @@
   },
   "src/hooks/useColorEnrichment.ts": {
    "path": "src/hooks/useColorEnrichment.ts",
-   "lines": 308,
+   "lines": 317,
    "exports": [
     "function useColorEnrichment"
    ],
@@ -255038,7 +255240,7 @@
   },
   "src/hooks/useExternalVariantStock.ts": {
    "path": "src/hooks/useExternalVariantStock.ts",
-   "lines": 130,
+   "lines": 145,
    "exports": [
     "interface ExternalVariantStock",
     "function useExternalVariantStock"
@@ -257949,7 +258151,7 @@
   },
   "src/hooks/useProducts.ts": {
    "path": "src/hooks/useProducts.ts",
-   "lines": 154,
+   "lines": 156,
    "exports": [
     "function useProducts",
     "function useProduct",
@@ -258041,7 +258243,7 @@
   },
   "src/hooks/useProductsLightweight.ts": {
    "path": "src/hooks/useProductsLightweight.ts",
-   "lines": 279,
+   "lines": 355,
    "exports": [
     "function mapLightweightToProduct",
     "const CATALOG_INITIAL_PAGE_SIZE",
@@ -258076,6 +258278,11 @@
      "name": "shouldRetryCatalog",
      "params": "failureCount: number, error: Error",
      "body": "return failureCount < 3 && !/CATALOG_NOT_CONFIGURED|CATALOG_READ_ONLY/.test(error.message);"
+    },
+    {
+     "name": "totalNaPaleta",
+     "params": "total: number | null, fora: Set<string>, filters: Record<string, unknown>,",
+     "body": "if (total === null) return null; const escondidos = await contarForaDaPaleta(fora, filters).catch(() => null); return escondidos === null ? null : total - escondidos;"
     }
    ],
    "temporal": [
@@ -260071,7 +260278,7 @@
   },
   "src/hooks/useSimilarProducts.ts": {
    "path": "src/hooks/useSimilarProducts.ts",
-   "lines": 268,
+   "lines": 269,
    "exports": [
     "interface SimilarProductItem",
     "function useSimilarProducts"
@@ -262989,7 +263196,7 @@
   },
   "src/hooks/quote/quote-url-prefill.ts": {
    "path": "src/hooks/quote/quote-url-prefill.ts",
-   "lines": 203,
+   "lines": 207,
    "exports": [
     "interface QuotePrefillProduct",
     "interface QuoteUrlPrefillResult",
@@ -263093,7 +263300,7 @@
   },
   "src/hooks/quote/useQuoteProductSearch.ts": {
    "path": "src/hooks/quote/useQuoteProductSearch.ts",
-   "lines": 100,
+   "lines": 105,
    "exports": [
     "function mapQuoteSearchProduct",
     "function loadQuoteProductsByIds",
@@ -266076,6 +266283,24 @@
    ],
    "doc": "Detecção de overlays flutuantes descartáveis (Radix DismissableLayer): dialogs, alert-dialogs, dropdowns/menus, selects, popovers e hover-cards. Tooltips são excluídos: são informativos e não devem bloquear nem atrasar a navegação (ex.: tooltip do próprio botão Voltar)."
   },
+  "src/lib/paleta-cooperativa.ts": {
+   "path": "src/lib/paleta-cooperativa.ts",
+   "lines": 83,
+   "exports": [
+    "type SistemaCooperativa",
+    "interface CorClassificada",
+    "function corNaPaleta",
+    "function mesmaCor",
+    "function filtrarCoresDaPaleta"
+   ],
+   "enums": [
+    {
+     "name": "SistemaCooperativa",
+     "values": "sicoob | sicredi | unimed | cresol"
+    }
+   ],
+   "doc": "E408 — paleta de cores aprovada por sistema de cooperativa. Decisão do dono (04/12/2026): neutras (branco, cinza, preto, prata, dourado, transparente e natural) + a cor da cooperativa: verde para Sicoob, Sicredi e Unimed; laranja para Cresol. Colorido ou estampado nunca entra. Em cor dupla, as duas …"
+  },
   "src/lib/preLoginIpCheck.ts": {
    "path": "src/lib/preLoginIpCheck.ts",
    "lines": 25,
@@ -268008,6 +268233,37 @@
     "notify"
    ]
   },
+  "src/lib/external-db/color-cadastro.ts": {
+   "path": "src/lib/external-db/color-cadastro.ts",
+   "lines": 167,
+   "exports": [
+    "const ERRO_CADASTRO_DE_CORES",
+    "function fetchCadastroDeCores",
+    "function foraDaPaleta",
+    "function lerEmLotes",
+    "function fetchProdutosForaDaPaleta",
+    "function limparProdutosForaDaPaleta",
+    "function somenteNaPaleta",
+    "function variantesComCorAprovada"
+   ],
+   "errors": [
+    "cadastro de cores vazio",
+    "leitura incompleta"
+   ],
+   "params": [
+    {
+     "name": "ERRO_CADASTRO_DE_CORES",
+     "value": "'Não foi possível conferir as cores aprovadas. Tente de novo.'"
+    },
+    {
+     "name": "VALIDADE_MS",
+     "value": "10"
+    }
+   ],
+   "temporal": [
+    "const VALIDADE_MS = 10 * 60 * 1000;"
+   ]
+  },
   "src/lib/external-db/health-check.ts": {
    "path": "src/lib/external-db/health-check.ts",
    "lines": 131,
@@ -268187,7 +268443,7 @@
   },
   "src/lib/external-db/product-types.ts": {
    "path": "src/lib/external-db/product-types.ts",
-   "lines": 189,
+   "lines": 193,
    "exports": [
     "interface PromobrindProduct",
     "function getProductImageUrl",
@@ -268226,7 +268482,7 @@
   },
   "src/lib/external-db/products-detail.ts": {
    "path": "src/lib/external-db/products-detail.ts",
-   "lines": 554,
+   "lines": 559,
    "exports": [
     "function fetchPromobrindProductById",
     "function fetchPromobrindProductBySku",
@@ -268280,7 +268536,7 @@
     {
      "name": "applyVariantColors",
      "params": "product: PromobrindProduct, productId: string, variants: Variant[], images: ProductImage[],",
-     "body": "if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (colors.length) product.colors = colors.map(cleanColorEntry);"
+     "body": "if (!variants.length) return; const { colors, fallbackIds } = buildColorEntries(variants, images, product); applyVariantFallbacks(colors, await fetchVariantFallbacks(productId, fallbackIds)); if (!colors.length) return; const cadastro = await fetchCadastroDeCores(); product.foraDaPaleta = foraDaPaleta(variants, cadastro); const idPorNome = new Map(variants.map((variant) => [variant.color_name, variant.color_id ?? ''])); product.colors = colors.map((color) => ({ ...cleanColorEntry(color), ...cada …"
     },
     {
      "name": "applyVideos",
@@ -268332,7 +268588,7 @@
   },
   "src/lib/external-db/products.ts": {
    "path": "src/lib/external-db/products.ts",
-   "lines": 520,
+   "lines": 524,
    "exports": [
     "function fetchPromobrindProducts"
    ],
@@ -271769,7 +272025,7 @@
   },
   "src/pages/FiltersPage.tsx": {
    "path": "src/pages/FiltersPage.tsx",
-   "lines": 536,
+   "lines": 538,
    "exports": [
     "function FiltersPage"
    ],
@@ -272368,7 +272624,7 @@
   },
   "src/pages/ProductDetail.tsx": {
    "path": "src/pages/ProductDetail.tsx",
-   "lines": 490,
+   "lines": 506,
    "exports": [
     "function ProductDetail"
    ],
@@ -272660,7 +272916,7 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 282,
+   "lines": 284,
    "exports": [
     "function montarRascunhoDoOrcamento",
     "function restoreQuoteDraft",
@@ -277369,7 +277625,7 @@
   },
   "src/pages/sicoob/StorePage.tsx": {
    "path": "src/pages/sicoob/StorePage.tsx",
-   "lines": 314,
+   "lines": 317,
    "exports": [
     "function StorePage"
    ],
@@ -279373,7 +279629,7 @@
   },
   "src/services/QuoteService.ts": {
    "path": "src/services/QuoteService.ts",
-   "lines": 627,
+   "lines": 630,
    "exports": [
     "const ROTA_ATESTADO_DE_PRECO",
     "function saveQuoteUpdate",
@@ -279763,6 +280019,17 @@
     "Falha ao enviar ${file.name} para a quarentena de arquivos"
    ],
    "doc": "PLB-18 — versão de arte por item de proposta. Reaproveita art_file_attachments (já usado pelo ArtFileUpload para mockup/proposta inteira) adicionando granularidade por item, versionamento automático, especificação técnica congelada e fluxo de aprovação. O upload passa pela mesma quarentena (secure-u …"
+  },
+  "src/services/quotePaleta.ts": {
+   "path": "src/services/quotePaleta.ts",
+   "lines": 46,
+   "exports": [
+    "function assertCoresAprovadas"
+   ],
+   "errors": [
+    "Fora da paleta aprovada: ${nomes.join(",
+    "Não foi possível conferir a paleta de cores. Tente salvar de novo."
+   ]
   },
   "src/services/quoteStatusTransition.ts": {
    "path": "src/services/quoteStatusTransition.ts",
@@ -281826,7 +282093,7 @@
   },
   "src/types/product-catalog.ts": {
    "path": "src/types/product-catalog.ts",
-   "lines": 186,
+   "lines": 188,
    "exports": [
     "interface ProductColor",
     "interface ProductVariation",
@@ -282916,7 +283183,7 @@
   },
   "src/utils/product-mapper.ts": {
    "path": "src/utils/product-mapper.ts",
-   "lines": 247,
+   "lines": 251,
    "exports": [
     "function parseMaterials",
     "function bestsellerVigente",
@@ -305457,8 +305724,11 @@
   },
   "tests/components/search/useGlobalSearch-fallback.test.tsx": {
    "path": "tests/components/search/useGlobalSearch-fallback.test.tsx",
-   "lines": 169,
+   "lines": 177,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "useGlobalSearch — fallback do catálogo local",
     "exibe produtos já carregados quando semantic-search retorna erro e encerra o estado de IA",
@@ -308685,8 +308955,11 @@
   },
   "tests/hooks/useExternalVariantStock.private-storage.test.tsx": {
    "path": "tests/hooks/useExternalVariantStock.private-storage.test.tsx",
-   "lines": 78,
+   "lines": 86,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "useExternalVariantStock",
     "assina a miniatura da variante antes de expor ao consumidor",
@@ -309479,8 +309752,11 @@
   },
   "tests/hooks/useProducts.search-relevance.test.tsx": {
    "path": "tests/hooks/useProducts.search-relevance.test.tsx",
-   "lines": 41,
+   "lines": 49,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "relevância da busca de produtos",
     "ordena de forma insensível a maiúsculas e minúsculas"
@@ -309536,8 +309812,11 @@
   },
   "tests/hooks/useProductsLightweight.catalog.test.tsx": {
    "path": "tests/hooks/useProductsLightweight.catalog.test.tsx",
-   "lines": 105,
+   "lines": 114,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "catálogo externo paginado",
     "consulta somente campos existentes no contrato externo",
@@ -309742,8 +310021,11 @@
   },
   "tests/hooks/useQuoteProductSearch.suggestions.test.ts": {
    "path": "tests/hooks/useQuoteProductSearch.suggestions.test.ts",
-   "lines": 37,
+   "lines": 45,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "carregamento de sugestões por produto",
     "deduplica a consulta e devolve somente produtos ativos na ordem solicitada",
@@ -310089,8 +310371,11 @@
   },
   "tests/hooks/useSimilarProducts.private-storage.test.tsx": {
    "path": "tests/hooks/useSimilarProducts.private-storage.test.tsx",
-   "lines": 106,
+   "lines": 114,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "tests": [
     "produtos semelhantes pela tag real",
     "casa produto pela tag em comum sem relacionamento direto",
@@ -310869,7 +311154,7 @@
   },
   "tests/hooks/quote/quote-url-prefill.test.ts": {
    "path": "tests/hooks/quote/quote-url-prefill.test.ts",
-   "lines": 136,
+   "lines": 137,
    "is_test": true,
    "tests": [
     "pré-carga de orçamento por URL",
@@ -311039,6 +311324,45 @@
     "reativar envia o e-mail atual no payload",
     "pausar não mexe no destinatário",
     "sem e-mail conhecido reativa sem enviar a coluna"
+   ]
+  },
+  "tests/hooks/sicoob/paleta-cooperativa.test.tsx": {
+   "path": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+   "lines": 367,
+   "is_test": true,
+   "errors": [
+    "fora do ar"
+   ],
+   "doc": "E408 — vitrine e orçamento só oferecem cores da paleta aprovada, classificadas pelo cadastro de cores do Gifts.",
+   "tests": [
+    "regra da paleta",
+    "%s (grupo %s) → %s",
+    "variação Natural do grupo Bege é neutra",
+    "Cresol usa neutras + laranja, sem verde",
+    "não duplica opção repetida",
+    "vitrine e orçamento",
+    "o mesmo produto lista as mesmas cores nas duas telas",
+    "produto sem cor aprovada fica sem cores, sem quebrar",
+    "ficha do produto recebe a classificação do cadastro",
+    "seletor de variações mostra só aprovadas e mantém variação só de tamanho",
+    "kit e simulador de preço recebem só variações de cor aprovada",
+    "falha ao ler o cadastro vira erro no seletor, sem liberar cor nem afirmar nada",
+    "falha ao ler o cadastro vira erro na ficha",
+    "falha no enriquecimento em lote vira erro, não produto sem cor",
+    "ficha de produto só com cor proibida sai marcada como fora da paleta",
+    "link com cor proibida cria o item sem a cor",
+    "produto sem cor aprovada some da vitrine e da busca",
+    "página cheia depois do filtro, contagem certa e rolagem até o fim sem repetir",
+    "produto sem nenhuma cor cadastrada continua aparecendo",
+    "falha de leitura é erro, nunca vitrine vazia, e tentar de novo funciona",
+    "gravação do orçamento",
+    "aceita cor aprovada e item sem cor",
+    "recusa item novo de produto que tem cor e nenhuma aprovada",
+    "recusa cor proibida",
+    "preserva a cor já gravada no orçamento",
+    "falha de leitura dá mensagem clara e não libera",
+    "QuoteService.create recusa antes de salvar",
+    "QuoteService.update recusa cor proibida nova"
    ]
   },
   "tests/hooks/sicoob/useSicoobBudget.test.tsx": {
@@ -315075,7 +315399,7 @@
   },
   "tests/pages/ProductDetail.test.ts": {
    "path": "tests/pages/ProductDetail.test.ts",
-   "lines": 240,
+   "lines": 243,
    "is_test": true,
    "doc": "Integration tests for ProductDetail page — validates product data mapping, variation sorting logic, and rendering helpers.",
    "tests": [
@@ -315511,8 +315835,11 @@
   },
   "tests/pages/quote-builder-sugestoes-ia.test.tsx": {
    "path": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
-   "lines": 88,
+   "lines": 96,
    "is_test": true,
+   "rule_comments": [
+    "E408: paleta neutra neste arquivo; a regra é testada em tests/hooks/sicoob."
+   ],
    "doc": "\"Sugerir\" num orçamento novo: o botão já nasce ativo (carrega o catálogo ao abrir o diálogo) e clicar numa sugestão abre o fluxo de adicionar o produto.",
    "tests": [
     "sugestões de IA no orçamento novo",
@@ -320655,7 +320982,7 @@
   },
   "tests/utils/product-mapper.test.ts": {
    "path": "tests/utils/product-mapper.test.ts",
-   "lines": 186,
+   "lines": 189,
    "is_test": true,
    "rule_comments": [
     "Must be the exact same ISO string the PDP badge will consume — no"
@@ -320783,10 +321110,61 @@
   }
  },
  "git": {
-  "sha": "61e536b1fbec0d160076a7c37690b62256b8c539",
+  "sha": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "461f5a5",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "feat(e408): vitrine e orçamento mostram só as cores da paleta aprovada (#1380)",
+    "files": [
+     "src/components/catalog/BulkVariantWizard.tsx",
+     "src/components/kit-builder/VariantSelector.tsx",
+     "src/components/mockup/MockupColorSelector.tsx",
+     "src/components/pricing/ProductPriceSimulator.tsx",
+     "src/components/products/ErroPaleta.tsx",
+     "src/components/products/SingleVariantPicker.tsx",
+     "src/components/quotes/QuoteBuilderProductSearch.tsx",
+     "src/components/quotes/QuoteProductColorSelector.tsx",
+     "src/components/quotes/QuoteProductSelector.tsx",
+     "src/components/search/useGlobalSearch.ts",
+     "src/components/sicoob/orders/OrderAddItemDialog.tsx",
+     "src/hooks/quote/quote-url-prefill.ts",
+     "src/hooks/quote/useQuoteProductSearch.ts",
+     "src/hooks/useColorEnrichment.ts",
+     "src/hooks/useExternalVariantStock.ts",
+     "src/hooks/useProducts.ts",
+     "src/hooks/useProductsLightweight.ts",
+     "src/hooks/useSimilarProducts.ts",
+     "src/lib/external-db/color-cadastro.ts",
+     "src/lib/external-db/product-types.ts",
+     "src/lib/external-db/products-detail.ts",
+     "src/lib/external-db/products.ts",
+     "src/lib/paleta-cooperativa.ts",
+     "src/pages/FiltersPage.tsx",
+     "src/pages/ProductDetail.tsx",
+     "src/pages/QuoteBuilderPage.tsx",
+     "src/pages/filters/useFiltersPageState.ts",
+     "src/pages/sicoob/StorePage.tsx",
+     "src/services/QuoteService.ts",
+     "src/services/quotePaleta.ts",
+     "src/types/product-catalog.ts",
+     "src/utils/product-mapper.ts",
+     "tests/components/search/useGlobalSearch-fallback.test.tsx",
+     "tests/hooks/quote/quote-url-prefill.test.ts",
+     "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+     "tests/hooks/useExternalVariantStock.private-storage.test.tsx",
+     "tests/hooks/useProducts.search-relevance.test.tsx",
+     "tests/hooks/useProductsLightweight.catalog.test.tsx",
+     "tests/hooks/useQuoteProductSearch.suggestions.test.ts",
+     "tests/hooks/useSimilarProducts.private-storage.test.tsx",
+     "tests/pages/ProductDetail.test.ts",
+     "tests/pages/quote-builder-sugestoes-ia.test.tsx",
+     "tests/utils/product-mapper.test.ts"
+    ]
+   },
    {
     "sha": "61e536b",
     "date": "2027-01-02",
@@ -321178,15 +321556,6 @@
     "files": [
      "supabase/migrations_manifest.json"
     ]
-   },
-   {
-    "sha": "dc523c8",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(edg43): volta do cron nao devolve EXECUTE a visitante (#1331)",
-    "files": [
-     "supabase/volta/20261226005800_cron_job_health_nome_vem_de_cron_job.volta.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -321227,47 +321596,47 @@
     2
    ],
    [
-    "src/components/products/share/ShareContactSelector.tsx",
+    "src/components/catalog/BulkVariantWizard.tsx",
     1
    ],
    [
-    "src/components/quotes/CompanyContactSelector.tsx",
+    "src/components/kit-builder/VariantSelector.tsx",
     1
    ],
    [
-    "src/components/quotes/company-contact/CompanySearchDropdown.tsx",
+    "src/components/mockup/MockupColorSelector.tsx",
     1
    ],
    [
-    "src/lib/aviso-cadastro-singu.ts",
+    "src/components/pricing/ProductPriceSimulator.tsx",
     1
    ],
    [
-    "supabase/functions/crm-db-bridge/somente-leitura.test.ts",
+    "src/components/products/ErroPaleta.tsx",
     1
    ],
    [
-    "tests/components/quotes/aviso-cadastro-singu.test.tsx",
+    "src/components/products/SingleVariantPicker.tsx",
     1
    ],
    [
-    "e2e/e434/menus-por-papel.spec.ts",
+    "src/components/quotes/QuoteBuilderProductSearch.tsx",
     1
    ],
    [
-    "e2e/support/backend-simulado.ts",
+    "src/components/quotes/QuoteProductColorSelector.tsx",
     1
    ],
    [
-    "e434.playwright.config.ts",
+    "src/components/quotes/QuoteProductSelector.tsx",
     1
    ],
    [
-    "playwright.config.ts",
+    "src/components/search/useGlobalSearch.ts",
     1
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "src/components/sicoob/orders/OrderAddItemDialog.tsx",
     1
    ]
   ]

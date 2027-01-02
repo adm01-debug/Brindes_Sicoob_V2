@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 309,
+ "total": 312,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 212,
+  "lib": 214,
   "python": 3,
-  "services": 45,
+  "services": 46,
   "stores": 6,
   "utils": 37
  },
@@ -2017,7 +2017,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "usado_por_modulos": [
     "hooks",
     "lib/external-db",
@@ -2091,6 +2091,41 @@
     "components/layout"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/external-db/color-cadastro.ts",
+   "camada": "lib",
+   "exports": [
+    "ERRO_CADASTRO_DE_CORES",
+    "fetchCadastroDeCores",
+    "fetchProdutosForaDaPaleta",
+    "foraDaPaleta",
+    "lerEmLotes",
+    "limparProdutosForaDaPaleta",
+    "somenteNaPaleta",
+    "variantesComCorAprovada"
+   ],
+   "export_default": null,
+   "linhas": 167,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 10,
+   "usado_por_modulos": [
+    "components/kit-builder",
+    "components/pricing",
+    "components/search",
+    "hooks",
+    "hooks/quote",
+    "lib/external-db"
+   ],
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -2192,7 +2227,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2213,6 +2248,7 @@
     "pages/admin",
     "pages/advanced-price-search",
     "pages/kit-builder",
+    "services",
     "utils"
    ],
    "coberto_por_testes": 2,
@@ -2310,7 +2346,7 @@
     "shouldFallbackSelect"
    ],
    "export_default": null,
-   "linhas": 189,
+   "linhas": 193,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2340,7 +2376,7 @@
     "fetchPromobrindProductBySku"
    ],
    "export_default": null,
-   "linhas": 554,
+   "linhas": 559,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2353,7 +2389,7 @@
    "usado_por_modulos": [
     "lib/external-db"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -2387,7 +2423,7 @@
     "fetchPromobrindProducts"
    ],
    "export_default": null,
-   "linhas": 520,
+   "linhas": 524,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2400,7 +2436,7 @@
    "usado_por_modulos": [
     "lib/external-db"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3215,7 +3251,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -3783,6 +3819,37 @@
     "components/mockup",
     "components/onboarding",
     "hooks"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/paleta-cooperativa.ts",
+   "camada": "lib",
+   "exports": [
+    "CorClassificada",
+    "SistemaCooperativa",
+    "corNaPaleta",
+    "filtrarCoresDaPaleta",
+    "mesmaCor"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "hooks",
+    "hooks/quote",
+    "lib/external-db",
+    "services",
+    "utils"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7359,6 +7426,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/quotePaleta.ts",
+   "camada": "services",
+   "exports": [
+    "assertCoresAprovadas"
+   ],
+   "export_default": null,
+   "linhas": 46,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/quotes/quoteVersionService.ts",
    "camada": "services",
    "exports": [
@@ -7390,7 +7480,7 @@
     "saveQuoteUpdate"
    ],
    "export_default": null,
-   "linhas": 627,
+   "linhas": 630,
    "tabelas": [
     "quote_item_personalizations",
     "quote_items",
@@ -7420,7 +7510,7 @@
     "pages",
     "utils"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -9153,7 +9243,7 @@
     "parseMaterials"
    ],
    "export_default": null,
-   "linhas": 247,
+   "linhas": 251,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -9168,7 +9258,7 @@
     "hooks",
     "hooks/quote"
    ],
-   "coberto_por_testes": 6,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {

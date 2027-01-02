@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1406,
+ "total": 1407,
  "por_tipo": {
   "contrato": 17,
   "e2e": 172,
   "pytest": 2,
   "qa": 70,
-  "unit": 1144
+  "unit": 1145
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1105
+   "arquivos": 1106
   },
   {
    "padrao": "e2e/",
@@ -4840,10 +4840,11 @@
   {
    "arquivo": "tests/components/search/useGlobalSearch-fallback.test.tsx",
    "tipo": "unit",
-   "linhas": 169,
+   "linhas": 177,
    "testa": [
     "src/components/search/useGlobalSearch.ts",
     "src/contexts/ProductsContextDef.ts",
+    "src/lib/external-db/color-cadastro.ts",
     "src/types/product-catalog.ts"
    ],
    "casos": 5
@@ -6197,7 +6198,7 @@
   {
    "arquivo": "tests/hooks/quote/quote-url-prefill.test.ts",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 137,
    "testa": [
     "src/hooks/quote/quote-url-prefill.ts"
    ],
@@ -6362,6 +6363,25 @@
     "src/hooks/useScheduledReports.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/hooks/sicoob/paleta-cooperativa.test.tsx",
+   "tipo": "unit",
+   "linhas": 367,
+   "testa": [
+    "src/hooks/quote/quote-url-prefill.ts",
+    "src/hooks/quote/useQuoteProductSearch.ts",
+    "src/hooks/useExternalVariantStock.ts",
+    "src/hooks/useProductsLightweight.ts",
+    "src/lib/external-db/color-cadastro.ts",
+    "src/lib/external-db/products-detail.ts",
+    "src/lib/external-db/products.ts",
+    "src/lib/paleta-cooperativa.ts",
+    "src/services/QuoteService.ts",
+    "src/services/quotePaleta.ts",
+    "src/utils/product-mapper.ts"
+   ],
+   "casos": 24
   },
   {
    "arquivo": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
@@ -7016,9 +7036,10 @@
   {
    "arquivo": "tests/hooks/useExternalVariantStock.private-storage.test.tsx",
    "tipo": "unit",
-   "linhas": 78,
+   "linhas": 86,
    "testa": [
-    "src/hooks/useExternalVariantStock.ts"
+    "src/hooks/useExternalVariantStock.ts",
+    "src/lib/external-db/color-cadastro.ts"
    ],
    "casos": 2
   },
@@ -7444,9 +7465,10 @@
   {
    "arquivo": "tests/hooks/useProducts.search-relevance.test.tsx",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 49,
    "testa": [
     "src/hooks/useProducts.ts",
+    "src/lib/external-db/color-cadastro.ts",
     "src/lib/external-db/index.ts"
    ],
    "casos": 1
@@ -7483,9 +7505,10 @@
   {
    "arquivo": "tests/hooks/useProductsLightweight.catalog.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 114,
    "testa": [
     "src/hooks/useProductsLightweight.ts",
+    "src/lib/external-db/color-cadastro.ts",
     "src/lib/external-db/index.ts"
    ],
    "casos": 5
@@ -7624,9 +7647,10 @@
   {
    "arquivo": "tests/hooks/useQuoteProductSearch.suggestions.test.ts",
    "tipo": "unit",
-   "linhas": 37,
+   "linhas": 45,
    "testa": [
-    "src/hooks/quote/useQuoteProductSearch.ts"
+    "src/hooks/quote/useQuoteProductSearch.ts",
+    "src/lib/external-db/color-cadastro.ts"
    ],
    "casos": 2
   },
@@ -7788,10 +7812,11 @@
   {
    "arquivo": "tests/hooks/useSimilarProducts.private-storage.test.tsx",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 114,
    "testa": [
     "src/hooks/useSimilarProducts.ts",
-    "src/lib/external-db/bridge.ts"
+    "src/lib/external-db/bridge.ts",
+    "src/lib/external-db/color-cadastro.ts"
    ],
    "casos": 3
   },
@@ -9957,7 +9982,7 @@
   {
    "arquivo": "tests/pages/ProductDetail.test.ts",
    "tipo": "unit",
-   "linhas": 240,
+   "linhas": 243,
    "testa": [
     "src/hooks/useProducts.ts",
     "src/utils/colorSorting.ts"
@@ -10044,8 +10069,9 @@
   {
    "arquivo": "tests/pages/quote-builder-sugestoes-ia.test.tsx",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 96,
    "testa": [
+    "src/lib/external-db/color-cadastro.ts",
     "src/pages/QuoteBuilderPage.tsx"
    ],
    "casos": 1
@@ -12362,7 +12388,7 @@
   {
    "arquivo": "tests/utils/product-mapper.test.ts",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 189,
    "testa": [
     "src/utils/product-mapper.ts"
    ],
@@ -12767,9 +12793,9 @@
   "src/hooks/orders/extensions/useOrderPaymentReceipts.ts": 1,
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
-  "src/hooks/quote/quote-url-prefill.ts": 2,
+  "src/hooks/quote/quote-url-prefill.ts": 3,
   "src/hooks/quote/useQuoteInitialization.ts": 9,
-  "src/hooks/quote/useQuoteProductSearch.ts": 1,
+  "src/hooks/quote/useQuoteProductSearch.ts": 2,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
   "src/hooks/quotes/quoteHelpers.ts": 5,
   "src/hooks/quotes/quoteStatusMutationGuards.ts": 1,
@@ -12838,7 +12864,7 @@
   "src/hooks/useEstruturaLegada.ts": 2,
   "src/hooks/useExpertConversations.tsx": 1,
   "src/hooks/useExternalCategoriesQuery.ts": 1,
-  "src/hooks/useExternalVariantStock.ts": 2,
+  "src/hooks/useExternalVariantStock.ts": 3,
   "src/hooks/useFavoriteLists.ts": 2,
   "src/hooks/useFavoriteQuickAdd.ts": 1,
   "src/hooks/useFavorites.ts": 1,
@@ -12886,7 +12912,7 @@
   "src/hooks/useProducts.ts": 9,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
-  "src/hooks/useProductsLightweight.ts": 1,
+  "src/hooks/useProductsLightweight.ts": 2,
   "src/hooks/useQuoteAccessLog.ts": 1,
   "src/hooks/useQuoteApproval.ts": 1,
   "src/hooks/useQuoteApprovalToken.ts": 1,
@@ -12971,12 +12997,15 @@
   "src/lib/external-db/bridge.ts": 6,
   "src/lib/external-db/catalog-quality.ts": 1,
   "src/lib/external-db/cold-start-recorder.ts": 1,
+  "src/lib/external-db/color-cadastro.ts": 8,
   "src/lib/external-db/immutableCache.ts": 2,
   "src/lib/external-db/index.ts": 2,
   "src/lib/external-db/invoke.ts": 1,
   "src/lib/external-db/product-record-images.ts": 1,
   "src/lib/external-db/product-types.ts": 2,
+  "src/lib/external-db/products-detail.ts": 1,
   "src/lib/external-db/products-lightweight.ts": 1,
+  "src/lib/external-db/products.ts": 1,
   "src/lib/external-db/tables.ts": 1,
   "src/lib/external-rpc.ts": 6,
   "src/lib/feature-flags.ts": 1,
@@ -13008,6 +13037,7 @@
   "src/lib/notifications/log-status.ts": 1,
   "src/lib/orders/purchasing-sla.ts": 1,
   "src/lib/overlay.ts": 1,
+  "src/lib/paleta-cooperativa.ts": 1,
   "src/lib/pdf/whitelabel-comparison.ts": 1,
   "src/lib/personalization/adapters/index.ts": 5,
   "src/lib/personalization/adapters/schema-detection.ts": 1,
@@ -13146,7 +13176,7 @@
   "src/routes/config/sicoob.ts": 4,
   "src/routes/config/tools.ts": 3,
   "src/services/OrderService.ts": 2,
-  "src/services/QuoteService.ts": 5,
+  "src/services/QuoteService.ts": 6,
   "src/services/admin/UserService.ts": 1,
   "src/services/authIntegrityService.ts": 2,
   "src/services/crmDealsService.ts": 1,
@@ -13155,6 +13185,7 @@
   "src/services/magic-up/magicUpPublicShareService.ts": 1,
   "src/services/quoteCrmSync.ts": 1,
   "src/services/quoteItemArtVersionService.ts": 1,
+  "src/services/quotePaleta.ts": 1,
   "src/services/quoteStatusTransition.ts": 1,
   "src/services/quotes/quoteVersionService.ts": 1,
   "src/services/sicoob/approvalDelegationService.ts": 1,
@@ -13205,7 +13236,7 @@
   "src/utils/orderExportUtils.ts": 1,
   "src/utils/price-freshness.ts": 7,
   "src/utils/product-colors.ts": 2,
-  "src/utils/product-mapper.ts": 6,
+  "src/utils/product-mapper.ts": 7,
   "src/utils/product-sorting.ts": 1,
   "src/utils/quote-calculations.ts": 3,
   "src/utils/sicoob/orderDossierExport.ts": 1,
