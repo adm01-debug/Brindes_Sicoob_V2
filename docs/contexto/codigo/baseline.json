@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
+  "commit": "0ab437203cf66650ae01525b1f121ee783e80b96",
   "branch": "main",
-  "data_commit": "2027-01-02T07:24:37-03:00",
+  "data_commit": "2027-01-02T07:44:08-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ab4372",
+    "data": "2027-01-02",
+    "assunto": "fix(banco): lista pendente do aplicador volta a aplicar, com ajustes e desfazer (#1382)"
+   },
    {
     "sha": "40b0fa3",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "ae57ba1",
     "data": "2026-12-31",
     "assunto": "fix(notificações): avisos de desconto e de comentário passam a ser gerados no banco (SIC-113) (#1282)"
-   },
-   {
-    "sha": "dfb188c",
-    "data": "2026-12-30",
-    "assunto": "fix: monitor de erros nao apaga a trilha de execucoes (#1318)"
    }
   ],
-  "arquivos_mudados_7d": 522,
+  "arquivos_mudados_7d": 526,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -198,11 +198,11 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 34
+    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 35
    },
    {
-    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 34
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6435,
-  "arquivos_codigo": 3998,
-  "linhas_codigo": 617586,
+  "arquivos_total": 6439,
+  "arquivos_codigo": 3999,
+  "linhas_codigo": 617631,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 448,
   "edge_functions": 113,
   "tabelas": 325,
-  "migrations": 771,
+  "migrations": 772,
   "cron_jobs": 60,
-  "testes": 1413,
+  "testes": 1414,
   "workflows": 29,
   "scripts": 152,
   "docs_md": 1053
@@ -676,7 +676,7 @@
   },
   "scripts/db": {
    "arquivos": 16,
-   "linhas": 5893
+   "linhas": 5889
   },
   "scripts/db-performance-audit.lib.mjs": {
    "arquivos": 1,
@@ -1111,8 +1111,8 @@
    "linhas": 7100
   },
   "tests/scripts": {
-   "arquivos": 59,
-   "linhas": 5918
+   "arquivos": 60,
+   "linhas": 5967
   },
   "tests/search": {
    "arquivos": 1,
@@ -1210,7 +1210,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2822
+   "linhas": 2818
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
+  "sha": "0ab437203cf66650ae01525b1f121ee783e80b96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-02 10:25 UTC",
-  "files_total": 6439,
-  "code_files": 4849,
-  "code_lines": 706463
+  "generated_at": "2027-01-02 10:44 UTC",
+  "files_total": 6443,
+  "code_files": 4853,
+  "code_lines": 707304
  },
  "version": "1.3.2",
- "facts_hash": "ee56079d47221cb9",
+ "facts_hash": "9428501cfcb3cfb5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,9 +463,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1933,
+   ".ts": 1934,
    ".tsx": 1746,
-   ".sql": 903,
+   ".sql": 906,
    ".mjs": 212,
    ".py": 90,
    ".cjs": 10,
@@ -44222,7 +44222,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_keys constant text[] := ARRAY[ 'quote_number', 'client_id', 'client_name', 'client_email', 'client_phone', 'client_company', 'client_cnpj', 'subtotal', 'discount_percent', 'discount_amount', 'total', 'notes', 'payment_terms', 'delivery_time', 'shipping_type', 'shipping_cost', 'internal_notes', 'valid_until', 'negotiation_markup_percent', 'real_subtotal', 'real_discount_percent', 'suggested_modifications', 'tags', 'total_cost', 'row_version' ]; v_old_commercial jsonb; v_new_commercial jsonb; v_call_context text; v_table_owner name := pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )); BEGIN GET DIAGN …",
@@ -44792,7 +44792,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_is_trusted_writer boolean := current_user = pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )) OR pg_catalog.pg_has_role(current_user, 'service_role', 'member') OR public.is_admin((SELECT auth.uid())); BEGIN IF NOT v_is_trusted_writer THEN IF TG_OP = 'INSERT' AND ( NEW.user_id IS DISTINCT FROM (SELECT auth.uid()) OR NEW.role IS DISTINCT FROM 'vendedor' OR NEW.is_active IS DISTINCT FROM false OR NEW.deleted_at IS NOT NULL OR NEW.cooperativa_id IS NOT NULL OR NEW.pa_id IS NOT NULL OR NEW.singular_id IS NOT NULL OR NEW.carteira_id IS NOT NULL OR NEW.approval_threshold NOT IN (5000) ) THEN RAISE EXCEPTION USING ER …",
@@ -47382,6 +47382,35 @@
      "pa_budgets",
      "quotes",
      "v_budget"
+    ]
+   },
+   "expirar_orcamentos_vencidos": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_qtd integer; BEGIN PERFORM set_config('app.quote_governance_write', 'true', true); WITH alvo AS ( UPDATE public.quotes q SET status = 'expired', updated_at = now() WHERE q.valid_until IS NOT NULL AND q.valid_until::date < CURRENT_DATE AND q.deleted_at IS NULL AND COALESCE(q.is_latest_version, true) AND q.status::text IN ('sent', 'viewed', 'pending') RETURNING q.id, q.seller_id ), hist AS ( INSERT INTO public.quote_history (quote_id, user_id, action, description) SELECT a.id, a.seller_id, 'expired', 'Orçamento expirado automaticamente por atingir a data de validade.' FROM alvo a RETURNING 1 ) SELECT count(*) INTO v_qtd FROM alvo; RETURN COALESCE(v_qtd, 0); END;",
+    "raises": [],
+    "tables": [
+     "alvo",
+     "quote_history",
+     "quotes",
+     "v_qtd"
+    ]
+   },
+   "get_user_central_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "profiles"
     ]
    },
    "consultar_dado_pessoal": {
@@ -53187,6 +53216,12 @@
     "schedule": "15 3 * * *",
     "body": "SELECT public.expirar_orcamentos_vencidos();",
     "src": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql"
+   },
+   {
+    "job": "sicoob-error-monitor",
+    "schedule": "*/10 * * * *",
+    "body": "SELECT public.dispatch_error_monitor();",
+    "src": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql"
    }
   ],
   "views": {
@@ -54000,6 +54035,7 @@
    "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
    "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
    "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+   "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/schema-baseline.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
@@ -54015,8 +54051,10 @@
    "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+   "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql",
    "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+   "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -64551,6 +64589,22 @@
     "objkind": "function",
     "roles": "service_role, authenticated",
     "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql"
    },
    {
     "kind": "grant",
@@ -77248,7 +77302,7 @@
   {
    "module": "scripts",
    "files": 230,
-   "lines": 51243,
+   "lines": 51239,
    "tables": [
     "a",
     "admin_audit_log",
@@ -79278,8 +79332,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 771,
-   "lines": 77982,
+   "files": 772,
+   "lines": 78369,
    "tables": [
     "products"
    ],
@@ -79398,8 +79452,8 @@
   },
   {
    "module": "supabase/volta",
-   "files": 14,
-   "lines": 1389,
+   "files": 16,
+   "lines": 1798,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -79418,14 +79472,16 @@
     "supabase/volta/20261227120000_db10_numeracao_orcamento_atomica.volta.sql",
     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
     "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql",
     "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
-    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql"
+    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+    "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 1135,
-   "lines": 136806,
+   "files": 1136,
+   "lines": 136855,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -169998,7 +170054,7 @@
    },
    {
     "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
-    "name": "entram no fim da lista, depois da 20261231150000 e na ordem certa"
+    "name": "entram depois da 20261231150000, na ordem certa, só antes do ajuste do lote"
    },
    {
     "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
@@ -170007,6 +170063,22 @@
    {
     "file": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
     "name": "p_travar_verba aparece nas duas funcoes do lote"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+    "name": "lote pendente autorizado (medido em 02/01/2027)"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+    "name": "não volta a incluir as versões substituídas"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+    "name": "mantém o lote na ordem em que foi ensaiado"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+    "name": "o ajuste do lote vem depois do que ele corrige"
    },
    {
     "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
@@ -192845,7 +192917,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_commercial_keys constant text[] := ARRAY[ 'quote_number', 'client_id', 'client_name', 'client_email', 'client_phone', 'client_company', 'client_cnpj', 'subtotal', 'discount_percent', 'discount_amount', 'total', 'notes', 'payment_terms', 'delivery_time', 'shipping_type', 'shipping_cost', 'internal_notes', 'valid_until', 'negotiation_markup_percent', 'real_subtotal', 'real_discount_percent', 'suggested_modifications', 'tags', 'total_cost', 'row_version' ]; v_old_commercial jsonb; v_new_commercial jsonb; v_call_context text; v_table_owner name := pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )); BEGIN GET DIAGN …",
@@ -193415,7 +193487,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/schema-baseline.sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE v_is_trusted_writer boolean := current_user = pg_catalog.pg_get_userbyid(( SELECT relation.relowner FROM pg_catalog.pg_class AS relation WHERE relation.oid = TG_RELID )) OR pg_catalog.pg_has_role(current_user, 'service_role', 'member') OR public.is_admin((SELECT auth.uid())); BEGIN IF NOT v_is_trusted_writer THEN IF TG_OP = 'INSERT' AND ( NEW.user_id IS DISTINCT FROM (SELECT auth.uid()) OR NEW.role IS DISTINCT FROM 'vendedor' OR NEW.is_active IS DISTINCT FROM false OR NEW.deleted_at IS NOT NULL OR NEW.cooperativa_id IS NOT NULL OR NEW.pa_id IS NOT NULL OR NEW.singular_id IS NOT NULL OR NEW.carteira_id IS NOT NULL OR NEW.approval_threshold NOT IN (5000) ) THEN RAISE EXCEPTION USING ER …",
@@ -196005,6 +196077,35 @@
      "pa_budgets",
      "quotes",
      "v_budget"
+    ]
+   },
+   "expirar_orcamentos_vencidos": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_qtd integer; BEGIN PERFORM set_config('app.quote_governance_write', 'true', true); WITH alvo AS ( UPDATE public.quotes q SET status = 'expired', updated_at = now() WHERE q.valid_until IS NOT NULL AND q.valid_until::date < CURRENT_DATE AND q.deleted_at IS NULL AND COALESCE(q.is_latest_version, true) AND q.status::text IN ('sent', 'viewed', 'pending') RETURNING q.id, q.seller_id ), hist AS ( INSERT INTO public.quote_history (quote_id, user_id, action, description) SELECT a.id, a.seller_id, 'expired', 'Orçamento expirado automaticamente por atingir a data de validade.' FROM alvo a RETURNING 1 ) SELECT count(*) INTO v_qtd FROM alvo; RETURN COALESCE(v_qtd, 0); END;",
+    "raises": [],
+    "tables": [
+     "alvo",
+     "quote_history",
+     "quotes",
+     "v_qtd"
+    ]
+   },
+   "get_user_central_id": {
+    "args": "",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT central_id FROM public.profiles WHERE (user_id = auth.uid() OR id = auth.uid()) AND central_id IS NOT NULL LIMIT 1;",
+    "raises": [],
+    "tables": [
+     "profiles"
     ]
    },
    "consultar_dado_pessoal": {
@@ -206412,11 +206513,13 @@
    "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
    "supabase/migrations/20270101090000_e404_consolida_validacoes_orcamento.sql",
    "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql",
+   "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
    "supabase/volta/20261231010000_sic056_guarda_vigente_expiracao_orcamento.volta.sql",
    "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
    "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
+   "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
@@ -206641,6 +206744,7 @@
    "ensure_default_favorite_list",
    "escalate_sicoob_order_above_board_ceiling",
    "execute_role_migration_batch",
+   "expirar_orcamentos_vencidos",
    "fill_integration_credential_metadata",
    "finish_inbound_webhook_event",
    "finish_scheduled_notification",
@@ -206691,6 +206795,7 @@
    "get_top_compared_products",
    "get_top_favorited_products",
    "get_unread_count",
+   "get_user_central_id",
    "get_user_cooperative_id",
    "get_user_org_ids",
    "get_user_pa_id",
@@ -217194,6 +217299,22 @@
     "src": "supabase/migrations/20270101090020_e404_trava_verba_pa_orcamento.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "expirar_orcamentos_vencidos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql"
+   },
+   {
     "kind": "grant",
     "privs": "delete",
     "object": "sensitive_access_logs",
@@ -226732,7 +226853,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2822,
+   "lines": 2818,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -300056,6 +300177,11 @@
    "lines": 226,
    "uses_service_role": true
   },
+  "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql": {
+   "path": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
+   "lines": 387,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -300102,7 +300228,7 @@
   },
   "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql": {
    "path": "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
-   "lines": 17
+   "lines": 22
   },
   "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql": {
    "path": "supabase/volta/20261227000000_rls_backup_quotes_bitrix_legado.volta.sql",
@@ -300115,7 +300241,7 @@
   },
   "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql": {
    "path": "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
-   "lines": 319,
+   "lines": 322,
    "rule_comments": [
     "%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),"
    ]
@@ -300125,6 +300251,10 @@
    "lines": 279,
    "uses_service_role": true
   },
+  "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql": {
+   "path": "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql",
+   "lines": 29
+  },
   "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql": {
    "path": "supabase/volta/20270101090000_e404_consolida_validacoes_orcamento.volta.sql",
    "lines": 263,
@@ -300133,6 +300263,11 @@
   "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql": {
    "path": "supabase/volta/20270101090020_e404_trava_verba_pa_orcamento.volta.sql",
    "lines": 181,
+   "uses_service_role": true
+  },
+  "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql": {
+   "path": "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+   "lines": 372,
    "uses_service_role": true
   },
   "tests/StockFilterToolbar.test.tsx": {
@@ -318027,14 +318162,25 @@
   },
   "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts": {
    "path": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
-   "lines": 59,
+   "lines": 60,
    "is_test": true,
    "tests": [
     "allowlist do aplicador: E404 (consolida validacoes e trava da verba)",
     "a versao $versao existe e carrega o hash do arquivo da main",
-    "entram no fim da lista, depois da 20261231150000 e na ordem certa",
+    "entram depois da 20261231150000, na ordem certa, só antes do ajuste do lote",
     "o lote do aplicador carrega as duas versoes",
     "p_travar_verba aparece nas duas funcoes do lote"
+   ]
+  },
+  "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts": {
+   "path": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "lote pendente autorizado (medido em 02/01/2027)",
+    "não volta a incluir as versões substituídas",
+    "mantém o lote na ordem em que foi ensaiado",
+    "o ajuste do lote vem depois do que ele corrige"
    ]
   },
   "tests/scripts/apply-sicoob-migrations-scanner.test.ts": {
@@ -321417,10 +321563,26 @@
   }
  },
  "git": {
-  "sha": "40b0fa3fbad73104fd7ee291a632236ba440a08b",
+  "sha": "0ab437203cf66650ae01525b1f121ee783e80b96",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0ab4372",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(banco): lista pendente do aplicador volta a aplicar, com ajustes e desfazer (#1382)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
+     "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+     "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+     "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql",
+     "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+     "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+     "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts"
+    ]
+   },
    {
     "sha": "40b0fa3",
     "date": "2027-01-02",
@@ -321886,29 +322048,28 @@
     "files": [
      ".gitleaks.toml"
     ]
-   },
-   {
-    "sha": "7703f32",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(gates): allowlist cobre as 27 tabelas e RPCs do lote de banco Sicoob resgatado (#1334)",
-    "files": [
-     "scripts/db/.check-runtime-refs-allowlist.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    8
+   ],
+   [
+    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+    3
    ],
    [
     "scripts/automation.config.json",
     3
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    3
+    "supabase/volta/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.volta.sql",
+    2
+   ],
+   [
+    "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
+    2
    ],
    [
     "src/lib/navigation/restricted-routes.ts",
@@ -321931,16 +322092,32 @@
     2
    ],
    [
-    "supabase/volta/20261226134300_edg43_monitor_unico_de_erros.volta.sql",
+    "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
     2
    ],
    [
-    "tests/migrations/edg43-monitor-unico-de-erros.test.ts",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     2
    ],
    [
     "package-lock.json",
     2
+   ],
+   [
+    "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
+    1
+   ],
+   [
+    "supabase/volta/20261231150000_sic002_consolidada_sem_singular_id.volta.sql",
+    1
+   ],
+   [
+    "supabase/volta/20270102130000_ajustes_do_lote_pendente.volta.sql",
+    1
+   ],
+   [
+    "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+    1
    ],
    [
     "src/components/common/SocialProof.tsx",
@@ -321952,30 +322129,6 @@
    ],
    [
     "src/components/pdf/proposal/ProposalNotes.tsx",
-    1
-   ],
-   [
-    "src/components/products/ProductQuickView.tsx",
-    1
-   ],
-   [
-    "src/hooks/quote/useQuoteInitialization.ts",
-    1
-   ],
-   [
-    "src/pages/ProductMatchPage.tsx",
-    1
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
-    1
-   ],
-   [
-    "src/pages/sicoob/GestorAuditPage.tsx",
-    1
-   ],
-   [
-    "tests/components/dado-sem-fonte-nao-aparece.test.tsx",
     1
    ]
   ]

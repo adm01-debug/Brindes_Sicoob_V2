@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40b0fa3fba` · branch `main` · 2027-01-02 10:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0ab437203c` · branch `main` · 2027-01-02 10:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6473,7 +6473,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9937 testes em 1159 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9941 testes em 1160 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6777,7 +6777,7 @@ _nenhum item encontrado_
 | `e2e/routes/public/login.spec.ts` | 9 | /login · render: form de login renderiza com campos essenciais · happy: validação de email triggera mensagem inline · auth fail: credenciais erradas → permanece em /login … |
 | `e2e/routes/public/reset-password.spec.ts` | 9 | /reset-password · sem token: informa que o link de recuperação é inválido · happy: senha forte válida habilita botão de submeter · token inválido: sem access_token mostra mensagem ou redireciona … |
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
-| … +859 linhas — lista completa em `context.json` | | |
+| … +860 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

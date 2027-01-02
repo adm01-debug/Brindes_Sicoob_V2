@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1413,
+ "total": 1414,
  "por_tipo": {
   "contrato": 17,
   "e2e": 172,
   "pytest": 2,
   "qa": 74,
-  "unit": 1147
+  "unit": 1148
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 1108
+   "arquivos": 1109
   },
   {
    "padrao": "e2e/",
@@ -10968,11 +10968,20 @@
   {
    "arquivo": "tests/scripts/apply-sicoob-migrations-allowlist-e404.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 60,
    "testa": [
     "scripts/db/apply-sicoob-migrations.mjs"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/scripts/apply-sicoob-migrations-allowlist-lote-pendente.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
@@ -12503,7 +12512,7 @@
   "scripts/ci/edge-published-drift-gate.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
   "scripts/db-performance-audit.lib.mjs": 1,
-  "scripts/db/apply-sicoob-migrations.mjs": 12,
+  "scripts/db/apply-sicoob-migrations.mjs": 13,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,
