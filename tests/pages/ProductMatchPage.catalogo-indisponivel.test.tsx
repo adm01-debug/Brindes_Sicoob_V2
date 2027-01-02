@@ -78,6 +78,7 @@ describe('ProductMatchPage: catálogo indisponível não vira catálogo fictíci
     expect(screen.queryByTestId('match-catalogo-vazio')).toBeNull();
     expect(screen.queryByTestId('match-catalogo-erro')).toBeNull();
     expect(screen.getByText(UM_PRODUTO_FICTICIO)).toBeTruthy();
+    expect(screen.getByText(/MODO DEMO — dados fictícios/)).toBeTruthy();
   });
 });
 

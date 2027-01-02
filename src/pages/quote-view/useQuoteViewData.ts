@@ -94,7 +94,7 @@ function buildProposalData(
     quoteNumber: String(asOptional(quote.quote_number) ?? '').replace(/\s+/g, ''),
     version: typeof quote.version === 'number' ? quote.version : undefined,
     date: formatProposalDate(quote.created_at, ''),
-    validUntil: formatProposalDate(quote.valid_until, '30 dias'),
+    validUntil: formatProposalDate(quote.valid_until, ''),
     client: {
       name: getProposalClientName(quote),
       phone: asOptional(quote.client_phone),
