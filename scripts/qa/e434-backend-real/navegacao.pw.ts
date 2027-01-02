@@ -37,6 +37,10 @@ async function auth<T>(rota: string, token: string, corpo: unknown): Promise<T> 
   return r.json() as Promise<T>;
 }
 
+// Vínculo fictício de cooperativa e PA, como o de qualquer usuário real; as telas continuam vazias.
+const COOPERATIVA = 'e4340000-0000-4000-8000-000000000001';
+const PA = 'e4340000-0000-4000-8000-000000000002';
+
 async function criarUsuario(papel: string) {
   const email = `${papel.replace(/_/g, '-')}-${randomBytes(4).toString('hex')}@e434.invalid`;
   const senha = `E434!${randomBytes(12).toString('base64url')}`;
@@ -44,7 +48,10 @@ async function criarUsuario(papel: string) {
   sql(`insert into public.profiles (user_id, full_name, email, is_active) values ('${id}', 'Teste ${papel}', '${email}', true)
        on conflict (user_id) do update set is_active = true, deleted_at = null;
        delete from public.user_roles where user_id = '${id}';
-       insert into public.user_roles (user_id, role) values ('${id}', '${papel}');`);
+       insert into public.user_roles (user_id, role) values ('${id}', '${papel}');
+       insert into public.cooperativas (id, nome, codigo) values ('${COOPERATIVA}', 'Cooperativa de teste', 'E434') on conflict do nothing;
+       insert into public.postos_atendimento (id, cooperativa_id, nome, codigo) values ('${PA}', '${COOPERATIVA}', 'PA de teste', 'E434') on conflict do nothing;
+       update public.profiles set cooperativa_id = '${COOPERATIVA}', pa_id = '${PA}' where user_id = '${id}';`);
   const { access_token } = await auth<{ access_token: string }>('/token?grant_type=password', env('E434_ANON'), { email, password: senha });
   const fator = await auth<{ id: string; totp: { secret: string } }>('/factors', access_token, { factor_type: 'totp' });
   const desafio = await auth<{ id: string }>(`/factors/${fator.id}/challenge`, access_token, {});
@@ -65,6 +72,8 @@ async function dispensarTour(page: Page) {
 
 async function entrar(page: Page, u: Awaited<ReturnType<typeof criarUsuario>>) {
   await dispensarTour(page);
+  // Telas de gestor podem pedir o segundo fator de novo: a pessoa digita o código e segue.
+  const pedido = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: /verificar/i }) });
   await page.goto('/login');
   await page.getByTestId('login-email-input').fill(u.email);
   await page.getByTestId('login-password-input').fill(u.senha);
@@ -80,6 +89,10 @@ async function entrar(page: Page, u: Awaited<ReturnType<typeof criarUsuario>>) {
   }
   await expect(menu).toBeVisible();
   await assentar(page);
+  await page.addLocatorHandler(pedido, async () => {
+    await pedido.locator('input').first().fill(totp(u.segredo));
+    await pedido.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);
+  });
 }
 
 async function classificar(page: Page): Promise<string> {

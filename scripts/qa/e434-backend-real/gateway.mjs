@@ -15,7 +15,10 @@ http.createServer((req, res) => {
     'access-control-expose-headers': 'content-range,content-profile',
   };
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
-  const anotar = (status) => fs.appendFileSync(registro, `${JSON.stringify({ t: Date.now(), metodo: req.method, rota: req.url.split('?')[0], status })}\n`);
+  const corpo = [];
+  req.on('data', (parte) => corpo.push(parte));
+  // Numa recusa, o pedido (de usuário fictício) fica no registro para achar a tela que o fez.
+  const anotar = (status) => fs.appendFileSync(registro, `${JSON.stringify({ t: Date.now(), metodo: req.method, rota: req.url.split('?')[0], status, ...(status === 403 && { pedido: Buffer.concat(corpo).toString().slice(0, 300) }) })}\n`);
   const prefixo = Object.keys(destinos).find((p) => req.url.startsWith(`${p}/`));
   if (!prefixo) { anotar(501); res.writeHead(501, cors); res.end(); return; }
   const alvo = new URL(req.url.slice(prefixo.length), destinos[prefixo]);
