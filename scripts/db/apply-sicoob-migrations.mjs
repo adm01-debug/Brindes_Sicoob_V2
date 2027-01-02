@@ -1416,7 +1416,20 @@ export function approvalWorkerMonitorBody() {
   // A base é sempre a declaração original: as migrations seguintes só carregam
   // patches (blocos $old_$/$new_$), não uma definição completa da função.
   const base = readFileSync(join(ROOT, "supabase/migrations/20260922225500_monitor_sicoob_approval_worker.sql"), "utf8");
-  const patches = MONITOR_PATCHES.map((file) => readFileSync(join(ROOT, "supabase/migrations", file), "utf8"));
+  const patches = MONITOR_PATCHES.map((entry) => {
+    const file = typeof entry === "string" ? join(ROOT, "supabase/migrations", entry) : join(ROOT, entry.file);
+    const source = readFileSync(file, "utf8");
+    // As entradas com sha256 congelam o patch: sem isso uma edicao silenciosa no
+    // SQL mudaria o corpo do monitor sem nenhum teste notar.
+    const expected = typeof entry === "string" ? undefined : entry.sha256;
+    if (expected) {
+      const actual = createHash("sha256").update(source, "utf8").digest("hex");
+      if (actual !== expected) {
+        throw new Error(`Patch ${entry.file} nao corresponde ao sha256 congelado (${actual}).`);
+      }
+    }
+    return source;
+  });
   const findBlock = (sql, marker) => {
     const labelIndex = sql.indexOf(`:= $${marker}$`);
     if (labelIndex < 0) throw new Error(`Bloco $${marker}$ não encontrado no patch do monitor.`);
