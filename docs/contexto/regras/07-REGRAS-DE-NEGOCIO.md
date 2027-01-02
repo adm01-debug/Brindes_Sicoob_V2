@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `461f5a5f1a` · branch `main` · 2027-01-02 08:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cffdea253` · branch `main` · 2027-01-02 09:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2832,7 +2832,7 @@ _nenhum item encontrado_
   ```
   const activeArea = areas.find((a) => a.id === activeAreaId); if (!activeArea?.logoPreview) { toast.error("Selecione uma área com logo primeiro"); return; } onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview }))); toast.success(`Logo aplicado em ${areas.length} áreas`);
   ```
-- **generateBreadcrumbs(pathname: string, roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },)** — `src/components/navigation/Breadcrumbs.tsx`
+- **generateBreadcrumbs(pathname: string, roles: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] } = { isDev: false, isAdmin: fals)** — `src/components/navigation/Breadcrumbs.tsx`
   ```
   const segments = pathname.split("/").filter(Boolean); if (segments.length === 0) return []; const breadcrumbs: BreadcrumbItem[] = []; let currentPath = ""; for (const [index, segment] of segments.entries()) { currentPath += `/${segment}`; const breadcrumb = createBreadcrumb({ segment, currentPath, index, total: segments.length, roles }); if (breadcrumb) breadcrumbs.push(breadcrumb); } return breadcrumbs;
   ```
@@ -4136,9 +4136,9 @@ _nenhum item encontrado_
   ```
   if (boxVolume === 0) return 0; const usableVolume = boxVolume * PACKING_EFFICIENCY; return (itemsVolume / usableVolume) * 100;
   ```
-- **canNavigateTo(pathname: string, opts: { isDev: boolean; isAdmin: boolean })** — `src/lib/navigation/restricted-routes.ts`
+- **canNavigateTo(pathname: string, opts: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] })** — `src/lib/navigation/restricted-routes.ts`
   ```
-  if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;
+  const path = pathname.split("?")[0]!; if (PATHS_WITHOUT_PAGE.includes(path)) return false; // A carteira de empresas do CRM só responde para supervisão. if (path === "/clientes") return opts.isAdmin || opts.isDev; const sicoob = rolesForSicoobPath(path); if (sicoob.length && opts.roles) return sicoob.some((role) => opts.roles!.includes(role)); if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;
   ```
 - **calculateApprovalSla(monthlyResult: OrderListResult, count: number | null, decisions: ReadonlyMap<string, ApprovalDecision> | undefined,)** — `src/lib/orders/purchasing-sla.ts`
   ```
@@ -6266,6 +6266,9 @@ _nenhum item encontrado_
 | A consulta não retornou o valor esperado | `scripts/qa/simular-versionamento-orcamento-atomico.py` |
 | Falha nas asserções:  | `scripts/qa/simular-views-notifications-hardening.py` |
 | A consulta não retornou valor | `scripts/qa/simular-webhook-internal-auth.py` |
+| ${rota}: ${r.status} ${await r.text()} | `scripts/qa/e434-backend-real/navegacao.pw.ts` |
+| falta ${nome} (rode subir.sh e carregue ambiente.sh) | `scripts/qa/e434-backend-real/navegacao.pw.ts` |
+| funcao inexistente | `scripts/qa/e434-backend-real/edge-main/index.ts` |
 | FORBIDDEN_PROJECT_IDS vazio | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | scripts/e2e-target.mjs sem FORBIDDEN_PROJECT_IDS | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | supabase/config.toml sem project_id | `scripts/release/gerar-manifesto-ambientes.mjs` |
@@ -6348,10 +6351,7 @@ _nenhum item encontrado_
 | Falha ao alterar a janela | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Não foi possível ler a janela atual | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Falha ao copiar | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
-| Não foi possível abrir a PR | `src/components/admin/connections/GitHubConfigDriftPanel.tsx` |
-| Erro ao testar credenciais | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
-| Falha na validação | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
-| … +1261 linhas — lista completa em `context.json` | |
+| … +1264 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6392,6 +6392,7 @@ _nenhum item encontrado_
 | `granted` | `src/lib/sw-register.ts` |
 | `admin` | `src/lib/access/role-policy.ts` |
 | `manager` | `src/lib/access/role-policy.ts` |
+| `carregando` | `src/lib/access/server-denial.ts` |
 | `supervisor` | `src/lib/auth/visibility-scope.ts` |
 | `role` | `src/lib/navigation/mobile-nav-roles.ts` |
 | `admin` | `src/lib/rbac/route-matrix.ts` |
@@ -6472,7 +6473,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (9914 testes em 1157 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (9921 testes em 1157 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6577,6 +6578,7 @@ _nenhum item encontrado_
 | `tests/lib/personalization/adapters/price-response.adapter.test.ts` | 18 | detectPriceSchema · detecta v5.9 nested · detecta v6.x flat · detecta v7-new … |
 | `tests/p0/rls-data-integrity.test.ts` | 18 | P0 — RLS e integridade · quotes: timestamps de criação externos são definidos pelo servidor · PostgREST: separa o timeout do cache do limite por requisição · user_roles: mantém gate executável contra autoelevação … |
 | `tests/rls/notification-channels-templates.test.ts` | 18 | policies · RLS ligada nas duas tabelas · o SELECT de canais deixa de ser  · modelos: uma policy por comando, todas por is_admin(), só authenticated … |
+| `tests/routes/menu-links-e434.test.ts` | 18 | E434 - destinos do menu · todo item visivel para um papel leva a rota registrada e permitida · lista os destinos dinamicos a parte e cada padrao cai em rota registrada · cada item de menu com href e uma rota valida ou um redirecionamento registrado … |
 | `tests/unit/budget-entries-dialog.test.ts` | 18 | totalDoLivro · soma so o estado pedido · livro vazio soma zero em vez de quebrar · lancamentosSemPedido … |
 | `tests/utils/imageProxy.test.ts` | 18 | imageProxy · getProxiedImageUrl · retorna null para url null · retorna null para url undefined … |
 | `tests/utils/masks.test.ts` | 18 | maskCnpj · formats a complete CNPJ · formats partial input progressively · strips non-digit characters … |
@@ -6714,7 +6716,6 @@ _nenhum item encontrado_
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
 | `tests/lib/auth/sensitive-browser-data.test.ts` | 11 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/lib/sicoob/orderCostCenterAllocation.test.ts` | 11 | buildAllocationPayload · fecha 100,00 em rateio de tres centros iguais · fecha 100,00 em rateio de seis centros iguais · fecha 100,00 em rateio de sete centros iguais … |
-| `tests/routes/menu-links-e434.test.ts` | 11 | E434 - destinos do menu · todo item visivel para um papel leva a rota registrada e permitida · lista os destinos dinamicos a parte e cada padrao cai em rota registrada · cada item de menu com href e uma rota valida ou um redirecionamento registrado … |
 | `tests/scenarios/email-transacional-resolve.test.mjs` | 11 | quote_sent recusa rascunho: nada foi anunciado ao cliente · quote_sent recusa orçamento vencido (portal rejeitaria o link) · quote_sent emite link público para orçamento válido · quote_rejected não emite link: recusa do Kanban não cria resposta … |
 | `tests/search/GlobalSearchHelpers.test.tsx` | 11 | RankBadge · renders Trophy icon for index 0 · renders Medal for index 1 · renders  … |
 | `tests/security/privileged-client-data-guards.test.ts` | 11 | barreiras estaticas para dados privilegiados de clientes · carrega todos os papeis e falha fechado para vinculo invalido · autoriza o shape completo antes de resolver a credencial service-role externa · ignora comentario que cita a tag de rota ao medir o bloco … |

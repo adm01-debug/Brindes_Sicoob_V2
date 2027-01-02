@@ -44724,11 +44724,6 @@
    "usada_em": 1
   },
   {
-   "nome": "get_unread_count",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "get_upcoming_commemorative_dates",
    "definida": false,
    "usada_em": 1

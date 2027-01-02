@@ -17124,7 +17124,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 558,
+   "linhas": 562,
    "dominio": "contexts",
    "hooks_locais": [
     "useAuth",
@@ -17136,7 +17136,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -18111,7 +18111,7 @@
     "CanaisTab"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 100,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useNotificationChannels",
@@ -19917,7 +19917,7 @@
     "GestorDashboardPage"
    ],
    "export_default": "GestorDashboardPage",
-   "linhas": 305,
+   "linhas": 308,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"
@@ -20075,7 +20075,7 @@
     "PADashboardPage"
    ],
    "export_default": "PADashboardPage",
-   "linhas": 293,
+   "linhas": 296,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth",
@@ -20209,7 +20209,7 @@
     "SellerDashboardPage"
    ],
    "export_default": "SellerDashboardPage",
-   "linhas": 223,
+   "linhas": 228,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useSellerDashboardStats"

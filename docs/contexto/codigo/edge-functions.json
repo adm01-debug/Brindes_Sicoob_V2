@@ -945,6 +945,7 @@
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [
+    "src/lib/access/server-denial.ts",
     "src/lib/external-db-prewarm.ts"
    ],
    "chamada_por_edges": [],
@@ -1369,6 +1370,7 @@
     "src/hooks/useProdutoRamoAtividade.ts",
     "src/hooks/useTechniquePricing.ts",
     "src/hooks/useTechniquePricingOptions.ts",
+    "src/lib/access/server-denial.ts",
     "src/lib/external-db-prewarm.ts",
     "src/lib/external-db/health-check.ts",
     "src/lib/external-rpc.ts",
@@ -2238,7 +2240,8 @@
     "zod-validate.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/intelligence/MarketIntelligenceInsightsCard.tsx"
+    "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
+    "src/lib/access/server-denial.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
@@ -3994,6 +3997,7 @@
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [
+    "src/lib/access/server-denial.ts",
     "src/lib/cloud-status.ts"
    ],
    "chamada_por_edges": [],

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1407,
+ "total": 1411,
  "por_tipo": {
   "contrato": 17,
   "e2e": 172,
   "pytest": 2,
-  "qa": 70,
+  "qa": 74,
   "unit": 1145
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 79
+   "arquivos": 83
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1265,6 +1265,34 @@
    "arquivo": "scripts/qa/demo-browser.mjs",
    "tipo": "qa",
    "linhas": 114,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/e434-backend-real/edge-main/index.ts",
+   "tipo": "qa",
+   "linhas": 27,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/e434-backend-real/gateway.mjs",
+   "tipo": "qa",
+   "linhas": 34,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/e434-backend-real/navegacao.pw.ts",
+   "tipo": "qa",
+   "linhas": 215,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "scripts/qa/e434-backend-real/playwright.config.ts",
+   "tipo": "qa",
+   "linhas": 27,
    "testa": [],
    "casos": 0
   },
@@ -3875,7 +3903,7 @@
   {
    "arquivo": "tests/components/notifications/SystemAlertsSection.test.tsx",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 84,
    "testa": [
     "src/components/notifications/SystemAlertsSection.tsx",
     "src/integrations/supabase/client.ts"
@@ -9636,7 +9664,7 @@
   {
    "arquivo": "tests/pages/AdminNotificacoesPage.test.tsx",
    "tipo": "unit",
-   "linhas": 211,
+   "linhas": 212,
    "testa": [
     "src/components/layout/SidebarReorganized.tsx",
     "src/hooks/useNotificationTemplates.ts",
@@ -10435,10 +10463,11 @@
   {
    "arquivo": "tests/routes/menu-links-e434.test.ts",
    "tipo": "unit",
-   "linhas": 265,
+   "linhas": 327,
    "testa": [
     "src/components/layout/SidebarReorganized.tsx",
     "src/lib/access/role-policy.ts",
+    "src/lib/access/server-denial.ts",
     "src/lib/navigation/restricted-routes.ts",
     "src/lib/rbac/route-matrix.ts",
     "src/routes/config/admin.ts",
@@ -10449,7 +10478,7 @@
     "src/routes/config/sicoob.ts",
     "src/routes/config/tools.ts"
    ],
-   "casos": 10
+   "casos": 14
   },
   {
    "arquivo": "tests/routes/sicoob-rbac-routes.test.ts",
@@ -12963,6 +12992,7 @@
   "src/integrations/supabase/types.ts": 1,
   "src/lib/access/dev-route-telemetry.ts": 1,
   "src/lib/access/role-policy.ts": 9,
+  "src/lib/access/server-denial.ts": 1,
   "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,

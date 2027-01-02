@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3677)",
-   "Markdown (1052)",
+   "TypeScript (3682)",
+   "Markdown (1053)",
    "SQL (903)",
    "JSON (302)",
-   "JavaScript (226)",
+   "JavaScript (227)",
    "Python (90)",
    "YAML (38)",
    "CSS (7)"
@@ -2591,18 +2591,18 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 53
+    "ocorrencias": 54
    },
    {
     "papel": "supervisor",
     "ocorrencias": 39
    },
    {
-    "papel": "user",
-    "ocorrencias": 30
+    "papel": "vendedor",
+    "ocorrencias": 31
    },
    {
-    "papel": "vendedor",
+    "papel": "user",
     "ocorrencias": 30
    },
    {
@@ -2654,6 +2654,10 @@
     "ocorrencias": 6
    },
    {
+    "papel": "gerente_pa",
+    "ocorrencias": 6
+   },
+   {
     "papel": "gestor_compras",
     "ocorrencias": 6
    },
@@ -2671,10 +2675,6 @@
    },
    {
     "papel": "assistant",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "gerente_pa",
     "ocorrencias": 5
    },
    {
@@ -2714,6 +2714,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "comprador_singular",
+    "ocorrencias": 3
+   },
+   {
     "papel": "main",
     "ocorrencias": 3
    },
@@ -2731,10 +2735,6 @@
    },
    {
     "papel": "all",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "comprador_singular",
     "ocorrencias": 2
    },
    {
@@ -2775,6 +2775,10 @@
    },
    {
     "papel": "banner",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "carregando",
     "ocorrencias": 1
    },
    {

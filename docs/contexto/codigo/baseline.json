@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
+  "commit": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
   "branch": "main",
-  "data_commit": "2027-01-02T05:46:40-03:00",
+  "data_commit": "2027-01-02T06:18:30-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3cffdea",
+    "data": "2027-01-02",
+    "assunto": "fix(menu): link e consulta só para quem pode abrir (E434) (#1381)"
+   },
    {
     "sha": "461f5a5",
     "data": "2027-01-02",
@@ -126,14 +131,9 @@
     "sha": "3127cc9",
     "data": "2026-12-30",
     "assunto": "chore(deps)(deps): bump js-yaml from 4.3.2 to 4.3.3 (#1336)"
-   },
-   {
-    "sha": "12c1fcb",
-    "data": "2026-12-30",
-    "assunto": "chore(deps)(deps): bump minimatch from 11.0.10 to 11.0.31 (#1327)"
    }
   ],
-  "arquivos_mudados_7d": 493,
+  "arquivos_mudados_7d": 511,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -180,12 +180,12 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/components/kit-builder",
-    "mudancas": 45
+    "pasta": "src/pages/sicoob",
+    "mudancas": 46
    },
    {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "pasta": "src/components/kit-builder",
+    "mudancas": 45
    },
    {
     "pasta": "src/components/search",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/common",
-    "mudancas": 38
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "docs/pendencias/_ordem.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 6425,
-  "arquivos_codigo": 3990,
-  "linhas_codigo": 616829,
+  "arquivos_total": 6433,
+  "arquivos_codigo": 3996,
+  "linhas_codigo": 617344,
   "rotas": 172,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 325,
   "migrations": 771,
   "cron_jobs": 60,
-  "testes": 1407,
+  "testes": 1411,
   "workflows": 29,
   "scripts": 152,
-  "docs_md": 1052
+  "docs_md": 1053
  },
  "por_pasta": {
   "docs/execucao": {
@@ -791,8 +791,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 63,
-   "linhas": 13916
+   "arquivos": 67,
+   "linhas": 14219
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -899,8 +899,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1215,
-   "linhas": 185703
+   "arquivos": 1216,
+   "linhas": 185713
   },
   "src/constants": {
    "arquivos": 3,
@@ -908,7 +908,7 @@
   },
   "src/contexts": {
    "arquivos": 11,
-   "linhas": 1694
+   "linhas": 1698
   },
   "src/data": {
    "arquivos": 3,
@@ -916,15 +916,15 @@
   },
   "src/hooks": {
    "arquivos": 359,
-   "linhas": 54972
+   "linhas": 54975
   },
   "src/integrations": {
    "arquivos": 2,
-   "linhas": 14456
+   "linhas": 14458
   },
   "src/lib": {
-   "arquivos": 214,
-   "linhas": 27593
+   "arquivos": 215,
+   "linhas": 27706
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -932,7 +932,7 @@
   },
   "src/pages": {
    "arquivos": 223,
-   "linhas": 60580
+   "linhas": 60594
   },
   "src/routes": {
    "arquivos": 9,
@@ -1000,7 +1000,7 @@
   },
   "tests/components": {
    "arquivos": 281,
-   "linhas": 41388
+   "linhas": 41391
   },
   "tests/constants": {
    "arquivos": 1,
@@ -1084,7 +1084,7 @@
   },
   "tests/pages": {
    "arquivos": 71,
-   "linhas": 7067
+   "linhas": 7068
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1104,7 +1104,7 @@
   },
   "tests/routes": {
    "arquivos": 3,
-   "linhas": 556
+   "linhas": 618
   },
   "tests/scenarios": {
    "arquivos": 57,
@@ -1307,7 +1307,7 @@
  ],
  "qualidade": {
   "any": 483,
-  "console_log": 584,
+  "console_log": 588,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 23,

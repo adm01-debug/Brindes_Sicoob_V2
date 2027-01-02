@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
+  "sha": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2027-01-02 08:47 UTC",
-  "files_total": 6429,
-  "code_files": 4841,
-  "code_lines": 705706
+  "generated_at": "2027-01-02 09:19 UTC",
+  "files_total": 6437,
+  "code_files": 4847,
+  "code_lines": 706221
  },
  "version": "1.3.2",
- "facts_hash": "9cc3e4e07f5bbce7",
+ "facts_hash": "7fdaf15cbd7bc2f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -463,10 +463,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1929,
-   ".tsx": 1743,
+   ".ts": 1933,
+   ".tsx": 1744,
    ".sql": 903,
-   ".mjs": 211,
+   ".mjs": 212,
    ".py": 90,
    ".cjs": 10,
    ".js": 6
@@ -65961,7 +65961,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -65976,7 +65976,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 50
+    "deps_count": 55
    },
    {
     "path": "",
@@ -66009,7 +66009,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 131
+    "deps_count": 135
    },
    {
     "path": "",
@@ -66036,7 +66036,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -66060,7 +66060,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 81
+    "deps_count": 85
    },
    {
     "path": "",
@@ -66081,7 +66081,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 139
+    "deps_count": 144
    },
    {
     "path": "",
@@ -66116,7 +66116,7 @@
      "get_sicoob_access_state",
      "get_top_collected_products"
     ],
-    "deps_count": 167
+    "deps_count": 171
    },
    {
     "path": "",
@@ -66147,7 +66147,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 131
+    "deps_count": 136
    },
    {
     "path": "",
@@ -66175,7 +66175,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 134
+    "deps_count": 139
    },
    {
     "path": "",
@@ -66219,7 +66219,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 124
+    "deps_count": 128
    },
    {
     "path": "",
@@ -66232,7 +66232,7 @@
      "dropbox-list"
     ],
     "rpc_transitive": [],
-    "deps_count": 12
+    "deps_count": 17
    },
    {
     "path": "",
@@ -66250,7 +66250,7 @@
     "rpc_transitive": [
      "copy_group_personalization_to_product"
     ],
-    "deps_count": 81
+    "deps_count": 82
    },
    {
     "path": "",
@@ -66272,7 +66272,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 74
+    "deps_count": 75
    },
    {
     "path": "",
@@ -66305,7 +66305,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 193
+    "deps_count": 197
    },
    {
     "path": "",
@@ -66352,7 +66352,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 271
+    "deps_count": 272
    },
    {
     "path": "",
@@ -66363,7 +66363,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 8
    },
    {
     "path": "",
@@ -66384,7 +66384,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 73
+    "deps_count": 77
    },
    {
     "path": "",
@@ -66460,7 +66460,6 @@
      "escalate_sicoob_order_above_board_ceiling",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -66476,7 +66475,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 162
+    "deps_count": 166
    },
    {
     "path": "",
@@ -66522,7 +66521,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 150
+    "deps_count": 154
    },
    {
     "path": "",
@@ -66541,7 +66540,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 39
+    "deps_count": 43
    },
    {
     "path": "",
@@ -66592,7 +66591,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 246
+    "deps_count": 250
    },
    {
     "path": "",
@@ -66625,7 +66624,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 191
+    "deps_count": 195
    },
    {
     "path": "",
@@ -66647,7 +66646,7 @@
      "increment_kit_template_usage",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 62
+    "deps_count": 66
    },
    {
     "path": "",
@@ -66677,7 +66676,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 142
+    "deps_count": 146
    },
    {
     "path": "",
@@ -66686,7 +66685,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 15
    },
    {
     "path": "",
@@ -66703,7 +66702,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 40
+    "deps_count": 44
    },
    {
     "path": "",
@@ -66757,7 +66756,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 127
+    "deps_count": 131
    },
    {
     "path": "",
@@ -66777,7 +66776,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -66808,7 +66807,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 167
+    "deps_count": 171
    },
    {
     "path": "",
@@ -66826,7 +66825,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 34
+    "deps_count": 38
    },
    {
     "path": "",
@@ -66837,7 +66836,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 8
    },
    {
     "path": "",
@@ -66865,12 +66864,11 @@
     ],
     "rpc_transitive": [
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 90
+    "deps_count": 94
    },
    {
     "path": "",
@@ -66891,7 +66889,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 147
+    "deps_count": 148
    },
    {
     "path": "",
@@ -66940,7 +66938,7 @@
      "record_sicoob_order_payment",
      "refund_sicoob_order_payment"
     ],
-    "deps_count": 88
+    "deps_count": 92
    },
    {
     "path": "",
@@ -67013,7 +67011,6 @@
      "duplicate_order_atomic",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -67027,7 +67024,7 @@
      "sicoob_budget_close_blockers",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 143
+    "deps_count": 147
    },
    {
     "path": "",
@@ -67091,7 +67088,6 @@
      "duplicate_order_atomic",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -67102,7 +67098,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 123
+    "deps_count": 127
    },
    {
     "path": "",
@@ -67121,7 +67117,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 62
+    "deps_count": 63
    },
    {
     "path": "",
@@ -67132,7 +67128,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 37
    },
    {
     "path": "",
@@ -67143,7 +67139,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 11
+    "deps_count": 12
    },
    {
     "path": "",
@@ -67166,7 +67162,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -67199,7 +67195,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 200
+    "deps_count": 204
    },
    {
     "path": "",
@@ -67221,7 +67217,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -67243,7 +67239,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -67256,7 +67252,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 36
+    "deps_count": 42
    },
    {
     "path": "",
@@ -67269,7 +67265,7 @@
      "system-healthcheck"
     ],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 46
    },
    {
     "path": "",
@@ -67290,7 +67286,7 @@
      "get_industry_seasonality",
      "get_industry_top_products"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -67307,7 +67303,7 @@
      "get_public_favorite_list",
      "get_public_favorite_reactions"
     ],
-    "deps_count": 11
+    "deps_count": 17
    },
    {
     "path": "",
@@ -67318,7 +67314,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 16
    },
    {
     "path": "",
@@ -67335,7 +67331,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 37
+    "deps_count": 41
    },
    {
     "path": "",
@@ -67346,7 +67342,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 23
    },
    {
     "path": "",
@@ -67371,7 +67367,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 110
+    "deps_count": 114
    },
    {
     "path": "",
@@ -67409,7 +67405,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 103
+    "deps_count": 108
    },
    {
     "path": "",
@@ -67449,7 +67445,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 118
+    "deps_count": 122
    },
    {
     "path": "",
@@ -67488,7 +67484,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 101
+    "deps_count": 105
    },
    {
     "path": "",
@@ -67508,7 +67504,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 67
+    "deps_count": 72
    },
    {
     "path": "",
@@ -67529,7 +67525,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -67540,7 +67536,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 29
+    "deps_count": 35
    },
    {
     "path": "",
@@ -67551,7 +67547,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -67574,7 +67570,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 113
+    "deps_count": 117
    },
    {
     "path": "",
@@ -67595,7 +67591,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 119
+    "deps_count": 124
    },
    {
     "path": "",
@@ -67616,7 +67612,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 104
+    "deps_count": 105
    },
    {
     "path": "",
@@ -67629,7 +67625,7 @@
      "crm-db-bridge"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 23
    },
    {
     "path": "",
@@ -67640,7 +67636,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 10
+    "deps_count": 11
    },
    {
     "path": "",
@@ -67668,7 +67664,7 @@
      "get_sicoob_access_state",
      "has_role"
     ],
-    "deps_count": 99
+    "deps_count": 103
    },
    {
     "path": "",
@@ -67700,7 +67696,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 44
+    "deps_count": 48
    },
    {
     "path": "",
@@ -67744,7 +67740,7 @@
     "rpc_transitive": [
      "reconciliar_estrutura_legada"
     ],
-    "deps_count": 14
+    "deps_count": 15
    },
    {
     "path": "",
@@ -67781,7 +67777,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 71
+    "deps_count": 76
    },
    {
     "path": "",
@@ -67802,7 +67798,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -67827,7 +67823,7 @@
      "list_sicoob_approval_delegate_candidates",
      "revoke_sicoob_approval_delegation"
     ],
-    "deps_count": 16
+    "deps_count": 21
    },
    {
     "path": "",
@@ -67858,7 +67854,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -67909,7 +67905,6 @@
      "consolidate_sicoob_quotes",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "mark_all_notifications_read",
      "mark_notification_read",
@@ -67918,7 +67913,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -67940,7 +67935,7 @@
      "dropbox-list"
     ],
     "rpc_transitive": [],
-    "deps_count": 13
+    "deps_count": 14
    },
    {
     "path": "",
@@ -67953,7 +67948,7 @@
      "sicoob-seed-qa"
     ],
     "rpc_transitive": [],
-    "deps_count": 14
+    "deps_count": 19
    },
    {
     "path": "",
@@ -67982,7 +67977,7 @@
      "request_sicoob_order_approval",
      "sicoob_current_actor_approval_authority"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -68067,7 +68062,6 @@
      "escalate_sicoob_order_above_board_ceiling",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68081,7 +68075,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 142
+    "deps_count": 146
    },
    {
     "path": "",
@@ -68100,7 +68094,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 38
+    "deps_count": 42
    },
    {
     "path": "",
@@ -68172,7 +68166,6 @@
      "convert_quote_to_sicoob_order",
      "duplicate_order_atomic",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68180,7 +68173,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -68232,7 +68225,6 @@
      "convert_quote_to_sicoob_order",
      "duplicate_order_atomic",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68240,7 +68232,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 108
+    "deps_count": 112
    },
    {
     "path": "",
@@ -68292,7 +68284,6 @@
      "convert_quote_to_sicoob_order",
      "duplicate_order_atomic",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68300,7 +68291,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -68352,7 +68343,6 @@
      "convert_quote_to_sicoob_order",
      "duplicate_order_atomic",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68360,7 +68350,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -68412,7 +68402,6 @@
      "convert_quote_to_sicoob_order",
      "duplicate_order_atomic",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -68420,7 +68409,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 107
+    "deps_count": 111
    },
    {
     "path": "",
@@ -68467,7 +68456,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 169
+    "deps_count": 174
    },
    {
     "path": "",
@@ -68536,7 +68525,7 @@
      "get_public_favorite_list",
      "get_public_favorite_reactions"
     ],
-    "deps_count": 13
+    "deps_count": 18
    },
    {
     "path": "",
@@ -68549,7 +68538,7 @@
      "quote-approval"
     ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 23
    },
    {
     "path": "",
@@ -68574,7 +68563,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 74
+    "deps_count": 78
    },
    {
     "path": "",
@@ -68619,7 +68608,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 69
+    "deps_count": 74
    },
    {
     "path": "",
@@ -68646,7 +68635,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 40
+    "deps_count": 44
    },
    {
     "path": "",
@@ -68664,7 +68653,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 40
+    "deps_count": 44
    },
    {
     "path": "",
@@ -68699,7 +68688,7 @@
      "sicoob_budget_close_blockers",
      "sicoob_current_actor_approval_authority"
     ],
-    "deps_count": 74
+    "deps_count": 78
    },
    {
     "path": "",
@@ -68765,7 +68754,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 173
+    "deps_count": 174
    },
    {
     "path": "",
@@ -68822,7 +68811,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 172
+    "deps_count": 173
    },
    {
     "path": "",
@@ -68879,7 +68868,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 173
+    "deps_count": 174
    },
    {
     "path": "",
@@ -68954,7 +68943,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -68991,7 +68980,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 88
+    "deps_count": 92
    },
    {
     "path": "",
@@ -69028,7 +69017,7 @@
      "sicoob_pa_notification_settings_set",
      "sicoob_pa_slack_webhook"
     ],
-    "deps_count": 50
+    "deps_count": 51
    },
    {
     "path": "",
@@ -69062,7 +69051,7 @@
      "request_sicoob_order_approval",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 86
+    "deps_count": 90
    },
    {
     "path": "/clientes/:id",
@@ -69129,7 +69118,6 @@
      "duplicate_order_atomic",
      "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
-     "get_unread_count",
      "is_dnd_active",
      "log_order_audit_event",
      "log_rls_denial",
@@ -69140,7 +69128,7 @@
      "save_quote_atomic_idempotent_attested",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 151
+    "deps_count": 156
    },
    {
     "path": "/entrar, /login",
@@ -69163,7 +69151,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 44
+    "deps_count": 48
    },
    {
     "path": "/orcamentos/:id",
@@ -69244,7 +69232,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 197
+    "deps_count": 201
    },
    {
     "path": "/orcamentos/:id/editar",
@@ -69303,7 +69291,7 @@
      "transition_sicoob_order_status",
      "update_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 201
+    "deps_count": 205
    },
    {
     "path": "/reset-password",
@@ -69314,7 +69302,7 @@
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 21
    },
    {
     "path": "/sso/callback",
@@ -69332,7 +69320,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 28
+    "deps_count": 32
    },
    {
     "path": "/verificacao",
@@ -69341,7 +69329,7 @@
     "tables_transitive": [],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 7
+    "deps_count": 13
    }
   ],
   "edge_functions": [
@@ -74239,7 +74227,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1497,
+  "components_count": 1498,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -77229,8 +77217,8 @@
   },
   {
    "module": "scripts",
-   "files": 226,
-   "lines": 50940,
+   "files": 230,
+   "lines": 51243,
    "tables": [
     "a",
     "admin_audit_log",
@@ -77325,9 +77313,9 @@
     "node:crypto",
     "node:events",
     "node:fs",
+    "node:http",
     "node:module",
-    "node:os",
-    "node:path"
+    "node:os"
    ],
    "imports_modules": [
     "_shared",
@@ -77465,8 +77453,8 @@
   },
   {
    "module": "src/components",
-   "files": 1215,
-   "lines": 185703,
+   "files": 1216,
+   "lines": 185713,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -77741,7 +77729,7 @@
   {
    "module": "src/contexts",
    "files": 11,
-   "lines": 1694,
+   "lines": 1698,
    "tables": [
     "organization_members",
     "organizations",
@@ -77820,7 +77808,7 @@
   {
    "module": "src/hooks",
    "files": 359,
-   "lines": 54972,
+   "lines": 54975,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -78101,7 +78089,7 @@
   {
    "module": "src/integrations",
    "files": 2,
-   "lines": 14456,
+   "lines": 14458,
    "tables": [],
    "exports": [
     "client.ts: supabaseUrl, supabasePublishableKey, getSupabaseFunctionUrl, supabase",
@@ -78113,7 +78101,9 @@
    "deps": [
     "@supabase/supabase-js"
    ],
-   "imports_modules": [],
+   "imports_modules": [
+    "src/lib"
+   ],
    "file_list": [
     "src/integrations/supabase/client.ts",
     "src/integrations/supabase/types.ts"
@@ -78121,8 +78111,8 @@
   },
   {
    "module": "src/lib",
-   "files": 214,
-   "lines": 27593,
+   "files": 215,
+   "lines": 27706,
    "tables": [
     "admin_audit_log",
     "local_products",
@@ -78209,7 +78199,8 @@
     "src/integrations",
     "src/stores",
     "src/types",
-    "src/utils"
+    "src/utils",
+    "supabase/functions"
    ],
    "file_list": [
     "src/lib/admin-export-utils.ts",
@@ -78297,7 +78288,7 @@
   {
    "module": "src/pages",
    "files": 223,
-   "lines": 60580,
+   "lines": 60594,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -79404,7 +79395,7 @@
   {
    "module": "tests",
    "files": 1133,
-   "lines": 136522,
+   "lines": 136588,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -83291,6 +83282,8 @@
    ],
    "notifications": [
     "category",
+    "id",
+    "is_read",
     "type",
     "user_id"
    ],
@@ -84570,8 +84563,31 @@
    "E2E_VIEWER_EMAIL": [
     "e2e/helpers/cleanup-client.ts"
    ],
+   "E434_ANON": [
+    "scripts/qa/e434-backend-real/playwright.config.ts"
+   ],
+   "E434_AUTH": [
+    "scripts/qa/e434-backend-real/gateway.mjs"
+   ],
+   "E434_EDGE": [
+    "scripts/qa/e434-backend-real/gateway.mjs"
+   ],
+   "E434_GATEWAY_PORT": [
+    "scripts/qa/e434-backend-real/gateway.mjs",
+    "scripts/qa/e434-backend-real/playwright.config.ts"
+   ],
+   "E434_INJETAR": [
+    "scripts/qa/e434-backend-real/navegacao.pw.ts"
+   ],
    "E434_PORT": [
     "e434.playwright.config.ts"
+   ],
+   "E434_REST": [
+    "scripts/qa/e434-backend-real/gateway.mjs"
+   ],
+   "E434_SAIDA": [
+    "scripts/qa/e434-backend-real/gateway.mjs",
+    "scripts/qa/e434-backend-real/playwright.config.ts"
    ],
    "ELEVENLABS_API_KEY": [
     "supabase/functions/elevenlabs-scribe-token/index.ts",
@@ -85706,9 +85722,6 @@
    ],
    "get_top_favorited_products": [
     "src/components/favorites/FavoritesEmptyStateSmart.tsx"
-   ],
-   "get_unread_count": [
-    "src/hooks/orders/useOrderNotifications.ts"
    ],
    "get_upcoming_commemorative_dates": [
     "supabase/functions/commemorative-dates/index.ts"
@@ -90426,6 +90439,18 @@
    {
     "file": "scripts/qa/simular-webhook-internal-auth.py",
     "msg": "A consulta não retornou valor"
+   },
+   {
+    "file": "scripts/qa/e434-backend-real/navegacao.pw.ts",
+    "msg": "${rota}: ${r.status} ${await r.text()}"
+   },
+   {
+    "file": "scripts/qa/e434-backend-real/navegacao.pw.ts",
+    "msg": "falta ${nome} (rode subir.sh e carregue ambiente.sh)"
+   },
+   {
+    "file": "scripts/qa/e434-backend-real/edge-main/index.ts",
+    "msg": "funcao inexistente"
    },
    {
     "file": "scripts/release/gerar-manifesto-ambientes.mjs",
@@ -95952,6 +95977,10 @@
    {
     "file": "src/lib/access/role-policy.ts",
     "value": "manager"
+   },
+   {
+    "file": "src/lib/access/server-denial.ts",
+    "value": "carregando"
    },
    {
     "file": "src/lib/auth/visibility-scope.ts",
@@ -130530,7 +130559,7 @@
    {
     "file": "src/components/navigation/Breadcrumbs.tsx",
     "name": "generateBreadcrumbs",
-    "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },",
+    "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] } = { isDev: false, isAdmin: fals",
     "body": "const segments = pathname.split(\"/\").filter(Boolean); if (segments.length === 0) return []; const breadcrumbs: BreadcrumbItem[] = []; let currentPath = \"\"; for (const [index, segment] of segments.entries()) { currentPath += `/${segment}`; const breadcrumb = createBreadcrumb({ segment, currentPath, index, total: segments.length, roles }); if (breadcrumb) breadcrumbs.push(breadcrumb); } return breadcrumbs;"
    },
    {
@@ -132486,8 +132515,8 @@
    {
     "file": "src/lib/navigation/restricted-routes.ts",
     "name": "canNavigateTo",
-    "params": "pathname: string, opts: { isDev: boolean; isAdmin: boolean }",
-    "body": "if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;"
+    "params": "pathname: string, opts: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }",
+    "body": "const path = pathname.split(\"?\")[0]!; if (PATHS_WITHOUT_PAGE.includes(path)) return false; // A carteira de empresas do CRM só responde para supervisão. if (path === \"/clientes\") return opts.isAdmin || opts.isDev; const sicoob = rolesForSicoobPath(path); if (sicoob.length && opts.roles) return sicoob.some((role) => opts.roles!.includes(role)); if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;"
    },
    {
     "file": "src/lib/orders/purchasing-sla.ts",
@@ -147591,7 +147620,7 @@
    },
    {
     "file": "tests/components/notifications/SystemAlertsSection.test.tsx",
-    "name": "anuncia a contagem de não lidas vinda da RPC get_unread_count"
+    "name": "anuncia a contagem de não lidas contada na tabela, sem a RPC fechada para o usuário"
    },
    {
     "file": "tests/components/notifications/SystemAlertsSection.test.tsx",
@@ -169744,6 +169773,34 @@
    {
     "file": "tests/routes/menu-links-e434.test.ts",
     "name": "isAdminOnlyPath e isDevOnlyPath continuam coerentes com o menu"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "E434 - trilha de navegação"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "todo trecho sem tela está declarado e nunca vira link"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "tela que o papel não abre não vira link"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "E434 - pedido que o servidor recusaria não sai"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "segue a regra do servidor por papel e não bloqueia papel desconhecido"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "E434 - consulta feita antes de os papéis chegarem"
+   },
+   {
+    "file": "tests/routes/menu-links-e434.test.ts",
+    "name": "espera os papéis e não sai para a rede quando seria recusada"
    },
    {
     "file": "tests/routes/sicoob-rbac-routes.test.ts",
@@ -201245,6 +201302,7 @@
    "agente",
    "all",
    "assistant",
+   "carregando",
    "completed",
    "comprador_pac",
    "comprador_singular",
@@ -228654,6 +228712,80 @@
    "lines": 73,
    "uses_service_role": true
   },
+  "scripts/qa/e434-backend-real/gateway.mjs": {
+   "path": "scripts/qa/e434-backend-real/gateway.mjs",
+   "lines": 34,
+   "env": [
+    "E434_AUTH",
+    "E434_EDGE",
+    "E434_GATEWAY_PORT",
+    "E434_REST",
+    "E434_SAIDA"
+   ],
+   "doc": "Gateway local no formato da Supabase; registra cada chamada com o status real."
+  },
+  "scripts/qa/e434-backend-real/navegacao.pw.ts": {
+   "path": "scripts/qa/e434-backend-real/navegacao.pw.ts",
+   "lines": 215,
+   "env": [
+    "E434_INJETAR"
+   ],
+   "errors": [
+    "${rota}: ${r.status} ${await r.text()}",
+    "falta ${nome} (rode subir.sh e carregue ambiente.sh)"
+   ],
+   "params": [
+    {
+     "name": "COOPERATIVA",
+     "value": "'e4340000-0000-4000-8000-000000000001'"
+    }
+   ],
+   "rule_comments": [
+    "Sem papel, permissão ou resposta simulada. Falha com 404, 403, tela de acesso negado,"
+   ],
+   "doc": "E434 - cada papel do banco faz login de verdade e abre todos os menus e links internos que vê. Sem papel, permissão ou resposta simulada. Falha com 404, 403, tela de acesso negado, volta ao login ou chamada de dados com 403/404. E434_INJETAR=1 planta dois links ruins.",
+   "temporal": [
+    "await page.locator('[data-route-pending]').first().waitFor({ state: 'detached', timeout: 15_000 }).catch(() => undefined);",
+    "await page.waitForLoadState('networkidle', { timeout: 5_000 }).catch(() => undefined);",
+    "await pedido.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);",
+    "await segundoFator.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);",
+    "await segundoFator.waitFor({ state: 'hidden', timeout: 15_000 }).catch(() => undefined);",
+    "const clicou = (await noMenu.count()) > 0 && (await noMenu.click({ timeout: 3_000 }).then(() => true, () => false));",
+    "if (!(await recolhidos.first().click({ timeout: 2_000 }).then(() => true, () => false))) break;"
+   ]
+  },
+  "scripts/qa/e434-backend-real/playwright.config.ts": {
+   "path": "scripts/qa/e434-backend-real/playwright.config.ts",
+   "lines": 27,
+   "exports": [
+    "default defineConfig"
+   ],
+   "env": [
+    "E434_ANON",
+    "E434_GATEWAY_PORT",
+    "E434_SAIDA"
+   ],
+   "params": [
+    {
+     "name": "PORTA",
+     "value": "8098"
+    }
+   ],
+   "doc": "Navegação por papel contra o backend local de verdade (ver README.md). Fora do testDir da CI de propósito.",
+   "temporal": [
+    "expect: { timeout: 30_000 },",
+    "timeout: 1_500_000,",
+    "timeout: 600_000,"
+   ]
+  },
+  "scripts/qa/e434-backend-real/edge-main/index.ts": {
+   "path": "scripts/qa/e434-backend-real/edge-main/index.ts",
+   "lines": 27,
+   "errors": [
+    "funcao inexistente"
+   ],
+   "doc": "Roteador local do edge-runtime: um worker por função, com o código do repositório."
+  },
   "scripts/qa/sql/qa14_pre_approval_snapshot.sql": {
    "path": "scripts/qa/sql/qa14_pre_approval_snapshot.sql",
    "lines": 126,
@@ -243638,7 +243770,7 @@
    "calc_fns": [
     {
      "name": "generateBreadcrumbs",
-     "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean } = { isDev: false, isAdmin: false },",
+     "params": "pathname: string, roles: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] } = { isDev: false, isAdmin: fals",
      "body": "const segments = pathname.split(\"/\").filter(Boolean); if (segments.length === 0) return []; const breadcrumbs: BreadcrumbItem[] = []; let currentPath = \"\"; for (const [index, segment] of segments.entries()) { currentPath += `/${segment}`; const breadcrumb = createBreadcrumb({ segment, currentPath, index, total: segments.length, roles }); if (breadcrumb) breadcrumbs.push(breadcrumb); } return breadcrumbs;"
     }
    ]
@@ -243659,6 +243791,13 @@
    "lines": 57,
    "exports": [
     "function FlowProgressBar"
+   ]
+  },
+  "src/components/navigation/IfCanOpen.tsx": {
+   "path": "src/components/navigation/IfCanOpen.tsx",
+   "lines": 10,
+   "exports": [
+    "function IfCanOpen"
    ]
   },
   "src/components/navigation/OrganizationSwitcher.tsx": {
@@ -251883,7 +252022,7 @@
   },
   "src/contexts/AuthContext.tsx": {
    "path": "src/contexts/AuthContext.tsx",
-   "lines": 558,
+   "lines": 562,
    "exports": [
     "const AuthContext",
     "const AuthProvider",
@@ -262765,7 +262904,7 @@
   },
   "src/hooks/orders/useOrderNotifications.ts": {
    "path": "src/hooks/orders/useOrderNotifications.ts",
-   "lines": 73,
+   "lines": 76,
    "exports": [
     "function useOrderNotifications",
     "function useOrderStatusNotifications",
@@ -262777,15 +262916,20 @@
     {
      "table": "notifications",
      "op": "select"
+    },
+    {
+     "table": "notifications",
+     "op": "select"
     }
    ],
    "table_cols": {
     "notifications": [
-     "category"
+     "category",
+     "id",
+     "is_read"
     ]
    },
    "rpc": [
-    "get_unread_count",
     "mark_all_notifications_read",
     "mark_notification_read"
    ],
@@ -264937,7 +265081,7 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 72,
+   "lines": 74,
    "exports": [
     "const supabaseUrl",
     "const supabasePublishableKey",
@@ -267506,6 +267650,19 @@
     }
    ]
   },
+  "src/lib/access/server-denial.ts": {
+   "path": "src/lib/access/server-denial.ts",
+   "lines": 84,
+   "exports": [
+    "function setSessionRoles",
+    "function willBeDenied",
+    "const guardedFetch"
+   ],
+   "role_checks": [
+    "carregando"
+   ],
+   "doc": "E434 - não pede ao servidor o que ele vai recusar para este papel. Devolve a mesma resposta 403 sem ir à rede, então a tela se comporta como antes. Só antecipa recusas: quem decide o acesso continua sendo o servidor. Papéis ainda desconhecidos não bloqueiam nada."
+  },
   "src/lib/admin/ramos-slug.ts": {
    "path": "src/lib/admin/ramos-slug.ts",
    "lines": 14,
@@ -269068,10 +269225,11 @@
   },
   "src/lib/navigation/restricted-routes.ts": {
    "path": "src/lib/navigation/restricted-routes.ts",
-   "lines": 68,
+   "lines": 97,
    "exports": [
     "const DEV_ONLY_ROUTE_PREFIXES",
     "const ADMIN_ONLY_ROUTE_PREFIXES",
+    "const PATHS_WITHOUT_PAGE",
     "function isDevOnlyPath",
     "function isAdminOnlyPath",
     "function canNavigateTo"
@@ -269093,8 +269251,8 @@
    "calc_fns": [
     {
      "name": "canNavigateTo",
-     "params": "pathname: string, opts: { isDev: boolean; isAdmin: boolean }",
-     "body": "if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;"
+     "params": "pathname: string, opts: { isDev: boolean; isAdmin: boolean; roles?: readonly string[] }",
+     "body": "const path = pathname.split(\"?\")[0]!; if (PATHS_WITHOUT_PAGE.includes(path)) return false; // A carteira de empresas do CRM só responde para supervisão. if (path === \"/clientes\") return opts.isAdmin || opts.isDev; const sicoob = rolesForSicoobPath(path); if (sicoob.length && opts.roles) return sicoob.some((role) => opts.roles!.includes(role)); if (isDevOnlyPath(pathname)) return opts.isDev; if (isAdminOnlyPath(pathname)) return opts.isAdmin || opts.isDev; return true;"
     }
    ]
   },
@@ -275098,7 +275256,7 @@
   },
   "src/pages/admin/notificacoes/CanaisTab.tsx": {
    "path": "src/pages/admin/notificacoes/CanaisTab.tsx",
-   "lines": 97,
+   "lines": 100,
    "exports": [
     "function CanaisTab"
    ],
@@ -277383,7 +277541,7 @@
   },
   "src/pages/sicoob/GestorDashboardPage.tsx": {
    "path": "src/pages/sicoob/GestorDashboardPage.tsx",
-   "lines": 305,
+   "lines": 308,
    "exports": [
     "function GestorDashboardPage"
    ],
@@ -277483,7 +277641,7 @@
   },
   "src/pages/sicoob/PADashboardPage.tsx": {
    "path": "src/pages/sicoob/PADashboardPage.tsx",
-   "lines": 293,
+   "lines": 296,
    "exports": [
     "function PADashboardPage"
    ],
@@ -278192,7 +278350,7 @@
   },
   "src/pages/sicoob/vendedor/SellerDashboardPage.tsx": {
    "path": "src/pages/sicoob/vendedor/SellerDashboardPage.tsx",
-   "lines": 223,
+   "lines": 228,
    "exports": [
     "function SellerDashboardPage"
    ],
@@ -304622,12 +304780,12 @@
   },
   "tests/components/notifications/SystemAlertsSection.test.tsx": {
    "path": "tests/components/notifications/SystemAlertsSection.test.tsx",
-   "lines": 81,
+   "lines": 84,
    "is_test": true,
    "doc": "SystemAlertsSection — alertas de `notifications` com as RPCs de leitura (DB-24). O mock do client Supabase vem de tests/components/render-helpers (vi.mock global), por isso o ajuste é feito por vi.mocked em vez de recriar o módulo.",
    "tests": [
     "SystemAlertsSection",
-    "anuncia a contagem de não lidas vinda da RPC get_unread_count",
+    "anuncia a contagem de não lidas contada na tabela, sem a RPC fechada para o usuário",
     "marca uma notificação pela RPC mark_notification_read com o id correto",
     "marca todas as notificações pela RPC mark_all_notifications_read",
     "mantém o botão de marcar todas desativado quando não há não lidas"
@@ -314952,7 +315110,7 @@
   },
   "tests/pages/AdminNotificacoesPage.test.tsx": {
    "path": "tests/pages/AdminNotificacoesPage.test.tsx",
-   "lines": 211,
+   "lines": 212,
    "is_test": true,
    "tests": [
     "integração da rota",
@@ -316639,7 +316797,7 @@
   },
   "tests/routes/menu-links-e434.test.ts": {
    "path": "tests/routes/menu-links-e434.test.ts",
-   "lines": 265,
+   "lines": 327,
    "is_test": true,
    "role_checks": [
     "papel"
@@ -316665,7 +316823,14 @@
     "visitante (sem sessao) nao recebe menu: guardas exigem autenticacao",
     "links de rota proibida continuam negados para quem nao tem permissao",
     "matriz RBAC e coerente com as rotas registradas",
-    "isAdminOnlyPath e isDevOnlyPath continuam coerentes com o menu"
+    "isAdminOnlyPath e isDevOnlyPath continuam coerentes com o menu",
+    "E434 - trilha de navegação",
+    "todo trecho sem tela está declarado e nunca vira link",
+    "tela que o papel não abre não vira link",
+    "E434 - pedido que o servidor recusaria não sai",
+    "segue a regra do servidor por papel e não bloqueia papel desconhecido",
+    "E434 - consulta feita antes de os papéis chegarem",
+    "espera os papéis e não sai para a rede quando seria recusada"
    ]
   },
   "tests/routes/sicoob-rbac-routes.test.ts": {
@@ -321110,10 +321275,41 @@
   }
  },
  "git": {
-  "sha": "461f5a5f1a69683cf53a4e25aca46c81391f8b1f",
+  "sha": "3cffdea2531a40371b9a66d442579dbb3e9fdb4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3cffdea",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(menu): link e consulta só para quem pode abrir (E434) (#1381)",
+    "files": [
+     "scripts/automation.config.json",
+     "scripts/qa/e434-backend-real/README.md",
+     "scripts/qa/e434-backend-real/edge-main/index.ts",
+     "scripts/qa/e434-backend-real/gateway.mjs",
+     "scripts/qa/e434-backend-real/navegacao.pw.ts",
+     "scripts/qa/e434-backend-real/playwright.config.ts",
+     "scripts/qa/e434-backend-real/subir.sh",
+     "src/components/common/PersistentBreadcrumbs.tsx",
+     "src/components/navigation/Breadcrumbs.tsx",
+     "src/components/navigation/DynamicBreadcrumbs.tsx",
+     "src/components/navigation/IfCanOpen.tsx",
+     "src/contexts/AuthContext.tsx",
+     "src/hooks/orders/useOrderNotifications.ts",
+     "src/integrations/supabase/client.ts",
+     "src/lib/access/server-denial.ts",
+     "src/lib/navigation/restricted-routes.ts",
+     "src/pages/admin/notificacoes/CanaisTab.tsx",
+     "src/pages/sicoob/GestorDashboardPage.tsx",
+     "src/pages/sicoob/PADashboardPage.tsx",
+     "src/pages/sicoob/vendedor/SellerDashboardPage.tsx",
+     "tests/components/notifications/SystemAlertsSection.test.tsx",
+     "tests/pages/AdminNotificacoesPage.test.tsx",
+     "tests/routes/menu-links-e434.test.ts"
+    ]
+   },
    {
     "sha": "461f5a5",
     "date": "2027-01-02",
@@ -321547,15 +321743,6 @@
     "files": [
      "scripts/db/.inventory-cache.json"
     ]
-   },
-   {
-    "sha": "0a64963",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(e125): manifesto de migrations remedido contra producao (#1332)",
-    "files": [
-     "supabase/migrations_manifest.json"
-    ]
    }
   ],
   "hot_files": [
@@ -321564,8 +321751,20 @@
     7
    ],
    [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
     "scripts/db/.check-runtime-refs-allowlist.json",
     3
+   ],
+   [
+    "src/lib/navigation/restricted-routes.ts",
+    2
+   ],
+   [
+    "tests/routes/menu-links-e434.test.ts",
+    2
    ],
    [
     "supabase/functions/crm-db-bridge/index.ts",
@@ -321588,55 +321787,43 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
     "package-lock.json",
     2
    ],
    [
-    "src/components/catalog/BulkVariantWizard.tsx",
+    "scripts/qa/e434-backend-real/README.md",
     1
    ],
    [
-    "src/components/kit-builder/VariantSelector.tsx",
+    "scripts/qa/e434-backend-real/edge-main/index.ts",
     1
    ],
    [
-    "src/components/mockup/MockupColorSelector.tsx",
+    "scripts/qa/e434-backend-real/gateway.mjs",
     1
    ],
    [
-    "src/components/pricing/ProductPriceSimulator.tsx",
+    "scripts/qa/e434-backend-real/navegacao.pw.ts",
     1
    ],
    [
-    "src/components/products/ErroPaleta.tsx",
+    "scripts/qa/e434-backend-real/playwright.config.ts",
     1
    ],
    [
-    "src/components/products/SingleVariantPicker.tsx",
+    "scripts/qa/e434-backend-real/subir.sh",
     1
    ],
    [
-    "src/components/quotes/QuoteBuilderProductSearch.tsx",
+    "src/components/common/PersistentBreadcrumbs.tsx",
     1
    ],
    [
-    "src/components/quotes/QuoteProductColorSelector.tsx",
+    "src/components/navigation/Breadcrumbs.tsx",
     1
    ],
    [
-    "src/components/quotes/QuoteProductSelector.tsx",
-    1
-   ],
-   [
-    "src/components/search/useGlobalSearch.ts",
-    1
-   ],
-   [
-    "src/components/sicoob/orders/OrderAddItemDialog.tsx",
+    "src/components/navigation/DynamicBreadcrumbs.tsx",
     1
    ]
   ]

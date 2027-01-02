@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 312,
+ "total": 313,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 2,
-  "lib": 214,
+  "lib": 215,
   "python": 3,
   "services": 46,
   "stores": 6,
@@ -377,7 +377,7 @@
     "supabaseUrl"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 74,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -627,16 +627,50 @@
     "admin",
     "manager"
    ],
-   "usado_por": 11,
+   "usado_por": 13,
    "usado_por_modulos": [
     "components/layout",
     "components/products",
     "hooks/auth",
+    "lib/access",
     "lib/navigation",
     "pages/sicoob",
     "services/sicoob"
    ],
    "coberto_por_testes": 9,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/access/server-denial.ts",
+   "camada": "lib",
+   "exports": [
+    "guardedFetch",
+    "setSessionRoles",
+    "willBeDenied"
+   ],
+   "export_default": null,
+   "linhas": 84,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [
+    "carregando"
+   ],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "contexts",
+    "integrations/supabase"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3540,12 +3574,13 @@
    "exports": [
     "ADMIN_ONLY_ROUTE_PREFIXES",
     "DEV_ONLY_ROUTE_PREFIXES",
+    "PATHS_WITHOUT_PAGE",
     "canNavigateTo",
     "isAdminOnlyPath",
     "isDevOnlyPath"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 97,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3554,7 +3589,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_modulos": [
     "components/common",
     "components/layout",

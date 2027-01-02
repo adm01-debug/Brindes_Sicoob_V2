@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2584,
- "arestas": 10648,
+ "nos": 2586,
+ "arestas": 10661,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -29,11 +29,11 @@
    "importado_por": 303
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 197
+   "arquivo": "src/contexts/AuthContext.tsx",
+   "importado_por": 198
   },
   {
-   "arquivo": "src/contexts/AuthContext.tsx",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 197
   },
   {
@@ -443,12 +443,12 @@
   },
   {
    "modulo": "integrations/supabase",
-   "depende_de": 0,
+   "depende_de": 1,
    "importado_por": 66
   },
   {
    "modulo": "contexts",
-   "depende_de": 12,
+   "depende_de": 13,
    "importado_por": 50
   },
   {
@@ -463,7 +463,7 @@
   },
   {
    "modulo": "pages/admin",
-   "depende_de": 32,
+   "depende_de": 33,
    "importado_por": 3
   },
   {
@@ -502,6 +502,11 @@
    "importado_por": 24
   },
   {
+   "modulo": "pages/sicoob",
+   "depende_de": 23,
+   "importado_por": 2
+  },
+  {
    "modulo": "components/catalog",
    "depende_de": 15,
    "importado_por": 9
@@ -510,11 +515,6 @@
    "modulo": "components/common",
    "depende_de": 10,
    "importado_por": 14
-  },
-  {
-   "modulo": "pages/sicoob",
-   "depende_de": 22,
-   "importado_por": 2
   },
   {
    "modulo": "hooks/quotes",

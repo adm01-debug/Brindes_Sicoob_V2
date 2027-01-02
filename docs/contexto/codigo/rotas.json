@@ -462,6 +462,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "semantic-search",
     "system-healthcheck",
     "visual-search"
@@ -472,6 +473,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "combobox",
     "dialog",
     "grid",
@@ -486,7 +488,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 297
+   "arquivos_puxados": 301
   },
   {
    "protegida": false,
@@ -516,11 +518,20 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": false,
@@ -572,11 +583,20 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -631,11 +651,20 @@
     "health_probe_runs"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 16
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -666,16 +695,23 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
     "ownership-audit",
-    "ownership-repair"
+    "ownership-repair",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -698,11 +734,20 @@
     "audit_rls_coverage",
     "check_security_health"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 6
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -731,11 +776,20 @@
     "rls_denial_log"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -831,6 +885,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -840,13 +895,14 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 107
+   "arquivos_puxados": 111
   },
   {
    "protegida": true,
@@ -1065,6 +1121,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "secure-upload",
     "system-healthcheck"
    ],
@@ -1073,12 +1130,13 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "img",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 189
+   "arquivos_puxados": 193
   },
   {
    "protegida": true,
@@ -1235,6 +1293,7 @@
     "generate-product-seo",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -1242,6 +1301,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "combobox",
     "dialog",
     "img",
@@ -1251,7 +1311,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 192
+   "arquivos_puxados": 196
   },
   {
    "protegida": true,
@@ -1420,6 +1480,7 @@
     "generate-product-seo",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -1427,6 +1488,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "combobox",
     "dialog",
     "img",
@@ -1437,7 +1499,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 203
+   "arquivos_puxados": 207
   },
   {
    "protegida": true,
@@ -1466,14 +1528,21 @@
    ],
    "rpcs": [],
    "edges": [
-    "admin-audit-hook"
+    "admin-audit-hook",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -1522,7 +1591,9 @@
     "admin-audit-hook",
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1530,10 +1601,11 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -1560,13 +1632,21 @@
     "sicoob_centrais"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -1614,15 +1694,22 @@
    ],
    "rpcs": [],
    "edges": [
-    "admin-audit-hook"
+    "admin-audit-hook",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -1829,6 +1916,7 @@
     "github-credentials-test",
     "github-fix-config",
     "log-login-attempt",
+    "market-intelligence-insights",
     "mcp-keys-revoke",
     "secrets-manager",
     "system-healthcheck",
@@ -1844,6 +1932,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dialog",
     "group",
     "img",
@@ -1854,7 +1943,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 201
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -2061,6 +2150,7 @@
     "github-credentials-test",
     "github-fix-config",
     "log-login-attempt",
+    "market-intelligence-insights",
     "mcp-keys-revoke",
     "secrets-manager",
     "system-healthcheck",
@@ -2076,6 +2166,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dialog",
     "group",
     "img",
@@ -2086,7 +2177,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 201
+   "arquivos_puxados": 205
   },
   {
    "protegida": true,
@@ -2149,15 +2240,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -2186,13 +2280,21 @@
     "cooperativas_parceiras"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -2257,14 +2359,22 @@
    "rpcs": [
     "reconciliar_estrutura_legada"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
+    "carregando",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -2300,13 +2410,21 @@
     "rotate_quote_approval_evidence_key",
     "verificar_evidencia_aprovacao"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -2343,14 +2461,20 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
     "external-db-inspect",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 58
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -2405,16 +2529,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -2445,11 +2572,20 @@
     "kit_templates"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 14
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -2480,13 +2616,21 @@
    "rpcs": [
     "lgpd_resumo_acesso"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -2519,13 +2663,21 @@
     "seller_discount_limits"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -2557,11 +2709,20 @@
     "login_attempts"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -2615,17 +2776,20 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "send-newsletter"
+    "market-intelligence-insights",
+    "send-newsletter",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -2640,41 +2804,66 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useAcoesDoEditor",
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
     "useCmsConfig",
+    "useContext",
     "useEffect",
+    "useMemo",
     "useMutation",
     "useNotificationChannels",
     "useNotificationTemplates",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useRemoverModelo",
     "useSalvarCanal",
     "useSalvarModelo",
     "useState",
-    "useSyncExternalStore"
+    "useSyncExternalStore",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
     "useCmsConfig",
     "useNotificationChannels",
     "useNotificationTemplates",
     "useRemoverModelo",
     "useSalvarCanal",
-    "useSalvarModelo"
+    "useSalvarModelo",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "tabelas": [
     "cms_config",
     "notification_channels",
-    "notification_templates"
+    "notification_templates",
+    "profiles",
+    "user_roles"
    ],
-   "rpcs": [],
-   "edges": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 59
   },
   {
    "protegida": true,
@@ -2702,13 +2891,21 @@
     "postos_atendimento"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -2747,13 +2944,21 @@
    "rpcs": [
     "generate_sicoob_performance_report"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 30
   },
   {
    "protegida": true,
@@ -2798,17 +3003,25 @@
     "permissions"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alertdialog",
+    "carregando",
     "dialog",
     "listbox",
+    "manager",
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -2845,15 +3058,20 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 64
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -2897,15 +3115,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -2934,13 +3155,21 @@
     "qa_preflight_check"
    ],
    "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
     "sicoob-seed",
-    "sicoob-seed-qa"
+    "sicoob-seed-qa",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 12
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -2971,11 +3200,20 @@
     "qa_releases"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 14
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -3008,11 +3246,20 @@
     "qa_runs"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3042,13 +3289,19 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 30
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -3078,14 +3331,22 @@
     "test_suites_runs"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
+    "carregando",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -3114,11 +3375,20 @@
     "login_attempts"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 16
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -3159,7 +3429,9 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3168,6 +3440,7 @@
     "alert",
     "all",
     "authenticated",
+    "carregando",
     "dev",
     "gerente_pa",
     "gestor_compras",
@@ -3175,7 +3448,7 @@
     "public",
     "vendedor"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -3234,15 +3507,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -3271,13 +3547,21 @@
     "rls_denial_log"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -3323,17 +3607,25 @@
     "role_permissions"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alertdialog",
+    "carregando",
     "dialog",
     "listbox",
+    "manager",
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 38
   },
   {
    "protegida": true,
@@ -3375,17 +3667,25 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alertdialog",
+    "carregando",
     "dialog",
     "listbox",
+    "manager",
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 34
   },
   {
    "protegida": true,
@@ -3415,11 +3715,20 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3524,9 +3833,11 @@
     "external-db-bridge",
     "get-visitor-info",
     "log-login-attempt",
+    "market-intelligence-insights",
     "mcp-keys-revoke",
     "mcp-keys-update",
     "secure-upload",
+    "system-healthcheck",
     "webauthn"
    ],
    "canais_realtime": [
@@ -3536,11 +3847,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -3595,14 +3907,21 @@
    ],
    "edges": [
     "block-ip-temporarily",
-    "force-global-logout"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "force-global-logout",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -3657,17 +3976,24 @@
     "can_grant_mcp_full"
    ],
    "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
     "full-op-diagnostics",
+    "market-intelligence-insights",
     "mcp-keys-revoke",
-    "mcp-keys-update"
+    "mcp-keys-update",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -3703,13 +4029,21 @@
    "rpcs": [
     "execute_role_migration_batch"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -3737,11 +4071,20 @@
     "sicoob_rls_audit_logs"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 15
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -3808,13 +4151,16 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "gestor_pa",
     "gestor_singular",
@@ -3822,7 +4168,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 62
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -3852,12 +4198,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "sicoob-approval-reconciliation"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "sicoob-approval-reconciliation",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 12
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -3887,13 +4241,21 @@
     "sicoob_temas"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -3976,16 +4338,22 @@
     "run_error_monitor_now"
    ],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
-    "get-app-logs"
+    "get-app-logs",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -4019,14 +4387,22 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "carregando",
+    "manager",
     "radio",
     "radiogroup"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -4116,7 +4492,9 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "manage-users"
+    "manage-users",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -4124,13 +4502,14 @@
     "admin",
     "agente",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -4179,7 +4558,9 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "manage-users"
+    "manage-users",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -4187,12 +4568,13 @@
     "admin",
     "agente",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 53
   },
   {
    "protegida": true,
@@ -4232,13 +4614,21 @@
     "product_price_freshness_overrides"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -4280,14 +4670,22 @@
     "salvar_verba_pa",
     "sicoob_budget_close_blockers"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "carregando",
     "dialog",
+    "manager",
     "progressbar"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 26
   },
   {
    "protegida": true,
@@ -4319,13 +4717,21 @@
     "video_variant_links"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -4378,16 +4784,19 @@
     "ai-workflow-step",
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -4438,15 +4847,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 48
   },
   {
    "protegida": false,
@@ -4477,12 +4889,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "quote-approval"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "quote-approval",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -4624,6 +5044,7 @@
     "elevenlabs-scribe-token",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck",
     "visual-search"
    ],
@@ -4632,11 +5053,12 @@
    "papeis": [
     "admin",
     "button",
+    "carregando",
     "dialog",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 112
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -4731,13 +5153,19 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 66
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 73
   },
   {
    "protegida": true,
@@ -4822,6 +5250,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -4829,11 +5258,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -4918,6 +5348,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -4925,11 +5356,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -5014,6 +5446,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -5021,11 +5454,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -5093,18 +5527,21 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "link",
     "manager",
     "presentation",
     "supervisor"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -5140,13 +5577,19 @@
    "rpcs": [],
    "edges": [
     "collections-public-react",
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 49
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -5472,6 +5915,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -5479,13 +5923,14 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "combobox",
     "dialog",
     "img",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 186
   },
   {
    "protegida": true,
@@ -5640,6 +6085,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -5647,6 +6093,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "grid",
     "gridcell",
@@ -5655,7 +6102,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 170
   },
   {
    "protegida": true,
@@ -5735,15 +6182,20 @@
    ],
    "edges": [
     "comparison-ai-advisor",
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 109
   },
   {
    "protegida": false,
@@ -5778,13 +6230,19 @@
    "rpcs": [],
    "edges": [
     "comparisons-public-react",
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 53
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 60
   },
   {
    "protegida": true,
@@ -5840,17 +6298,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -5903,17 +6364,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -6029,6 +6493,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "process-scheduled-reports",
     "send-transactional-email",
     "sicoob-reorder",
@@ -6039,13 +6504,14 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 124
   },
   {
    "protegida": true,
@@ -6093,15 +6559,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 52
   },
   {
    "protegida": false,
@@ -6127,13 +6596,22 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [
     "ENABLE_DEMO_PAGES"
    ],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -6162,15 +6640,22 @@
    "tabelas": [],
    "rpcs": [],
    "edges": [
-    "mcp-keys-update"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "mcp-keys-update",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -6231,16 +6716,23 @@
     "get_industry_top_products"
    ],
    "edges": [
-    "bi-share-dossier"
+    "bi-share-dossier",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
+    "carregando",
     "dialog",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -6271,12 +6763,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "dropbox-list"
+    "crm-db-bridge",
+    "dropbox-list",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 12
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -6352,25 +6852,30 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
+    "carregando",
     "combobox",
     "dialog",
     "group",
     "list",
     "listbox",
     "listitem",
+    "manager",
     "option",
     "radio",
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -6449,13 +6954,19 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 24
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -6634,6 +7145,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -6642,6 +7154,7 @@
     "admin",
     "alert",
     "article",
+    "carregando",
     "dialog",
     "group",
     "img",
@@ -6653,7 +7166,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 184
+   "arquivos_puxados": 188
   },
   {
    "protegida": true,
@@ -6759,7 +7272,9 @@
     "bi-share-dossier",
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -6767,6 +7282,7 @@
     "admin",
     "alert",
     "assistant",
+    "carregando",
     "combobox",
     "dialog",
     "manager",
@@ -6774,7 +7290,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -6844,15 +7360,22 @@
     "get_industry_top_products"
    ],
    "edges": [
-    "bi-share-dossier"
+    "bi-share-dossier",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "carregando",
     "combobox",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -7245,6 +7768,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "semantic-search",
     "system-healthcheck",
     "visual-search"
@@ -7255,6 +7779,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "combobox",
     "dialog",
     "group",
@@ -7266,7 +7791,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 273
   },
   {
    "protegida": true,
@@ -7327,16 +7852,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -7390,17 +7918,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -7460,16 +7991,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -7529,18 +8063,21 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "group",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -7602,7 +8139,9 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -7610,10 +8149,11 @@
     "admin",
     "alert",
     "alertdialog",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -7670,16 +8210,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,
@@ -7732,16 +8275,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -7952,7 +8498,6 @@
     "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
-    "get_unread_count",
     "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
@@ -7974,6 +8519,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-document-ingest",
     "sicoob-reorder",
@@ -7987,6 +8533,7 @@
     "admin",
     "alert",
     "alertdialog",
+    "carregando",
     "dev",
     "dialog",
     "listbox",
@@ -7998,7 +8545,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 180
   },
   {
    "protegida": true,
@@ -8056,17 +8603,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -8102,13 +8652,21 @@
     "list_sicoob_approval_delegate_candidates",
     "revoke_sicoob_approval_delegation"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 25
   },
   {
    "protegida": true,
@@ -8143,13 +8701,21 @@
     "list_sicoob_pending_artworks_for_brand_actor",
     "revoke_sicoob_brand_competence"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "dialog"
+    "admin",
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -8186,11 +8752,20 @@
     "list_sicoob_pending_artworks_for_brand_actor",
     "revoke_sicoob_brand_competence"
    ],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 15
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -8238,15 +8813,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -8373,6 +8951,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -8383,6 +8962,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "group",
@@ -8390,7 +8970,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 143
+   "arquivos_puxados": 147
   },
   {
    "protegida": true,
@@ -8457,17 +9037,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -8495,11 +9078,20 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 9
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -8676,6 +9268,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "group",
@@ -8684,7 +9277,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 129
   },
   {
    "protegida": false,
@@ -8713,12 +9306,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "kit-public-view"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "kit-public-view",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -8763,15 +9364,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -8811,15 +9415,21 @@
     "get_public_favorite_reactions"
    ],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
-    "favorites-public-react"
+    "favorites-public-react",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -8879,8 +9489,10 @@
     "external-db-bridge",
     "get-visitor-info",
     "log-login-attempt",
+    "market-intelligence-insights",
     "pre-login-ip-check",
     "rate-limit-check",
+    "system-healthcheck",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -8888,11 +9500,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "main",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "protegida": false,
@@ -8951,8 +9564,10 @@
     "external-db-bridge",
     "get-visitor-info",
     "log-login-attempt",
+    "market-intelligence-insights",
     "pre-login-ip-check",
     "rate-limit-check",
+    "system-healthcheck",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -8960,11 +9575,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "main",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -9032,15 +9648,17 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 77
+   "arquivos_puxados": 81
   },
   {
    "protegida": false,
@@ -9067,15 +9685,23 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [
     "ENABLE_DEMO_PAGES"
    ],
    "papeis": [
-    "img"
+    "admin",
+    "carregando",
+    "img",
+    "manager"
    ],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -9168,6 +9794,7 @@
     "external-db-bridge",
     "generate-ad-prompt",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -9176,6 +9803,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "combobox",
     "dialog",
     "group",
@@ -9188,7 +9816,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 126
+   "arquivos_puxados": 130
   },
   {
    "protegida": false,
@@ -9211,11 +9839,20 @@
    "hooks_locais": [],
    "tabelas": [],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -9266,16 +9903,21 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
     "image-proxy",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -9341,16 +9983,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 67
+   "arquivos_puxados": 71
   },
   {
    "protegida": true,
@@ -9472,6 +10117,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -9481,6 +10127,7 @@
    "papeis": [
     "admin",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "group",
@@ -9488,7 +10135,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 133
   },
   {
    "protegida": true,
@@ -9522,14 +10169,22 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
+    "carregando",
+    "manager",
     "radio",
     "radiogroup"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -9669,6 +10324,7 @@
     "external-db-bridge",
     "generate-mockup",
     "log-login-attempt",
+    "market-intelligence-insights",
     "secure-upload",
     "system-healthcheck"
    ],
@@ -9680,6 +10336,7 @@
     "alertdialog",
     "assistant",
     "button",
+    "carregando",
     "dialog",
     "img",
     "listbox",
@@ -9691,7 +10348,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 181
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
@@ -9738,15 +10395,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -9879,6 +10539,7 @@
     "kit-ai-builder",
     "kit-identity-suggest",
     "log-login-attempt",
+    "market-intelligence-insights",
     "sicoob-kit-quote",
     "system-healthcheck"
    ],
@@ -9891,6 +10552,7 @@
     "admin",
     "alert",
     "alertdialog",
+    "carregando",
     "dev",
     "dialog",
     "img",
@@ -9901,7 +10563,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 179
+   "arquivos_puxados": 183
   },
   {
    "protegida": true,
@@ -9978,7 +10640,6 @@
    ],
    "rpcs": [
     "get_sicoob_access_state",
-    "get_unread_count",
     "is_dnd_active",
     "mark_all_notifications_read",
     "mark_notification_read"
@@ -9986,7 +10647,9 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [
     "security-notifications"
@@ -9994,12 +10657,13 @@
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dev",
     "dialog",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 65
   },
   {
    "protegida": true,
@@ -10134,6 +10798,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -10141,6 +10806,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "list",
     "listitem",
@@ -10149,7 +10815,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 151
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -10257,6 +10923,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -10266,6 +10933,7 @@
    "papeis": [
     "admin",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "group",
@@ -10273,7 +10941,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -10458,6 +11126,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
@@ -10469,6 +11138,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "manager",
@@ -10476,7 +11146,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 189
   },
   {
    "protegida": true,
@@ -10646,6 +11316,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -10655,6 +11326,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
@@ -10664,7 +11336,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 190
+   "arquivos_puxados": 194
   },
   {
    "protegida": true,
@@ -10849,6 +11521,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "secure-upload",
     "send-transactional-email",
     "sicoob-reorder",
@@ -10860,6 +11533,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "manager",
@@ -10867,7 +11541,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 189
   },
   {
    "protegida": true,
@@ -10959,6 +11633,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -10968,13 +11643,14 @@
    "papeis": [
     "admin",
     "button",
+    "carregando",
     "dev",
     "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -11042,16 +11718,19 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
-    "sicoob-reorder"
+    "sicoob-reorder",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -11143,6 +11822,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -11151,13 +11831,14 @@
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "dev",
     "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -11265,6 +11946,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -11274,6 +11956,7 @@
    "papeis": [
     "admin",
     "button",
+    "carregando",
     "dev",
     "dialog",
     "group",
@@ -11281,7 +11964,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 122
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -11451,6 +12134,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -11460,6 +12144,7 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
@@ -11469,7 +12154,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 190
+   "arquivos_puxados": 194
   },
   {
    "protegida": true,
@@ -11529,6 +12214,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -11536,10 +12222,11 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -11597,17 +12284,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -11777,7 +12467,6 @@
     "duplicate_order_atomic",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
-    "get_unread_count",
     "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
@@ -11792,6 +12481,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-document-ingest",
     "sicoob-reorder",
@@ -11803,6 +12493,7 @@
     "admin",
     "alert",
     "alertdialog",
+    "carregando",
     "dev",
     "dialog",
     "listbox",
@@ -11813,7 +12504,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 140
+   "arquivos_puxados": 144
   },
   {
    "protegida": true,
@@ -12003,7 +12694,6 @@
     "duplicate_order_atomic",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
-    "get_unread_count",
     "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
@@ -12021,6 +12711,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "send-transactional-email",
     "sicoob-document-ingest",
     "sicoob-reorder",
@@ -12031,13 +12722,14 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dev",
     "dialog",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 157
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -12139,16 +12831,19 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "sicoob-document-ingest"
+    "market-intelligence-insights",
+    "sicoob-document-ingest",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "all",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 63
   },
   {
    "protegida": true,
@@ -12204,17 +12899,20 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -12386,6 +13084,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -12394,6 +13093,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dialog",
     "group",
     "list",
@@ -12402,7 +13102,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 209
+   "arquivos_puxados": 213
   },
   {
    "protegida": true,
@@ -12795,6 +13495,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "semantic-search",
     "system-healthcheck",
     "visual-search"
@@ -12805,6 +13506,7 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "combobox",
     "dialog",
     "group",
@@ -12816,7 +13518,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 273
   },
   {
    "protegida": false,
@@ -12847,12 +13549,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "quote-approval"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "quote-approval",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -12888,13 +13598,19 @@
    "rpcs": [],
    "edges": [
     "collections-public-react",
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 49
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 56
   },
   {
    "protegida": false,
@@ -12929,13 +13645,19 @@
    "rpcs": [],
    "edges": [
     "comparisons-public-react",
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 53
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -12996,16 +13718,23 @@
     "get_industry_top_products"
    ],
    "edges": [
-    "bi-share-dossier"
+    "bi-share-dossier",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
+    "carregando",
     "dialog",
+    "manager",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 54
   },
   {
    "protegida": false,
@@ -13045,15 +13774,21 @@
     "get_public_favorite_reactions"
    ],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
-    "favorites-public-react"
+    "favorites-public-react",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 18
   },
   {
    "protegida": false,
@@ -13082,12 +13817,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "kit-public-view"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "kit-public-view",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 10
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -13118,12 +13861,20 @@
    ],
    "rpcs": [],
    "edges": [
-    "quote-approval"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "quote-approval",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -13173,16 +13924,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -13311,6 +14065,7 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -13319,6 +14074,7 @@
     "admin",
     "alert",
     "article",
+    "carregando",
     "dialog",
     "group",
     "list",
@@ -13331,7 +14087,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 155
+   "arquivos_puxados": 159
   },
   {
    "protegida": false,
@@ -13372,13 +14128,21 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 22
   },
   {
    "protegida": false,
@@ -13418,13 +14182,21 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "alert"
+    "admin",
+    "alert",
+    "carregando",
+    "manager"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -13517,6 +14289,8 @@
     "external-db-bridge",
     "get-visitor-info",
     "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck",
     "webauthn"
    ],
    "canais_realtime": [
@@ -13526,11 +14300,12 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "dialog",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 72
+   "arquivos_puxados": 76
   },
   {
    "protegida": true,
@@ -13565,12 +14340,20 @@
     "transition_sicoob_order_status"
    ],
    "edges": [
-    "sicoob-reorder"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "sicoob-reorder",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -13638,7 +14421,9 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "sicoob-reorder"
+    "market-intelligence-insights",
+    "sicoob-reorder",
+    "system-healthcheck"
    ],
    "canais_realtime": [
     "sicoob-orders-realtime:${crypto.randomUUID()}"
@@ -13647,9 +14432,10 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -13854,6 +14640,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "secure-upload",
     "send-transactional-email",
     "sicoob-document-ingest",
@@ -13866,11 +14653,12 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "dialog",
     "manager",
     "status"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -13937,7 +14725,9 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "sicoob-reorder"
+    "market-intelligence-insights",
+    "sicoob-reorder",
+    "system-healthcheck"
    ],
    "canais_realtime": [
     "sicoob-orders-realtime:${crypto.randomUUID()}"
@@ -13945,9 +14735,10 @@
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -13976,13 +14767,21 @@
     "qa_preflight_check"
    ],
    "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
     "sicoob-seed",
-    "sicoob-seed-qa"
+    "sicoob-seed-qa",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 12
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -14030,16 +14829,19 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -14108,16 +14910,21 @@
    ],
    "rpcs": [],
    "edges": [
+    "crm-db-bridge",
     "external-db-bridge",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "carregando",
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -14143,11 +14950,20 @@
     "cms_config"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 11
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 18
   },
   {
    "protegida": true,
@@ -14265,6 +15081,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -14272,10 +15089,11 @@
    "papeis": [
     "admin",
     "alert",
+    "carregando",
     "group",
     "manager"
    ],
-   "arquivos_puxados": 142
+   "arquivos_puxados": 146
   },
   {
    "protegida": false,
@@ -14323,15 +15141,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 37
   },
   {
    "protegida": false,
@@ -14378,15 +15199,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -14415,11 +15239,20 @@
     "profiles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -14495,6 +15328,8 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck",
     "trends-insights"
    ],
    "canais_realtime": [
@@ -14505,12 +15340,13 @@
     "admin",
     "alert",
     "button",
+    "carregando",
     "img",
     "manager",
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 71
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -14558,15 +15394,18 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "market-intelligence-insights",
+    "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
+    "carregando",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -14590,11 +15429,20 @@
     "quotes"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 14
   },
   {
    "protegida": false,
@@ -14617,11 +15465,20 @@
     "quotes"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "market-intelligence-insights",
+    "system-healthcheck"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 7
+   "papeis": [
+    "admin",
+    "carregando",
+    "manager"
+   ],
+   "arquivos_puxados": 14
   }
  ],
  "rotas_http_backend": [

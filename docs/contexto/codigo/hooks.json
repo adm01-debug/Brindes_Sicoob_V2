@@ -1826,7 +1826,7 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 558,
+   "linhas": 562,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [
@@ -1847,7 +1847,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -3505,13 +3505,12 @@
     "useOrderStatusNotifications",
     "useUnreadNotificationsCount"
    ],
-   "linhas": 73,
+   "linhas": 76,
    "dominio": "hooks/orders",
    "tabelas": [
     "notifications"
    ],
    "rpcs": [
-    "get_unread_count",
     "mark_all_notifications_read",
     "mark_notification_read"
    ],

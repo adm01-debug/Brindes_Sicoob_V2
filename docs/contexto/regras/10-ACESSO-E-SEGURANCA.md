@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `461f5a5f1a` · branch `main` · 2027-01-02 08:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3cffdea253` · branch `main` · 2027-01-02 09:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `agent`, `agente`, `all`, `assistant`, `completed`, `comprador_pac`, `comprador_singular`, `denied`, `dev`, `dry_run`, `failed`, `gerente_pa`, `gestor_compras`, `gestor_pa`, `granted`, `manager`, `member`, `object`, `owner`, `partial`, `pending`, `perm`, `permission`, `public`, `role`, `running`, `skipped`, `string`, `success`, `supervisor`, `user`, `vendedor`
+`admin`, `agent`, `agente`, `all`, `assistant`, `carregando`, `completed`, `comprador_pac`, `comprador_singular`, `denied`, `dev`, `dry_run`, `failed`, `gerente_pa`, `gestor_compras`, `gestor_pa`, `granted`, `manager`, `member`, `object`, `owner`, `partial`, `pending`, `perm`, `permission`, `public`, `role`, `running`, `skipped`, `string`, `success`, `supervisor`, `user`, `vendedor`
 
 - Tabelas de perfil/permissão: `user_roles`, `product_group_members`, `roles`, `organization_members`, `permissions`, `role_permissions`, `role_migration_batches`, `role_migration_items`
 - Colunas de perfil: `profiles.role` (TEXT DEFAULT 'vendedor'), `user_roles.role` (app_role NOT NULL DEFAULT 'vendedor'), `expert_messages.role` (text NOT NULL DEFAULT 'user'), `organization_members.role` (org_role NOT NULL DEFAULT 'member'), `role_permissions.role` (app_role NOT NULL), `ai_usage_quotas.role` (app_role NOT NULL UNIQUE), `sicoob_invitations.role` (public.app_role NOT NULL)
