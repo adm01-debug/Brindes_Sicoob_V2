@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { getShipment } = vi.hoisted(() => ({ getShipment: vi.fn() }));
+const { getShipment, distributionCard } = vi.hoisted(() => ({ getShipment: vi.fn(), distributionCard: vi.fn(() => null) }));
 
 vi.mock('@/services/sicoob/fulfillmentService', () => ({
   sicoobFulfillmentService: { getShipment, updateShipment: vi.fn() },
@@ -16,7 +16,7 @@ vi.mock('@/components/sicoob/orders/OrderDeliveryDetailsCard', () => ({
   OrderDeliveryDetailsCard: () => null,
 }));
 vi.mock('@/components/sicoob/orders/OrderDestinationDistributionCard', () => ({
-  OrderDestinationDistributionCard: () => null,
+  OrderDestinationDistributionCard: distributionCard,
 }));
 
 import { OrderLogisticsTab } from '@/components/sicoob/orders/OrderLogisticsTab';
@@ -25,7 +25,7 @@ function renderTab() {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={queryClient}>
-      <OrderLogisticsTab orderId="pedido-1" orderStatus="in_transit" canManage />
+      <OrderLogisticsTab orderId="pedido-1" orderStatus="in_transit" cooperativeId="coop-1" canManage />
     </QueryClientProvider>,
   );
 }
@@ -54,5 +54,13 @@ describe('OrderLogisticsTab', () => {
     renderTab();
 
     expect(await screen.findByText('30/12/2026')).toBeInTheDocument();
+  });
+
+  it('entrega a cooperativa do pedido à distribuição por destino, que lista os PAs por ela', async () => {
+    getShipment.mockResolvedValue(null);
+    renderTab();
+
+    expect(await screen.findByText('Não informada')).toBeInTheDocument();
+    expect(distributionCard).toHaveBeenCalledWith(expect.objectContaining({ cooperativeId: 'coop-1' }), expect.anything());
   });
 });
