@@ -30,12 +30,13 @@ describe('allowlist do aplicador: E404 (consolida validacoes e trava da verba)',
     expect(alvo?.sha256).toBe(createHash('sha256').update(local, 'utf8').digest('hex'));
   });
 
-  it('entram no fim da lista, depois da 20261231150000 e na ordem certa', () => {
+  it('entram depois da 20261231150000, na ordem certa, só antes do ajuste do lote', () => {
     const versoes = targets.map((target) => target.version);
     const posConsolida = versoes.indexOf(CONSOLIDA.versao);
     const posTrava = versoes.indexOf(TRAVA.versao);
-    expect(posConsolida).toBe(versoes.length - 2);
-    expect(posTrava).toBe(versoes.length - 1);
+    expect(posConsolida).toBe(versoes.length - 3);
+    expect(posTrava).toBe(versoes.length - 2);
+    expect(versoes[versoes.length - 1]).toBe('20270102130000');
     expect(versoes[posConsolida]).toBe('20270101090000');
     expect(versoes[posTrava]).toBe('20270101090020');
     expect(versoes[posConsolida - 1]).toBe('20261231150000');

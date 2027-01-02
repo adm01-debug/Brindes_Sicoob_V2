@@ -316,3 +316,6 @@ $function$;
 DROP FUNCTION IF EXISTS public.expirar_orcamentos_vencidos();
 
 COMMIT;
+
+-- A volta tambem tira o agendamento diario que a entrega criou.
+SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'expirar-orcamentos-vencidos';
