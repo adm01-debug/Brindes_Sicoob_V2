@@ -13,6 +13,7 @@ const toastOk = vi.fn();
 const toastErro = vi.fn();
 
 vi.mock('sonner', () => ({ toast: { success: (m: string) => toastOk(m), error: (m: string) => toastErro(m) } }));
+vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ isDev: true, isAdmin: true, roles: ['dev'] }) }));
 vi.mock('@/hooks/useNotificationChannels', () => ({
   useNotificationChannels: () => canais(),
   useSalvarCanal: () => ({ mutate: salvarCanal, isPending: false }),

@@ -23,17 +23,20 @@ export function useOrderStatusNotifications() {
 }
 
 /**
- * Contagem de notificações não lidas da tabela `notifications` (RPC `get_unread_count`,
- * SECURITY DEFINER sobre auth.uid()). Complementa `useWorkspaceNotifications`, que cobre
+ * Contagem de notificações não lidas da tabela `notifications` (a RLS limita ao
+ * próprio usuário; a RPC `get_unread_count` não é executável por `authenticated`). Complementa `useWorkspaceNotifications`, que cobre
  * apenas `workspace_notifications`.
  */
 export function useUnreadNotificationsCount() {
   return useQuery({
     queryKey: ["notifications-unread-count"],
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_unread_count");
+      const { count, error } = await supabase
+        .from("notifications")
+        .select("id", { count: "exact", head: true })
+        .eq("is_read", false);
       if (error) throw error;
-      return data ?? 0;
+      return count ?? 0;
     },
     staleTime: 30_000,
   });
