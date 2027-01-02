@@ -103,7 +103,8 @@ async function classificar(page: Page): Promise<string> {
   if (await page.getByTestId('app-forbidden').count()) return '403';
   if (await page.getByRole('dialog').filter({ hasText: /dois fatores|autentica|MFA/i }).count()) return 'mfa';
   const texto = await page.locator('body').innerText();
-  if (/Acesso (Negado|Restrito)|sem permissão para acessar/i.test(texto)) return '403';
+  const negado = texto.match(/.{0,40}(Acesso (Negado|Restrito)|sem permissão para acessar).{0,40}/i);
+  if (negado) return `403: ${negado[0]}`;
   if (/Página não encontrada/i.test(texto)) return '404';
   if (/Algo deu errado|Erro ao carregar a página/i.test(texto)) return 'erro';
   return 'ok';
@@ -190,6 +191,12 @@ for (const papel of PAPEIS) {
       const clicou = (await noMenu.count()) > 0 && (await noMenu.click({ timeout: 3_000 }).then(() => true, () => false));
       if (!clicou) await page.goto(destino);
       await assentar(page);
+      const segundoFator = page.getByRole('dialog').filter({ has: page.getByRole('button', { name: /verificar/i }) });
+      if (await segundoFator.count()) {
+        await segundoFator.locator('input').first().fill(totp(usuario.segredo));
+        await segundoFator.getByRole('button', { name: /verificar/i }).click({ timeout: 3_000 }).catch(() => undefined);
+        await assentar(page);
+      }
       const url = new URL(page.url());
       linhas.push({ origem, item: clicou ? 'clique no menu' : 'link aberto', destino, aberta: url.pathname + url.search, resultado: await classificar(page) });
       console.log(`  ${papel} ${linhas.length}/${fila.size} ${destino} ${linhas.at(-1)!.resultado}`);

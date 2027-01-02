@@ -302,6 +302,7 @@ describe('E434 - pedido que o servidor recusaria não sai', () => {
     setSessionRoles(['vendedor']);
     expect(willBeDenied(bridge, sensivel)).toBe(true);
     expect(willBeDenied(crm, empresas)).toBe(true);
+    expect(willBeDenied(bridge, JSON.stringify({ table: 'personalization_techniques' }))).toBe(true);
     expect(willBeDenied('http://x/functions/v1/system-healthcheck')).toBe(true);
     expect(willBeDenied(bridge, JSON.stringify({ table: 'products', operation: 'select' }))).toBe(false);
     setSessionRoles(['supervisor']);

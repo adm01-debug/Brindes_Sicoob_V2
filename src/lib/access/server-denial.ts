@@ -5,6 +5,7 @@
  * Só antecipa recusas: quem decide o acesso continua sendo o servidor. Papéis
  * ainda desconhecidos não bloqueiam nada.
  */
+import { resolveTableAlias } from '../../../supabase/functions/_shared/external-db-aliases';
 import { SENSITIVE_TABLES } from '../../../supabase/functions/_shared/external-db-config';
 import { canAccessCrmRequest } from '../../../supabase/functions/_shared/portal-access-policy';
 import { normalizeAssignedRoles } from './role-policy';
@@ -35,7 +36,11 @@ const isSupervisor = (roles: readonly string[]) => has(normalizeAssignedRoles(ro
 
 function readsSensitiveTable(body: Body): boolean {
   const queries = Array.isArray(body.queries) ? (body.queries as Body[]) : [body];
-  return queries.some((query) => SENSITIVE_TABLES.has(String(query.table)));
+  // Como no servidor: o apelido é resolvido antes, e `techniqueOptions` é a exceção liberada.
+  return queries.some((query) => {
+    const alias = resolveTableAlias(String(query.table), query.filters as Body | undefined, undefined, undefined);
+    return alias.aliasType !== 'techniqueOptions' && SENSITIVE_TABLES.has(alias.table);
+  });
 }
 
 const RULES: Record<string, (roles: readonly string[], body: Body | null) => boolean> = {
