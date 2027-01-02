@@ -337,7 +337,7 @@ const CrmRequestSchema = z.object({
   count: z.enum(["exact"]).optional(),
   head: z.boolean().optional(),
   relations: z.string().max(2000).optional(),
-  queries: z.array(z.record(z.unknown())).max(10).optional(),
+  queries: z.array(z.record(z.unknown()).refine((q) => (q.operation ?? "select") === "select")).max(10).optional(), // lote só lê
   action: z.enum(["companies", "contacts", "industry_peers"]).optional(),
   companyId: z.string().uuid().optional(),
   term: z.string().trim().min(2).max(100).optional(),
