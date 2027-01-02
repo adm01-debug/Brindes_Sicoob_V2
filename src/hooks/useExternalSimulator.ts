@@ -54,6 +54,7 @@ export interface ExternalPrintArea {
   serv_code: string | null;
   setup_cost?: number | null;
   production_days?: number | null;
+  customization_price_table_id?: string | null;
   /** Custo de setup da tecnica (`custo_setup`/`setup_price` em tabela_preco_gravacao_oficial). */
   setupCost: number | null;
   productionDays: number | null;
@@ -263,6 +264,36 @@ export function useExternalProduct(productId: string | null) {
 }
 
 /**
+ * Menor prazo de cada tabela de preço. O catálogo guarda o prazo por faixa de
+ * quantidade (`prazo_dias`), não na técnica. Falha aqui só esconde o prazo.
+ */
+async function fetchShortestLeadTimes(areas: ExternalPrintArea[]): Promise<Map<string, number>> {
+  const prazos = new Map<string, number>();
+  const ids = [...new Set(areas.flatMap((area) => area.customization_price_table_id ?? []))];
+  if (ids.length === 0) return prazos;
+  try {
+    const { records } = await invokeExternalDb<{ tabela_preco_gravacao_id: string; prazo_dias: number | null }>(
+      'tabela_preco_gravacao_oficial_faixa', 'select',
+      { filters: { tabela_preco_gravacao_id: ids }, select: 'tabela_preco_gravacao_id,prazo_dias', limit: 1000 },
+    );
+    for (const { tabela_preco_gravacao_id: id, prazo_dias: dias } of records) {
+      if (dias) prazos.set(id, Math.min(dias, prazos.get(id) ?? dias));
+    }
+  } catch (err) {
+    logger.warn('Não foi possível buscar o prazo das técnicas:', err);
+  }
+  return prazos;
+}
+
+async function withLeadTimes(areas: ExternalPrintArea[]): Promise<ExternalPrintArea[]> {
+  const prazos = await fetchShortestLeadTimes(areas);
+  return areas.map((area) => ({
+    ...area,
+    production_days: area.production_days ?? prazos.get(area.customization_price_table_id ?? '') ?? null,
+  }));
+}
+
+/**
  * Busca áreas de gravação de um produto do banco externo
  * Agrupa por componente > local > técnica
  */
@@ -275,7 +306,7 @@ export function useExternalPrintAreas(productId: string | null) {
       // Buscar áreas da tabela print_area_techniques (SSOT)
       const { fetchPrintAreasFromProduct } = await import('@/lib/fetch-print-areas');
       const fetchedAreas = await fetchPrintAreasFromProduct(productId);
-      const result = { records: fetchedAreas as unknown as ExternalPrintArea[] };
+      const result = { records: await withLeadTimes(fetchedAreas as unknown as ExternalPrintArea[]) };
 
       // Agrupar por componente > local > técnica
       const grouped: Record<string, GroupedPrintArea> = {};

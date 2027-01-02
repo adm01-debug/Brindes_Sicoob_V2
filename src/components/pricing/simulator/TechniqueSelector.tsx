@@ -105,19 +105,19 @@ export function sortTechniques(techniques: readonly TechniqueData[], sort: Techn
   return [...techniques].sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
 }
 
-/** "Setup R$ 50,00 - 12 dias uteis", omitindo o que a tabela nao informa. */
+/** "Setup R$ 50,00 • a partir de 12 dias úteis", omitindo o que a tabela nao informa. O prazo é o da faixa mais rápida. */
 export function techniqueCostLine(technique: TechniqueData): string {
   const partes: string[] = [];
   if (typeof technique.setupCost === 'number') partes.push(`Setup ${formatCurrency(technique.setupCost)}`);
-  if (technique.productionDays) partes.push(`${technique.productionDays} dias úteis`);
+  if (technique.productionDays) partes.push(`a partir de ${technique.productionDays} ${technique.productionDays === 1 ? 'dia útil' : 'dias úteis'}`);
   return partes.join(' • ');
 }
 
-function TechniqueSortPicker({ sort, onChange }: { readonly sort: TechniqueSort; readonly onChange: (sort: TechniqueSort) => void }) {
+function TechniqueSortPicker({ sort, hasLeadTime, onChange }: { readonly sort: TechniqueSort; readonly hasLeadTime: boolean; readonly onChange: (sort: TechniqueSort) => void }) {
   return (
     <div className="flex items-center gap-2" role="group" aria-label="Ordenar técnicas">
       <span className="text-xs text-muted-foreground">Ordenar por</span>
-      {TECHNIQUE_SORTS.map((option) => (
+      {TECHNIQUE_SORTS.filter((option) => hasLeadTime || option.value !== 'prazo').map((option) => (
         <Button
           key={option.value}
           variant={sort === option.value ? 'secondary' : 'ghost'}
@@ -138,7 +138,7 @@ function TechniqueStep({ location, onBack, onSelect }: { readonly location: Loca
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between"><p className="text-sm font-medium">Qual técnica de gravação?</p><Button variant="ghost" size="sm" onClick={onBack}><X className="w-3 h-3 mr-1" /> Voltar</Button></div>
-      {location.techniques.length > 1 && <TechniqueSortPicker sort={sort} onChange={setSort} />}
+      {location.techniques.length > 1 && <TechniqueSortPicker sort={sort} hasLeadTime={location.techniques.some((technique) => technique.productionDays)} onChange={setSort} />}
       <div className="grid gap-2">
         {techniques.map(technique => (
           <button key={technique.id} onClick={() => onSelect(technique)} className="p-4 rounded-lg border bg-card hover:bg-accent hover:border-primary/50 transition-all text-left group">
