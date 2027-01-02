@@ -1,4 +1,5 @@
 // Roteador local do edge-runtime: um worker por função, com o código do repositório.
+/* global Deno */
 declare const EdgeRuntime: {
   userWorkers: { create(o: Record<string, unknown>): Promise<{ fetch(r: Request): Promise<Response> }> };
 };

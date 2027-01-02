@@ -8,6 +8,8 @@
  * `SicoobRoute` = `rolesForSicoobPath`).
  */
 import { describe, expect, it } from 'vitest';
+import { canNavigateTo, PATHS_WITHOUT_PAGE } from '@/lib/navigation/restricted-routes';
+import { setSessionRoles, willBeDenied } from '@/lib/access/server-denial';
 import {
   navGroups,
   hasDeclaredAccess,
@@ -260,5 +262,54 @@ describe('E434 - destinos do menu', () => {
     expect(isAdminOnlyPath('/dropbox')).toBe(true);
     expect(isDevOnlyPath('/admin/telemetria')).toBe(true);
     expect(isDevOnlyPath('/status')).toBe(false);
+  });
+});
+
+describe('E434 - trilha de navegação', () => {
+  const telas = new Set(ROTAS.map((r) => r.path));
+  const prefixosSemTela = [...new Set(ROTAS.filter((r) => r.escopo !== 'publica').flatMap(({ path }) => {
+    const partes = path.split('/').filter(Boolean);
+    return partes.slice(0, -1).map((_, i) => `/${partes.slice(0, i + 1).join('/')}`);
+  }))].filter((prefixo) => !prefixo.includes(':') && !telas.has(prefixo)
+    && !ROTAS.some((r) => rotaRegistrada(prefixo)?.path === r.path));
+
+  it('todo trecho sem tela está declarado e nunca vira link', () => {
+    expect(prefixosSemTela.filter((p) => !PATHS_WITHOUT_PAGE.includes(p))).toEqual([]);
+    for (const path of PATHS_WITHOUT_PAGE) {
+      expect(canNavigateTo(path, { isDev: true, isAdmin: true, roles: ['dev'] }), path).toBe(false);
+    }
+  });
+
+  it('tela que o papel não abre não vira link', () => {
+    const pa = { isDev: false, isAdmin: false, roles: ['gerente_pa'] };
+    expect(canNavigateTo('/gestor', pa)).toBe(false);
+    expect(canNavigateTo('/relatorios/sicoob', pa)).toBe(false);
+    expect(canNavigateTo('/clientes', pa)).toBe(false);
+    expect(canNavigateTo('/gestor/agregados', pa)).toBe(true);
+    expect(canNavigateTo('/gestor/verbas', { ...pa, roles: ['comprador_singular'] })).toBe(false);
+  });
+});
+
+describe('E434 - pedido que o servidor recusaria não sai', () => {
+  const bridge = 'http://x/functions/v1/external-db-bridge';
+  const crm = 'http://x/functions/v1/crm-db-bridge';
+  const sensivel = JSON.stringify({ table: 'tabela_preco_gravacao_oficial', operation: 'select' });
+  const empresas = JSON.stringify({ table: 'companies', operation: 'select' });
+
+  it('segue a regra do servidor por papel e não bloqueia papel desconhecido', () => {
+    setSessionRoles(null);
+    expect(willBeDenied(bridge, sensivel)).toBe(false);
+    setSessionRoles(['vendedor']);
+    expect(willBeDenied(bridge, sensivel)).toBe(true);
+    expect(willBeDenied(crm, empresas)).toBe(true);
+    expect(willBeDenied('http://x/functions/v1/system-healthcheck')).toBe(true);
+    expect(willBeDenied(bridge, JSON.stringify({ table: 'products', operation: 'select' }))).toBe(false);
+    setSessionRoles(['supervisor']);
+    expect(willBeDenied(bridge, sensivel)).toBe(false);
+    expect(willBeDenied(crm, empresas)).toBe(false);
+    expect(willBeDenied('http://x/rest/v1/rpc/audit_rls_coverage')).toBe(true);
+    setSessionRoles(['manager']);
+    expect(willBeDenied('http://x/rest/v1/rpc/verificar_evidencia_aprovacao')).toBe(true);
+    setSessionRoles(null);
   });
 });

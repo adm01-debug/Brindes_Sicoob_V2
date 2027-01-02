@@ -38,13 +38,21 @@ export const ADMIN_ONLY_ROUTE_PREFIXES = [
 /** Prefixos que só agrupam subpáginas: não existe tela neles. */
 export const PATHS_WITHOUT_PAGE: readonly string[] = [
   "/admin",
+  "/admin/cadastros/produtos",
+  "/admin/design-system",
+  "/admin/qa",
+  "/admin/qa/run",
+  "/admin/qualidade",
   "/dev",
   "/ferramentas",
+  "/gestor/marketing",
   "/kpis",
   "/mockups",
   "/pa",
+  "/produto",
   "/relatorios",
   "/sicoob",
+  "/sicoob/qa",
   "/vendedor",
 ];
 
