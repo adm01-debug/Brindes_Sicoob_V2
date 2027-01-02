@@ -27216,6 +27216,19 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "central_id",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "profiles",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -29839,6 +29852,45 @@
         "schema": "public",
         "table": "quote_items",
         "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "year",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "quote_number_counters",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "10000",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "last_number",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "quote_number_counters",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "quote_number_counters",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -33307,6 +33359,45 @@
         "name": "client_ip",
         "nullable": true,
         "position": 7,
+        "schema": "public",
+        "table": "sensitive_access_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_email",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sensitive_access_logs",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_agent",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "sensitive_access_logs",
+        "type": "text"
+      },
+      {
+        "comment": "DB-26: finalidade declarada do acesso (LGPD art. 37, principio da finalidade).",
+        "default": "'operacao'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "purpose",
+        "nullable": false,
+        "position": 10,
         "schema": "public",
         "table": "sensitive_access_logs",
         "type": "text"
@@ -37755,6 +37846,214 @@
         "position": 17,
         "schema": "public",
         "table": "sicoob_order_payments",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "receipt_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_item_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "received_quantity",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "damaged_quantity",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "missing_quantity",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "damaged_incident_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "missing_incident_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "order_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "idempotency_key",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "document_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "proof_path",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "notes",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "received_by",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "received_at",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
         "type": "timestamp with time zone"
       },
       {
@@ -51280,6 +51579,25 @@
       },
       {
         "columns": [
+          "central_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (central_id) REFERENCES sicoob_centrais(id) ON DELETE SET NULL",
+        "name": "profiles_central_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_centrais",
+        "schema": "public",
+        "table": "profiles",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "cooperativa_id"
         ],
         "deferrable": false,
@@ -52311,6 +52629,23 @@
         "schema": "public",
         "table": "quote_items",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "year"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (year)",
+        "name": "quote_number_counters_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "quote_number_counters",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -53460,6 +53795,23 @@
         "schema": "public",
         "table": "sensitive_access_logs",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "purpose"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (purpose = ANY (ARRAY['operacao'::text, 'suporte'::text, 'auditoria'::text, 'exportacao'::text]))",
+        "name": "sensitive_access_logs_purpose_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sensitive_access_logs",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -55028,7 +55380,7 @@
           "linked_entity"
         ],
         "deferrable": false,
-        "definition": "CHECK (linked_entity IS NULL OR (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text, 'artwork'::text])))",
+        "definition": "CHECK (linked_entity IS NULL OR (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text, 'artwork'::text, 'order_receipt'::text])))",
         "name": "sicoob_document_registry_linked_entity_check",
         "on_delete": null,
         "on_update": null,
@@ -57185,6 +57537,332 @@
       },
       {
         "columns": [
+          "received_quantity",
+          "damaged_quantity",
+          "missing_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((received_quantity + damaged_quantity + missing_quantity) > 0)",
+        "name": "sicoob_order_receipt_items_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "damaged_incident_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (damaged_incident_id) REFERENCES sicoob_order_incidents(id) ON DELETE SET NULL",
+        "name": "sicoob_order_receipt_items_damaged_incident_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_incidents",
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "damaged_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (damaged_quantity >= 0)",
+        "name": "sicoob_order_receipt_items_damaged_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "missing_incident_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (missing_incident_id) REFERENCES sicoob_order_incidents(id) ON DELETE SET NULL",
+        "name": "sicoob_order_receipt_items_missing_incident_id_fkey",
+        "on_delete": "SET NULL",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_incidents",
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "missing_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (missing_quantity >= 0)",
+        "name": "sicoob_order_receipt_items_missing_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_receipt_items_order_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_orders",
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_item_id) REFERENCES sicoob_order_items(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_receipt_items_order_item_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_items",
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "receipt_id",
+          "order_item_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (receipt_id, order_item_id)",
+        "name": "sicoob_order_receipt_items_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "receipt_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (receipt_id) REFERENCES sicoob_order_receipts(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_receipt_items_receipt_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_order_receipts",
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "received_quantity"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (received_quantity >= 0)",
+        "name": "sicoob_order_receipt_items_received_quantity_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "document_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (document_id) REFERENCES sicoob_document_registry(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_receipts_document_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_document_registry",
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "document_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (document_id)",
+        "name": "sicoob_order_receipts_document_id_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "idempotency_key"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (idempotency_key)",
+        "name": "sicoob_order_receipts_idempotency_key_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "notes"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (notes IS NULL OR char_length(notes) <= 2000)",
+        "name": "sicoob_order_receipts_notes_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE RESTRICT",
+        "name": "sicoob_order_receipts_order_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "sicoob_orders",
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "sicoob_order_receipts_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "proof_path",
+          "order_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (proof_path ~~ (order_id::text || '/delivery/%'::text))",
+        "name": "sicoob_order_receipts_proof_path",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "received_by"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (received_by) REFERENCES auth.users(id)",
+        "name": "sicoob_order_receipts_received_by_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "auth",
+        "ref_table": "users",
+        "schema": "public",
+        "table": "sicoob_order_receipts",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "delivery_photo_path",
           "delivery_photo_uploaded_by"
         ],
@@ -59149,15 +59827,6 @@
           "username": "postgres"
         },
         {
-          "active": false,
-          "command": "SELECT public.dispatch_error_monitor();",
-          "database": "postgres",
-          "jobid": 67,
-          "jobname": "sicoob-error-monitor",
-          "schedule": "*/10 * * * *",
-          "username": "postgres"
-        },
-        {
           "active": true,
           "command": "SELECT public.dispatch_digest_notifications();",
           "database": "postgres",
@@ -59281,6 +59950,24 @@
           "jobid": 91,
           "jobname": "sicoob-cron-dispatch-collect",
           "schedule": "3-57/6 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.expirar_orcamentos_vencidos();",
+          "database": "postgres",
+          "jobid": 92,
+          "jobname": "expirar-orcamentos-vencidos",
+          "schedule": "15 3 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.record_error_monitor_run('cron', NULL);",
+          "database": "postgres",
+          "jobid": 93,
+          "jobname": "sicoob-error-monitor",
+          "schedule": "4-59/5 * * * *",
           "username": "postgres"
         }
       ]
@@ -59954,7 +60641,7 @@
           "search_path=pg_catalog, public, vault, extensions"
         ],
         "definition": null,
-        "definition_sha": "fff34cfbaa5ea2e5",
+        "definition_sha": "54ef8824050a75e0",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61932,6 +62619,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "_dias integer",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SIC-002: consolidado por Singular da Central do usuario logado; admin/dev veem todas.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "0721f801da27e622",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "central_visao_consolidada",
+        "owner": "postgres",
+        "returns": "TABLE(central_id uuid, central_name text, singular_id uuid, singular_name text, orcamentos bigint, orcamentos_aprovados bigint, valor_aprovado numeric, pedidos bigint)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -62087,8 +62804,8 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "be71b8487c9ae497",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "definition_sha": "d0249802e61f7d9a",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -62452,7 +63169,7 @@
         ],
         "definition": null,
         "definition_sha": "7c978f4265dc97a1",
-        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -63602,6 +64319,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "_recurso text, _registro_id text, _campos text[], _finalidade text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/lgpdAuditoriaService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DB-26: registra a consulta de dado pessoal; autor vem de auth.uid(), nunca do cliente.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "42fc2721f5f9c30d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "consultar_dado_pessoal",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_attestation_id uuid, p_actor_id uuid, p_quote_id uuid, p_expected_row_version integer, p_quote jsonb, p_items jsonb, p_history jsonb",
         "callers": {
           "code": [
@@ -64664,9 +65416,7 @@
             }
           ],
           "code_total_files": 1,
-          "cron": [
-            "67:sicoob-error-monitor"
-          ],
+          "cron": [],
           "db": [],
           "triggers": [],
           "views": []
@@ -65996,6 +66746,51 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261222203000_sic056_expiracao_automatica_orcamento.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [
+            "92:expirar-orcamentos-vencidos"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SIC-056: marca como expired os orcamentos vigentes que passaram de valid_until (dia de Brasilia).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a9b04ae64d832ed9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "expirar_orcamentos_vencidos",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260423145604_f3748654-19e3-4d8c-bc72-bcfeee5df79c.sql",
               "hits": 1
             }
@@ -66324,16 +67119,16 @@
           "cron": [],
           "db": [],
           "triggers": [
-            "public.quotes.trigger_generate_quote_number"
+            "public.quotes.set_quote_number"
           ],
           "views": []
         },
-        "comment": null,
+        "comment": "DB-10: gera N/AA via contador atomico por ano (quote_number_counters). Nao usar MAX()+1: dois INSERTs concorrentes recebem o mesmo numero.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7cf7a41b0a12bd83",
+        "definition_sha": "792f3d93b201f649",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -67212,7 +68007,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "08b5cca2c636fdfe",
+        "definition_sha": "b43d1291a6ff7097",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -67938,6 +68733,47 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261222210000_sic002_papel_central.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231150000_sic002_consolidada_sem_singular_id.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.central_visao_consolidada"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "SIC-002: Central do usuário logado, resolvida pelo vínculo em profiles.central_id.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "40f1818ecd6d6113",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "get_user_central_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "scripts/qa/simular-acl-efetiva.py",
               "hits": 2
             },
@@ -68109,7 +68945,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 39,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -68477,7 +69313,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "b08b859e5f7c78ed",
+        "definition_sha": "ca926522d3b32516",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -68533,12 +69369,12 @@
           ],
           "views": []
         },
-        "comment": "Protege a governanca do orcamento e canonicaliza created_at/updated_at em insercoes externas.",
+        "comment": "Protege a governanca do orcamento, bloqueia aprovacao de orcamento vencido (SIC-056) e canonicaliza created_at/updated_at em insercoes externas.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "91abf0362e5cb99e",
+        "definition_sha": "686df19dcb6f72d0",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": true,
@@ -69060,7 +69896,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 183,
+          "code_total_files": 184,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -69073,6 +69909,7 @@
             "public.can_decide_limit_increase",
             "public.can_manage_quote_scope",
             "public.can_view_all_sales",
+            "public.central_visao_consolidada",
             "public.check_telemetry_regression",
             "public.claim_next_optimization",
             "public.complete_optimization",
@@ -69097,7 +69934,8 @@
             "public.repair_ownership_orphans",
             "public.reset_optimization_queue",
             "public.set_connection_failure_window_minutes",
-            "public.set_connections_auto_test_interval"
+            "public.set_connections_auto_test_interval",
+            "public.vincular_usuario_central"
           ],
           "triggers": [],
           "views": []
@@ -69463,12 +70301,13 @@
               "hits": 1
             }
           ],
-          "code_total_files": 32,
+          "code_total_files": 33,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
             "public.can_decide_limit_increase",
             "public.guard_profile_authority_fields",
+            "public.lgpd_resumo_acesso",
             "public.pa_budget_allocation_write_ok",
             "public.pa_budget_close_competence",
             "public.rotate_quote_approval_evidence_key",
@@ -69675,7 +70514,9 @@
             "public.can_grant_mcp_full",
             "public.can_view_audit_logs",
             "public.consume_step_up_token",
+            "public.lgpd_resumo_acesso",
             "public.request_step_up_challenge",
+            "public.run_error_monitor_now",
             "public.validate_mcp_key"
           ],
           "triggers": [],
@@ -70522,6 +71363,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_dias integer",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/qa/simular-lgpd-resumo-acesso-acl.py",
+              "hits": 3
+            },
+            {
+              "file": "src/pages/admin/AdminLgpdAcessoPage.tsx",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "b3ad4f719d410e3f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "lgpd_resumo_acesso",
+        "owner": "postgres",
+        "returns": "TABLE(user_email text, recurso text, acessos bigint, ultimo_acesso timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -72358,7 +73238,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid",
+        "args": "p_pa_id uuid, p_competencia timestamp with time zone, p_quote_id uuid, p_travar_verba boolean",
         "callers": {
           "code": [
             {
@@ -72378,12 +73258,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "PLA-T056: estado da verba do PA na competência (saldo livre nos quatro estados e soma dos orçamentos em voo), para o gatilho de alçada ler sem esbarrar na RLS do vendedor.",
+        "comment": null,
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "49957b4d2e2f36aa",
+        "definition_sha": "4c18daff5deff88c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72396,7 +73276,7 @@
         "schema": "public",
         "security_definer": true,
         "strict": false,
-        "volatility": "stable"
+        "volatility": "volatile"
       },
       {
         "args": "event jsonb",
@@ -73334,7 +74214,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "ae6a58de5de0e0f3",
+        "definition_sha": "09b621481eefff35",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -73533,6 +74413,45 @@
         "name": "record_dev_route_telemetry",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_trigger text, p_triggered_by uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "93:sicoob-error-monitor"
+          ],
+          "db": [
+            "public.run_error_monitor_now"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-43: mede query_telemetry (5 min), grava em qa_block_monitor_runs e, no cron, avisa admin e dev. Uso interno: cron sicoob-error-monitor e run_error_monitor_now().",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "74ca69c362afcff2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "record_error_monitor_run",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -74367,7 +75286,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "cb606c646871ea99",
+        "definition_sha": "7f7785b16c73f5c4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -75203,6 +76122,45 @@
         "name": "rotate_quote_approval_evidence_key",
         "owner": "postgres",
         "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261226134300_edg43_monitor_unico_de_erros.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-43: verificacao manual do monitor de erros (botao em /admin/telemetria). Exige is_dev().",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "1dbb12b6316a21a8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "run_error_monitor_now",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -76443,6 +77401,7 @@
             "public.sicoob_current_actor_can_manage_fulfillment",
             "public.sicoob_current_actor_can_read_order",
             "public.sicoob_export_orders_for_actor",
+            "public.sicoob_record_order_receipt",
             "public.sicoob_register_incident_item_outcome",
             "public.sicoob_revoke_incident_item_outcome",
             "public.sicoob_transition_order_incident",
@@ -76799,9 +77758,13 @@
             {
               "file": "supabase/migrations/20261219030000_sic054_aval_da_singular_fora_do_proprio_pa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270102130000_ajustes_do_lote_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.assert_quote_transition",
@@ -76810,6 +77773,7 @@
             "public.can_manage_quote_scope",
             "public.can_view_connections",
             "public.can_view_telemetry",
+            "public.get_user_central_id",
             "public.has_role",
             "public.is_admin",
             "public.is_dev",
@@ -77495,7 +78459,9 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.sicoob_record_order_receipt"
+          ],
           "triggers": [],
           "views": []
         },
@@ -77751,6 +78717,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_order_id uuid, p_idempotency_key uuid, p_document_id uuid, p_items jsonb, p_notes text",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/sicoob/orderReceiptService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "19aa30a245370ae6",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "sicoob_record_order_receipt",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_incident_id uuid, p_order_item_id uuid, p_quantidade integer, p_note text",
@@ -79752,12 +80753,12 @@
           ],
           "views": []
         },
-        "comment": "EXT-AUD10-01: alçada considera desconto em reais e aplica o padrão de 5% ao vendedor sem linha em seller_discount_limits.",
+        "comment": "EXT-AUD10-01 + E404: alçada considera desconto em reais, aplica o padrão de 5% ao vendedor sem linha e vale também no fluxo da Singular e na conversão em pedido.",
         "config": [
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "5e3574db8fb6eda4",
+        "definition_sha": "3fe325f166210702",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -80165,6 +81166,36 @@
         "name": "verify_step_up_otp",
         "owner": "postgres",
         "returns": "TABLE(token text, expires_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_user_id uuid, _central_id uuid",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "042168cc5400ff09",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "vincular_usuario_central",
+        "owner": "postgres",
+        "returns": "void",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -89591,6 +90622,20 @@
       },
       {
         "columns": [
+          "central_id"
+        ],
+        "definition": "CREATE INDEX idx_profiles_central_id ON public.profiles USING btree (central_id) WHERE (central_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_profiles_central_id",
+        "predicate": "(central_id IS NOT NULL)",
+        "schema": "public",
+        "table": "profiles"
+      },
+      {
+        "columns": [
           "cooperativa_id"
         ],
         "definition": "CREATE INDEX idx_profiles_cooperativa_id ON public.profiles USING btree (cooperativa_id)",
@@ -90502,6 +91547,20 @@
       },
       {
         "columns": [
+          "year"
+        ],
+        "definition": "CREATE UNIQUE INDEX quote_number_counters_pkey ON public.quote_number_counters USING btree (year)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quote_number_counters_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "quote_number_counters"
+      },
+      {
+        "columns": [
           "quote_id"
         ],
         "definition": "CREATE INDEX idx_quote_save_idempotency_quote_id ON public.quote_save_idempotency USING btree (quote_id)",
@@ -90824,6 +91883,20 @@
         "method": "btree",
         "name": "quotes_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "quotes"
+      },
+      {
+        "columns": [
+          "quote_number"
+        ],
+        "definition": "CREATE UNIQUE INDEX quotes_quote_number_key ON public.quotes USING btree (quote_number) WHERE ((quote_number IS NOT NULL) AND (quote_number <> ''::text))",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "quotes_quote_number_key",
+        "predicate": "((quote_number IS NOT NULL) AND (quote_number <> ''::text))",
         "schema": "public",
         "table": "quotes"
       },
@@ -91551,6 +92624,50 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_fk_sensitive_access_logs_user_id_fkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sensitive_access_logs"
+      },
+      {
+        "columns": [
+          "access_time"
+        ],
+        "definition": "CREATE INDEX idx_sensitive_access_logs_access_time ON public.sensitive_access_logs USING btree (access_time DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sensitive_access_logs_access_time",
+        "predicate": null,
+        "schema": "public",
+        "table": "sensitive_access_logs"
+      },
+      {
+        "columns": [
+          "table_name",
+          "access_time"
+        ],
+        "definition": "CREATE INDEX idx_sensitive_access_logs_table_time ON public.sensitive_access_logs USING btree (table_name, access_time DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sensitive_access_logs_table_time",
+        "predicate": null,
+        "schema": "public",
+        "table": "sensitive_access_logs"
+      },
+      {
+        "columns": [
+          "user_id",
+          "access_time"
+        ],
+        "definition": "CREATE INDEX idx_sensitive_access_logs_user_time ON public.sensitive_access_logs USING btree (user_id, access_time DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_sensitive_access_logs_user_time",
         "predicate": null,
         "schema": "public",
         "table": "sensitive_access_logs"
@@ -93319,6 +94436,149 @@
       },
       {
         "columns": [
+          "damaged_incident_id"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipt_items_damaged_incident_idx ON public.sicoob_order_receipt_items USING btree (damaged_incident_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipt_items_damaged_incident_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items"
+      },
+      {
+        "columns": [
+          "order_item_id"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipt_items_item_idx ON public.sicoob_order_receipt_items USING btree (order_item_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipt_items_item_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items"
+      },
+      {
+        "columns": [
+          "missing_incident_id"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipt_items_missing_incident_idx ON public.sicoob_order_receipt_items USING btree (missing_incident_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipt_items_missing_incident_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items"
+      },
+      {
+        "columns": [
+          "order_id",
+          "order_item_id"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipt_items_order_idx ON public.sicoob_order_receipt_items USING btree (order_id, order_item_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipt_items_order_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items"
+      },
+      {
+        "columns": [
+          "receipt_id",
+          "order_item_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_receipt_items_pkey ON public.sicoob_order_receipt_items USING btree (receipt_id, order_item_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipt_items_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipt_items"
+      },
+      {
+        "columns": [
+          "document_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_receipts_document_id_key ON public.sicoob_order_receipts USING btree (document_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipts_document_id_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts"
+      },
+      {
+        "columns": [
+          "idempotency_key"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_receipts_idempotency_key_key ON public.sicoob_order_receipts USING btree (idempotency_key)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipts_idempotency_key_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts"
+      },
+      {
+        "columns": [
+          "order_id",
+          "received_at"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipts_order_idx ON public.sicoob_order_receipts USING btree (order_id, received_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipts_order_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sicoob_order_receipts_pkey ON public.sicoob_order_receipts USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipts_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts"
+      },
+      {
+        "columns": [
+          "received_by"
+        ],
+        "definition": "CREATE INDEX sicoob_order_receipts_received_by_idx ON public.sicoob_order_receipts USING btree (received_by)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sicoob_order_receipts_received_by_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "sicoob_order_receipts"
+      },
+      {
+        "columns": [
           "created_by"
         ],
         "definition": "CREATE INDEX idx_fk_sicoob_order_shipments_created_by_fkey ON public.sicoob_order_shipments USING btree (created_by)",
@@ -94721,7 +95981,7 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
-        "object": "public._backup_quotes_bitrix_legado_20261221",
+        "object": "public.quote_number_counters",
         "severity": "MÉDIA"
       },
       {
@@ -95130,18 +96390,6 @@
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.can_view_telemetry(_user_id uuid)",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.check_cron_jobs_failing()",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.check_rls_denials()",
         "severity": "INFO"
       },
       {
@@ -96957,6 +98205,12 @@
         "version": "20261222040000"
       },
       {
+        "name": "db26_log_acesso_dado_pessoal_lgpd",
+        "statements": 1,
+        "statements_sha": "ea922179b26f3455",
+        "version": "20261222193000"
+      },
+      {
         "name": "var102_crons_watchers_e_filas_rede_seguranca",
         "statements": 1,
         "statements_sha": "f5df98d166a3c17e",
@@ -96997,6 +98251,72 @@
         "statements": 1,
         "statements_sha": "35176ed5210e8c8b",
         "version": "20261224190000"
+      },
+      {
+        "name": "cron_job_health_nome_vem_de_cron_job",
+        "statements": 1,
+        "statements_sha": "dbdffc5f2328cb28",
+        "version": "20261226005800"
+      },
+      {
+        "name": "sic131_conferencia_recebimento_pedido_avulso",
+        "statements": 1,
+        "statements_sha": "fbe8862e2450b7a8",
+        "version": "20261226131000"
+      },
+      {
+        "name": "edg43_monitor_unico_de_erros",
+        "statements": 1,
+        "statements_sha": "e16084122d40b4fb",
+        "version": "20261226134300"
+      },
+      {
+        "name": "rls_backup_quotes_bitrix_legado",
+        "statements": 1,
+        "statements_sha": "0a405958476fba69",
+        "version": "20261227000000"
+      },
+      {
+        "name": "db10_numeracao_orcamento_atomica",
+        "statements": 1,
+        "statements_sha": "a576f13f84855616",
+        "version": "20261227120000"
+      },
+      {
+        "name": "e650_validade_orcamento_no_fuso_de_brasilia",
+        "statements": 1,
+        "statements_sha": "5bf02dbc6e33be53",
+        "version": "20261230103000"
+      },
+      {
+        "name": "sic056_guarda_vigente_expiracao_orcamento",
+        "statements": 1,
+        "statements_sha": "b69970f4aec75f3c",
+        "version": "20261231010000"
+      },
+      {
+        "name": "sic002_consolidada_sem_singular_id",
+        "statements": 1,
+        "statements_sha": "a54a67bdde4c9ba4",
+        "version": "20261231150000"
+      },
+      {
+        "name": "e404_consolida_validacoes_orcamento",
+        "statements": 1,
+        "statements_sha": "27b7a47a148cf04f",
+        "version": "20270101090000"
+      },
+      {
+        "name": "e404_trava_verba_pa_orcamento",
+        "statements": 1,
+        "statements_sha": "5e5ecc1b629aa97f",
+        "version": "20270101090020"
+      },
+      {
+        "name": "ajustes_do_lote_pendente",
+        "statements": 1,
+        "statements_sha": "3a4a9e688f9e8ec5",
+        "version": "20270102130000"
       }
     ],
     "policies": [
@@ -97045,6 +98365,18 @@
         ],
         "schema": "public",
         "table": "_backup_custom_kits_pinned_20261118",
+        "using": "false",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "deny_non_service_role",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "public"
+        ],
+        "schema": "public",
+        "table": "_backup_quotes_bitrix_legado_20261221",
         "using": "false",
         "with_check": null
       },
@@ -103115,18 +104447,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "Authenticated users can insert own telemetry",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "query_telemetry",
-        "using": null,
-        "with_check": "(user_id = ( SELECT auth.uid() AS uid))"
-      },
-      {
         "cmd": "DELETE",
         "name": "Devs can delete telemetry",
         "permissive": "PERMISSIVE",
@@ -104132,6 +105452,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "sensitive_access_logs_leitura_auditor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sensitive_access_logs",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "sicoob_approval_delegations_read_participants",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -104596,6 +105928,30 @@
         ],
         "schema": "public",
         "table": "sicoob_order_payments",
+        "using": "sicoob_current_actor_can_read_order(order_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_order_receipt_items_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_receipt_items",
+        "using": "sicoob_current_actor_can_read_order(order_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sicoob_order_receipts_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sicoob_order_receipts",
         "using": "sicoob_current_actor_can_read_order(order_id)",
         "with_check": null
       },
@@ -109639,6 +110995,21 @@
         "schema": "public"
       },
       {
+        "comment": "DB-10: contador anual de numero de orcamento. Uma linha por ano; o UPDATE ... RETURNING tranca a linha e serializa os INSERTs concorrentes.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "quote_number_counters",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -109939,7 +111310,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -110364,6 +111735,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "sicoob_order_payments",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_receipt_items",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "SIC-131: conferencia de recebimento de pedido avulso, com comprovante inspecionado.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "sicoob_order_receipts",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -112517,6 +113918,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER set_quote_number BEFORE INSERT ON quotes FOR EACH ROW WHEN (new.quote_number IS NULL OR new.quote_number = ''::text) EXECUTE FUNCTION generate_quote_number()",
+        "events": "INSERT",
+        "function": "public.generate_quote_number",
+        "level": "ROW",
+        "name": "set_quote_number",
+        "schema": "public",
+        "status": "enabled",
+        "table": "quotes",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER sync_quotes_is_active BEFORE UPDATE ON quotes FOR EACH ROW WHEN (new.deleted_at IS DISTINCT FROM old.deleted_at) EXECUTE FUNCTION sync_is_active_with_deleted_at()",
         "events": "UPDATE",
         "function": "public.sync_is_active_with_deleted_at",
@@ -112676,17 +114088,6 @@
         "function": "public.prevent_critical_deletion",
         "level": "ROW",
         "name": "trig_prevent_quote_deletion",
-        "schema": "public",
-        "status": "enabled",
-        "table": "quotes",
-        "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trigger_generate_quote_number BEFORE INSERT ON quotes FOR EACH ROW EXECUTE FUNCTION generate_quote_number()",
-        "events": "INSERT",
-        "function": "public.generate_quote_number",
-        "level": "ROW",
-        "name": "trigger_generate_quote_number",
         "schema": "public",
         "status": "enabled",
         "table": "quotes",

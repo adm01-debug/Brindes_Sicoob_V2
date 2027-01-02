@@ -657,6 +657,7 @@ Uso e tamanho em `stats.md`.
 | public.product_views | idx_product_views_seller | btree | seller_id, created_at | não | sim |  |
 | public.product_views | idx_product_views_seller_created_id | btree | seller_id, created_at, id | não | sim |  |
 | public.product_views | product_views_pkey | btree | id | sim | sim |  |
+| public.profiles | idx_profiles_central_id | btree | central_id | não | sim | `(central_id IS NOT NULL)` |
 | public.profiles | idx_profiles_cooperativa_id | btree | cooperativa_id | não | sim |  |
 | public.profiles | idx_profiles_pa_id | btree | pa_id | não | sim |  |
 | public.profiles | idx_profiles_user_id | btree | user_id | não | sim |  |
@@ -721,6 +722,7 @@ Uso e tamanho em `stats.md`.
 | public.quote_item_personalizations | quote_item_personalizations_pkey | btree | id | sim | sim |  |
 | public.quote_items | idx_quote_items_quote_id | btree | quote_id | não | sim |  |
 | public.quote_items | quote_items_pkey | btree | id | sim | sim |  |
+| public.quote_number_counters | quote_number_counters_pkey | btree | year | sim | sim |  |
 | public.quote_save_idempotency | idx_quote_save_idempotency_quote_id | btree | quote_id | não | sim |  |
 | public.quote_save_idempotency | quote_save_idempotency_pkey | btree | actor_id, idempotency_key | sim | sim |  |
 | public.quote_templates | idx_fk_quote_templates_created_by_fkey | btree | created_by | não | sim |  |
@@ -744,6 +746,7 @@ Uso e tamanho em `stats.md`.
 | public.quotes | idx_quotes_version | btree | parent_quote_id, version | não | sim |  |
 | public.quotes | quotes_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` |
 | public.quotes | quotes_pkey | btree | id | sim | sim |  |
+| public.quotes | quotes_quote_number_key | btree | quote_number | sim | sim | `((quote_number IS NOT NULL) AND (quote_number <> ''::text))` |
 | public.request_rate_limits | idx_rate_limits_blocked_until | btree | blocked_until | não | sim | `(blocked_until IS NOT NULL)` |
 | public.request_rate_limits | idx_rate_limits_identifier_endpoint | btree | identifier, endpoint | sim | sim |  |
 | public.request_rate_limits | idx_rate_limits_window_start | btree | window_start | não | sim |  |
@@ -795,6 +798,9 @@ Uso e tamanho em `stats.md`.
 | public.seller_discount_limits | seller_discount_limits_pkey | btree | id | sim | sim |  |
 | public.seller_discount_limits | seller_discount_limits_user_id_key | btree | user_id | sim | sim |  |
 | public.sensitive_access_logs | idx_fk_sensitive_access_logs_user_id_fkey | btree | user_id | não | sim |  |
+| public.sensitive_access_logs | idx_sensitive_access_logs_access_time | btree | access_time | não | sim |  |
+| public.sensitive_access_logs | idx_sensitive_access_logs_table_time | btree | table_name, access_time | não | sim |  |
+| public.sensitive_access_logs | idx_sensitive_access_logs_user_time | btree | user_id, access_time | não | sim |  |
 | public.sensitive_access_logs | sensitive_access_logs_pkey | btree | id | sim | sim |  |
 | public.sicoob_approval_delegations | idx_sicoob_approval_delegations_pa_id | btree | pa_id | não | sim |  |
 | public.sicoob_approval_delegations | idx_sicoob_approval_delegations_revoked_by | btree | revoked_by | não | sim |  |
@@ -918,6 +924,16 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_order_payments | sicoob_order_payments_order_id_installment_number_key | btree | order_id, installment_number | sim | sim |  |
 | public.sicoob_order_payments | sicoob_order_payments_pkey | btree | id | sim | sim |  |
 | public.sicoob_order_payments | ux_sicoob_order_payment_external_reference | btree | order_id, external_reference | sim | sim | `(external_reference IS NOT NULL)` |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_damaged_incident_idx | btree | damaged_incident_id | não | sim |  |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_item_idx | btree | order_item_id | não | sim |  |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_missing_incident_idx | btree | missing_incident_id | não | sim |  |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_order_idx | btree | order_id, order_item_id | não | sim |  |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_pkey | btree | receipt_id, order_item_id | sim | sim |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_document_id_key | btree | document_id | sim | sim |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_idempotency_key_key | btree | idempotency_key | sim | sim |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_order_idx | btree | order_id, received_at | não | sim |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_pkey | btree | id | sim | sim |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_received_by_idx | btree | received_by | não | sim |  |
 | public.sicoob_order_shipments | idx_fk_sicoob_order_shipments_created_by_fkey | btree | created_by | não | sim |  |
 | public.sicoob_order_shipments | idx_sicoob_order_shipments_order_id | btree | order_id | não | sim |  |
 | public.sicoob_order_shipments | idx_sicoob_order_shipments_tracking_code | btree | tracking_code | não | sim | `(tracking_code IS NOT NULL)` |

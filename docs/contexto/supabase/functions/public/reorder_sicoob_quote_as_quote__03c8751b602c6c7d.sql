@@ -90,7 +90,7 @@ BEGIN
     format('Recompra do orçamento Sicoob #%s. Preço, mínimo e estoque reconsultados; disponibilidade não reservada.', v_source.quote_number),
     v_source.organization_id, v_source.pa_id, v_source.singular_id,
     v_source.payment_terms, v_source.delivery_time, v_source.shipping_type, v_source.shipping_cost,
-    CURRENT_DATE + 7, p_quote_id, statement_timestamp(), v_valid_until, false,
+    (now() AT TIME ZONE 'America/Sao_Paulo')::date + 7, p_quote_id, statement_timestamp(), v_valid_until, false,
     (SELECT count(*) FROM jsonb_array_elements(p_items) source(item)
      WHERE COALESCE((item ->> 'price_changed')::boolean, false))
   ) RETURNING id INTO v_quote_id;

@@ -44,7 +44,7 @@
 |---|---|---|---|---|---|
 | sicoob_document_registry_byte_size_check | CHECK | `CHECK (byte_size > 0 AND byte_size <= 20971520)` |  |  | sim |
 | sicoob_document_registry_final_path_key | UNIQUE | `UNIQUE (final_path)` |  |  | sim |
-| sicoob_document_registry_linked_entity_check | CHECK | `CHECK (linked_entity IS NULL OR (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text, 'artwork'::text])))` |  |  | sim |
+| sicoob_document_registry_linked_entity_check | CHECK | `CHECK (linked_entity IS NULL OR (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text, 'artwork'::text, 'order_receipt'::text])))` |  |  | sim |
 | sicoob_document_registry_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | sicoob_document_registry_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | sicoob_document_registry_purpose_check | CHECK | `CHECK (purpose = ANY (ARRAY['invoice_pdf'::text, 'invoice_xml'::text, 'delivery_proof'::text, 'artwork'::text, 'artwork_pdf'::text]))` |  |  | sim |
@@ -61,6 +61,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.sicoob_order_invoices | sicoob_order_invoices_document_id_fkey | document_id | RESTRICT |
+| public.sicoob_order_receipts | sicoob_order_receipts_document_id_fkey | document_id | RESTRICT |
 | public.sicoob_order_shipments | sicoob_order_shipments_delivery_document_id_fkey | delivery_document_id | RESTRICT |
 
 

@@ -37,12 +37,14 @@
 | 18 | `deleted_at` | `timestamp with time zone` | sim |  |  |  |
 | 19 | `singular_id` | `uuid` | sim |  |  |  |
 | 20 | `carteira_id` | `uuid` | sim |  |  |  |
+| 21 | `central_id` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| profiles_central_id_fkey | FOREIGN KEY | `FOREIGN KEY (central_id) REFERENCES sicoob_centrais(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | profiles_cooperativa_id_fkey | FOREIGN KEY | `FOREIGN KEY (cooperativa_id) REFERENCES cooperativas(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | profiles_pa_id_fkey | FOREIGN KEY | `FOREIGN KEY (pa_id) REFERENCES postos_atendimento(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | profiles_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
@@ -54,6 +56,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_profiles_central_id | btree | central_id | não | sim | `(central_id IS NOT NULL)` | `CREATE INDEX idx_profiles_central_id ON public.profiles USING btree (central_id) WHERE (central_id IS NOT NULL)` |
 | idx_profiles_cooperativa_id | btree | cooperativa_id | não | sim |  | `CREATE INDEX idx_profiles_cooperativa_id ON public.profiles USING btree (cooperativa_id)` |
 | idx_profiles_pa_id | btree | pa_id | não | sim |  | `CREATE INDEX idx_profiles_pa_id ON public.profiles USING btree (pa_id)` |
 | idx_profiles_user_id | btree | user_id | não | sim |  | `CREATE INDEX idx_profiles_user_id ON public.profiles USING btree (user_id)` |

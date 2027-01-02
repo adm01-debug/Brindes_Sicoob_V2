@@ -140,6 +140,7 @@
 | idx_quotes_version | btree | parent_quote_id, version | não | sim |  | `CREATE INDEX idx_quotes_version ON public.quotes USING btree (parent_quote_id, version)` |
 | quotes_campaign_idx | btree | campaign_id | não | sim | `(campaign_id IS NOT NULL)` | `CREATE INDEX quotes_campaign_idx ON public.quotes USING btree (campaign_id) WHERE (campaign_id IS NOT NULL)` |
 | quotes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX quotes_pkey ON public.quotes USING btree (id)` |
+| quotes_quote_number_key | btree | quote_number | sim | sim | `((quote_number IS NOT NULL) AND (quote_number <> ''::text))` | `CREATE UNIQUE INDEX quotes_quote_number_key ON public.quotes USING btree (quote_number) WHERE ((quote_number IS NOT NULL) AND (quote_number <> ''::text))` |
 
 
 ## Policies (RLS)
@@ -190,6 +191,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | aaa_guard_quote_governance_write | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_quote_governance_write |
+| set_quote_number | BEFORE | INSERT | ROW | enabled | public.generate_quote_number |
 | sync_quotes_is_active | BEFORE | UPDATE | ROW | enabled | public.sync_is_active_with_deleted_at |
 | tr_guard_sicoob_reorder_catalog_validity | BEFORE | UPDATE | ROW | enabled | public.sicoob_guard_reorder_catalog_validity |
 | tr_normalize_quote_parent_root | BEFORE | INSERT OR UPDATE | ROW | enabled | public.normalize_quote_parent_root |
@@ -205,7 +207,6 @@
 | trg_validate_quote_real_discount | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_quote_real_discount |
 | trg_validate_quote_status | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_status_fields |
 | trig_prevent_quote_deletion | BEFORE | DELETE | ROW | enabled | public.prevent_critical_deletion |
-| trigger_generate_quote_number | BEFORE | INSERT | ROW | enabled | public.generate_quote_number |
 | update_quotes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | zzz_guard_quote_price_attestation | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_quote_price_attestation |
 | zzzz_quote_campaign_ativa | BEFORE | INSERT OR UPDATE | ROW | enabled | public.quote_campaign_ativa |

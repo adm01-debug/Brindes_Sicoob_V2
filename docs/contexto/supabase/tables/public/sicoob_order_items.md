@@ -56,6 +56,7 @@
 | public.sicoob_order_incidents | sicoob_order_incidents_order_item_id_fkey | order_item_id | SET NULL |
 | public.sicoob_order_item_destinations | sicoob_order_item_destinations_order_item_id_fkey | order_item_id | CASCADE |
 | public.sicoob_order_item_incident_outcomes | sicoob_order_item_incident_outcomes_order_item_id_fkey | order_item_id | CASCADE |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_order_item_id_fkey | order_item_id | RESTRICT |
 
 
 ## Índices

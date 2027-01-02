@@ -95,6 +95,8 @@
 | public.sicoob_order_item_logs | sicoob_order_item_logs_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_items | sicoob_order_items_order_id_fkey | order_id | CASCADE |
 | public.sicoob_order_payments | sicoob_order_payments_order_id_fkey | order_id | RESTRICT |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_order_id_fkey | order_id | RESTRICT |
+| public.sicoob_order_receipts | sicoob_order_receipts_order_id_fkey | order_id | RESTRICT |
 | public.sicoob_order_shipments | sicoob_order_shipments_order_id_fkey | order_id | RESTRICT |
 | public.sicoob_reorder_requests | sicoob_reorder_requests_source_order_id_fkey | source_order_id | RESTRICT |
 

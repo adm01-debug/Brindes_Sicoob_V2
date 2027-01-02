@@ -41,6 +41,7 @@
 |---|---|---|---|
 | public.cooperativas | cooperativas_central_id_fkey | central_id | NO ACTION |
 | public.pa_singularidades | pa_singularidades_central_id_fkey | central_id | NO ACTION |
+| public.profiles | profiles_central_id_fkey | central_id | SET NULL |
 
 
 ## Índices

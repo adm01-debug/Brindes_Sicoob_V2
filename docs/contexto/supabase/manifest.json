@@ -7,7 +7,7 @@
       "section": "grants"
     }
   ],
-  "gerado_em": "2027-01-02T10:13:51Z",
+  "gerado_em": "2027-01-02T11:13:23Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

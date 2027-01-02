@@ -34,7 +34,6 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 63 | sicoob-sincroniza-cadastros | `20 4 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sincronizacao_cadastros()` |
 | 64 | sicoob-seasonal-peak-reminders | `10 11 * * *` | sim | postgres | postgres | `SELECT public.dispatch_seasonal_peak_reminders();` |
 | 65 | sicoob-monthly-health-report | `10 7 1 * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_monthly_health_report();` |
-| 67 | sicoob-error-monitor | `*/10 * * * *` | não | postgres | postgres | `SELECT public.dispatch_error_monitor();` |
 | 68 | digest-notifications | `0 8 * * *` | sim | postgres | postgres | `SELECT public.dispatch_digest_notifications();` |
 | 70 | sicoob-portal-health-probe | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.probe_sicoob_portal_health();` |
 | 71 | sicoob-portal-health-collect | `2-59/5 * * * *` | sim | postgres | postgres | `SELECT public.collect_sicoob_portal_health();` |
@@ -49,3 +48,5 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 89 | hardening-regression-check-daily | `15 4 * * *` | sim | postgres | postgres | ` SELECT public.notify_hardening_regression(); ` |
 | 90 | auto-block-extreme-offenders | `*/15 * * * *` | sim | postgres | postgres | ` SELECT public.auto_block_extreme_offenders(); ` |
 | 91 | sicoob-cron-dispatch-collect | `3-57/6 * * * *` | sim | postgres | postgres | `SELECT public.collect_cron_dispatch_results();` |
+| 92 | expirar-orcamentos-vencidos | `15 3 * * *` | sim | postgres | postgres | `SELECT public.expirar_orcamentos_vencidos();` |
+| 93 | sicoob-error-monitor | `4-59/5 * * * *` | sim | postgres | postgres | `SELECT public.record_error_monitor_run('cron', NULL);` |

@@ -10,7 +10,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public._backup_bitrix_deals_20261221](tables/public/backup_bitrix_deals_20261221.md) | table | sim | 1 | 11 | não |  |
 | [public._backup_bitrix_sync_logs_20261221](tables/public/backup_bitrix_sync_logs_20261221.md) | table | sim | 1 | 8 | não |  |
 | [public._backup_custom_kits_pinned_20261118](tables/public/backup_custom_kits_pinned_20261118.md) | table | sim | 1 | 6 | não | Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem. |
-| [public._backup_quotes_bitrix_legado_20261221](tables/public/backup_quotes_bitrix_legado_20261221.md) | table | sim | 0 | 10 | não |  |
+| [public._backup_quotes_bitrix_legado_20261221](tables/public/backup_quotes_bitrix_legado_20261221.md) | table | sim | 1 | 10 | não |  |
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 2 | 10 | não |  |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 1 | 8 | não |  |
 | [public.admin_audit_log](tables/public/admin_audit_log.md) | partitioned | sim | 2 | 18 | não |  |
@@ -181,7 +181,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.product_price_freshness_overrides](tables/public/product_price_freshness_overrides.md) | table | sim | 4 | 6 | não |  |
 | [public.product_sync_logs](tables/public/product_sync_logs.md) | table | sim | 2 | 12 | não |  |
 | [public.product_views](tables/public/product_views.md) | table | sim | 2 | 7 | sim |  |
-| [public.profiles](tables/public/profiles.md) | table | sim | 3 | 20 | não |  |
+| [public.profiles](tables/public/profiles.md) | table | sim | 3 | 21 | não |  |
 | [public.public_token_failures](tables/public/public_token_failures.md) | table | sim | 2 | 8 | não |  |
 | [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 1 | 10 | não |  |
 | [public.qa_block_monitor_runs](tables/public/qa_block_monitor_runs.md) | table | sim | 1 | 6 | não | QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry(). |
@@ -190,7 +190,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.qa_rls_audits](tables/public/qa_rls_audits.md) | table | sim | 1 | 8 | não |  |
 | [public.qa_run_steps](tables/public/qa_run_steps.md) | table | sim | 4 | 6 | não |  |
 | [public.qa_runs](tables/public/qa_runs.md) | table | sim | 2 | 9 | não |  |
-| [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 3 | 23 | não |  |
+| [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 23 | não |  |
 | [public.quote_approval_evidence_key_rotations](tables/public/quote_approval_evidence_key_rotations.md) | table | sim | 1 | 6 | não | DB-12: histórico de rotação da chave HMAC que assina a evidência de aceite. A chave ativa é a única com is_active em quote_approval_evidence_keys. |
 | [public.quote_approval_evidence_keys](tables/public/quote_approval_evidence_keys.md) | table | sim | 1 | 5 | não |  |
 | [public.quote_approval_tokens](tables/public/quote_approval_tokens.md) | table | sim | 4 | 24 | não |  |
@@ -200,6 +200,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quote_history](tables/public/quote_history.md) | table | sim | 1 | 10 | não | Trilha de auditoria imutável de orçamentos; usuários autenticados apenas inserem eventos em seu próprio nome. |
 | [public.quote_item_personalizations](tables/public/quote_item_personalizations.md) | table | sim | 4 | 17 | não |  |
 | [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | sim | Itens do orçamento. Publicada em supabase_realtime (DB-25) porque GestorOrcamentos assina postgres_changes nesta tabela; RLS quote_items_select_scope limita o que cada sessão recebe. |
+| [public.quote_number_counters](tables/public/quote_number_counters.md) | table | sim | 0 | 3 | não | DB-10: contador anual de numero de orcamento. Uma linha por ano; o UPDATE ... RETURNING tranca a linha e serializa os INSERTs concorrentes. |
 | [public.quote_save_idempotency](tables/public/quote_save_idempotency.md) | table | sim | 2 | 5 | não |  |
 | [public.quote_templates](tables/public/quote_templates.md) | table | sim | 4 | 19 | não |  |
 | [public.quotes](tables/public/quotes.md) | table | sim | 4 | 57 | sim |  |
@@ -220,7 +221,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.seller_carts](tables/public/seller_carts.md) | table | sim | 1 | 10 | não |  |
 | [public.seller_crm_map](tables/public/seller_crm_map.md) | table | sim | 4 | 7 | não | CRM nativo (substitui seller_bitrix_map): vinculo e-mail do vendedor -> cor (hex) e usuario, usado por sync_quote_to_crm. Leitura/escrita por can_manage_connections() em /admin/conexoes. |
 | [public.seller_discount_limits](tables/public/seller_discount_limits.md) | table | sim | 4 | 7 | não |  |
-| [public.sensitive_access_logs](tables/public/sensitive_access_logs.md) | table | sim | 1 | 7 | não |  |
+| [public.sensitive_access_logs](tables/public/sensitive_access_logs.md) | table | sim | 2 | 10 | não | DB-26: trilha de acesso a dado pessoal (LGPD art. 37). Append-only; escrita só pela RPC consultar_dado_pessoal. |
 | [public.sicoob_approval_delegations](tables/public/sicoob_approval_delegations.md) | table | sim | 1 | 13 | não |  |
 | [public.sicoob_approval_deliveries](tables/public/sicoob_approval_deliveries.md) | table | sim | 1 | 20 | não |  |
 | [public.sicoob_approval_delivery_archive](tables/public/sicoob_approval_delivery_archive.md) | table | sim | 1 | 5 | não |  |
@@ -249,6 +250,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_order_item_logs](tables/public/sicoob_order_item_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.sicoob_order_items](tables/public/sicoob_order_items.md) | table | sim | 1 | 18 | não |  |
 | [public.sicoob_order_payments](tables/public/sicoob_order_payments.md) | table | sim | 1 | 17 | não |  |
+| [public.sicoob_order_receipt_items](tables/public/sicoob_order_receipt_items.md) | table | sim | 1 | 8 | não | SIC-131: quantidades recebidas, avariadas e faltantes por item, com a ocorrencia aberta para cada divergencia. |
+| [public.sicoob_order_receipts](tables/public/sicoob_order_receipts.md) | table | sim | 1 | 8 | não | SIC-131: conferencia de recebimento de pedido avulso, com comprovante inspecionado. |
 | [public.sicoob_order_shipments](tables/public/sicoob_order_shipments.md) | table | sim | 1 | 13 | não |  |
 | [public.sicoob_orders](tables/public/sicoob_orders.md) | table | sim | 4 | 37 | sim |  |
 | [public.sicoob_performance_reports](tables/public/sicoob_performance_reports.md) | table | sim | 1 | 8 | não |  |

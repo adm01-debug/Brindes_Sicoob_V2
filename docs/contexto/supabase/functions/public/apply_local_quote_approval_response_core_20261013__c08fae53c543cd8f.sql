@@ -33,7 +33,7 @@ BEGIN
      OR NOT v_quote.is_latest_version OR v_quote.status NOT IN ('draft', 'pending', 'sent', 'viewed', 'revision') THEN
     RETURN false;
   END IF;
-  IF v_quote.valid_until IS NOT NULL AND v_quote.valid_until::date < CURRENT_DATE THEN
+  IF v_quote.valid_until IS NOT NULL AND v_quote.valid_until::date < (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN
     RETURN false;
   END IF;
 

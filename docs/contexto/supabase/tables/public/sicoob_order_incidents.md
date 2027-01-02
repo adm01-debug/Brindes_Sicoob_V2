@@ -60,6 +60,8 @@
 |---|---|---|---|
 | public.sicoob_order_incident_events | sicoob_order_incident_events_incident_id_fkey | incident_id | CASCADE |
 | public.sicoob_order_item_incident_outcomes | sicoob_order_item_incident_outcomes_incident_id_fkey | incident_id | CASCADE |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_damaged_incident_id_fkey | damaged_incident_id | SET NULL |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_missing_incident_id_fkey | missing_incident_id | SET NULL |
 
 
 ## Índices

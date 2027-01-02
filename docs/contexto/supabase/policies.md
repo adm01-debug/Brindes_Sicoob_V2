@@ -9,6 +9,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public._backup_bitrix_deals_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public._backup_bitrix_sync_logs_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public._backup_custom_kits_pinned_20261118 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
+| public._backup_quotes_bitrix_legado_20261221 | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public.access_blocked_log | Admins read blocked access logs | SELECT | PERMISSIVE | authenticated | `can_manage(( SELECT auth.uid() AS uid))` |  |
 | public.access_blocked_log | Service role inserts blocked access logs | INSERT | PERMISSIVE | service_role |  | `true` |
 | public.access_security_settings | admin_manage_access_security_settings | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (ARRAY['admin'::text, 'dev'::text])))))` | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (ARRAY['admin'::text, 'dev'::text])))))` |
@@ -502,7 +503,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.qa_run_steps | sicoob_merged_c8b594ebc9dba062_select | SELECT | PERMISSIVE | authenticated, service_role | `((true AND (EXISTS ( SELECT 1    FROM profiles   WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'diretoria'::text])))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))))` |  |
 | public.qa_runs | Apenas administradores podem inserir execuções de QA | INSERT | PERMISSIVE | authenticated |  | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |
 | public.qa_runs | Apenas administradores podem ver execuções de QA | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |  |
-| public.query_telemetry | Authenticated users can insert own telemetry | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.query_telemetry | Devs can delete telemetry | DELETE | PERMISSIVE | authenticated | `is_dev(( SELECT auth.uid() AS uid))` |  |
 | public.query_telemetry | Devs can read telemetry | SELECT | PERMISSIVE | authenticated | `is_dev(( SELECT auth.uid() AS uid))` |  |
 | public.quote_approval_evidence_key_rotations | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
@@ -584,6 +584,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.seller_discount_limits | sicoob_merged_4be53308710db207_select | SELECT | PERMISSIVE | authenticated, service_role | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (user_id = ( SELECT auth.uid() AS uid))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND can_approve_discount(( SELECT auth.uid() AS uid))))` |  |
 | public.seller_discount_limits | sicoob_merged_7002bb1cf0295b03_update | UPDATE | PERMISSIVE | authenticated, service_role | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND can_approve_discount(( SELECT auth.uid() AS uid)))` | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND can_approve_discount(( SELECT auth.uid() AS uid)))` |
 | public.sensitive_access_logs | Only security admins can view access logs | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.sensitive_access_logs | sensitive_access_logs_leitura_auditor | SELECT | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |  |
 | public.sicoob_approval_delegations | sicoob_approval_delegations_read_participants | SELECT | PERMISSIVE | authenticated | `((delegator_id = ( SELECT auth.uid() AS uid)) OR (delegate_id = ( SELECT auth.uid() AS uid)) OR (EXISTS ( SELECT 1    FROM user_roles actor_role   WHERE ((actor_role.user_id = ( SELECT auth.uid() AS uid)) AND ((actor_role.role)::text = ANY (ARRAY['admin'::text, 'manager'::text, 'dev'::text, 'supervisor'::text]))))))` |  |
 | public.sicoob_approval_deliveries | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
 | public.sicoob_approval_delivery_archive | deny_non_service_role | ALL | RESTRICTIVE | public | `false` |  |
@@ -623,6 +624,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.sicoob_order_item_logs | sicoob_order_item_logs_read_scoped | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_items | sicoob_order_items_read_scoped | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_payments | sicoob_payments_read_in_order_scope | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
+| public.sicoob_order_receipt_items | sicoob_order_receipt_items_select | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
+| public.sicoob_order_receipts | sicoob_order_receipts_select | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_order_shipments | sicoob_shipment_read_in_order_scope | SELECT | PERMISSIVE | authenticated | `sicoob_current_actor_can_read_order(order_id)` |  |
 | public.sicoob_orders | sicoob_merged_4b8a6190fe2a2a89_select | SELECT | PERMISSIVE | authenticated, service_role | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_admin(( SELECT auth.uid() AS uid))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND sicoob_current_actor_can_read_order(id)))` |  |
 | public.sicoob_orders | sicoob_merged_9fd7ad12dd4e4e82_insert | INSERT | PERMISSIVE | authenticated, service_role |  | `(pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_admin(( SELECT auth.uid() AS uid)))` |

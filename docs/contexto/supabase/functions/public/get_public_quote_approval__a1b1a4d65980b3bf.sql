@@ -35,7 +35,7 @@ BEGIN
   WHERE t.token = _token AND t.status IN ('active', 'responded')
     AND (t.expires_at IS NULL OR t.expires_at > statement_timestamp())
     AND q.deleted_at IS NULL AND q.is_latest_version
-    AND (q.valid_until IS NULL OR q.valid_until::date >= CURRENT_DATE)
+    AND (q.valid_until IS NULL OR q.valid_until::date >= (now() AT TIME ZONE 'America/Sao_Paulo')::date)
   ORDER BY t.created_at DESC, t.id
   LIMIT 1
   FOR UPDATE OF t;

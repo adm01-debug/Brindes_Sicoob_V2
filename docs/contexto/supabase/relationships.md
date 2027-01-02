@@ -136,6 +136,7 @@
 | public.product_group_locations | group_component_id | public.product_group_components | id | CASCADE | NO ACTION |
 | public.product_group_members | product_group_id | public.product_groups | id | CASCADE | NO ACTION |
 | public.product_price_freshness_overrides | updated_by | auth.users | id | SET NULL | NO ACTION |
+| public.profiles | central_id | public.sicoob_centrais | id | SET NULL | NO ACTION |
 | public.profiles | cooperativa_id | public.cooperativas | id | SET NULL | NO ACTION |
 | public.profiles | pa_id | public.postos_atendimento | id | SET NULL | NO ACTION |
 | public.profiles | user_id | auth.users | id | CASCADE | NO ACTION |
@@ -256,6 +257,14 @@
 | public.sicoob_order_payments | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
 | public.sicoob_order_payments | refunded_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_payments | updated_by | auth.users | id | NO ACTION | NO ACTION |
+| public.sicoob_order_receipt_items | damaged_incident_id | public.sicoob_order_incidents | id | SET NULL | NO ACTION |
+| public.sicoob_order_receipt_items | missing_incident_id | public.sicoob_order_incidents | id | SET NULL | NO ACTION |
+| public.sicoob_order_receipt_items | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
+| public.sicoob_order_receipt_items | order_item_id | public.sicoob_order_items | id | RESTRICT | NO ACTION |
+| public.sicoob_order_receipt_items | receipt_id | public.sicoob_order_receipts | id | RESTRICT | NO ACTION |
+| public.sicoob_order_receipts | document_id | public.sicoob_document_registry | id | RESTRICT | NO ACTION |
+| public.sicoob_order_receipts | order_id | public.sicoob_orders | id | RESTRICT | NO ACTION |
+| public.sicoob_order_receipts | received_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_shipments | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.sicoob_order_shipments | delivery_document_id | public.sicoob_document_registry | id | RESTRICT | NO ACTION |
 | public.sicoob_order_shipments | delivery_photo_uploaded_by | auth.users | id | NO ACTION | NO ACTION |

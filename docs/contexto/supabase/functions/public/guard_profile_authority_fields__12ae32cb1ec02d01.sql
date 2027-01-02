@@ -23,6 +23,7 @@ BEGIN
       OR NEW.pa_id IS NOT NULL
       OR NEW.singular_id IS NOT NULL
       OR NEW.carteira_id IS NOT NULL
+      OR NEW.central_id IS NOT NULL
       OR NEW.approval_threshold NOT IN (5000)
     ) THEN
       RAISE EXCEPTION USING
@@ -38,6 +39,7 @@ BEGIN
       OR NEW.pa_id IS DISTINCT FROM OLD.pa_id
       OR NEW.singular_id IS DISTINCT FROM OLD.singular_id
       OR NEW.carteira_id IS DISTINCT FROM OLD.carteira_id
+      OR NEW.central_id IS DISTINCT FROM OLD.central_id
       OR NEW.approval_threshold IS DISTINCT FROM OLD.approval_threshold
     ) THEN
       RAISE EXCEPTION USING

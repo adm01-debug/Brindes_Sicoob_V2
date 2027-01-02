@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -65,16 +65,6 @@
 
 
 ## Policies (RLS)
-
-### `Authenticated users can insert own telemetry`
-
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING |  |
-| WITH CHECK | `(user_id = ( SELECT auth.uid() AS uid))` |
 
 ### `Devs can delete telemetry`
 

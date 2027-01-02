@@ -21,7 +21,6 @@ BEGIN
     THEN v_presented / (1 + v_markup / 100)
     ELSE v_presented
   END;
-  -- EXT-AUD10-01: desconto em reais também consome alçada.
   v_discount := GREATEST(
     COALESCE(NEW.discount_amount, 0),
     ROUND(v_presented * v_apparent_pct / 100, 2)
@@ -35,10 +34,43 @@ BEGIN
   NEW.real_subtotal := ROUND(v_real_sub, 2);
   NEW.real_discount_percent := v_real_pct;
 
+  -- E404: a gravação direta (fora das RPCs de governança, que cercam a escrita
+  -- com app.quote_governance_write=true) não pode alterar desconto ou status de
+  -- orçamento enviado. As alçadas e a aprovação vigente continuam sendo
+  -- conferidas abaixo para qualquer ator.
+  IF TG_OP = 'UPDATE'
+     AND current_setting('app.quote_governance_write', true) IS DISTINCT FROM 'true'
+     AND COALESCE(current_setting('role', true), current_user) NOT IN ('postgres', 'supabase_admin', 'supabase_storage_admin', 'service_role')
+     AND auth.uid() IS NOT NULL THEN
+    IF OLD.status::text NOT IN ('draft', 'revision')
+       AND (NEW.discount_percent IS DISTINCT FROM OLD.discount_percent
+            OR NEW.discount_amount IS DISTINCT FROM OLD.discount_amount
+            OR NEW.negotiation_markup_percent IS DISTINCT FROM OLD.negotiation_markup_percent) THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'Os descontos de um orçamento já enviado não podem ser alterados por gravação direta.';
+    END IF;
+    IF OLD.status::text NOT IN ('draft', 'revision', 'rejected', 'rejected_singular', 'expired')
+       AND NEW.status IS DISTINCT FROM OLD.status THEN
+      RAISE EXCEPTION USING
+        ERRCODE = '42501',
+        MESSAGE = 'A mudança de status deste orçamento exige as funções próprias do fluxo.';
+    END IF;
+  END IF;
+  -- E404: valor negativo não é desconto, é dado inválido; o navegador já recusa
+  -- (`validateQuoteTotals`), e aqui a mesma regra vale para qualquer chamador.
+  IF NEW.subtotal < 0 OR NEW.discount_amount < 0 OR v_apparent_pct < 0
+     OR COALESCE(NEW.total, 0) < 0 OR COALESCE(NEW.negotiation_markup_percent, 0) < 0 THEN
+    RAISE EXCEPTION USING
+      ERRCODE = 'check_violation',
+      MESSAGE = 'Preço, quantidade ou desconto não podem ser negativos.';
+  END IF;
+
   -- Rascunhos podem conter uma proposta acima da alçada para que o vendedor
-  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança.
+  -- consiga corrigir uma recusa. A regra é exigida quando o orçamento avança
+  -- ou é decidido — inclusive no fluxo da Singular e na conversão em pedido.
   IF current_setting('app.quote_discount_approval_commit', true) IS DISTINCT FROM 'true'
-     AND NEW.status IN ('pending', 'sent', 'approved')
+     AND NEW.status IN ('pending', 'sent', 'approved', 'pending_singular_approval', 'approved_singular', 'converted')
      AND NEW.seller_id IS NOT NULL
      AND v_real_pct > 0 THEN
     SELECT EXISTS (
@@ -51,7 +83,6 @@ BEGIN
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
 
-      -- EXT-AUD10-01: sem linha, o vendedor herda o padrão global (a tela diz 5%).
       v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
 
       IF v_real_pct > v_max_allowed
@@ -64,11 +95,13 @@ BEGIN
              AND TG_OP = 'UPDATE'
              AND dar.approved_quote_row_version = OLD.row_version
          ) THEN
-        RAISE EXCEPTION
-          'Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.',
-          v_real_pct
-          USING ERRCODE = 'check_violation';
-      END IF;
+        RAISE EXCEPTION USING
+          ERRCODE = 'check_violation',
+          MESSAGE = format(
+            'Desconto real (%s%%) excede o limite do vendedor e não possui aprovação vigente.',
+            to_char(v_real_pct, 'FM9990.00')
+          );
+        END IF;
     END IF;
   END IF;
 

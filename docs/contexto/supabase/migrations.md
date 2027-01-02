@@ -306,6 +306,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221120000 | [plc42_crm_nativo_substitui_bitrix24](migrations/20261221120000_plc42_crm_nativo_substitui_bitrix24.sql) | 1 |
 | 20261221150000 | [plc43_remove_colunas_bitrix_de_quotes](migrations/20261221150000_plc43_remove_colunas_bitrix_de_quotes.sql) | 1 |
 | 20261222040000 | [rls_backup_bitrix_deny_all](migrations/20261222040000_rls_backup_bitrix_deny_all.sql) | 1 |
+| 20261222193000 | [db26_log_acesso_dado_pessoal_lgpd](migrations/20261222193000_db26_log_acesso_dado_pessoal_lgpd.sql) | 1 |
 | 20261223100000 | [var102_crons_watchers_e_filas_rede_seguranca](migrations/20261223100000_var102_crons_watchers_e_filas_rede_seguranca.sql) | 1 |
 | 20261223110000 | [db32_crons_hardening_em_producao](migrations/20261223110000_db32_crons_hardening_em_producao.sql) | 1 |
 | 20261223120000 | [var162_realtime_chaves_mcp](migrations/20261223120000_var162_realtime_chaves_mcp.sql) | 1 |
@@ -313,3 +314,14 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261223235600 | [verba_total_uma_regra_por_coluna](migrations/20261223235600_verba_total_uma_regra_por_coluna.sql) | 1 |
 | 20261223235700 | [monitor_de_disparos_cron_pg_net](migrations/20261223235700_monitor_de_disparos_cron_pg_net.sql) | 1 |
 | 20261224190000 | [cria_tabela_local_products](migrations/20261224190000_cria_tabela_local_products.sql) | 1 |
+| 20261226005800 | [cron_job_health_nome_vem_de_cron_job](migrations/20261226005800_cron_job_health_nome_vem_de_cron_job.sql) | 1 |
+| 20261226131000 | [sic131_conferencia_recebimento_pedido_avulso](migrations/20261226131000_sic131_conferencia_recebimento_pedido_avulso.sql) | 1 |
+| 20261226134300 | [edg43_monitor_unico_de_erros](migrations/20261226134300_edg43_monitor_unico_de_erros.sql) | 1 |
+| 20261227000000 | [rls_backup_quotes_bitrix_legado](migrations/20261227000000_rls_backup_quotes_bitrix_legado.sql) | 1 |
+| 20261227120000 | [db10_numeracao_orcamento_atomica](migrations/20261227120000_db10_numeracao_orcamento_atomica.sql) | 1 |
+| 20261230103000 | [e650_validade_orcamento_no_fuso_de_brasilia](migrations/20261230103000_e650_validade_orcamento_no_fuso_de_brasilia.sql) | 1 |
+| 20261231010000 | [sic056_guarda_vigente_expiracao_orcamento](migrations/20261231010000_sic056_guarda_vigente_expiracao_orcamento.sql) | 1 |
+| 20261231150000 | [sic002_consolidada_sem_singular_id](migrations/20261231150000_sic002_consolidada_sem_singular_id.sql) | 1 |
+| 20270101090000 | [e404_consolida_validacoes_orcamento](migrations/20270101090000_e404_consolida_validacoes_orcamento.sql) | 1 |
+| 20270101090020 | [e404_trava_verba_pa_orcamento](migrations/20270101090020_e404_trava_verba_pa_orcamento.sql) | 1 |
+| 20270102130000 | [ajustes_do_lote_pendente](migrations/20270102130000_ajustes_do_lote_pendente.sql) | 1 |

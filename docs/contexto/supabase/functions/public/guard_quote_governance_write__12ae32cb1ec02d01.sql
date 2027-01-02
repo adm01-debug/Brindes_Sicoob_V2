@@ -38,6 +38,19 @@ BEGIN
     RETURN OLD;
   END IF;
 
+  -- SIC-056: orçamento vencido não pode ser aprovado. O link público já
+  -- recusava (apply_local_quote_approval_response), mas a aprovação interna do
+  -- vendedor gravava approved com `valid_until` no passado e o orçamento vencido
+  -- seguia aprovável e conversível em pedido.
+  IF NEW.status::text = 'approved'
+     AND OLD.status::text IS DISTINCT FROM 'approved'
+     AND NEW.valid_until IS NOT NULL
+     AND NEW.valid_until::date < (now() AT TIME ZONE 'America/Sao_Paulo')::date THEN
+    RAISE EXCEPTION USING
+      ERRCODE = '42501',
+      MESSAGE = 'Orçamento vencido não pode ser aprovado; revise e reenvie a proposta.';
+  END IF;
+
   IF TG_OP = 'INSERT' THEN
     -- Chamadas externas devem deixar a organização dentro do escopo do ator e
     -- o identificador comercial a cargo do servidor. A RPC canônica
