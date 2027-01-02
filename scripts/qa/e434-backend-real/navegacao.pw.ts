@@ -57,7 +57,14 @@ async function assentar(page: Page) {
   await page.locator('[data-route-pending]').first().waitFor({ state: 'detached', timeout: 15_000 }).catch(() => undefined);
 }
 
+// O tour de boas-vindas cobre a tela no primeiro acesso: dispensado como a pessoa faria.
+async function dispensarTour(page: Page) {
+  const pular = page.getByRole('button', { name: 'Pular', exact: true });
+  await page.addLocatorHandler(pular, () => pular.click());
+}
+
 async function entrar(page: Page, u: Awaited<ReturnType<typeof criarUsuario>>) {
+  await dispensarTour(page);
   await page.goto('/login');
   await page.getByTestId('login-email-input').fill(u.email);
   await page.getByTestId('login-password-input').fill(u.senha);
@@ -151,6 +158,7 @@ for (const papel of PAPEIS) {
     const celular = await browser.newContext({ viewport: { width: 390, height: 844 }, storageState: await page.context().storageState() });
     const telefone = await celular.newPage();
     observar(telefone);
+    await dispensarTour(telefone);
     await telefone.goto('/');
     await assentar(telefone);
     await colher(telefone, '/ (celular)');
