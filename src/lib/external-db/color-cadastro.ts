@@ -1,5 +1,5 @@
 import { logger } from '@/lib/logger';
-import type { CorClassificada } from '@/lib/paleta-cooperativa';
+import { corNaPaleta, type CorClassificada } from '@/lib/paleta-cooperativa';
 import { invokeExternalDb } from './bridge';
 
 /**
@@ -35,4 +35,14 @@ export async function fetchCadastroDeCores(): Promise<Map<string, CorClassificad
     logger.warn('Não foi possível ler o cadastro de cores:', error);
     return new Map();
   }
+}
+
+/** Das variações lidas do catálogo, só as que têm cor aprovada na paleta. */
+export async function variantesComCorAprovada<
+  T extends { color_id?: string | null; color_name: string | null },
+>(variantes: readonly T[]): Promise<T[]> {
+  const cadastro = await fetchCadastroDeCores();
+  return variantes.filter(
+    (v) => v.color_name && corNaPaleta(v.color_name, cadastro.get(v.color_id ?? '') ?? {}),
+  );
 }

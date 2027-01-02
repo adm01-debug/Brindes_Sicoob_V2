@@ -29,6 +29,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { rpc, from: vi.fn(
 import { mapQuoteSearchProduct } from '@/hooks/quote/useQuoteProductSearch';
 import { resolveQuoteUrlPrefill } from '@/hooks/quote/quote-url-prefill';
 import { useExternalVariantStock } from '@/hooks/useExternalVariantStock';
+import { variantesComCorAprovada } from '@/lib/external-db/color-cadastro';
 import { fetchPromobrindProductById } from '@/lib/external-db/products-detail';
 import { corNaPaleta, filtrarCoresDaPaleta } from '@/lib/paleta-cooperativa';
 import { QuoteService } from '@/services/QuoteService';
@@ -147,6 +148,12 @@ describe('vitrine e orçamento', () => {
 
     await waitFor(() => expect(result.current.data).toBeDefined());
     expect(result.current.data?.map((v) => v.id)).toEqual(['1', '4']);
+  });
+
+  it('kit e simulador de preço recebem só variações de cor aprovada', async () => {
+    const aprovadas = await variantesComCorAprovada(VARIANTES);
+
+    expect(aprovadas.map((v) => v.id)).toEqual(['1']);
   });
 
   it('falha ao ler o cadastro não libera nenhuma cor', async () => {

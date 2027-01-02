@@ -20,7 +20,10 @@ export async function assertCoresAprovadas(
   const ids = [...new Set(conferir.map((item) => item.product_id).filter(Boolean))] as string[];
   let produtos;
   try {
-    produtos = await fetchPromobrindProducts({ filters: { id: ids }, limit: ids.length });
+    // Sem `ids`, o filtro vazio traria o catálogo inteiro.
+    produtos = ids.length
+      ? await fetchPromobrindProducts({ filters: { id: ids }, limit: ids.length })
+      : [];
   } catch {
     throw new Error('Não foi possível conferir a paleta de cores. Tente salvar de novo.');
   }
