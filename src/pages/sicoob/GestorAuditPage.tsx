@@ -124,7 +124,15 @@ function AuditTable({ logs }: { logs: AuditLog[] }) {
   );
 }
 
-function AuditContent({ isLoading, logs }: { isLoading: boolean; logs: AuditLog[] | undefined }) {
+function AuditContent({
+  isLoading,
+  isError,
+  logs,
+}: {
+  isLoading: boolean;
+  isError: boolean;
+  logs: AuditLog[] | undefined;
+}) {
   if (isLoading) {
     return (
       <div className="space-y-2">
@@ -132,6 +140,14 @@ function AuditContent({ isLoading, logs }: { isLoading: boolean; logs: AuditLog[
         <Skeleton className="h-10 w-full" />
         <Skeleton className="h-10 w-full" />
       </div>
+    );
+  }
+  // Falha não é histórico vazio: "nenhum registro" só vale para consulta que respondeu.
+  if (isError && !logs) {
+    return (
+      <p role="alert" className="py-12 text-center text-destructive">
+        Não foi possível carregar a auditoria. Recarregue a página para tentar novamente.
+      </p>
     );
   }
   if (!logs?.length) {
@@ -160,7 +176,7 @@ function GestorAuditHeader() {
 export default function GestorAuditPage() {
   const [searchTerm, setSearchTerm] = React.useState('');
 
-  const { data: auditLogs, isLoading } = useQuery({
+  const { data: auditLogs, isLoading, isError } = useQuery({
     queryKey: ['sicoob-gestor-audit'],
     queryFn: fetchAuditLogs,
   });
@@ -197,7 +213,7 @@ export default function GestorAuditPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <AuditContent isLoading={isLoading} logs={filteredLogs} />
+            <AuditContent isLoading={isLoading} isError={isError} logs={filteredLogs} />
           </CardContent>
         </Card>
 

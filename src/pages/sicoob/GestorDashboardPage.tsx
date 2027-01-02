@@ -1,4 +1,5 @@
 import type React from 'react';
+import { IfCanOpen } from '@/components/navigation/IfCanOpen';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -275,16 +276,18 @@ export default function GestorDashboardPage() {
                   Pedidos Agregados
                 </Link>
               </Button>
-              <Button
-                variant="outline"
-                className="h-auto flex-col gap-2 py-4 hover:border-sicoob-green/30 hover:bg-sicoob-green/10"
-                asChild
-              >
-                <Link to="/gestor/verbas">
-                  <Wallet className="h-5 w-5 text-sicoob-green" />
-                  Gestão de Verbas
-                </Link>
-              </Button>
+              <IfCanOpen to="/gestor/verbas">
+                <Button
+                  variant="outline"
+                  className="h-auto flex-col gap-2 py-4 hover:border-sicoob-green/30 hover:bg-sicoob-green/10"
+                  asChild
+                >
+                  <Link to="/gestor/verbas">
+                    <Wallet className="h-5 w-5 text-sicoob-green" />
+                    Gestão de Verbas
+                  </Link>
+                </Button>
+              </IfCanOpen>
               <Button
                 variant="outline"
                 className="h-auto flex-col gap-2 py-4 hover:border-sicoob-green/30 hover:bg-sicoob-green/10"
