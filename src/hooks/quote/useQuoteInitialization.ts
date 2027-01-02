@@ -575,7 +575,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, reloadKey = 0, fet
     setters.setShippingType("fob");
     setters.setShippingCost(frete.shippingCost);
     toast.success(
-      `Frete de ${frete.uf ?? "destino"} aplicado ao orçamento: ${frete.shippingCost.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}.`,
+      `Frete estimado de ${frete.uf ?? "destino"} aplicado ao orçamento: ${frete.shippingCost.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}.`,
       { description: "Confira a modalidade FOB e o valor antes de enviar ao cliente." },
     );
     // Limpa só os parâmetros do frete, sem apagar os das sugestões do BI.

@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AlertCircle, Filter, Search, Eye, FileText, ShoppingBag, ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildCivilTrendWindow } from "@/pages/trends/trends-projections";
+import { isDemoMode } from "@/pages/trends/is-demo-mode";
 import { useAuth } from "@/contexts/AuthContext";
 import { applySellerScope, shouldShortCircuitForSelf } from "@/lib/auth/apply-seller-scope";
 import { useSalesScope, type SalesScope } from "@/lib/auth/visibility-scope";
@@ -149,6 +150,7 @@ export function ConversionFunnel({ days, referenceDate }: ConversionFunnelProps)
         <CardTitle className="text-base flex items-center gap-2">
           <Filter className="h-4 w-4 text-primary" />
           Funil de Conversão
+          {isDemoMode() && <span className="text-xs font-normal text-warning">Dados fictícios (demonstração)</span>}
         </CardTitle>
         <CardDescription className="text-xs">
           Jornada do cliente nos últimos {days} dias

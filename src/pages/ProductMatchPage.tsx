@@ -231,6 +231,9 @@ export default function ProductMatchPage() {
               <p className="text-xs text-muted-foreground">
                 Encontre produtos idênticos, semelhantes e complementares
               </p>
+              {demo && dbProducts.length === 0 && (
+                <p className="text-xs font-medium text-warning">MODO DEMO — dados fictícios para avaliação</p>
+              )}
             </div>
           </div>
 
